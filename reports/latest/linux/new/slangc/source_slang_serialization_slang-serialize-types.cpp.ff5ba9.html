@@ -254,15 +254,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-01 05:05:01 UTC</td>
+      <td class="headerValue">2026-12-02 04:25:56 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
     <div class="metricCard">
       <span class="metricLabel">Lines</span>
-      <span class="metricValue">86.2&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:86.2%;background-color:hsl(99, 70%, 50%)"></div></div>
-      <span class="metricCounts">81 / 94</span>
+      <span class="metricValue">83.7&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:83.7%;background-color:hsl(96, 70%, 50%)"></div></div>
+      <span class="metricCounts">82 / 98</span>
     </div>
     <div class="metricCard">
       <span class="metricLabel">Functions</span>
@@ -272,15 +272,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
     </div>
     <div class="metricCard">
       <span class="metricLabel">Branches</span>
-      <span class="metricValue">83.3&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:83.3%;background-color:hsl(95, 70%, 50%)"></div></div>
-      <span class="metricCounts">10 / 12</span>
+      <span class="metricValue">72.2&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:72.2%;background-color:hsl(43, 70%, 50%)"></div></div>
+      <span class="metricCounts">13 / 18</span>
     </div>
     <div class="metricCard">
       <span class="metricLabel">Regions</span>
-      <span class="metricValue">88.5&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:88.5%;background-color:hsl(103, 70%, 50%)"></div></div>
-      <span class="metricCounts">23 / 26</span>
+      <span class="metricValue">87.9&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:87.9%;background-color:hsl(102, 70%, 50%)"></div></div>
+      <span class="metricCounts">29 / 33</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -468,15 +468,23 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L177"><span class="lineNum">     177</span>                         : </span>
 <span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">        5884            :     Bin::ArrayHeader header;</span></span>
 <span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">        5884            :     SLANG_RETURN_ON_FAIL(reader.read(header));</span></span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">        5884            :     const Size payloadSize = header.numEntries * typeSize;</span></span>
-<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">        5884            :     SLANG_ASSERT(payloadSize == reader.getRemainingSize());</span></span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">        5884            :     void* dst = listOut.setSize(header.numEntries);</span></span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">        5884            :     ::memcpy(dst, reader.getRemainingData(), payloadSize);</span></span>
-<span id="L184"><span class="lineNum">     184</span>                         : </span>
-<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">        5884            :     return SLANG_OK;</span></span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">        5884            : }</span></span>
-<span id="L187"><span class="lineNum">     187</span>                         : </span>
-<span id="L188"><span class="lineNum">     188</span>                         : } // namespace Slang</span>
+<span id="L180"><span class="lineNum">     180</span>                         : </span>
+<span id="L181"><span class="lineNum">     181</span>                         :     // The chunk comes from an untrusted file, so `numEntries` must agree with the bytes that</span>
+<span id="L182"><span class="lineNum">     182</span>                         :     // are really present. We compare by division, so that the check cannot overflow on 32-bit</span>
+<span id="L183"><span class="lineNum">     183</span>                         :     // platforms.</span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">        5884            :     const Size remainingSize = reader.getRemainingSize();</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">        5884 <span class="branchPart" title="br0: 0; br1: 5884; br2: 0; br3: 5884">(2/4)</span>      :     if (typeSize == 0 || remainingSize % typeSize != 0 ||</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">        5884 <span class="branchPart" title="br0: 0; br1: 5884">(1/2)</span>      :         remainingSize / typeSize != Size(header.numEntries))</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaUNC">           0            :     {</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaUNC">           0            :         return SLANG_FAIL;</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaUNC">           0            :     }</span></span>
+<span id="L190"><span class="lineNum">     190</span>                         : </span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">        5884            :     void* dst = listOut.setSize(header.numEntries);</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">        5884            :     SLANG_RELEASE_ASSERT(0 != remainingSize);</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">        5884            :     return reader.read(dst, remainingSize);</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">        5884            : }</span></span>
+<span id="L195"><span class="lineNum">     195</span>                         : </span>
+<span id="L196"><span class="lineNum">     196</span>                         : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
