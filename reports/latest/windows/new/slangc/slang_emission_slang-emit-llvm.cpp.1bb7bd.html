@@ -254,15 +254,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-03 04:26:22 UTC</td>
+      <td class="headerValue">2026-12-04 05:05:52 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
     <div class="metricCard">
       <span class="metricLabel">Lines</span>
-      <span class="metricValue">76.5&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:76.5%;background-color:hsl(69, 70%, 50%)"></div></div>
-      <span class="metricCounts">883 / 1,155</span>
+      <span class="metricValue">76.6&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:76.6%;background-color:hsl(70, 70%, 50%)"></div></div>
+      <span class="metricCounts">891 / 1,163</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -2533,728 +2533,760 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L2260"><span class="lineNum">    2260</span>              :             }</span>
 <span id="L2261"><span class="lineNum">    2261</span>              :             return nullptr;</span>
 <span id="L2262"><span class="lineNum">    2262</span>              : </span>
-<span id="L2263"><span class="lineNum">    2263</span>              :         case kIROp_DebugLine:</span>
+<span id="L2263"><span class="lineNum">    2263</span>              :         case kIROp_DebugDeclare:</span>
 <span id="L2264"><span class="lineNum">    2264</span> <span class="tlaGNC">           1 :             debugInsts.add(inst);</span></span>
 <span id="L2265"><span class="lineNum">    2265</span> <span class="tlaGNC">           1 :             if (debug)</span></span>
 <span id="L2266"><span class="lineNum">    2266</span>              :             {</span>
-<span id="L2267"><span class="lineNum">    2267</span> <span class="tlaGNC">           1 :                 auto debugLineInst = static_cast&lt;IRDebugLine*&gt;(inst);</span></span>
+<span id="L2267"><span class="lineNum">    2267</span> <span class="tlaGNC">           1 :                 auto debugDeclare = static_cast&lt;IRDebugDeclare*&gt;(inst);</span></span>
 <span id="L2268"><span class="lineNum">    2268</span>              : </span>
-<span id="L2269"><span class="lineNum">    2269</span>              :                 // auto file = instToDebugLLVM.getValue(debugLineInst-&gt;getSource());</span>
-<span id="L2270"><span class="lineNum">    2270</span> <span class="tlaGNC">           1 :                 auto line = int(getIntVal(debugLineInst-&gt;getLineStart()));</span></span>
-<span id="L2271"><span class="lineNum">    2271</span> <span class="tlaGNC">           1 :                 auto col = int(getIntVal(debugLineInst-&gt;getColStart()));</span></span>
-<span id="L2272"><span class="lineNum">    2272</span>              : </span>
-<span id="L2273"><span class="lineNum">    2273</span> <span class="tlaGNC">           1 :                 builder-&gt;setDebugLocation(line, col);</span></span>
-<span id="L2274"><span class="lineNum">    2274</span>              :             }</span>
-<span id="L2275"><span class="lineNum">    2275</span>              :             return nullptr;</span>
-<span id="L2276"><span class="lineNum">    2276</span>              : </span>
-<span id="L2277"><span class="lineNum">    2277</span>              :         case kIROp_DebugScope:</span>
-<span id="L2278"><span class="lineNum">    2278</span> <span class="tlaGNC">           1 :             debugInsts.add(inst);</span></span>
-<span id="L2279"><span class="lineNum">    2279</span> <span class="tlaGNC">           1 :             if (debug)</span></span>
-<span id="L2280"><span class="lineNum">    2280</span>              :             {</span>
-<span id="L2281"><span class="lineNum">    2281</span>              :                 // TODO: Couldn&#x27;t figure out how to track scope of inlined</span>
-<span id="L2282"><span class="lineNum">    2282</span>              :                 // functions properly in LLVM, but we can simply avoid cases</span>
-<span id="L2283"><span class="lineNum">    2283</span>              :                 // where it would matter.</span>
-<span id="L2284"><span class="lineNum">    2284</span>              :                 //</span>
-<span id="L2285"><span class="lineNum">    2285</span>              :                 // LLVM loves to say:</span>
-<span id="L2286"><span class="lineNum">    2286</span>              :                 //     !dbg attachment points at wrong subprogram for function</span>
-<span id="L2287"><span class="lineNum">    2287</span>              :                 // if your scope points to something other than the surrounding</span>
-<span id="L2288"><span class="lineNum">    2288</span>              :                 // function, seemingly making it useless for inlined functions.</span>
-<span id="L2289"><span class="lineNum">    2289</span>              : </span>
-<span id="L2290"><span class="lineNum">    2290</span> <span class="tlaGNC">           1 :                 debugInlinedScope = as&lt;IRDebugScope&gt;(inst)-&gt;getInlinedAt() != nullptr;</span></span>
-<span id="L2291"><span class="lineNum">    2291</span>              :             }</span>
-<span id="L2292"><span class="lineNum">    2292</span>              :             return nullptr;</span>
-<span id="L2293"><span class="lineNum">    2293</span>              : </span>
-<span id="L2294"><span class="lineNum">    2294</span>              :         case kIROp_DebugNoScope:</span>
-<span id="L2295"><span class="lineNum">    2295</span> <span class="tlaUNC">           0 :             debugInsts.add(inst);</span></span>
-<span id="L2296"><span class="lineNum">    2296</span> <span class="tlaUNC">           0 :             if (debug)</span></span>
-<span id="L2297"><span class="lineNum">    2297</span>              :             {</span>
-<span id="L2298"><span class="lineNum">    2298</span> <span class="tlaUNC">           0 :                 debugInlinedScope = false;</span></span>
-<span id="L2299"><span class="lineNum">    2299</span>              :             }</span>
-<span id="L2300"><span class="lineNum">    2300</span> <span class="tlaUNC">           0 :             return nullptr;</span></span>
-<span id="L2301"><span class="lineNum">    2301</span>              : </span>
-<span id="L2302"><span class="lineNum">    2302</span>              :         case kIROp_DebugLexicalBlock:</span>
-<span id="L2303"><span class="lineNum">    2303</span>              :         case kIROp_DebugInlinedAt:</span>
-<span id="L2304"><span class="lineNum">    2304</span>              :         case kIROp_DebugInlinedVariable:</span>
-<span id="L2305"><span class="lineNum">    2305</span>              :             debugInsts.add(inst);</span>
-<span id="L2306"><span class="lineNum">    2306</span>              :             return nullptr;</span>
-<span id="L2307"><span class="lineNum">    2307</span>              : </span>
-<span id="L2308"><span class="lineNum">    2308</span>              :         default:</span>
-<span id="L2309"><span class="lineNum">    2309</span> <span class="tlaUNC">           0 :             SLANG_UNEXPECTED(&quot;Unsupported instruction for LLVM target!&quot;);</span></span>
-<span id="L2310"><span class="lineNum">    2310</span>              :             break;</span>
-<span id="L2311"><span class="lineNum">    2311</span>              :         }</span>
-<span id="L2312"><span class="lineNum">    2312</span>              : </span>
-<span id="L2313"><span class="lineNum">    2313</span>              :         SLANG_ASSERT(llvmInst);</span>
-<span id="L2314"><span class="lineNum">    2314</span>              : </span>
-<span id="L2315"><span class="lineNum">    2315</span> <span class="tlaGNC">           1 :         return llvmInst;</span></span>
-<span id="L2316"><span class="lineNum">    2316</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L2317"><span class="lineNum">    2317</span>              : </span>
-<span id="L2318"><span class="lineNum">    2318</span>              :     bool isDeclExternallyVisible(IRInst* inst)</span>
-<span id="L2319"><span class="lineNum">    2319</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2320"><span class="lineNum">    2320</span> <span class="tlaGNC">           1 :         for (auto decor : inst-&gt;getDecorations())</span></span>
-<span id="L2321"><span class="lineNum">    2321</span>              :         {</span>
-<span id="L2322"><span class="lineNum">    2322</span> <span class="tlaGNC">           1 :             switch (decor-&gt;getOp())</span></span>
-<span id="L2323"><span class="lineNum">    2323</span>              :             {</span>
-<span id="L2324"><span class="lineNum">    2324</span>              :             case kIROp_EntryPointDecoration:</span>
-<span id="L2325"><span class="lineNum">    2325</span>              :             case kIROp_ExternCDecoration:</span>
-<span id="L2326"><span class="lineNum">    2326</span>              :             case kIROp_ExternCppDecoration:</span>
-<span id="L2327"><span class="lineNum">    2327</span>              :             case kIROp_DownstreamModuleExportDecoration:</span>
-<span id="L2328"><span class="lineNum">    2328</span>              :             case kIROp_HLSLExportDecoration:</span>
-<span id="L2329"><span class="lineNum">    2329</span>              :             case kIROp_DllExportDecoration:</span>
-<span id="L2330"><span class="lineNum">    2330</span>              :                 {</span>
-<span id="L2331"><span class="lineNum">    2331</span> <span class="tlaGNC">           1 :                     return true;</span></span>
-<span id="L2332"><span class="lineNum">    2332</span>              :                 }</span>
-<span id="L2333"><span class="lineNum">    2333</span>              :             default:</span>
-<span id="L2334"><span class="lineNum">    2334</span>              :                 break;</span>
-<span id="L2335"><span class="lineNum">    2335</span>              :             }</span>
-<span id="L2336"><span class="lineNum">    2336</span>              :         }</span>
-<span id="L2337"><span class="lineNum">    2337</span> <span class="tlaGNC">           1 :         return false;</span></span>
-<span id="L2338"><span class="lineNum">    2338</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2269"><span class="lineNum">    2269</span>              :                 // We can declare a variable only at a stack variable, which is an `IRVar` in</span>
+<span id="L2270"><span class="lineNum">    2270</span>              :                 // the IR and an alloca in LLVM. The builder call below would record any other</span>
+<span id="L2271"><span class="lineNum">    2271</span>              :                 // address, such as a pointer parameter, as a value of the variable and not as</span>
+<span id="L2272"><span class="lineNum">    2272</span>              :                 // its storage. For such an address we emit nothing, and the variable&#x27;s</span>
+<span id="L2273"><span class="lineNum">    2273</span>              :                 // `DebugValue`s describe it instead.</span>
+<span id="L2274"><span class="lineNum">    2274</span> <span class="tlaGNC">           1 :                 auto address = debugDeclare-&gt;getAddress();</span></span>
+<span id="L2275"><span class="lineNum">    2275</span> <span class="tlaGNC">           1 :                 if (!as&lt;IRVar&gt;(address))</span></span>
+<span id="L2276"><span class="lineNum">    2276</span>              :                     return nullptr;</span>
+<span id="L2277"><span class="lineNum">    2277</span>              : </span>
+<span id="L2278"><span class="lineNum">    2278</span>              :                 // The `DebugVar` is an operand of the declaration, so it dominates the</span>
+<span id="L2279"><span class="lineNum">    2279</span>              :                 // declaration. We emit blocks in reverse post-order, so the `kIROp_DebugVar`</span>
+<span id="L2280"><span class="lineNum">    2280</span>              :                 // case above has already recorded the LLVM debug variable, and `getValue`</span>
+<span id="L2281"><span class="lineNum">    2281</span>              :                 // fails loudly if that ever stops being true.</span>
+<span id="L2282"><span class="lineNum">    2282</span> <span class="tlaGNC">           1 :                 auto llvmDebugVar = instToDebugLLVM.getValue(debugDeclare-&gt;getDebugVar());</span></span>
+<span id="L2283"><span class="lineNum">    2283</span>              : </span>
+<span id="L2284"><span class="lineNum">    2284</span>              :                 // We declare the variable through `ILLVMBuilder::emitDebugValue`, whose name</span>
+<span id="L2285"><span class="lineNum">    2285</span>              :                 // does not match what it does here: when the first value bound to a variable</span>
+<span id="L2286"><span class="lineNum">    2286</span>              :                 // is an alloca, the builder emits `#dbg_declare` for it and ignores the values</span>
+<span id="L2287"><span class="lineNum">    2287</span>              :                 // bound to that variable afterwards. `ILLVMBuilder` is a binary interface</span>
+<span id="L2288"><span class="lineNum">    2288</span>              :                 // shared with the prebuilt slang-llvm library, so we cannot add a separate</span>
+<span id="L2289"><span class="lineNum">    2289</span>              :                 // entry point that declares a variable.</span>
+<span id="L2290"><span class="lineNum">    2290</span> <span class="tlaGNC">           1 :                 auto llvmAddress = findValue(address);</span></span>
+<span id="L2291"><span class="lineNum">    2291</span> <span class="tlaGNC">           1 :                 builder-&gt;emitDebugValue(llvmDebugVar, llvmAddress);</span></span>
+<span id="L2292"><span class="lineNum">    2292</span>              :             }</span>
+<span id="L2293"><span class="lineNum">    2293</span>              :             return nullptr;</span>
+<span id="L2294"><span class="lineNum">    2294</span>              : </span>
+<span id="L2295"><span class="lineNum">    2295</span>              :         case kIROp_DebugLine:</span>
+<span id="L2296"><span class="lineNum">    2296</span> <span class="tlaGNC">           1 :             debugInsts.add(inst);</span></span>
+<span id="L2297"><span class="lineNum">    2297</span> <span class="tlaGNC">           1 :             if (debug)</span></span>
+<span id="L2298"><span class="lineNum">    2298</span>              :             {</span>
+<span id="L2299"><span class="lineNum">    2299</span> <span class="tlaGNC">           1 :                 auto debugLineInst = static_cast&lt;IRDebugLine*&gt;(inst);</span></span>
+<span id="L2300"><span class="lineNum">    2300</span>              : </span>
+<span id="L2301"><span class="lineNum">    2301</span>              :                 // auto file = instToDebugLLVM.getValue(debugLineInst-&gt;getSource());</span>
+<span id="L2302"><span class="lineNum">    2302</span> <span class="tlaGNC">           1 :                 auto line = int(getIntVal(debugLineInst-&gt;getLineStart()));</span></span>
+<span id="L2303"><span class="lineNum">    2303</span> <span class="tlaGNC">           1 :                 auto col = int(getIntVal(debugLineInst-&gt;getColStart()));</span></span>
+<span id="L2304"><span class="lineNum">    2304</span>              : </span>
+<span id="L2305"><span class="lineNum">    2305</span> <span class="tlaGNC">           1 :                 builder-&gt;setDebugLocation(line, col);</span></span>
+<span id="L2306"><span class="lineNum">    2306</span>              :             }</span>
+<span id="L2307"><span class="lineNum">    2307</span>              :             return nullptr;</span>
+<span id="L2308"><span class="lineNum">    2308</span>              : </span>
+<span id="L2309"><span class="lineNum">    2309</span>              :         case kIROp_DebugScope:</span>
+<span id="L2310"><span class="lineNum">    2310</span> <span class="tlaGNC">           1 :             debugInsts.add(inst);</span></span>
+<span id="L2311"><span class="lineNum">    2311</span> <span class="tlaGNC">           1 :             if (debug)</span></span>
+<span id="L2312"><span class="lineNum">    2312</span>              :             {</span>
+<span id="L2313"><span class="lineNum">    2313</span>              :                 // TODO: Couldn&#x27;t figure out how to track scope of inlined</span>
+<span id="L2314"><span class="lineNum">    2314</span>              :                 // functions properly in LLVM, but we can simply avoid cases</span>
+<span id="L2315"><span class="lineNum">    2315</span>              :                 // where it would matter.</span>
+<span id="L2316"><span class="lineNum">    2316</span>              :                 //</span>
+<span id="L2317"><span class="lineNum">    2317</span>              :                 // LLVM loves to say:</span>
+<span id="L2318"><span class="lineNum">    2318</span>              :                 //     !dbg attachment points at wrong subprogram for function</span>
+<span id="L2319"><span class="lineNum">    2319</span>              :                 // if your scope points to something other than the surrounding</span>
+<span id="L2320"><span class="lineNum">    2320</span>              :                 // function, seemingly making it useless for inlined functions.</span>
+<span id="L2321"><span class="lineNum">    2321</span>              : </span>
+<span id="L2322"><span class="lineNum">    2322</span> <span class="tlaGNC">           1 :                 debugInlinedScope = as&lt;IRDebugScope&gt;(inst)-&gt;getInlinedAt() != nullptr;</span></span>
+<span id="L2323"><span class="lineNum">    2323</span>              :             }</span>
+<span id="L2324"><span class="lineNum">    2324</span>              :             return nullptr;</span>
+<span id="L2325"><span class="lineNum">    2325</span>              : </span>
+<span id="L2326"><span class="lineNum">    2326</span>              :         case kIROp_DebugNoScope:</span>
+<span id="L2327"><span class="lineNum">    2327</span> <span class="tlaUNC">           0 :             debugInsts.add(inst);</span></span>
+<span id="L2328"><span class="lineNum">    2328</span> <span class="tlaUNC">           0 :             if (debug)</span></span>
+<span id="L2329"><span class="lineNum">    2329</span>              :             {</span>
+<span id="L2330"><span class="lineNum">    2330</span> <span class="tlaUNC">           0 :                 debugInlinedScope = false;</span></span>
+<span id="L2331"><span class="lineNum">    2331</span>              :             }</span>
+<span id="L2332"><span class="lineNum">    2332</span> <span class="tlaUNC">           0 :             return nullptr;</span></span>
+<span id="L2333"><span class="lineNum">    2333</span>              : </span>
+<span id="L2334"><span class="lineNum">    2334</span>              :         case kIROp_DebugLexicalBlock:</span>
+<span id="L2335"><span class="lineNum">    2335</span>              :         case kIROp_DebugInlinedAt:</span>
+<span id="L2336"><span class="lineNum">    2336</span>              :         case kIROp_DebugInlinedVariable:</span>
+<span id="L2337"><span class="lineNum">    2337</span>              :             debugInsts.add(inst);</span>
+<span id="L2338"><span class="lineNum">    2338</span>              :             return nullptr;</span>
 <span id="L2339"><span class="lineNum">    2339</span>              : </span>
-<span id="L2340"><span class="lineNum">    2340</span>              :     LLVMDebugNode* ensureDebugFunc(IRGlobalValueWithCode* func, IRDebugFunction* debugFunc)</span>
-<span id="L2341"><span class="lineNum">    2341</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2342"><span class="lineNum">    2342</span> <span class="tlaGNC">           1 :         if (instToDebugLLVM.containsKey(func))</span></span>
-<span id="L2343"><span class="lineNum">    2343</span> <span class="tlaUNC">           0 :             return instToDebugLLVM[func];</span></span>
+<span id="L2340"><span class="lineNum">    2340</span>              :         default:</span>
+<span id="L2341"><span class="lineNum">    2341</span> <span class="tlaUNC">           0 :             SLANG_UNEXPECTED(&quot;Unsupported instruction for LLVM target!&quot;);</span></span>
+<span id="L2342"><span class="lineNum">    2342</span>              :             break;</span>
+<span id="L2343"><span class="lineNum">    2343</span>              :         }</span>
 <span id="L2344"><span class="lineNum">    2344</span>              : </span>
-<span id="L2345"><span class="lineNum">    2345</span> <span class="tlaGNC">           1 :         IRFuncType* funcType = as&lt;IRFuncType&gt;(func-&gt;getDataType());</span></span>
-<span id="L2346"><span class="lineNum">    2346</span> <span class="tlaGNC">           1 :         LLVMDebugNode* file = nullptr;</span></span>
-<span id="L2347"><span class="lineNum">    2347</span> <span class="tlaGNC">           1 :         int line = 0;</span></span>
-<span id="L2348"><span class="lineNum">    2348</span> <span class="tlaGNC">           1 :         if (debugFunc)</span></span>
-<span id="L2349"><span class="lineNum">    2349</span>              :         {</span>
-<span id="L2350"><span class="lineNum">    2350</span> <span class="tlaGNC">           1 :             auto debugType = as&lt;IRType&gt;(debugFunc-&gt;getDebugType());</span></span>
-<span id="L2351"><span class="lineNum">    2351</span>              : </span>
-<span id="L2352"><span class="lineNum">    2352</span>              :             // TODO: Debug function types are in a bit of a poor state. Let&#x27;s</span>
-<span id="L2353"><span class="lineNum">    2353</span>              :             // only use them if they at least have the right type.</span>
-<span id="L2354"><span class="lineNum">    2354</span> <span class="tlaGNC">           1 :             if (auto debugFuncType = as&lt;IRFuncType&gt;(debugType))</span></span>
-<span id="L2355"><span class="lineNum">    2355</span>              :                 funcType = debugFuncType;</span>
-<span id="L2356"><span class="lineNum">    2356</span>              : </span>
-<span id="L2357"><span class="lineNum">    2357</span> <span class="tlaGNC">           1 :             file = instToDebugLLVM.getValue(debugFunc-&gt;getFile());</span></span>
-<span id="L2358"><span class="lineNum">    2358</span> <span class="tlaGNC">           1 :             line = int(getIntVal(debugFunc-&gt;getLine()));</span></span>
-<span id="L2359"><span class="lineNum">    2359</span>              :         }</span>
-<span id="L2360"><span class="lineNum">    2360</span>              : </span>
-<span id="L2361"><span class="lineNum">    2361</span> <span class="tlaGNC">           1 :         CharSlice linkageName, prettyName;</span></span>
-<span id="L2362"><span class="lineNum">    2362</span> <span class="tlaGNC">           1 :         maybeGetName(&amp;linkageName, &amp;prettyName, func);</span></span>
-<span id="L2363"><span class="lineNum">    2363</span>              : </span>
-<span id="L2364"><span class="lineNum">    2364</span> <span class="tlaGNC">           1 :         LLVMDebugNode* llvmFuncType = types-&gt;getDebugFuncType(funcType, defaultPointerRules);</span></span>
-<span id="L2365"><span class="lineNum">    2365</span> <span class="tlaGNC">           1 :         LLVMDebugNode* sp =</span></span>
-<span id="L2366"><span class="lineNum">    2366</span>              :             builder-&gt;getDebugFunction(llvmFuncType, prettyName, linkageName, file, line);</span>
-<span id="L2367"><span class="lineNum">    2367</span> <span class="tlaGNC">           1 :         instToDebugLLVM[func] = sp;</span></span>
-<span id="L2368"><span class="lineNum">    2368</span> <span class="tlaGNC">           1 :         return sp;</span></span>
-<span id="L2369"><span class="lineNum">    2369</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L2370"><span class="lineNum">    2370</span>              : </span>
-<span id="L2371"><span class="lineNum">    2371</span>              :     LLVMInst* ensureFuncDecl(IRFunc* func)</span>
-<span id="L2372"><span class="lineNum">    2372</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2373"><span class="lineNum">    2373</span> <span class="tlaGNC">           1 :         if (mapInstToLLVM.containsKey(func))</span></span>
-<span id="L2374"><span class="lineNum">    2374</span> <span class="tlaGNC">           1 :             return mapInstToLLVM.getValue(func);</span></span>
-<span id="L2375"><span class="lineNum">    2375</span>              : </span>
-<span id="L2376"><span class="lineNum">    2376</span> <span class="tlaGNC">           1 :         auto funcType = static_cast&lt;IRFuncType*&gt;(func-&gt;getDataType());</span></span>
-<span id="L2377"><span class="lineNum">    2377</span>              : </span>
-<span id="L2378"><span class="lineNum">    2378</span> <span class="tlaGNC">           1 :         LLVMType* llvmFuncType = types-&gt;getFuncType(funcType);</span></span>
-<span id="L2379"><span class="lineNum">    2379</span>              : </span>
-<span id="L2380"><span class="lineNum">    2380</span> <span class="tlaGNC">           1 :         String tmp;</span></span>
-<span id="L2381"><span class="lineNum">    2381</span> <span class="tlaGNC">           1 :         CharSlice linkageName, prettyName;</span></span>
-<span id="L2382"><span class="lineNum">    2382</span> <span class="tlaGNC">           1 :         if (!maybeGetName(&amp;linkageName, &amp;prettyName, func))</span></span>
-<span id="L2383"><span class="lineNum">    2383</span>              :         {</span>
-<span id="L2384"><span class="lineNum">    2384</span>              :             // If the name is missing for whatever reason, just generate one that</span>
-<span id="L2385"><span class="lineNum">    2385</span>              :             // shouldn&#x27;t clash with anything else.</span>
-<span id="L2386"><span class="lineNum">    2386</span> <span class="tlaGNC">           1 :             tmp = &quot;__slang_anonymous_func_&quot;;</span></span>
-<span id="L2387"><span class="lineNum">    2387</span> <span class="tlaGNC">           1 :             tmp.append(uniqueIDCounter++);</span></span>
-<span id="L2388"><span class="lineNum">    2388</span> <span class="tlaGNC">           1 :             linkageName = CharSlice(tmp.begin(), tmp.getLength());</span></span>
-<span id="L2389"><span class="lineNum">    2389</span>              :         }</span>
-<span id="L2390"><span class="lineNum">    2390</span>              : </span>
-<span id="L2391"><span class="lineNum">    2391</span>              :         uint32_t funcAttributes = 0;</span>
-<span id="L2392"><span class="lineNum">    2392</span> <span class="tlaGNC">           1 :         if (isDeclExternallyVisible(func))</span></span>
-<span id="L2393"><span class="lineNum">    2393</span>              :             funcAttributes |= SLANG_LLVM_FUNC_ATTR_EXTERNALLYVISIBLE;</span>
-<span id="L2394"><span class="lineNum">    2394</span>              : </span>
-<span id="L2395"><span class="lineNum">    2395</span>              :         // Attach attributes based on decorations!</span>
-<span id="L2396"><span class="lineNum">    2396</span> <span class="tlaGNC">           1 :         if (func-&gt;findDecoration&lt;IRReadNoneDecoration&gt;())</span></span>
-<span id="L2397"><span class="lineNum">    2397</span>              :             funcAttributes |= SLANG_LLVM_FUNC_ATTR_READNONE;</span>
-<span id="L2398"><span class="lineNum">    2398</span> <span class="tlaGNC">           1 :         if (func-&gt;findDecoration&lt;IRForceInlineDecoration&gt;())</span></span>
-<span id="L2399"><span class="lineNum">    2399</span>              :             funcAttributes |= SLANG_LLVM_FUNC_ATTR_ALWAYSINLINE;</span>
-<span id="L2400"><span class="lineNum">    2400</span> <span class="tlaGNC">           1 :         if (func-&gt;findDecoration&lt;IRNoInlineDecoration&gt;())</span></span>
-<span id="L2401"><span class="lineNum">    2401</span>              :             funcAttributes |= SLANG_LLVM_FUNC_ATTR_NOINLINE;</span>
+<span id="L2345"><span class="lineNum">    2345</span>              :         SLANG_ASSERT(llvmInst);</span>
+<span id="L2346"><span class="lineNum">    2346</span>              : </span>
+<span id="L2347"><span class="lineNum">    2347</span> <span class="tlaGNC">           1 :         return llvmInst;</span></span>
+<span id="L2348"><span class="lineNum">    2348</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2349"><span class="lineNum">    2349</span>              : </span>
+<span id="L2350"><span class="lineNum">    2350</span>              :     bool isDeclExternallyVisible(IRInst* inst)</span>
+<span id="L2351"><span class="lineNum">    2351</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2352"><span class="lineNum">    2352</span> <span class="tlaGNC">           1 :         for (auto decor : inst-&gt;getDecorations())</span></span>
+<span id="L2353"><span class="lineNum">    2353</span>              :         {</span>
+<span id="L2354"><span class="lineNum">    2354</span> <span class="tlaGNC">           1 :             switch (decor-&gt;getOp())</span></span>
+<span id="L2355"><span class="lineNum">    2355</span>              :             {</span>
+<span id="L2356"><span class="lineNum">    2356</span>              :             case kIROp_EntryPointDecoration:</span>
+<span id="L2357"><span class="lineNum">    2357</span>              :             case kIROp_ExternCDecoration:</span>
+<span id="L2358"><span class="lineNum">    2358</span>              :             case kIROp_ExternCppDecoration:</span>
+<span id="L2359"><span class="lineNum">    2359</span>              :             case kIROp_DownstreamModuleExportDecoration:</span>
+<span id="L2360"><span class="lineNum">    2360</span>              :             case kIROp_HLSLExportDecoration:</span>
+<span id="L2361"><span class="lineNum">    2361</span>              :             case kIROp_DllExportDecoration:</span>
+<span id="L2362"><span class="lineNum">    2362</span>              :                 {</span>
+<span id="L2363"><span class="lineNum">    2363</span> <span class="tlaGNC">           1 :                     return true;</span></span>
+<span id="L2364"><span class="lineNum">    2364</span>              :                 }</span>
+<span id="L2365"><span class="lineNum">    2365</span>              :             default:</span>
+<span id="L2366"><span class="lineNum">    2366</span>              :                 break;</span>
+<span id="L2367"><span class="lineNum">    2367</span>              :             }</span>
+<span id="L2368"><span class="lineNum">    2368</span>              :         }</span>
+<span id="L2369"><span class="lineNum">    2369</span> <span class="tlaGNC">           1 :         return false;</span></span>
+<span id="L2370"><span class="lineNum">    2370</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2371"><span class="lineNum">    2371</span>              : </span>
+<span id="L2372"><span class="lineNum">    2372</span>              :     LLVMDebugNode* ensureDebugFunc(IRGlobalValueWithCode* func, IRDebugFunction* debugFunc)</span>
+<span id="L2373"><span class="lineNum">    2373</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2374"><span class="lineNum">    2374</span> <span class="tlaGNC">           1 :         if (instToDebugLLVM.containsKey(func))</span></span>
+<span id="L2375"><span class="lineNum">    2375</span> <span class="tlaUNC">           0 :             return instToDebugLLVM[func];</span></span>
+<span id="L2376"><span class="lineNum">    2376</span>              : </span>
+<span id="L2377"><span class="lineNum">    2377</span> <span class="tlaGNC">           1 :         IRFuncType* funcType = as&lt;IRFuncType&gt;(func-&gt;getDataType());</span></span>
+<span id="L2378"><span class="lineNum">    2378</span> <span class="tlaGNC">           1 :         LLVMDebugNode* file = nullptr;</span></span>
+<span id="L2379"><span class="lineNum">    2379</span> <span class="tlaGNC">           1 :         int line = 0;</span></span>
+<span id="L2380"><span class="lineNum">    2380</span> <span class="tlaGNC">           1 :         if (debugFunc)</span></span>
+<span id="L2381"><span class="lineNum">    2381</span>              :         {</span>
+<span id="L2382"><span class="lineNum">    2382</span> <span class="tlaGNC">           1 :             auto debugType = as&lt;IRType&gt;(debugFunc-&gt;getDebugType());</span></span>
+<span id="L2383"><span class="lineNum">    2383</span>              : </span>
+<span id="L2384"><span class="lineNum">    2384</span>              :             // TODO: Debug function types are in a bit of a poor state. Let&#x27;s</span>
+<span id="L2385"><span class="lineNum">    2385</span>              :             // only use them if they at least have the right type.</span>
+<span id="L2386"><span class="lineNum">    2386</span> <span class="tlaGNC">           1 :             if (auto debugFuncType = as&lt;IRFuncType&gt;(debugType))</span></span>
+<span id="L2387"><span class="lineNum">    2387</span>              :                 funcType = debugFuncType;</span>
+<span id="L2388"><span class="lineNum">    2388</span>              : </span>
+<span id="L2389"><span class="lineNum">    2389</span> <span class="tlaGNC">           1 :             file = instToDebugLLVM.getValue(debugFunc-&gt;getFile());</span></span>
+<span id="L2390"><span class="lineNum">    2390</span> <span class="tlaGNC">           1 :             line = int(getIntVal(debugFunc-&gt;getLine()));</span></span>
+<span id="L2391"><span class="lineNum">    2391</span>              :         }</span>
+<span id="L2392"><span class="lineNum">    2392</span>              : </span>
+<span id="L2393"><span class="lineNum">    2393</span> <span class="tlaGNC">           1 :         CharSlice linkageName, prettyName;</span></span>
+<span id="L2394"><span class="lineNum">    2394</span> <span class="tlaGNC">           1 :         maybeGetName(&amp;linkageName, &amp;prettyName, func);</span></span>
+<span id="L2395"><span class="lineNum">    2395</span>              : </span>
+<span id="L2396"><span class="lineNum">    2396</span> <span class="tlaGNC">           1 :         LLVMDebugNode* llvmFuncType = types-&gt;getDebugFuncType(funcType, defaultPointerRules);</span></span>
+<span id="L2397"><span class="lineNum">    2397</span> <span class="tlaGNC">           1 :         LLVMDebugNode* sp =</span></span>
+<span id="L2398"><span class="lineNum">    2398</span>              :             builder-&gt;getDebugFunction(llvmFuncType, prettyName, linkageName, file, line);</span>
+<span id="L2399"><span class="lineNum">    2399</span> <span class="tlaGNC">           1 :         instToDebugLLVM[func] = sp;</span></span>
+<span id="L2400"><span class="lineNum">    2400</span> <span class="tlaGNC">           1 :         return sp;</span></span>
+<span id="L2401"><span class="lineNum">    2401</span> <span class="tlaGNC">           1 :     }</span></span>
 <span id="L2402"><span class="lineNum">    2402</span>              : </span>
-<span id="L2403"><span class="lineNum">    2403</span> <span class="tlaGNC">           1 :         LLVMInst* llvmFunc = builder-&gt;declareFunction(llvmFuncType, linkageName, funcAttributes);</span></span>
-<span id="L2404"><span class="lineNum">    2404</span>              : </span>
-<span id="L2405"><span class="lineNum">    2405</span> <span class="tlaGNC">           1 :         UInt i = 0;</span></span>
-<span id="L2406"><span class="lineNum">    2406</span> <span class="tlaGNC">           1 :         for (auto pp = func-&gt;getFirstParam(); pp; pp = pp-&gt;getNextParam(), ++i)</span></span>
-<span id="L2407"><span class="lineNum">    2407</span>              :         {</span>
-<span id="L2408"><span class="lineNum">    2408</span> <span class="tlaGNC">           1 :             auto llvmArg = builder-&gt;getFunctionArg(llvmFunc, int(i));</span></span>
+<span id="L2403"><span class="lineNum">    2403</span>              :     LLVMInst* ensureFuncDecl(IRFunc* func)</span>
+<span id="L2404"><span class="lineNum">    2404</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2405"><span class="lineNum">    2405</span> <span class="tlaGNC">           1 :         if (mapInstToLLVM.containsKey(func))</span></span>
+<span id="L2406"><span class="lineNum">    2406</span> <span class="tlaGNC">           1 :             return mapInstToLLVM.getValue(func);</span></span>
+<span id="L2407"><span class="lineNum">    2407</span>              : </span>
+<span id="L2408"><span class="lineNum">    2408</span> <span class="tlaGNC">           1 :         auto funcType = static_cast&lt;IRFuncType*&gt;(func-&gt;getDataType());</span></span>
 <span id="L2409"><span class="lineNum">    2409</span>              : </span>
-<span id="L2410"><span class="lineNum">    2410</span>              :             // Aliasing out and reference parameters are UB in Slang, and</span>
-<span id="L2411"><span class="lineNum">    2411</span>              :             // telling this to LLVM should help with optimization.</span>
-<span id="L2412"><span class="lineNum">    2412</span> <span class="tlaGNC">           1 :             uint32_t attributes = 0;</span></span>
-<span id="L2413"><span class="lineNum">    2413</span> <span class="tlaGNC">           1 :             if (as&lt;IROutParamType&gt;(funcType-&gt;getParamType(i)))</span></span>
-<span id="L2414"><span class="lineNum">    2414</span>              :             {</span>
-<span id="L2415"><span class="lineNum">    2415</span> <span class="tlaGNC">           1 :                 attributes = SLANG_LLVM_ATTR_WRITEONLY | SLANG_LLVM_ATTR_NOALIAS;</span></span>
-<span id="L2416"><span class="lineNum">    2416</span> <span class="tlaGNC">           1 :             }</span></span>
-<span id="L2417"><span class="lineNum">    2417</span> <span class="tlaGNC">           1 :             else if (as&lt;IRBorrowInParamType&gt;(funcType-&gt;getParamType(i)))</span></span>
-<span id="L2418"><span class="lineNum">    2418</span>              :             {</span>
-<span id="L2419"><span class="lineNum">    2419</span> <span class="tlaGNC">           1 :                 attributes = SLANG_LLVM_ATTR_READONLY | SLANG_LLVM_ATTR_NOALIAS;</span></span>
-<span id="L2420"><span class="lineNum">    2420</span> <span class="tlaGNC">           1 :             }</span></span>
-<span id="L2421"><span class="lineNum">    2421</span> <span class="tlaGNC">           1 :             else if (as&lt;IRBorrowInOutParamType&gt;(funcType-&gt;getParamType(i)))</span></span>
-<span id="L2422"><span class="lineNum">    2422</span>              :             {</span>
-<span id="L2423"><span class="lineNum">    2423</span>              :                 attributes = SLANG_LLVM_ATTR_NOALIAS;</span>
-<span id="L2424"><span class="lineNum">    2424</span>              :             }</span>
-<span id="L2425"><span class="lineNum">    2425</span>              : </span>
-<span id="L2426"><span class="lineNum">    2426</span> <span class="tlaGNC">           1 :             CharSlice argLinkageName, argPrettyName;</span></span>
-<span id="L2427"><span class="lineNum">    2427</span> <span class="tlaGNC">           1 :             maybeGetName(&amp;argLinkageName, &amp;argPrettyName, pp);</span></span>
-<span id="L2428"><span class="lineNum">    2428</span>              : </span>
-<span id="L2429"><span class="lineNum">    2429</span> <span class="tlaGNC">           1 :             builder-&gt;setArgInfo(llvmArg, argLinkageName, attributes);</span></span>
-<span id="L2430"><span class="lineNum">    2430</span> <span class="tlaGNC">           1 :             mapInstToLLVM[pp] = llvmArg;</span></span>
-<span id="L2431"><span class="lineNum">    2431</span>              :         }</span>
-<span id="L2432"><span class="lineNum">    2432</span>              : </span>
-<span id="L2433"><span class="lineNum">    2433</span> <span class="tlaGNC">           1 :         mapInstToLLVM[func] = llvmFunc;</span></span>
-<span id="L2434"><span class="lineNum">    2434</span> <span class="tlaGNC">           1 :         return llvmFunc;</span></span>
-<span id="L2435"><span class="lineNum">    2435</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2410"><span class="lineNum">    2410</span> <span class="tlaGNC">           1 :         LLVMType* llvmFuncType = types-&gt;getFuncType(funcType);</span></span>
+<span id="L2411"><span class="lineNum">    2411</span>              : </span>
+<span id="L2412"><span class="lineNum">    2412</span> <span class="tlaGNC">           1 :         String tmp;</span></span>
+<span id="L2413"><span class="lineNum">    2413</span> <span class="tlaGNC">           1 :         CharSlice linkageName, prettyName;</span></span>
+<span id="L2414"><span class="lineNum">    2414</span> <span class="tlaGNC">           1 :         if (!maybeGetName(&amp;linkageName, &amp;prettyName, func))</span></span>
+<span id="L2415"><span class="lineNum">    2415</span>              :         {</span>
+<span id="L2416"><span class="lineNum">    2416</span>              :             // If the name is missing for whatever reason, just generate one that</span>
+<span id="L2417"><span class="lineNum">    2417</span>              :             // shouldn&#x27;t clash with anything else.</span>
+<span id="L2418"><span class="lineNum">    2418</span> <span class="tlaGNC">           1 :             tmp = &quot;__slang_anonymous_func_&quot;;</span></span>
+<span id="L2419"><span class="lineNum">    2419</span> <span class="tlaGNC">           1 :             tmp.append(uniqueIDCounter++);</span></span>
+<span id="L2420"><span class="lineNum">    2420</span> <span class="tlaGNC">           1 :             linkageName = CharSlice(tmp.begin(), tmp.getLength());</span></span>
+<span id="L2421"><span class="lineNum">    2421</span>              :         }</span>
+<span id="L2422"><span class="lineNum">    2422</span>              : </span>
+<span id="L2423"><span class="lineNum">    2423</span>              :         uint32_t funcAttributes = 0;</span>
+<span id="L2424"><span class="lineNum">    2424</span> <span class="tlaGNC">           1 :         if (isDeclExternallyVisible(func))</span></span>
+<span id="L2425"><span class="lineNum">    2425</span>              :             funcAttributes |= SLANG_LLVM_FUNC_ATTR_EXTERNALLYVISIBLE;</span>
+<span id="L2426"><span class="lineNum">    2426</span>              : </span>
+<span id="L2427"><span class="lineNum">    2427</span>              :         // Attach attributes based on decorations!</span>
+<span id="L2428"><span class="lineNum">    2428</span> <span class="tlaGNC">           1 :         if (func-&gt;findDecoration&lt;IRReadNoneDecoration&gt;())</span></span>
+<span id="L2429"><span class="lineNum">    2429</span>              :             funcAttributes |= SLANG_LLVM_FUNC_ATTR_READNONE;</span>
+<span id="L2430"><span class="lineNum">    2430</span> <span class="tlaGNC">           1 :         if (func-&gt;findDecoration&lt;IRForceInlineDecoration&gt;())</span></span>
+<span id="L2431"><span class="lineNum">    2431</span>              :             funcAttributes |= SLANG_LLVM_FUNC_ATTR_ALWAYSINLINE;</span>
+<span id="L2432"><span class="lineNum">    2432</span> <span class="tlaGNC">           1 :         if (func-&gt;findDecoration&lt;IRNoInlineDecoration&gt;())</span></span>
+<span id="L2433"><span class="lineNum">    2433</span>              :             funcAttributes |= SLANG_LLVM_FUNC_ATTR_NOINLINE;</span>
+<span id="L2434"><span class="lineNum">    2434</span>              : </span>
+<span id="L2435"><span class="lineNum">    2435</span> <span class="tlaGNC">           1 :         LLVMInst* llvmFunc = builder-&gt;declareFunction(llvmFuncType, linkageName, funcAttributes);</span></span>
 <span id="L2436"><span class="lineNum">    2436</span>              : </span>
-<span id="L2437"><span class="lineNum">    2437</span>              :     // Declares the global variable in LLVM IR and sets an initializer for it</span>
-<span id="L2438"><span class="lineNum">    2438</span>              :     // if it is trivial.</span>
-<span id="L2439"><span class="lineNum">    2439</span>              :     LLVMInst* emitGlobalVarDecl(IRGlobalVar* var)</span>
-<span id="L2440"><span class="lineNum">    2440</span> <span class="tlaUNC">           0 :     {</span></span>
-<span id="L2441"><span class="lineNum">    2441</span> <span class="tlaUNC">           0 :         IRPtrType* ptrType = var-&gt;getDataType();</span></span>
-<span id="L2442"><span class="lineNum">    2442</span>              : </span>
-<span id="L2443"><span class="lineNum">    2443</span>              :         IRSizeAndAlignment sizeAndAlignment =</span>
-<span id="L2444"><span class="lineNum">    2444</span> <span class="tlaUNC">           0 :             types-&gt;getSizeAndAlignment(ptrType-&gt;getValueType(), defaultPointerRules);</span></span>
-<span id="L2445"><span class="lineNum">    2445</span>              : </span>
-<span id="L2446"><span class="lineNum">    2446</span> <span class="tlaUNC">           0 :         auto firstBlock = var-&gt;getFirstBlock();</span></span>
-<span id="L2447"><span class="lineNum">    2447</span>              :         LLVMInst* llvmVar = nullptr;</span>
-<span id="L2448"><span class="lineNum">    2448</span>              : </span>
-<span id="L2449"><span class="lineNum">    2449</span> <span class="tlaUNC">           0 :         if (firstBlock)</span></span>
-<span id="L2450"><span class="lineNum">    2450</span>              :         {</span>
-<span id="L2451"><span class="lineNum">    2451</span> <span class="tlaUNC">           0 :             auto returnInst = as&lt;IRReturn&gt;(firstBlock-&gt;getTerminator());</span></span>
-<span id="L2452"><span class="lineNum">    2452</span> <span class="tlaUNC">           0 :             if (returnInst)</span></span>
-<span id="L2453"><span class="lineNum">    2453</span>              :             {</span>
-<span id="L2454"><span class="lineNum">    2454</span>              :                 // If the initializer is constant, we can emit that to the</span>
-<span id="L2455"><span class="lineNum">    2455</span>              :                 // variable directly.</span>
-<span id="L2456"><span class="lineNum">    2456</span> <span class="tlaUNC">           0 :                 IRInst* val = returnInst-&gt;getVal();</span></span>
-<span id="L2457"><span class="lineNum">    2457</span> <span class="tlaUNC">           0 :                 if (auto constantValue = maybeEmitConstant(val))</span></span>
-<span id="L2458"><span class="lineNum">    2458</span>              :                 {</span>
-<span id="L2459"><span class="lineNum">    2459</span>              :                     // Easy case, it&#x27;s just a constant in LLVM.</span>
-<span id="L2460"><span class="lineNum">    2460</span> <span class="tlaUNC">           0 :                     llvmVar = builder-&gt;declareGlobalVariable(</span></span>
-<span id="L2461"><span class="lineNum">    2461</span>              :                         constantValue,</span>
-<span id="L2462"><span class="lineNum">    2462</span>              :                         sizeAndAlignment.alignment,</span>
-<span id="L2463"><span class="lineNum">    2463</span>              :                         isDeclExternallyVisible(var));</span>
-<span id="L2464"><span class="lineNum">    2464</span>              :                 }</span>
-<span id="L2465"><span class="lineNum">    2465</span>              :             }</span>
-<span id="L2466"><span class="lineNum">    2466</span>              :         }</span>
-<span id="L2467"><span class="lineNum">    2467</span>              : </span>
-<span id="L2468"><span class="lineNum">    2468</span> <span class="tlaUNC">           0 :         if (!llvmVar)</span></span>
-<span id="L2469"><span class="lineNum">    2469</span>              :         {</span>
-<span id="L2470"><span class="lineNum">    2470</span>              :             // No initializer, so emit it untyped.</span>
-<span id="L2471"><span class="lineNum">    2471</span> <span class="tlaUNC">           0 :             llvmVar = builder-&gt;declareGlobalVariable(</span></span>
-<span id="L2472"><span class="lineNum">    2472</span>              :                 sizeAndAlignment.getStride(),</span>
-<span id="L2473"><span class="lineNum">    2473</span>              :                 sizeAndAlignment.alignment,</span>
-<span id="L2474"><span class="lineNum">    2474</span>              :                 isDeclExternallyVisible(var));</span>
-<span id="L2475"><span class="lineNum">    2475</span> <span class="tlaUNC">           0 :             if (firstBlock)</span></span>
-<span id="L2476"><span class="lineNum">    2476</span> <span class="tlaUNC">           0 :                 deferredGlobalVars.add(var);</span></span>
-<span id="L2477"><span class="lineNum">    2477</span>              :         }</span>
-<span id="L2478"><span class="lineNum">    2478</span>              : </span>
-<span id="L2479"><span class="lineNum">    2479</span> <span class="tlaUNC">           0 :         CharSlice linkageName, prettyName;</span></span>
-<span id="L2480"><span class="lineNum">    2480</span> <span class="tlaUNC">           0 :         if (maybeGetName(&amp;linkageName, &amp;prettyName, var))</span></span>
-<span id="L2481"><span class="lineNum">    2481</span> <span class="tlaUNC">           0 :             builder-&gt;setName(llvmVar, linkageName);</span></span>
-<span id="L2482"><span class="lineNum">    2482</span>              : </span>
-<span id="L2483"><span class="lineNum">    2483</span> <span class="tlaUNC">           0 :         mapInstToLLVM[var] = llvmVar;</span></span>
-<span id="L2484"><span class="lineNum">    2484</span> <span class="tlaUNC">           0 :         return llvmVar;</span></span>
-<span id="L2485"><span class="lineNum">    2485</span> <span class="tlaUNC">           0 :     }</span></span>
-<span id="L2486"><span class="lineNum">    2486</span>              : </span>
-<span id="L2487"><span class="lineNum">    2487</span>              :     void emitGlobalDebugInfo(IRModule* irModule)</span>
-<span id="L2488"><span class="lineNum">    2488</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2489"><span class="lineNum">    2489</span> <span class="tlaGNC">           1 :         for (auto inst : irModule-&gt;getGlobalInsts())</span></span>
-<span id="L2490"><span class="lineNum">    2490</span>              :         {</span>
-<span id="L2491"><span class="lineNum">    2491</span> <span class="tlaGNC">           1 :             if (auto debugSource = as&lt;IRDebugSource&gt;(inst))</span></span>
-<span id="L2492"><span class="lineNum">    2492</span>              :             {</span>
-<span id="L2493"><span class="lineNum">    2493</span> <span class="tlaGNC">           1 :                 auto filename = as&lt;IRStringLit&gt;(debugSource-&gt;getFileName())-&gt;getStringSlice();</span></span>
-<span id="L2494"><span class="lineNum">    2494</span>              : </span>
-<span id="L2495"><span class="lineNum">    2495</span> <span class="tlaGNC">           1 :                 String path = Path::getParentDirectory(filename);</span></span>
-<span id="L2496"><span class="lineNum">    2496</span> <span class="tlaGNC">           1 :                 String file = Path::getFileName(filename);</span></span>
-<span id="L2497"><span class="lineNum">    2497</span>              : </span>
-<span id="L2498"><span class="lineNum">    2498</span> <span class="tlaGNC">           1 :                 instToDebugLLVM[inst] = builder-&gt;getDebugFile(</span></span>
-<span id="L2499"><span class="lineNum">    2499</span>              :                     CharSlice(file),</span>
-<span id="L2500"><span class="lineNum">    2500</span>              :                     CharSlice(path),</span>
-<span id="L2501"><span class="lineNum">    2501</span>              :                     getStringLitAsSlice(debugSource-&gt;getSource()));</span>
-<span id="L2502"><span class="lineNum">    2502</span> <span class="tlaGNC">           1 :             }</span></span>
-<span id="L2503"><span class="lineNum">    2503</span>              :         }</span>
-<span id="L2504"><span class="lineNum">    2504</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L2505"><span class="lineNum">    2505</span>              : </span>
-<span id="L2506"><span class="lineNum">    2506</span>              :     void emitGlobalDeclarations(IRModule* irModule)</span>
-<span id="L2507"><span class="lineNum">    2507</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2508"><span class="lineNum">    2508</span> <span class="tlaGNC">           1 :         for (auto inst : irModule-&gt;getGlobalInsts())</span></span>
-<span id="L2509"><span class="lineNum">    2509</span>              :         {</span>
-<span id="L2510"><span class="lineNum">    2510</span> <span class="tlaGNC">           1 :             if (auto func = as&lt;IRFunc&gt;(inst))</span></span>
-<span id="L2511"><span class="lineNum">    2511</span> <span class="tlaGNC">           1 :                 ensureFuncDecl(func);</span></span>
-<span id="L2512"><span class="lineNum">    2512</span> <span class="tlaGNC">           1 :             else if (auto globalVar = as&lt;IRGlobalVar&gt;(inst))</span></span>
-<span id="L2513"><span class="lineNum">    2513</span> <span class="tlaUNC">           0 :                 emitGlobalVarDecl(globalVar);</span></span>
-<span id="L2514"><span class="lineNum">    2514</span>              :         }</span>
-<span id="L2515"><span class="lineNum">    2515</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L2516"><span class="lineNum">    2516</span>              : </span>
-<span id="L2517"><span class="lineNum">    2517</span>              :     String expandIntrinsic(</span>
-<span id="L2518"><span class="lineNum">    2518</span>              :         IRInst* intrinsicInst,</span>
-<span id="L2519"><span class="lineNum">    2519</span>              :         IRFunc* parentFunc,</span>
-<span id="L2520"><span class="lineNum">    2520</span>              :         UnownedStringSlice intrinsicText)</span>
-<span id="L2521"><span class="lineNum">    2521</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2522"><span class="lineNum">    2522</span> <span class="tlaGNC">           1 :         String expanded;</span></span>
-<span id="L2523"><span class="lineNum">    2523</span>              : </span>
-<span id="L2524"><span class="lineNum">    2524</span> <span class="tlaGNC">           1 :         auto resultType = parentFunc-&gt;getResultType();</span></span>
-<span id="L2525"><span class="lineNum">    2525</span>              : </span>
-<span id="L2526"><span class="lineNum">    2526</span> <span class="tlaGNC">           1 :         char const* cursor = intrinsicText.begin();</span></span>
-<span id="L2527"><span class="lineNum">    2527</span> <span class="tlaGNC">           1 :         char const* end = intrinsicText.end();</span></span>
-<span id="L2528"><span class="lineNum">    2528</span>              : </span>
-<span id="L2529"><span class="lineNum">    2529</span> <span class="tlaGNC">           1 :         auto parseNumber = [&amp;]()</span></span>
-<span id="L2530"><span class="lineNum">    2530</span> <span class="tlaGNC">           1 :         {</span></span>
-<span id="L2531"><span class="lineNum">    2531</span> <span class="tlaGNC">           1 :             char d = *cursor;</span></span>
-<span id="L2532"><span class="lineNum">    2532</span> <span class="tlaGNC">           1 :             SLANG_RELEASE_ASSERT(CharUtil::isDigit(d));</span></span>
-<span id="L2533"><span class="lineNum">    2533</span> <span class="tlaGNC">           1 :             UInt n = 0;</span></span>
-<span id="L2534"><span class="lineNum">    2534</span>              :             while (CharUtil::isDigit(d))</span>
-<span id="L2535"><span class="lineNum">    2535</span>              :             {</span>
-<span id="L2536"><span class="lineNum">    2536</span>              :                 n = n * 10 + (d - &#x27;0&#x27;);</span>
-<span id="L2537"><span class="lineNum">    2537</span> <span class="tlaGNC">           1 :                 cursor++;</span></span>
-<span id="L2538"><span class="lineNum">    2538</span> <span class="tlaGNC">           1 :                 if (cursor == end)</span></span>
-<span id="L2539"><span class="lineNum">    2539</span>              :                     break;</span>
-<span id="L2540"><span class="lineNum">    2540</span> <span class="tlaGNC">           1 :                 d = *cursor;</span></span>
-<span id="L2541"><span class="lineNum">    2541</span>              :             }</span>
-<span id="L2542"><span class="lineNum">    2542</span>              :             return n;</span>
-<span id="L2543"><span class="lineNum">    2543</span> <span class="tlaGNC">           1 :         };</span></span>
-<span id="L2544"><span class="lineNum">    2544</span>              : </span>
-<span id="L2545"><span class="lineNum">    2545</span> <span class="tlaGNC">           1 :         while (cursor &lt; end)</span></span>
-<span id="L2546"><span class="lineNum">    2546</span>              :         {</span>
-<span id="L2547"><span class="lineNum">    2547</span>              :             // Indicates the start of a &#x27;special&#x27; sequence</span>
-<span id="L2548"><span class="lineNum">    2548</span> <span class="tlaGNC">           1 :             if (*cursor == &#x27;$&#x27;)</span></span>
-<span id="L2549"><span class="lineNum">    2549</span>              :             {</span>
-<span id="L2550"><span class="lineNum">    2550</span> <span class="tlaGNC">           1 :                 cursor++;</span></span>
-<span id="L2551"><span class="lineNum">    2551</span> <span class="tlaGNC">           1 :                 SLANG_RELEASE_ASSERT(cursor &lt; end);</span></span>
-<span id="L2552"><span class="lineNum">    2552</span> <span class="tlaGNC">           1 :                 char d = *cursor++;</span></span>
-<span id="L2553"><span class="lineNum">    2553</span> <span class="tlaGNC">           1 :                 switch (d)</span></span>
-<span id="L2554"><span class="lineNum">    2554</span>              :                 {</span>
-<span id="L2555"><span class="lineNum">    2555</span>              :                 case &#x27;S&#x27;:</span>
-<span id="L2556"><span class="lineNum">    2556</span>              :                 case &#x27;T&#x27;:</span>
-<span id="L2557"><span class="lineNum">    2557</span>              :                     // Value type of parameter</span>
-<span id="L2558"><span class="lineNum">    2558</span>              :                     {</span>
-<span id="L2559"><span class="lineNum">    2559</span>              :                         IRType* type = nullptr;</span>
-<span id="L2560"><span class="lineNum">    2560</span> <span class="tlaGNC">           1 :                         if (*cursor == &#x27;R&#x27;)</span></span>
-<span id="L2561"><span class="lineNum">    2561</span>              :                         {</span>
-<span id="L2562"><span class="lineNum">    2562</span>              :                             // Get the return type of the call</span>
-<span id="L2563"><span class="lineNum">    2563</span> <span class="tlaGNC">           1 :                             cursor++;</span></span>
-<span id="L2564"><span class="lineNum">    2564</span> <span class="tlaGNC">           1 :                             type = resultType;</span></span>
-<span id="L2565"><span class="lineNum">    2565</span> <span class="tlaGNC">           1 :                         }</span></span>
-<span id="L2566"><span class="lineNum">    2566</span>              :                         else</span>
-<span id="L2567"><span class="lineNum">    2567</span>              :                         {</span>
-<span id="L2568"><span class="lineNum">    2568</span> <span class="tlaGNC">           1 :                             UInt argIndex = parseNumber();</span></span>
-<span id="L2569"><span class="lineNum">    2569</span> <span class="tlaGNC">           1 :                             SLANG_RELEASE_ASSERT(argIndex &lt; parentFunc-&gt;getParamCount());</span></span>
-<span id="L2570"><span class="lineNum">    2570</span> <span class="tlaGNC">           1 :                             type = parentFunc-&gt;getParamType(argIndex);</span></span>
-<span id="L2571"><span class="lineNum">    2571</span>              :                         }</span>
-<span id="L2572"><span class="lineNum">    2572</span>              : </span>
-<span id="L2573"><span class="lineNum">    2573</span> <span class="tlaGNC">           1 :                         if (d == &#x27;S&#x27;)</span></span>
-<span id="L2574"><span class="lineNum">    2574</span>              :                         {</span>
-<span id="L2575"><span class="lineNum">    2575</span>              :                             IRSizeAndAlignment sizeAndAlignment =</span>
-<span id="L2576"><span class="lineNum">    2576</span> <span class="tlaUNC">           0 :                                 types-&gt;getSizeAndAlignment(type, defaultPointerRules);</span></span>
-<span id="L2577"><span class="lineNum">    2577</span> <span class="tlaUNC">           0 :                             expanded.append(sizeAndAlignment.getStride());</span></span>
-<span id="L2578"><span class="lineNum">    2578</span> <span class="tlaUNC">           0 :                         }</span></span>
-<span id="L2579"><span class="lineNum">    2579</span>              :                         else</span>
-<span id="L2580"><span class="lineNum">    2580</span>              :                         {</span>
-<span id="L2581"><span class="lineNum">    2581</span> <span class="tlaGNC">           1 :                             auto llvmType = types-&gt;getValueType(type);</span></span>
-<span id="L2582"><span class="lineNum">    2582</span> <span class="tlaGNC">           1 :                             builder-&gt;printType(expanded, llvmType);</span></span>
-<span id="L2583"><span class="lineNum">    2583</span>              :                         }</span>
-<span id="L2584"><span class="lineNum">    2584</span>              :                     }</span>
-<span id="L2585"><span class="lineNum">    2585</span> <span class="tlaGNC">           1 :                     break;</span></span>
-<span id="L2586"><span class="lineNum">    2586</span>              :                 case &#x27;_&#x27;: // &#x27;_&lt;number&gt;&#x27; excludes the type name</span>
-<span id="L2587"><span class="lineNum">    2587</span>              :                 case &#x27;0&#x27;:</span>
-<span id="L2588"><span class="lineNum">    2588</span>              :                 case &#x27;1&#x27;:</span>
-<span id="L2589"><span class="lineNum">    2589</span>              :                 case &#x27;2&#x27;:</span>
-<span id="L2590"><span class="lineNum">    2590</span>              :                 case &#x27;3&#x27;:</span>
-<span id="L2591"><span class="lineNum">    2591</span>              :                 case &#x27;4&#x27;:</span>
-<span id="L2592"><span class="lineNum">    2592</span>              :                 case &#x27;5&#x27;:</span>
-<span id="L2593"><span class="lineNum">    2593</span>              :                 case &#x27;6&#x27;:</span>
-<span id="L2594"><span class="lineNum">    2594</span>              :                 case &#x27;7&#x27;:</span>
-<span id="L2595"><span class="lineNum">    2595</span>              :                 case &#x27;8&#x27;:</span>
-<span id="L2596"><span class="lineNum">    2596</span>              :                 case &#x27;9&#x27;:</span>
-<span id="L2597"><span class="lineNum">    2597</span>              :                     // Function parameter.</span>
-<span id="L2598"><span class="lineNum">    2598</span>              :                     {</span>
-<span id="L2599"><span class="lineNum">    2599</span> <span class="tlaGNC">           1 :                         if (d != &#x27;_&#x27;)</span></span>
-<span id="L2600"><span class="lineNum">    2600</span> <span class="tlaGNC">           1 :                             --cursor;</span></span>
-<span id="L2601"><span class="lineNum">    2601</span> <span class="tlaGNC">           1 :                         UInt argIndex = parseNumber();</span></span>
-<span id="L2602"><span class="lineNum">    2602</span> <span class="tlaGNC">           1 :                         SLANG_RELEASE_ASSERT(argIndex &lt; parentFunc-&gt;getParamCount());</span></span>
-<span id="L2603"><span class="lineNum">    2603</span> <span class="tlaGNC">           1 :                         IRParam* param = nullptr;</span></span>
+<span id="L2437"><span class="lineNum">    2437</span> <span class="tlaGNC">           1 :         UInt i = 0;</span></span>
+<span id="L2438"><span class="lineNum">    2438</span> <span class="tlaGNC">           1 :         for (auto pp = func-&gt;getFirstParam(); pp; pp = pp-&gt;getNextParam(), ++i)</span></span>
+<span id="L2439"><span class="lineNum">    2439</span>              :         {</span>
+<span id="L2440"><span class="lineNum">    2440</span> <span class="tlaGNC">           1 :             auto llvmArg = builder-&gt;getFunctionArg(llvmFunc, int(i));</span></span>
+<span id="L2441"><span class="lineNum">    2441</span>              : </span>
+<span id="L2442"><span class="lineNum">    2442</span>              :             // Aliasing out and reference parameters are UB in Slang, and</span>
+<span id="L2443"><span class="lineNum">    2443</span>              :             // telling this to LLVM should help with optimization.</span>
+<span id="L2444"><span class="lineNum">    2444</span> <span class="tlaGNC">           1 :             uint32_t attributes = 0;</span></span>
+<span id="L2445"><span class="lineNum">    2445</span> <span class="tlaGNC">           1 :             if (as&lt;IROutParamType&gt;(funcType-&gt;getParamType(i)))</span></span>
+<span id="L2446"><span class="lineNum">    2446</span>              :             {</span>
+<span id="L2447"><span class="lineNum">    2447</span> <span class="tlaGNC">           1 :                 attributes = SLANG_LLVM_ATTR_WRITEONLY | SLANG_LLVM_ATTR_NOALIAS;</span></span>
+<span id="L2448"><span class="lineNum">    2448</span> <span class="tlaGNC">           1 :             }</span></span>
+<span id="L2449"><span class="lineNum">    2449</span> <span class="tlaGNC">           1 :             else if (as&lt;IRBorrowInParamType&gt;(funcType-&gt;getParamType(i)))</span></span>
+<span id="L2450"><span class="lineNum">    2450</span>              :             {</span>
+<span id="L2451"><span class="lineNum">    2451</span> <span class="tlaGNC">           1 :                 attributes = SLANG_LLVM_ATTR_READONLY | SLANG_LLVM_ATTR_NOALIAS;</span></span>
+<span id="L2452"><span class="lineNum">    2452</span> <span class="tlaGNC">           1 :             }</span></span>
+<span id="L2453"><span class="lineNum">    2453</span> <span class="tlaGNC">           1 :             else if (as&lt;IRBorrowInOutParamType&gt;(funcType-&gt;getParamType(i)))</span></span>
+<span id="L2454"><span class="lineNum">    2454</span>              :             {</span>
+<span id="L2455"><span class="lineNum">    2455</span>              :                 attributes = SLANG_LLVM_ATTR_NOALIAS;</span>
+<span id="L2456"><span class="lineNum">    2456</span>              :             }</span>
+<span id="L2457"><span class="lineNum">    2457</span>              : </span>
+<span id="L2458"><span class="lineNum">    2458</span> <span class="tlaGNC">           1 :             CharSlice argLinkageName, argPrettyName;</span></span>
+<span id="L2459"><span class="lineNum">    2459</span> <span class="tlaGNC">           1 :             maybeGetName(&amp;argLinkageName, &amp;argPrettyName, pp);</span></span>
+<span id="L2460"><span class="lineNum">    2460</span>              : </span>
+<span id="L2461"><span class="lineNum">    2461</span> <span class="tlaGNC">           1 :             builder-&gt;setArgInfo(llvmArg, argLinkageName, attributes);</span></span>
+<span id="L2462"><span class="lineNum">    2462</span> <span class="tlaGNC">           1 :             mapInstToLLVM[pp] = llvmArg;</span></span>
+<span id="L2463"><span class="lineNum">    2463</span>              :         }</span>
+<span id="L2464"><span class="lineNum">    2464</span>              : </span>
+<span id="L2465"><span class="lineNum">    2465</span> <span class="tlaGNC">           1 :         mapInstToLLVM[func] = llvmFunc;</span></span>
+<span id="L2466"><span class="lineNum">    2466</span> <span class="tlaGNC">           1 :         return llvmFunc;</span></span>
+<span id="L2467"><span class="lineNum">    2467</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2468"><span class="lineNum">    2468</span>              : </span>
+<span id="L2469"><span class="lineNum">    2469</span>              :     // Declares the global variable in LLVM IR and sets an initializer for it</span>
+<span id="L2470"><span class="lineNum">    2470</span>              :     // if it is trivial.</span>
+<span id="L2471"><span class="lineNum">    2471</span>              :     LLVMInst* emitGlobalVarDecl(IRGlobalVar* var)</span>
+<span id="L2472"><span class="lineNum">    2472</span> <span class="tlaUNC">           0 :     {</span></span>
+<span id="L2473"><span class="lineNum">    2473</span> <span class="tlaUNC">           0 :         IRPtrType* ptrType = var-&gt;getDataType();</span></span>
+<span id="L2474"><span class="lineNum">    2474</span>              : </span>
+<span id="L2475"><span class="lineNum">    2475</span>              :         IRSizeAndAlignment sizeAndAlignment =</span>
+<span id="L2476"><span class="lineNum">    2476</span> <span class="tlaUNC">           0 :             types-&gt;getSizeAndAlignment(ptrType-&gt;getValueType(), defaultPointerRules);</span></span>
+<span id="L2477"><span class="lineNum">    2477</span>              : </span>
+<span id="L2478"><span class="lineNum">    2478</span> <span class="tlaUNC">           0 :         auto firstBlock = var-&gt;getFirstBlock();</span></span>
+<span id="L2479"><span class="lineNum">    2479</span>              :         LLVMInst* llvmVar = nullptr;</span>
+<span id="L2480"><span class="lineNum">    2480</span>              : </span>
+<span id="L2481"><span class="lineNum">    2481</span> <span class="tlaUNC">           0 :         if (firstBlock)</span></span>
+<span id="L2482"><span class="lineNum">    2482</span>              :         {</span>
+<span id="L2483"><span class="lineNum">    2483</span> <span class="tlaUNC">           0 :             auto returnInst = as&lt;IRReturn&gt;(firstBlock-&gt;getTerminator());</span></span>
+<span id="L2484"><span class="lineNum">    2484</span> <span class="tlaUNC">           0 :             if (returnInst)</span></span>
+<span id="L2485"><span class="lineNum">    2485</span>              :             {</span>
+<span id="L2486"><span class="lineNum">    2486</span>              :                 // If the initializer is constant, we can emit that to the</span>
+<span id="L2487"><span class="lineNum">    2487</span>              :                 // variable directly.</span>
+<span id="L2488"><span class="lineNum">    2488</span> <span class="tlaUNC">           0 :                 IRInst* val = returnInst-&gt;getVal();</span></span>
+<span id="L2489"><span class="lineNum">    2489</span> <span class="tlaUNC">           0 :                 if (auto constantValue = maybeEmitConstant(val))</span></span>
+<span id="L2490"><span class="lineNum">    2490</span>              :                 {</span>
+<span id="L2491"><span class="lineNum">    2491</span>              :                     // Easy case, it&#x27;s just a constant in LLVM.</span>
+<span id="L2492"><span class="lineNum">    2492</span> <span class="tlaUNC">           0 :                     llvmVar = builder-&gt;declareGlobalVariable(</span></span>
+<span id="L2493"><span class="lineNum">    2493</span>              :                         constantValue,</span>
+<span id="L2494"><span class="lineNum">    2494</span>              :                         sizeAndAlignment.alignment,</span>
+<span id="L2495"><span class="lineNum">    2495</span>              :                         isDeclExternallyVisible(var));</span>
+<span id="L2496"><span class="lineNum">    2496</span>              :                 }</span>
+<span id="L2497"><span class="lineNum">    2497</span>              :             }</span>
+<span id="L2498"><span class="lineNum">    2498</span>              :         }</span>
+<span id="L2499"><span class="lineNum">    2499</span>              : </span>
+<span id="L2500"><span class="lineNum">    2500</span> <span class="tlaUNC">           0 :         if (!llvmVar)</span></span>
+<span id="L2501"><span class="lineNum">    2501</span>              :         {</span>
+<span id="L2502"><span class="lineNum">    2502</span>              :             // No initializer, so emit it untyped.</span>
+<span id="L2503"><span class="lineNum">    2503</span> <span class="tlaUNC">           0 :             llvmVar = builder-&gt;declareGlobalVariable(</span></span>
+<span id="L2504"><span class="lineNum">    2504</span>              :                 sizeAndAlignment.getStride(),</span>
+<span id="L2505"><span class="lineNum">    2505</span>              :                 sizeAndAlignment.alignment,</span>
+<span id="L2506"><span class="lineNum">    2506</span>              :                 isDeclExternallyVisible(var));</span>
+<span id="L2507"><span class="lineNum">    2507</span> <span class="tlaUNC">           0 :             if (firstBlock)</span></span>
+<span id="L2508"><span class="lineNum">    2508</span> <span class="tlaUNC">           0 :                 deferredGlobalVars.add(var);</span></span>
+<span id="L2509"><span class="lineNum">    2509</span>              :         }</span>
+<span id="L2510"><span class="lineNum">    2510</span>              : </span>
+<span id="L2511"><span class="lineNum">    2511</span> <span class="tlaUNC">           0 :         CharSlice linkageName, prettyName;</span></span>
+<span id="L2512"><span class="lineNum">    2512</span> <span class="tlaUNC">           0 :         if (maybeGetName(&amp;linkageName, &amp;prettyName, var))</span></span>
+<span id="L2513"><span class="lineNum">    2513</span> <span class="tlaUNC">           0 :             builder-&gt;setName(llvmVar, linkageName);</span></span>
+<span id="L2514"><span class="lineNum">    2514</span>              : </span>
+<span id="L2515"><span class="lineNum">    2515</span> <span class="tlaUNC">           0 :         mapInstToLLVM[var] = llvmVar;</span></span>
+<span id="L2516"><span class="lineNum">    2516</span> <span class="tlaUNC">           0 :         return llvmVar;</span></span>
+<span id="L2517"><span class="lineNum">    2517</span> <span class="tlaUNC">           0 :     }</span></span>
+<span id="L2518"><span class="lineNum">    2518</span>              : </span>
+<span id="L2519"><span class="lineNum">    2519</span>              :     void emitGlobalDebugInfo(IRModule* irModule)</span>
+<span id="L2520"><span class="lineNum">    2520</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2521"><span class="lineNum">    2521</span> <span class="tlaGNC">           1 :         for (auto inst : irModule-&gt;getGlobalInsts())</span></span>
+<span id="L2522"><span class="lineNum">    2522</span>              :         {</span>
+<span id="L2523"><span class="lineNum">    2523</span> <span class="tlaGNC">           1 :             if (auto debugSource = as&lt;IRDebugSource&gt;(inst))</span></span>
+<span id="L2524"><span class="lineNum">    2524</span>              :             {</span>
+<span id="L2525"><span class="lineNum">    2525</span> <span class="tlaGNC">           1 :                 auto filename = as&lt;IRStringLit&gt;(debugSource-&gt;getFileName())-&gt;getStringSlice();</span></span>
+<span id="L2526"><span class="lineNum">    2526</span>              : </span>
+<span id="L2527"><span class="lineNum">    2527</span> <span class="tlaGNC">           1 :                 String path = Path::getParentDirectory(filename);</span></span>
+<span id="L2528"><span class="lineNum">    2528</span> <span class="tlaGNC">           1 :                 String file = Path::getFileName(filename);</span></span>
+<span id="L2529"><span class="lineNum">    2529</span>              : </span>
+<span id="L2530"><span class="lineNum">    2530</span> <span class="tlaGNC">           1 :                 instToDebugLLVM[inst] = builder-&gt;getDebugFile(</span></span>
+<span id="L2531"><span class="lineNum">    2531</span>              :                     CharSlice(file),</span>
+<span id="L2532"><span class="lineNum">    2532</span>              :                     CharSlice(path),</span>
+<span id="L2533"><span class="lineNum">    2533</span>              :                     getStringLitAsSlice(debugSource-&gt;getSource()));</span>
+<span id="L2534"><span class="lineNum">    2534</span> <span class="tlaGNC">           1 :             }</span></span>
+<span id="L2535"><span class="lineNum">    2535</span>              :         }</span>
+<span id="L2536"><span class="lineNum">    2536</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2537"><span class="lineNum">    2537</span>              : </span>
+<span id="L2538"><span class="lineNum">    2538</span>              :     void emitGlobalDeclarations(IRModule* irModule)</span>
+<span id="L2539"><span class="lineNum">    2539</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2540"><span class="lineNum">    2540</span> <span class="tlaGNC">           1 :         for (auto inst : irModule-&gt;getGlobalInsts())</span></span>
+<span id="L2541"><span class="lineNum">    2541</span>              :         {</span>
+<span id="L2542"><span class="lineNum">    2542</span> <span class="tlaGNC">           1 :             if (auto func = as&lt;IRFunc&gt;(inst))</span></span>
+<span id="L2543"><span class="lineNum">    2543</span> <span class="tlaGNC">           1 :                 ensureFuncDecl(func);</span></span>
+<span id="L2544"><span class="lineNum">    2544</span> <span class="tlaGNC">           1 :             else if (auto globalVar = as&lt;IRGlobalVar&gt;(inst))</span></span>
+<span id="L2545"><span class="lineNum">    2545</span> <span class="tlaUNC">           0 :                 emitGlobalVarDecl(globalVar);</span></span>
+<span id="L2546"><span class="lineNum">    2546</span>              :         }</span>
+<span id="L2547"><span class="lineNum">    2547</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2548"><span class="lineNum">    2548</span>              : </span>
+<span id="L2549"><span class="lineNum">    2549</span>              :     String expandIntrinsic(</span>
+<span id="L2550"><span class="lineNum">    2550</span>              :         IRInst* intrinsicInst,</span>
+<span id="L2551"><span class="lineNum">    2551</span>              :         IRFunc* parentFunc,</span>
+<span id="L2552"><span class="lineNum">    2552</span>              :         UnownedStringSlice intrinsicText)</span>
+<span id="L2553"><span class="lineNum">    2553</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2554"><span class="lineNum">    2554</span> <span class="tlaGNC">           1 :         String expanded;</span></span>
+<span id="L2555"><span class="lineNum">    2555</span>              : </span>
+<span id="L2556"><span class="lineNum">    2556</span> <span class="tlaGNC">           1 :         auto resultType = parentFunc-&gt;getResultType();</span></span>
+<span id="L2557"><span class="lineNum">    2557</span>              : </span>
+<span id="L2558"><span class="lineNum">    2558</span> <span class="tlaGNC">           1 :         char const* cursor = intrinsicText.begin();</span></span>
+<span id="L2559"><span class="lineNum">    2559</span> <span class="tlaGNC">           1 :         char const* end = intrinsicText.end();</span></span>
+<span id="L2560"><span class="lineNum">    2560</span>              : </span>
+<span id="L2561"><span class="lineNum">    2561</span> <span class="tlaGNC">           1 :         auto parseNumber = [&amp;]()</span></span>
+<span id="L2562"><span class="lineNum">    2562</span> <span class="tlaGNC">           1 :         {</span></span>
+<span id="L2563"><span class="lineNum">    2563</span> <span class="tlaGNC">           1 :             char d = *cursor;</span></span>
+<span id="L2564"><span class="lineNum">    2564</span> <span class="tlaGNC">           1 :             SLANG_RELEASE_ASSERT(CharUtil::isDigit(d));</span></span>
+<span id="L2565"><span class="lineNum">    2565</span> <span class="tlaGNC">           1 :             UInt n = 0;</span></span>
+<span id="L2566"><span class="lineNum">    2566</span>              :             while (CharUtil::isDigit(d))</span>
+<span id="L2567"><span class="lineNum">    2567</span>              :             {</span>
+<span id="L2568"><span class="lineNum">    2568</span>              :                 n = n * 10 + (d - &#x27;0&#x27;);</span>
+<span id="L2569"><span class="lineNum">    2569</span> <span class="tlaGNC">           1 :                 cursor++;</span></span>
+<span id="L2570"><span class="lineNum">    2570</span> <span class="tlaGNC">           1 :                 if (cursor == end)</span></span>
+<span id="L2571"><span class="lineNum">    2571</span>              :                     break;</span>
+<span id="L2572"><span class="lineNum">    2572</span> <span class="tlaGNC">           1 :                 d = *cursor;</span></span>
+<span id="L2573"><span class="lineNum">    2573</span>              :             }</span>
+<span id="L2574"><span class="lineNum">    2574</span>              :             return n;</span>
+<span id="L2575"><span class="lineNum">    2575</span> <span class="tlaGNC">           1 :         };</span></span>
+<span id="L2576"><span class="lineNum">    2576</span>              : </span>
+<span id="L2577"><span class="lineNum">    2577</span> <span class="tlaGNC">           1 :         while (cursor &lt; end)</span></span>
+<span id="L2578"><span class="lineNum">    2578</span>              :         {</span>
+<span id="L2579"><span class="lineNum">    2579</span>              :             // Indicates the start of a &#x27;special&#x27; sequence</span>
+<span id="L2580"><span class="lineNum">    2580</span> <span class="tlaGNC">           1 :             if (*cursor == &#x27;$&#x27;)</span></span>
+<span id="L2581"><span class="lineNum">    2581</span>              :             {</span>
+<span id="L2582"><span class="lineNum">    2582</span> <span class="tlaGNC">           1 :                 cursor++;</span></span>
+<span id="L2583"><span class="lineNum">    2583</span> <span class="tlaGNC">           1 :                 SLANG_RELEASE_ASSERT(cursor &lt; end);</span></span>
+<span id="L2584"><span class="lineNum">    2584</span> <span class="tlaGNC">           1 :                 char d = *cursor++;</span></span>
+<span id="L2585"><span class="lineNum">    2585</span> <span class="tlaGNC">           1 :                 switch (d)</span></span>
+<span id="L2586"><span class="lineNum">    2586</span>              :                 {</span>
+<span id="L2587"><span class="lineNum">    2587</span>              :                 case &#x27;S&#x27;:</span>
+<span id="L2588"><span class="lineNum">    2588</span>              :                 case &#x27;T&#x27;:</span>
+<span id="L2589"><span class="lineNum">    2589</span>              :                     // Value type of parameter</span>
+<span id="L2590"><span class="lineNum">    2590</span>              :                     {</span>
+<span id="L2591"><span class="lineNum">    2591</span>              :                         IRType* type = nullptr;</span>
+<span id="L2592"><span class="lineNum">    2592</span> <span class="tlaGNC">           1 :                         if (*cursor == &#x27;R&#x27;)</span></span>
+<span id="L2593"><span class="lineNum">    2593</span>              :                         {</span>
+<span id="L2594"><span class="lineNum">    2594</span>              :                             // Get the return type of the call</span>
+<span id="L2595"><span class="lineNum">    2595</span> <span class="tlaGNC">           1 :                             cursor++;</span></span>
+<span id="L2596"><span class="lineNum">    2596</span> <span class="tlaGNC">           1 :                             type = resultType;</span></span>
+<span id="L2597"><span class="lineNum">    2597</span> <span class="tlaGNC">           1 :                         }</span></span>
+<span id="L2598"><span class="lineNum">    2598</span>              :                         else</span>
+<span id="L2599"><span class="lineNum">    2599</span>              :                         {</span>
+<span id="L2600"><span class="lineNum">    2600</span> <span class="tlaGNC">           1 :                             UInt argIndex = parseNumber();</span></span>
+<span id="L2601"><span class="lineNum">    2601</span> <span class="tlaGNC">           1 :                             SLANG_RELEASE_ASSERT(argIndex &lt; parentFunc-&gt;getParamCount());</span></span>
+<span id="L2602"><span class="lineNum">    2602</span> <span class="tlaGNC">           1 :                             type = parentFunc-&gt;getParamType(argIndex);</span></span>
+<span id="L2603"><span class="lineNum">    2603</span>              :                         }</span>
 <span id="L2604"><span class="lineNum">    2604</span>              : </span>
-<span id="L2605"><span class="lineNum">    2605</span> <span class="tlaGNC">           1 :                         for (IRParam* p : parentFunc-&gt;getParams())</span></span>
+<span id="L2605"><span class="lineNum">    2605</span> <span class="tlaGNC">           1 :                         if (d == &#x27;S&#x27;)</span></span>
 <span id="L2606"><span class="lineNum">    2606</span>              :                         {</span>
-<span id="L2607"><span class="lineNum">    2607</span> <span class="tlaGNC">           1 :                             if (argIndex == 0)</span></span>
-<span id="L2608"><span class="lineNum">    2608</span>              :                             {</span>
-<span id="L2609"><span class="lineNum">    2609</span> <span class="tlaGNC">           1 :                                 param = p;</span></span>
-<span id="L2610"><span class="lineNum">    2610</span>              :                                 break;</span>
-<span id="L2611"><span class="lineNum">    2611</span>              :                             }</span>
-<span id="L2612"><span class="lineNum">    2612</span> <span class="tlaGNC">           1 :                             argIndex--;</span></span>
-<span id="L2613"><span class="lineNum">    2613</span>              :                         }</span>
-<span id="L2614"><span class="lineNum">    2614</span>              : </span>
-<span id="L2615"><span class="lineNum">    2615</span> <span class="tlaGNC">           1 :                         auto llvmParam = findValue(param);</span></span>
-<span id="L2616"><span class="lineNum">    2616</span> <span class="tlaGNC">           1 :                         builder-&gt;printValue(expanded, llvmParam, d != &#x27;_&#x27;);</span></span>
-<span id="L2617"><span class="lineNum">    2617</span>              :                     }</span>
-<span id="L2618"><span class="lineNum">    2618</span> <span class="tlaGNC">           1 :                     break;</span></span>
-<span id="L2619"><span class="lineNum">    2619</span>              :                 case &#x27;[&#x27;:</span>
-<span id="L2620"><span class="lineNum">    2620</span>              :                     // Type operand</span>
-<span id="L2621"><span class="lineNum">    2621</span>              :                     {</span>
-<span id="L2622"><span class="lineNum">    2622</span> <span class="tlaGNC">           1 :                         bool sizeQuery = false;</span></span>
-<span id="L2623"><span class="lineNum">    2623</span> <span class="tlaGNC">           1 :                         if (*cursor == &#x27;S&#x27;)</span></span>
-<span id="L2624"><span class="lineNum">    2624</span>              :                         {</span>
-<span id="L2625"><span class="lineNum">    2625</span>              :                             // &#x27;[S&lt;number&gt;]&#x27; returns the size of the type.</span>
-<span id="L2626"><span class="lineNum">    2626</span> <span class="tlaGNC">           1 :                             sizeQuery = true;</span></span>
-<span id="L2627"><span class="lineNum">    2627</span>              :                             cursor++;</span>
-<span id="L2628"><span class="lineNum">    2628</span>              :                         }</span>
-<span id="L2629"><span class="lineNum">    2629</span> <span class="tlaGNC">           1 :                         UInt argIndex = parseNumber() + 1;</span></span>
-<span id="L2630"><span class="lineNum">    2630</span>              : </span>
-<span id="L2631"><span class="lineNum">    2631</span> <span class="tlaGNC">           1 :                         SLANG_RELEASE_ASSERT(argIndex &lt; intrinsicInst-&gt;getOperandCount());</span></span>
-<span id="L2632"><span class="lineNum">    2632</span>              : </span>
-<span id="L2633"><span class="lineNum">    2633</span> <span class="tlaGNC">           1 :                         auto arg = intrinsicInst-&gt;getOperand(argIndex);</span></span>
-<span id="L2634"><span class="lineNum">    2634</span>              : </span>
-<span id="L2635"><span class="lineNum">    2635</span> <span class="tlaGNC">           1 :                         IRType* argType = as&lt;IRType&gt;(arg);</span></span>
+<span id="L2607"><span class="lineNum">    2607</span>              :                             IRSizeAndAlignment sizeAndAlignment =</span>
+<span id="L2608"><span class="lineNum">    2608</span> <span class="tlaUNC">           0 :                                 types-&gt;getSizeAndAlignment(type, defaultPointerRules);</span></span>
+<span id="L2609"><span class="lineNum">    2609</span> <span class="tlaUNC">           0 :                             expanded.append(sizeAndAlignment.getStride());</span></span>
+<span id="L2610"><span class="lineNum">    2610</span> <span class="tlaUNC">           0 :                         }</span></span>
+<span id="L2611"><span class="lineNum">    2611</span>              :                         else</span>
+<span id="L2612"><span class="lineNum">    2612</span>              :                         {</span>
+<span id="L2613"><span class="lineNum">    2613</span> <span class="tlaGNC">           1 :                             auto llvmType = types-&gt;getValueType(type);</span></span>
+<span id="L2614"><span class="lineNum">    2614</span> <span class="tlaGNC">           1 :                             builder-&gt;printType(expanded, llvmType);</span></span>
+<span id="L2615"><span class="lineNum">    2615</span>              :                         }</span>
+<span id="L2616"><span class="lineNum">    2616</span>              :                     }</span>
+<span id="L2617"><span class="lineNum">    2617</span> <span class="tlaGNC">           1 :                     break;</span></span>
+<span id="L2618"><span class="lineNum">    2618</span>              :                 case &#x27;_&#x27;: // &#x27;_&lt;number&gt;&#x27; excludes the type name</span>
+<span id="L2619"><span class="lineNum">    2619</span>              :                 case &#x27;0&#x27;:</span>
+<span id="L2620"><span class="lineNum">    2620</span>              :                 case &#x27;1&#x27;:</span>
+<span id="L2621"><span class="lineNum">    2621</span>              :                 case &#x27;2&#x27;:</span>
+<span id="L2622"><span class="lineNum">    2622</span>              :                 case &#x27;3&#x27;:</span>
+<span id="L2623"><span class="lineNum">    2623</span>              :                 case &#x27;4&#x27;:</span>
+<span id="L2624"><span class="lineNum">    2624</span>              :                 case &#x27;5&#x27;:</span>
+<span id="L2625"><span class="lineNum">    2625</span>              :                 case &#x27;6&#x27;:</span>
+<span id="L2626"><span class="lineNum">    2626</span>              :                 case &#x27;7&#x27;:</span>
+<span id="L2627"><span class="lineNum">    2627</span>              :                 case &#x27;8&#x27;:</span>
+<span id="L2628"><span class="lineNum">    2628</span>              :                 case &#x27;9&#x27;:</span>
+<span id="L2629"><span class="lineNum">    2629</span>              :                     // Function parameter.</span>
+<span id="L2630"><span class="lineNum">    2630</span>              :                     {</span>
+<span id="L2631"><span class="lineNum">    2631</span> <span class="tlaGNC">           1 :                         if (d != &#x27;_&#x27;)</span></span>
+<span id="L2632"><span class="lineNum">    2632</span> <span class="tlaGNC">           1 :                             --cursor;</span></span>
+<span id="L2633"><span class="lineNum">    2633</span> <span class="tlaGNC">           1 :                         UInt argIndex = parseNumber();</span></span>
+<span id="L2634"><span class="lineNum">    2634</span> <span class="tlaGNC">           1 :                         SLANG_RELEASE_ASSERT(argIndex &lt; parentFunc-&gt;getParamCount());</span></span>
+<span id="L2635"><span class="lineNum">    2635</span> <span class="tlaGNC">           1 :                         IRParam* param = nullptr;</span></span>
 <span id="L2636"><span class="lineNum">    2636</span>              : </span>
-<span id="L2637"><span class="lineNum">    2637</span> <span class="tlaGNC">           1 :                         if (sizeQuery)</span></span>
+<span id="L2637"><span class="lineNum">    2637</span> <span class="tlaGNC">           1 :                         for (IRParam* p : parentFunc-&gt;getParams())</span></span>
 <span id="L2638"><span class="lineNum">    2638</span>              :                         {</span>
-<span id="L2639"><span class="lineNum">    2639</span>              :                             IRSizeAndAlignment sizeAndAlignment =</span>
-<span id="L2640"><span class="lineNum">    2640</span> <span class="tlaGNC">           1 :                                 types-&gt;getSizeAndAlignment(argType, defaultPointerRules);</span></span>
-<span id="L2641"><span class="lineNum">    2641</span> <span class="tlaGNC">           1 :                             expanded.append(sizeAndAlignment.getStride());</span></span>
-<span id="L2642"><span class="lineNum">    2642</span> <span class="tlaGNC">           1 :                         }</span></span>
-<span id="L2643"><span class="lineNum">    2643</span>              :                         else</span>
-<span id="L2644"><span class="lineNum">    2644</span>              :                         {</span>
-<span id="L2645"><span class="lineNum">    2645</span> <span class="tlaUNC">           0 :                             auto llvmType = types-&gt;getValueType(argType);</span></span>
-<span id="L2646"><span class="lineNum">    2646</span> <span class="tlaUNC">           0 :                             builder-&gt;printType(expanded, llvmType);</span></span>
-<span id="L2647"><span class="lineNum">    2647</span>              :                         }</span>
-<span id="L2648"><span class="lineNum">    2648</span>              : </span>
-<span id="L2649"><span class="lineNum">    2649</span>              :                         SLANG_ASSERT(*cursor == &#x27;]&#x27;);</span>
-<span id="L2650"><span class="lineNum">    2650</span>              :                         cursor++;</span>
-<span id="L2651"><span class="lineNum">    2651</span>              :                     }</span>
-<span id="L2652"><span class="lineNum">    2652</span>              :                     break;</span>
-<span id="L2653"><span class="lineNum">    2653</span>              :                 default:</span>
-<span id="L2654"><span class="lineNum">    2654</span> <span class="tlaUNC">           0 :                     SLANG_UNEXPECTED(&quot;bad format in intrinsic definition&quot;);</span></span>
-<span id="L2655"><span class="lineNum">    2655</span>              :                     break;</span>
-<span id="L2656"><span class="lineNum">    2656</span>              :                 }</span>
-<span id="L2657"><span class="lineNum">    2657</span> <span class="tlaUNC">           0 :             }</span></span>
-<span id="L2658"><span class="lineNum">    2658</span>              :             else</span>
-<span id="L2659"><span class="lineNum">    2659</span>              :             {</span>
-<span id="L2660"><span class="lineNum">    2660</span> <span class="tlaGNC">           1 :                 expanded.appendChar(*cursor);</span></span>
-<span id="L2661"><span class="lineNum">    2661</span>              :                 cursor++;</span>
-<span id="L2662"><span class="lineNum">    2662</span>              :             }</span>
-<span id="L2663"><span class="lineNum">    2663</span>              :         }</span>
+<span id="L2639"><span class="lineNum">    2639</span> <span class="tlaGNC">           1 :                             if (argIndex == 0)</span></span>
+<span id="L2640"><span class="lineNum">    2640</span>              :                             {</span>
+<span id="L2641"><span class="lineNum">    2641</span> <span class="tlaGNC">           1 :                                 param = p;</span></span>
+<span id="L2642"><span class="lineNum">    2642</span>              :                                 break;</span>
+<span id="L2643"><span class="lineNum">    2643</span>              :                             }</span>
+<span id="L2644"><span class="lineNum">    2644</span> <span class="tlaGNC">           1 :                             argIndex--;</span></span>
+<span id="L2645"><span class="lineNum">    2645</span>              :                         }</span>
+<span id="L2646"><span class="lineNum">    2646</span>              : </span>
+<span id="L2647"><span class="lineNum">    2647</span> <span class="tlaGNC">           1 :                         auto llvmParam = findValue(param);</span></span>
+<span id="L2648"><span class="lineNum">    2648</span> <span class="tlaGNC">           1 :                         builder-&gt;printValue(expanded, llvmParam, d != &#x27;_&#x27;);</span></span>
+<span id="L2649"><span class="lineNum">    2649</span>              :                     }</span>
+<span id="L2650"><span class="lineNum">    2650</span> <span class="tlaGNC">           1 :                     break;</span></span>
+<span id="L2651"><span class="lineNum">    2651</span>              :                 case &#x27;[&#x27;:</span>
+<span id="L2652"><span class="lineNum">    2652</span>              :                     // Type operand</span>
+<span id="L2653"><span class="lineNum">    2653</span>              :                     {</span>
+<span id="L2654"><span class="lineNum">    2654</span> <span class="tlaGNC">           1 :                         bool sizeQuery = false;</span></span>
+<span id="L2655"><span class="lineNum">    2655</span> <span class="tlaGNC">           1 :                         if (*cursor == &#x27;S&#x27;)</span></span>
+<span id="L2656"><span class="lineNum">    2656</span>              :                         {</span>
+<span id="L2657"><span class="lineNum">    2657</span>              :                             // &#x27;[S&lt;number&gt;]&#x27; returns the size of the type.</span>
+<span id="L2658"><span class="lineNum">    2658</span> <span class="tlaGNC">           1 :                             sizeQuery = true;</span></span>
+<span id="L2659"><span class="lineNum">    2659</span>              :                             cursor++;</span>
+<span id="L2660"><span class="lineNum">    2660</span>              :                         }</span>
+<span id="L2661"><span class="lineNum">    2661</span> <span class="tlaGNC">           1 :                         UInt argIndex = parseNumber() + 1;</span></span>
+<span id="L2662"><span class="lineNum">    2662</span>              : </span>
+<span id="L2663"><span class="lineNum">    2663</span> <span class="tlaGNC">           1 :                         SLANG_RELEASE_ASSERT(argIndex &lt; intrinsicInst-&gt;getOperandCount());</span></span>
 <span id="L2664"><span class="lineNum">    2664</span>              : </span>
-<span id="L2665"><span class="lineNum">    2665</span>              :         // If the inline IR contains an assignment to %result, we assume that a</span>
-<span id="L2666"><span class="lineNum">    2666</span>              :         // corresponding return instruction needs to be added automatically.</span>
-<span id="L2667"><span class="lineNum">    2667</span> <span class="tlaGNC">           1 :         bool hasReturnValue = as&lt;IRVoidType&gt;(resultType) == nullptr;</span></span>
-<span id="L2668"><span class="lineNum">    2668</span> <span class="tlaGNC">           1 :         bool resultFound = expanded.indexOf(&quot;%result&quot;) &gt;= 0;</span></span>
-<span id="L2669"><span class="lineNum">    2669</span>              : </span>
-<span id="L2670"><span class="lineNum">    2670</span> <span class="tlaGNC">           1 :         if (!hasReturnValue || resultFound)</span></span>
-<span id="L2671"><span class="lineNum">    2671</span>              :         {</span>
-<span id="L2672"><span class="lineNum">    2672</span> <span class="tlaGNC">           1 :             expanded.append(&quot;\nret &quot;);</span></span>
-<span id="L2673"><span class="lineNum">    2673</span> <span class="tlaGNC">           1 :             if (hasReturnValue)</span></span>
-<span id="L2674"><span class="lineNum">    2674</span>              :             {</span>
-<span id="L2675"><span class="lineNum">    2675</span> <span class="tlaGNC">           1 :                 auto llvmResultType = types-&gt;getValueType(resultType);</span></span>
-<span id="L2676"><span class="lineNum">    2676</span> <span class="tlaGNC">           1 :                 builder-&gt;printType(expanded, llvmResultType);</span></span>
-<span id="L2677"><span class="lineNum">    2677</span> <span class="tlaGNC">           1 :                 expanded.append(&quot; %result&quot;);</span></span>
-<span id="L2678"><span class="lineNum">    2678</span> <span class="tlaGNC">           1 :             }</span></span>
-<span id="L2679"><span class="lineNum">    2679</span>              :             else</span>
-<span id="L2680"><span class="lineNum">    2680</span> <span class="tlaUNC">           0 :                 expanded.append(&quot;void&quot;);</span></span>
-<span id="L2681"><span class="lineNum">    2681</span>              :         }</span>
-<span id="L2682"><span class="lineNum">    2682</span>              : </span>
-<span id="L2683"><span class="lineNum">    2683</span> <span class="tlaGNC">           1 :         return expanded;</span></span>
-<span id="L2684"><span class="lineNum">    2684</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L2685"><span class="lineNum">    2685</span>              : </span>
-<span id="L2686"><span class="lineNum">    2686</span>              :     // If the Slang IR function containing a target intrinsic is not fully</span>
-<span id="L2687"><span class="lineNum">    2687</span>              :     // specialized, this function creates a new concrete function based on the</span>
-<span id="L2688"><span class="lineNum">    2688</span>              :     // call.</span>
-<span id="L2689"><span class="lineNum">    2689</span>              :     IRFunc* createTargetIntrinsicFunc(IRCall* callInst)</span>
-<span id="L2690"><span class="lineNum">    2690</span> <span class="tlaUNC">           0 :     {</span></span>
-<span id="L2691"><span class="lineNum">    2691</span> <span class="tlaUNC">           0 :         IRBuilder irBuilder(callInst-&gt;getModule());</span></span>
-<span id="L2692"><span class="lineNum">    2692</span>              : </span>
-<span id="L2693"><span class="lineNum">    2693</span> <span class="tlaUNC">           0 :         auto resultType = callInst-&gt;getDataType();</span></span>
-<span id="L2694"><span class="lineNum">    2694</span> <span class="tlaUNC">           0 :         List&lt;IRType*&gt; paramTypes;</span></span>
-<span id="L2695"><span class="lineNum">    2695</span>              : </span>
-<span id="L2696"><span class="lineNum">    2696</span> <span class="tlaUNC">           0 :         for (IRInst* arg : callInst-&gt;getArgsList())</span></span>
-<span id="L2697"><span class="lineNum">    2697</span>              :         {</span>
-<span id="L2698"><span class="lineNum">    2698</span> <span class="tlaUNC">           0 :             paramTypes.add(arg-&gt;getDataType());</span></span>
-<span id="L2699"><span class="lineNum">    2699</span>              :         }</span>
-<span id="L2700"><span class="lineNum">    2700</span>              : </span>
-<span id="L2701"><span class="lineNum">    2701</span> <span class="tlaUNC">           0 :         IRFuncType* funcType =</span></span>
-<span id="L2702"><span class="lineNum">    2702</span>              :             irBuilder.getFuncType(paramTypes.getCount(), paramTypes.begin(), resultType);</span>
-<span id="L2703"><span class="lineNum">    2703</span> <span class="tlaUNC">           0 :         IRFunc* func = irBuilder.createFunc();</span></span>
-<span id="L2704"><span class="lineNum">    2704</span> <span class="tlaUNC">           0 :         func-&gt;setFullType(funcType);</span></span>
-<span id="L2705"><span class="lineNum">    2705</span>              : </span>
-<span id="L2706"><span class="lineNum">    2706</span> <span class="tlaUNC">           0 :         irBuilder.setInsertInto(func);</span></span>
-<span id="L2707"><span class="lineNum">    2707</span> <span class="tlaUNC">           0 :         IRBlock* headerBlock = irBuilder.emitBlock();</span></span>
-<span id="L2708"><span class="lineNum">    2708</span> <span class="tlaUNC">           0 :         irBuilder.setInsertInto(headerBlock);</span></span>
-<span id="L2709"><span class="lineNum">    2709</span>              : </span>
-<span id="L2710"><span class="lineNum">    2710</span> <span class="tlaUNC">           0 :         for (IRInst* arg : callInst-&gt;getArgsList())</span></span>
-<span id="L2711"><span class="lineNum">    2711</span>              :         {</span>
-<span id="L2712"><span class="lineNum">    2712</span> <span class="tlaUNC">           0 :             irBuilder.emitParam(arg-&gt;getDataType());</span></span>
+<span id="L2665"><span class="lineNum">    2665</span> <span class="tlaGNC">           1 :                         auto arg = intrinsicInst-&gt;getOperand(argIndex);</span></span>
+<span id="L2666"><span class="lineNum">    2666</span>              : </span>
+<span id="L2667"><span class="lineNum">    2667</span> <span class="tlaGNC">           1 :                         IRType* argType = as&lt;IRType&gt;(arg);</span></span>
+<span id="L2668"><span class="lineNum">    2668</span>              : </span>
+<span id="L2669"><span class="lineNum">    2669</span> <span class="tlaGNC">           1 :                         if (sizeQuery)</span></span>
+<span id="L2670"><span class="lineNum">    2670</span>              :                         {</span>
+<span id="L2671"><span class="lineNum">    2671</span>              :                             IRSizeAndAlignment sizeAndAlignment =</span>
+<span id="L2672"><span class="lineNum">    2672</span> <span class="tlaGNC">           1 :                                 types-&gt;getSizeAndAlignment(argType, defaultPointerRules);</span></span>
+<span id="L2673"><span class="lineNum">    2673</span> <span class="tlaGNC">           1 :                             expanded.append(sizeAndAlignment.getStride());</span></span>
+<span id="L2674"><span class="lineNum">    2674</span> <span class="tlaGNC">           1 :                         }</span></span>
+<span id="L2675"><span class="lineNum">    2675</span>              :                         else</span>
+<span id="L2676"><span class="lineNum">    2676</span>              :                         {</span>
+<span id="L2677"><span class="lineNum">    2677</span> <span class="tlaUNC">           0 :                             auto llvmType = types-&gt;getValueType(argType);</span></span>
+<span id="L2678"><span class="lineNum">    2678</span> <span class="tlaUNC">           0 :                             builder-&gt;printType(expanded, llvmType);</span></span>
+<span id="L2679"><span class="lineNum">    2679</span>              :                         }</span>
+<span id="L2680"><span class="lineNum">    2680</span>              : </span>
+<span id="L2681"><span class="lineNum">    2681</span>              :                         SLANG_ASSERT(*cursor == &#x27;]&#x27;);</span>
+<span id="L2682"><span class="lineNum">    2682</span>              :                         cursor++;</span>
+<span id="L2683"><span class="lineNum">    2683</span>              :                     }</span>
+<span id="L2684"><span class="lineNum">    2684</span>              :                     break;</span>
+<span id="L2685"><span class="lineNum">    2685</span>              :                 default:</span>
+<span id="L2686"><span class="lineNum">    2686</span> <span class="tlaUNC">           0 :                     SLANG_UNEXPECTED(&quot;bad format in intrinsic definition&quot;);</span></span>
+<span id="L2687"><span class="lineNum">    2687</span>              :                     break;</span>
+<span id="L2688"><span class="lineNum">    2688</span>              :                 }</span>
+<span id="L2689"><span class="lineNum">    2689</span> <span class="tlaUNC">           0 :             }</span></span>
+<span id="L2690"><span class="lineNum">    2690</span>              :             else</span>
+<span id="L2691"><span class="lineNum">    2691</span>              :             {</span>
+<span id="L2692"><span class="lineNum">    2692</span> <span class="tlaGNC">           1 :                 expanded.appendChar(*cursor);</span></span>
+<span id="L2693"><span class="lineNum">    2693</span>              :                 cursor++;</span>
+<span id="L2694"><span class="lineNum">    2694</span>              :             }</span>
+<span id="L2695"><span class="lineNum">    2695</span>              :         }</span>
+<span id="L2696"><span class="lineNum">    2696</span>              : </span>
+<span id="L2697"><span class="lineNum">    2697</span>              :         // If the inline IR contains an assignment to %result, we assume that a</span>
+<span id="L2698"><span class="lineNum">    2698</span>              :         // corresponding return instruction needs to be added automatically.</span>
+<span id="L2699"><span class="lineNum">    2699</span> <span class="tlaGNC">           1 :         bool hasReturnValue = as&lt;IRVoidType&gt;(resultType) == nullptr;</span></span>
+<span id="L2700"><span class="lineNum">    2700</span> <span class="tlaGNC">           1 :         bool resultFound = expanded.indexOf(&quot;%result&quot;) &gt;= 0;</span></span>
+<span id="L2701"><span class="lineNum">    2701</span>              : </span>
+<span id="L2702"><span class="lineNum">    2702</span> <span class="tlaGNC">           1 :         if (!hasReturnValue || resultFound)</span></span>
+<span id="L2703"><span class="lineNum">    2703</span>              :         {</span>
+<span id="L2704"><span class="lineNum">    2704</span> <span class="tlaGNC">           1 :             expanded.append(&quot;\nret &quot;);</span></span>
+<span id="L2705"><span class="lineNum">    2705</span> <span class="tlaGNC">           1 :             if (hasReturnValue)</span></span>
+<span id="L2706"><span class="lineNum">    2706</span>              :             {</span>
+<span id="L2707"><span class="lineNum">    2707</span> <span class="tlaGNC">           1 :                 auto llvmResultType = types-&gt;getValueType(resultType);</span></span>
+<span id="L2708"><span class="lineNum">    2708</span> <span class="tlaGNC">           1 :                 builder-&gt;printType(expanded, llvmResultType);</span></span>
+<span id="L2709"><span class="lineNum">    2709</span> <span class="tlaGNC">           1 :                 expanded.append(&quot; %result&quot;);</span></span>
+<span id="L2710"><span class="lineNum">    2710</span> <span class="tlaGNC">           1 :             }</span></span>
+<span id="L2711"><span class="lineNum">    2711</span>              :             else</span>
+<span id="L2712"><span class="lineNum">    2712</span> <span class="tlaUNC">           0 :                 expanded.append(&quot;void&quot;);</span></span>
 <span id="L2713"><span class="lineNum">    2713</span>              :         }</span>
-<span id="L2714"><span class="lineNum">    2714</span> <span class="tlaUNC">           0 :         return func;</span></span>
-<span id="L2715"><span class="lineNum">    2715</span> <span class="tlaUNC">           0 :     }</span></span>
-<span id="L2716"><span class="lineNum">    2716</span>              : </span>
-<span id="L2717"><span class="lineNum">    2717</span>              :     // This function inserts the given LLVM IR in the global scope.</span>
-<span id="L2718"><span class="lineNum">    2718</span>              :     void emitTargetIntrinsicFunction(</span>
-<span id="L2719"><span class="lineNum">    2719</span>              :         IRFunc* func,</span>
-<span id="L2720"><span class="lineNum">    2720</span>              :         LLVMInst*&amp; llvmFunc,</span>
-<span id="L2721"><span class="lineNum">    2721</span>              :         IRInst* intrinsicInst,</span>
-<span id="L2722"><span class="lineNum">    2722</span>              :         UnownedStringSlice intrinsicDef)</span>
-<span id="L2723"><span class="lineNum">    2723</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2724"><span class="lineNum">    2724</span> <span class="tlaGNC">           1 :         String llvmTextIR = expandIntrinsic(intrinsicInst, func, intrinsicDef);</span></span>
-<span id="L2725"><span class="lineNum">    2725</span>              : </span>
-<span id="L2726"><span class="lineNum">    2726</span> <span class="tlaGNC">           1 :         llvmFunc = builder-&gt;emitInlineIRFunction(</span></span>
-<span id="L2727"><span class="lineNum">    2727</span>              :             llvmFunc,</span>
-<span id="L2728"><span class="lineNum">    2728</span>              :             CharSlice(llvmTextIR.begin(), llvmTextIR.getLength()));</span>
-<span id="L2729"><span class="lineNum">    2729</span> <span class="tlaGNC">           1 :         mapInstToLLVM[func] = llvmFunc;</span></span>
-<span id="L2730"><span class="lineNum">    2730</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L2731"><span class="lineNum">    2731</span>              : </span>
-<span id="L2732"><span class="lineNum">    2732</span>              :     void emitGlobalValueWithCode(</span>
-<span id="L2733"><span class="lineNum">    2733</span>              :         IRGlobalValueWithCode* code,</span>
-<span id="L2734"><span class="lineNum">    2734</span>              :         LLVMInst* llvmFunc,</span>
-<span id="L2735"><span class="lineNum">    2735</span>              :         FuncEpilogueCallback epilogueCallback)</span>
-<span id="L2736"><span class="lineNum">    2736</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2737"><span class="lineNum">    2737</span> <span class="tlaGNC">           1 :         sortBlocksInFunc(code);</span></span>
-<span id="L2738"><span class="lineNum">    2738</span>              : </span>
-<span id="L2739"><span class="lineNum">    2739</span>              :         // Create all blocks first, so that branch instructions can refer</span>
-<span id="L2740"><span class="lineNum">    2740</span>              :         // to blocks that haven&#x27;t been filled in yet.</span>
-<span id="L2741"><span class="lineNum">    2741</span> <span class="tlaGNC">           1 :         for (auto irBlock : code-&gt;getBlocks())</span></span>
-<span id="L2742"><span class="lineNum">    2742</span>              :         {</span>
-<span id="L2743"><span class="lineNum">    2743</span> <span class="tlaGNC">           1 :             LLVMInst* llvmBlock = builder-&gt;emitBlock(llvmFunc);</span></span>
-<span id="L2744"><span class="lineNum">    2744</span> <span class="tlaGNC">           1 :             mapInstToLLVM[irBlock] = llvmBlock;</span></span>
+<span id="L2714"><span class="lineNum">    2714</span>              : </span>
+<span id="L2715"><span class="lineNum">    2715</span> <span class="tlaGNC">           1 :         return expanded;</span></span>
+<span id="L2716"><span class="lineNum">    2716</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2717"><span class="lineNum">    2717</span>              : </span>
+<span id="L2718"><span class="lineNum">    2718</span>              :     // If the Slang IR function containing a target intrinsic is not fully</span>
+<span id="L2719"><span class="lineNum">    2719</span>              :     // specialized, this function creates a new concrete function based on the</span>
+<span id="L2720"><span class="lineNum">    2720</span>              :     // call.</span>
+<span id="L2721"><span class="lineNum">    2721</span>              :     IRFunc* createTargetIntrinsicFunc(IRCall* callInst)</span>
+<span id="L2722"><span class="lineNum">    2722</span> <span class="tlaUNC">           0 :     {</span></span>
+<span id="L2723"><span class="lineNum">    2723</span> <span class="tlaUNC">           0 :         IRBuilder irBuilder(callInst-&gt;getModule());</span></span>
+<span id="L2724"><span class="lineNum">    2724</span>              : </span>
+<span id="L2725"><span class="lineNum">    2725</span> <span class="tlaUNC">           0 :         auto resultType = callInst-&gt;getDataType();</span></span>
+<span id="L2726"><span class="lineNum">    2726</span> <span class="tlaUNC">           0 :         List&lt;IRType*&gt; paramTypes;</span></span>
+<span id="L2727"><span class="lineNum">    2727</span>              : </span>
+<span id="L2728"><span class="lineNum">    2728</span> <span class="tlaUNC">           0 :         for (IRInst* arg : callInst-&gt;getArgsList())</span></span>
+<span id="L2729"><span class="lineNum">    2729</span>              :         {</span>
+<span id="L2730"><span class="lineNum">    2730</span> <span class="tlaUNC">           0 :             paramTypes.add(arg-&gt;getDataType());</span></span>
+<span id="L2731"><span class="lineNum">    2731</span>              :         }</span>
+<span id="L2732"><span class="lineNum">    2732</span>              : </span>
+<span id="L2733"><span class="lineNum">    2733</span> <span class="tlaUNC">           0 :         IRFuncType* funcType =</span></span>
+<span id="L2734"><span class="lineNum">    2734</span>              :             irBuilder.getFuncType(paramTypes.getCount(), paramTypes.begin(), resultType);</span>
+<span id="L2735"><span class="lineNum">    2735</span> <span class="tlaUNC">           0 :         IRFunc* func = irBuilder.createFunc();</span></span>
+<span id="L2736"><span class="lineNum">    2736</span> <span class="tlaUNC">           0 :         func-&gt;setFullType(funcType);</span></span>
+<span id="L2737"><span class="lineNum">    2737</span>              : </span>
+<span id="L2738"><span class="lineNum">    2738</span> <span class="tlaUNC">           0 :         irBuilder.setInsertInto(func);</span></span>
+<span id="L2739"><span class="lineNum">    2739</span> <span class="tlaUNC">           0 :         IRBlock* headerBlock = irBuilder.emitBlock();</span></span>
+<span id="L2740"><span class="lineNum">    2740</span> <span class="tlaUNC">           0 :         irBuilder.setInsertInto(headerBlock);</span></span>
+<span id="L2741"><span class="lineNum">    2741</span>              : </span>
+<span id="L2742"><span class="lineNum">    2742</span> <span class="tlaUNC">           0 :         for (IRInst* arg : callInst-&gt;getArgsList())</span></span>
+<span id="L2743"><span class="lineNum">    2743</span>              :         {</span>
+<span id="L2744"><span class="lineNum">    2744</span> <span class="tlaUNC">           0 :             irBuilder.emitParam(arg-&gt;getDataType());</span></span>
 <span id="L2745"><span class="lineNum">    2745</span>              :         }</span>
-<span id="L2746"><span class="lineNum">    2746</span>              : </span>
-<span id="L2747"><span class="lineNum">    2747</span>              :         // Then, fill in the blocks. Lucky for us, there is pretty much a</span>
-<span id="L2748"><span class="lineNum">    2748</span>              :         // 1:1 correspondence between Slang IR blocks and LLVM IR blocks, so</span>
-<span id="L2749"><span class="lineNum">    2749</span>              :         // this is straightforward.</span>
-<span id="L2750"><span class="lineNum">    2750</span> <span class="tlaGNC">           1 :         for (auto irBlock : code-&gt;getBlocks())</span></span>
-<span id="L2751"><span class="lineNum">    2751</span>              :         {</span>
-<span id="L2752"><span class="lineNum">    2752</span> <span class="tlaGNC">           1 :             currentBlock = mapInstToLLVM.getValue(irBlock);</span></span>
-<span id="L2753"><span class="lineNum">    2753</span> <span class="tlaGNC">           1 :             builder-&gt;insertIntoBlock(currentBlock);</span></span>
-<span id="L2754"><span class="lineNum">    2754</span>              : </span>
-<span id="L2755"><span class="lineNum">    2755</span>              :             // Then, add the regular instructions.</span>
-<span id="L2756"><span class="lineNum">    2756</span> <span class="tlaGNC">           1 :             for (auto irInst : irBlock-&gt;getOrdinaryInsts())</span></span>
-<span id="L2757"><span class="lineNum">    2757</span>              :             {</span>
-<span id="L2758"><span class="lineNum">    2758</span> <span class="tlaGNC">           1 :                 auto llvmInst = emitLLVMInstruction(irInst, epilogueCallback);</span></span>
-<span id="L2759"><span class="lineNum">    2759</span> <span class="tlaGNC">           1 :                 if (llvmInst)</span></span>
-<span id="L2760"><span class="lineNum">    2760</span> <span class="tlaGNC">           1 :                     mapInstToLLVM[irInst] = llvmInst;</span></span>
-<span id="L2761"><span class="lineNum">    2761</span>              :             }</span>
-<span id="L2762"><span class="lineNum">    2762</span>              :         }</span>
-<span id="L2763"><span class="lineNum">    2763</span> <span class="tlaGNC">           1 :         currentBlock = nullptr;</span></span>
-<span id="L2764"><span class="lineNum">    2764</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L2765"><span class="lineNum">    2765</span>              : </span>
-<span id="L2766"><span class="lineNum">    2766</span>              :     void emitFuncDefinition(IRFunc* func)</span>
-<span id="L2767"><span class="lineNum">    2767</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2768"><span class="lineNum">    2768</span> <span class="tlaGNC">           1 :         LLVMInst* llvmFunc = ensureFuncDecl(func);</span></span>
-<span id="L2769"><span class="lineNum">    2769</span> <span class="tlaGNC">           1 :         debugInlinedScope = false;</span></span>
+<span id="L2746"><span class="lineNum">    2746</span> <span class="tlaUNC">           0 :         return func;</span></span>
+<span id="L2747"><span class="lineNum">    2747</span> <span class="tlaUNC">           0 :     }</span></span>
+<span id="L2748"><span class="lineNum">    2748</span>              : </span>
+<span id="L2749"><span class="lineNum">    2749</span>              :     // This function inserts the given LLVM IR in the global scope.</span>
+<span id="L2750"><span class="lineNum">    2750</span>              :     void emitTargetIntrinsicFunction(</span>
+<span id="L2751"><span class="lineNum">    2751</span>              :         IRFunc* func,</span>
+<span id="L2752"><span class="lineNum">    2752</span>              :         LLVMInst*&amp; llvmFunc,</span>
+<span id="L2753"><span class="lineNum">    2753</span>              :         IRInst* intrinsicInst,</span>
+<span id="L2754"><span class="lineNum">    2754</span>              :         UnownedStringSlice intrinsicDef)</span>
+<span id="L2755"><span class="lineNum">    2755</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2756"><span class="lineNum">    2756</span> <span class="tlaGNC">           1 :         String llvmTextIR = expandIntrinsic(intrinsicInst, func, intrinsicDef);</span></span>
+<span id="L2757"><span class="lineNum">    2757</span>              : </span>
+<span id="L2758"><span class="lineNum">    2758</span> <span class="tlaGNC">           1 :         llvmFunc = builder-&gt;emitInlineIRFunction(</span></span>
+<span id="L2759"><span class="lineNum">    2759</span>              :             llvmFunc,</span>
+<span id="L2760"><span class="lineNum">    2760</span>              :             CharSlice(llvmTextIR.begin(), llvmTextIR.getLength()));</span>
+<span id="L2761"><span class="lineNum">    2761</span> <span class="tlaGNC">           1 :         mapInstToLLVM[func] = llvmFunc;</span></span>
+<span id="L2762"><span class="lineNum">    2762</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2763"><span class="lineNum">    2763</span>              : </span>
+<span id="L2764"><span class="lineNum">    2764</span>              :     void emitGlobalValueWithCode(</span>
+<span id="L2765"><span class="lineNum">    2765</span>              :         IRGlobalValueWithCode* code,</span>
+<span id="L2766"><span class="lineNum">    2766</span>              :         LLVMInst* llvmFunc,</span>
+<span id="L2767"><span class="lineNum">    2767</span>              :         FuncEpilogueCallback epilogueCallback)</span>
+<span id="L2768"><span class="lineNum">    2768</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2769"><span class="lineNum">    2769</span> <span class="tlaGNC">           1 :         sortBlocksInFunc(code);</span></span>
 <span id="L2770"><span class="lineNum">    2770</span>              : </span>
-<span id="L2771"><span class="lineNum">    2771</span> <span class="tlaGNC">           1 :         UnownedStringSlice intrinsicDef;</span></span>
-<span id="L2772"><span class="lineNum">    2772</span>              :         IRInst* intrinsicInst;</span>
-<span id="L2773"><span class="lineNum">    2773</span> <span class="tlaGNC">           1 :         bool intrinsic = Slang::findTargetIntrinsicDefinition(</span></span>
-<span id="L2774"><span class="lineNum">    2774</span>              :             func,</span>
-<span id="L2775"><span class="lineNum">    2775</span>              :             codeGenContext-&gt;getTargetReq()-&gt;getTargetCaps(),</span>
-<span id="L2776"><span class="lineNum">    2776</span>              :             intrinsicDef,</span>
-<span id="L2777"><span class="lineNum">    2777</span>              :             intrinsicInst);</span>
-<span id="L2778"><span class="lineNum">    2778</span> <span class="tlaGNC">           1 :         if (intrinsic)</span></span>
-<span id="L2779"><span class="lineNum">    2779</span> <span class="tlaGNC">           1 :             emitTargetIntrinsicFunction(func, llvmFunc, intrinsicInst, intrinsicDef);</span></span>
-<span id="L2780"><span class="lineNum">    2780</span>              : </span>
-<span id="L2781"><span class="lineNum">    2781</span> <span class="tlaGNC">           1 :         LLVMDebugNode* llvmDebugFunc = nullptr;</span></span>
-<span id="L2782"><span class="lineNum">    2782</span> <span class="tlaGNC">           1 :         if (debug)</span></span>
+<span id="L2771"><span class="lineNum">    2771</span>              :         // Create all blocks first, so that branch instructions can refer</span>
+<span id="L2772"><span class="lineNum">    2772</span>              :         // to blocks that haven&#x27;t been filled in yet.</span>
+<span id="L2773"><span class="lineNum">    2773</span> <span class="tlaGNC">           1 :         for (auto irBlock : code-&gt;getBlocks())</span></span>
+<span id="L2774"><span class="lineNum">    2774</span>              :         {</span>
+<span id="L2775"><span class="lineNum">    2775</span> <span class="tlaGNC">           1 :             LLVMInst* llvmBlock = builder-&gt;emitBlock(llvmFunc);</span></span>
+<span id="L2776"><span class="lineNum">    2776</span> <span class="tlaGNC">           1 :             mapInstToLLVM[irBlock] = llvmBlock;</span></span>
+<span id="L2777"><span class="lineNum">    2777</span>              :         }</span>
+<span id="L2778"><span class="lineNum">    2778</span>              : </span>
+<span id="L2779"><span class="lineNum">    2779</span>              :         // Then, fill in the blocks. Lucky for us, there is pretty much a</span>
+<span id="L2780"><span class="lineNum">    2780</span>              :         // 1:1 correspondence between Slang IR blocks and LLVM IR blocks, so</span>
+<span id="L2781"><span class="lineNum">    2781</span>              :         // this is straightforward.</span>
+<span id="L2782"><span class="lineNum">    2782</span> <span class="tlaGNC">           1 :         for (auto irBlock : code-&gt;getBlocks())</span></span>
 <span id="L2783"><span class="lineNum">    2783</span>              :         {</span>
-<span id="L2784"><span class="lineNum">    2784</span>              :             IRDebugFunction* debugFunc = nullptr;</span>
-<span id="L2785"><span class="lineNum">    2785</span> <span class="tlaGNC">           1 :             if (auto debugFuncDecoration = func-&gt;findDecoration&lt;IRDebugFuncDecoration&gt;())</span></span>
-<span id="L2786"><span class="lineNum">    2786</span> <span class="tlaGNC">           1 :                 debugFunc = as&lt;IRDebugFunction&gt;(debugFuncDecoration-&gt;getDebugFunc());</span></span>
-<span id="L2787"><span class="lineNum">    2787</span> <span class="tlaGNC">           1 :             llvmDebugFunc = ensureDebugFunc(func, debugFunc);</span></span>
-<span id="L2788"><span class="lineNum">    2788</span>              :         }</span>
-<span id="L2789"><span class="lineNum">    2789</span>              : </span>
-<span id="L2790"><span class="lineNum">    2790</span> <span class="tlaGNC">           1 :         builder-&gt;beginFunction(llvmFunc, llvmDebugFunc);</span></span>
-<span id="L2791"><span class="lineNum">    2791</span>              : </span>
-<span id="L2792"><span class="lineNum">    2792</span> <span class="tlaGNC">           1 :         if (!intrinsic)</span></span>
-<span id="L2793"><span class="lineNum">    2793</span>              :         {</span>
-<span id="L2794"><span class="lineNum">    2794</span>              :             // Aggregate return types are turned into an extra parameter instead of</span>
-<span id="L2795"><span class="lineNum">    2795</span>              :             // a return value, so `storeArg` and `epilogue` are used to route the</span>
-<span id="L2796"><span class="lineNum">    2796</span>              :             // ostensible return value into that parameter.</span>
-<span id="L2797"><span class="lineNum">    2797</span> <span class="tlaGNC">           1 :             LLVMInst* storeArg = nullptr;</span></span>
-<span id="L2798"><span class="lineNum">    2798</span> <span class="tlaGNC">           1 :             if (types-&gt;isAggregateType(func-&gt;getResultType()))</span></span>
-<span id="L2799"><span class="lineNum">    2799</span> <span class="tlaGNC">           1 :                 storeArg = builder-&gt;getFunctionArg(llvmFunc, int(func-&gt;getParamCount()));</span></span>
-<span id="L2800"><span class="lineNum">    2800</span>              : </span>
-<span id="L2801"><span class="lineNum">    2801</span> <span class="tlaGNC">           1 :             auto epilogue = [&amp;](IRReturn* ret) -&gt; LLVMInst*</span></span>
-<span id="L2802"><span class="lineNum">    2802</span> <span class="tlaGNC">           1 :             {</span></span>
-<span id="L2803"><span class="lineNum">    2803</span> <span class="tlaGNC">           1 :                 if (storeArg)</span></span>
-<span id="L2804"><span class="lineNum">    2804</span>              :                 {</span>
-<span id="L2805"><span class="lineNum">    2805</span> <span class="tlaGNC">           1 :                     auto val = ret-&gt;getVal();</span></span>
-<span id="L2806"><span class="lineNum">    2806</span> <span class="tlaGNC">           1 :                     emitStore(storeArg, findValue(val), val-&gt;getDataType(), defaultPointerRules);</span></span>
-<span id="L2807"><span class="lineNum">    2807</span> <span class="tlaGNC">           1 :                     return builder-&gt;emitReturn();</span></span>
-<span id="L2808"><span class="lineNum">    2808</span>              :                 }</span>
-<span id="L2809"><span class="lineNum">    2809</span>              : </span>
-<span id="L2810"><span class="lineNum">    2810</span> <span class="tlaGNC">           1 :                 return nullptr;</span></span>
-<span id="L2811"><span class="lineNum">    2811</span> <span class="tlaGNC">           1 :             };</span></span>
+<span id="L2784"><span class="lineNum">    2784</span> <span class="tlaGNC">           1 :             currentBlock = mapInstToLLVM.getValue(irBlock);</span></span>
+<span id="L2785"><span class="lineNum">    2785</span> <span class="tlaGNC">           1 :             builder-&gt;insertIntoBlock(currentBlock);</span></span>
+<span id="L2786"><span class="lineNum">    2786</span>              : </span>
+<span id="L2787"><span class="lineNum">    2787</span>              :             // Then, add the regular instructions.</span>
+<span id="L2788"><span class="lineNum">    2788</span> <span class="tlaGNC">           1 :             for (auto irInst : irBlock-&gt;getOrdinaryInsts())</span></span>
+<span id="L2789"><span class="lineNum">    2789</span>              :             {</span>
+<span id="L2790"><span class="lineNum">    2790</span> <span class="tlaGNC">           1 :                 auto llvmInst = emitLLVMInstruction(irInst, epilogueCallback);</span></span>
+<span id="L2791"><span class="lineNum">    2791</span> <span class="tlaGNC">           1 :                 if (llvmInst)</span></span>
+<span id="L2792"><span class="lineNum">    2792</span> <span class="tlaGNC">           1 :                     mapInstToLLVM[irInst] = llvmInst;</span></span>
+<span id="L2793"><span class="lineNum">    2793</span>              :             }</span>
+<span id="L2794"><span class="lineNum">    2794</span>              :         }</span>
+<span id="L2795"><span class="lineNum">    2795</span> <span class="tlaGNC">           1 :         currentBlock = nullptr;</span></span>
+<span id="L2796"><span class="lineNum">    2796</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2797"><span class="lineNum">    2797</span>              : </span>
+<span id="L2798"><span class="lineNum">    2798</span>              :     void emitFuncDefinition(IRFunc* func)</span>
+<span id="L2799"><span class="lineNum">    2799</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2800"><span class="lineNum">    2800</span> <span class="tlaGNC">           1 :         LLVMInst* llvmFunc = ensureFuncDecl(func);</span></span>
+<span id="L2801"><span class="lineNum">    2801</span> <span class="tlaGNC">           1 :         debugInlinedScope = false;</span></span>
+<span id="L2802"><span class="lineNum">    2802</span>              : </span>
+<span id="L2803"><span class="lineNum">    2803</span> <span class="tlaGNC">           1 :         UnownedStringSlice intrinsicDef;</span></span>
+<span id="L2804"><span class="lineNum">    2804</span>              :         IRInst* intrinsicInst;</span>
+<span id="L2805"><span class="lineNum">    2805</span> <span class="tlaGNC">           1 :         bool intrinsic = Slang::findTargetIntrinsicDefinition(</span></span>
+<span id="L2806"><span class="lineNum">    2806</span>              :             func,</span>
+<span id="L2807"><span class="lineNum">    2807</span>              :             codeGenContext-&gt;getTargetReq()-&gt;getTargetCaps(),</span>
+<span id="L2808"><span class="lineNum">    2808</span>              :             intrinsicDef,</span>
+<span id="L2809"><span class="lineNum">    2809</span>              :             intrinsicInst);</span>
+<span id="L2810"><span class="lineNum">    2810</span> <span class="tlaGNC">           1 :         if (intrinsic)</span></span>
+<span id="L2811"><span class="lineNum">    2811</span> <span class="tlaGNC">           1 :             emitTargetIntrinsicFunction(func, llvmFunc, intrinsicInst, intrinsicDef);</span></span>
 <span id="L2812"><span class="lineNum">    2812</span>              : </span>
-<span id="L2813"><span class="lineNum">    2813</span> <span class="tlaGNC">           1 :             stackHeaderBlock = builder-&gt;emitBlock(llvmFunc);</span></span>
-<span id="L2814"><span class="lineNum">    2814</span>              : </span>
-<span id="L2815"><span class="lineNum">    2815</span> <span class="tlaGNC">           1 :             emitGlobalValueWithCode(func, llvmFunc, epilogue);</span></span>
-<span id="L2816"><span class="lineNum">    2816</span>              : </span>
-<span id="L2817"><span class="lineNum">    2817</span>              :             // Finally, we need no more stack variables and can make the</span>
-<span id="L2818"><span class="lineNum">    2818</span>              :             // alloca header jump into the actual entry block.</span>
-<span id="L2819"><span class="lineNum">    2819</span> <span class="tlaGNC">           1 :             builder-&gt;insertIntoBlock(stackHeaderBlock);</span></span>
-<span id="L2820"><span class="lineNum">    2820</span> <span class="tlaGNC">           1 :             builder-&gt;emitBranch(mapInstToLLVM.getValue(func-&gt;getFirstBlock()));</span></span>
-<span id="L2821"><span class="lineNum">    2821</span> <span class="tlaGNC">           1 :             stackHeaderBlock = nullptr;</span></span>
-<span id="L2822"><span class="lineNum">    2822</span>              :         }</span>
+<span id="L2813"><span class="lineNum">    2813</span> <span class="tlaGNC">           1 :         LLVMDebugNode* llvmDebugFunc = nullptr;</span></span>
+<span id="L2814"><span class="lineNum">    2814</span> <span class="tlaGNC">           1 :         if (debug)</span></span>
+<span id="L2815"><span class="lineNum">    2815</span>              :         {</span>
+<span id="L2816"><span class="lineNum">    2816</span>              :             IRDebugFunction* debugFunc = nullptr;</span>
+<span id="L2817"><span class="lineNum">    2817</span> <span class="tlaGNC">           1 :             if (auto debugFuncDecoration = func-&gt;findDecoration&lt;IRDebugFuncDecoration&gt;())</span></span>
+<span id="L2818"><span class="lineNum">    2818</span> <span class="tlaGNC">           1 :                 debugFunc = as&lt;IRDebugFunction&gt;(debugFuncDecoration-&gt;getDebugFunc());</span></span>
+<span id="L2819"><span class="lineNum">    2819</span> <span class="tlaGNC">           1 :             llvmDebugFunc = ensureDebugFunc(func, debugFunc);</span></span>
+<span id="L2820"><span class="lineNum">    2820</span>              :         }</span>
+<span id="L2821"><span class="lineNum">    2821</span>              : </span>
+<span id="L2822"><span class="lineNum">    2822</span> <span class="tlaGNC">           1 :         builder-&gt;beginFunction(llvmFunc, llvmDebugFunc);</span></span>
 <span id="L2823"><span class="lineNum">    2823</span>              : </span>
-<span id="L2824"><span class="lineNum">    2824</span> <span class="tlaGNC">           1 :         builder-&gt;endFunction(llvmFunc);</span></span>
-<span id="L2825"><span class="lineNum">    2825</span>              : </span>
-<span id="L2826"><span class="lineNum">    2826</span>              :         // We need to emit the dispatching functions for entry points so that</span>
-<span id="L2827"><span class="lineNum">    2827</span>              :         // they can be called.</span>
-<span id="L2828"><span class="lineNum">    2828</span> <span class="tlaGNC">           1 :         auto entryPointDecor = func-&gt;findDecoration&lt;IREntryPointDecoration&gt;();</span></span>
-<span id="L2829"><span class="lineNum">    2829</span> <span class="tlaGNC">           1 :         if (entryPointDecor &amp;&amp; entryPointDecor-&gt;getProfile().getStage() == Stage::Compute)</span></span>
-<span id="L2830"><span class="lineNum">    2830</span>              :         {</span>
-<span id="L2831"><span class="lineNum">    2831</span> <span class="tlaGNC">           1 :             auto groupName = String(entryPointDecor-&gt;getName()-&gt;getStringSlice());</span></span>
-<span id="L2832"><span class="lineNum">    2832</span> <span class="tlaGNC">           1 :             auto numThreadsDecor = func-&gt;findDecoration&lt;IRNumThreadsDecoration&gt;();</span></span>
-<span id="L2833"><span class="lineNum">    2833</span>              : </span>
-<span id="L2834"><span class="lineNum">    2834</span> <span class="tlaGNC">           1 :             LLVMInst* groupFunc = builder-&gt;emitComputeEntryPointWorkGroup(</span></span>
-<span id="L2835"><span class="lineNum">    2835</span>              :                 llvmFunc,</span>
-<span id="L2836"><span class="lineNum">    2836</span>              :                 getStringLitAsSlice(entryPointDecor-&gt;getName()),</span>
-<span id="L2837"><span class="lineNum">    2837</span>              :                 numThreadsDecor ? int(getIntVal(numThreadsDecor-&gt;getX())) : 1,</span>
-<span id="L2838"><span class="lineNum">    2838</span>              :                 numThreadsDecor ? int(getIntVal(numThreadsDecor-&gt;getY())) : 1,</span>
-<span id="L2839"><span class="lineNum">    2839</span>              :                 numThreadsDecor ? int(getIntVal(numThreadsDecor-&gt;getZ())) : 1,</span>
-<span id="L2840"><span class="lineNum">    2840</span>              :                 32);</span>
+<span id="L2824"><span class="lineNum">    2824</span> <span class="tlaGNC">           1 :         if (!intrinsic)</span></span>
+<span id="L2825"><span class="lineNum">    2825</span>              :         {</span>
+<span id="L2826"><span class="lineNum">    2826</span>              :             // Aggregate return types are turned into an extra parameter instead of</span>
+<span id="L2827"><span class="lineNum">    2827</span>              :             // a return value, so `storeArg` and `epilogue` are used to route the</span>
+<span id="L2828"><span class="lineNum">    2828</span>              :             // ostensible return value into that parameter.</span>
+<span id="L2829"><span class="lineNum">    2829</span> <span class="tlaGNC">           1 :             LLVMInst* storeArg = nullptr;</span></span>
+<span id="L2830"><span class="lineNum">    2830</span> <span class="tlaGNC">           1 :             if (types-&gt;isAggregateType(func-&gt;getResultType()))</span></span>
+<span id="L2831"><span class="lineNum">    2831</span> <span class="tlaGNC">           1 :                 storeArg = builder-&gt;getFunctionArg(llvmFunc, int(func-&gt;getParamCount()));</span></span>
+<span id="L2832"><span class="lineNum">    2832</span>              : </span>
+<span id="L2833"><span class="lineNum">    2833</span> <span class="tlaGNC">           1 :             auto epilogue = [&amp;](IRReturn* ret) -&gt; LLVMInst*</span></span>
+<span id="L2834"><span class="lineNum">    2834</span> <span class="tlaGNC">           1 :             {</span></span>
+<span id="L2835"><span class="lineNum">    2835</span> <span class="tlaGNC">           1 :                 if (storeArg)</span></span>
+<span id="L2836"><span class="lineNum">    2836</span>              :                 {</span>
+<span id="L2837"><span class="lineNum">    2837</span> <span class="tlaGNC">           1 :                     auto val = ret-&gt;getVal();</span></span>
+<span id="L2838"><span class="lineNum">    2838</span> <span class="tlaGNC">           1 :                     emitStore(storeArg, findValue(val), val-&gt;getDataType(), defaultPointerRules);</span></span>
+<span id="L2839"><span class="lineNum">    2839</span> <span class="tlaGNC">           1 :                     return builder-&gt;emitReturn();</span></span>
+<span id="L2840"><span class="lineNum">    2840</span>              :                 }</span>
 <span id="L2841"><span class="lineNum">    2841</span>              : </span>
-<span id="L2842"><span class="lineNum">    2842</span> <span class="tlaGNC">           1 :             auto entryPointName = entryPointDecor-&gt;getName();</span></span>
-<span id="L2843"><span class="lineNum">    2843</span> <span class="tlaGNC">           1 :             builder-&gt;emitComputeEntryPointDispatcher(</span></span>
-<span id="L2844"><span class="lineNum">    2844</span>              :                 groupFunc,</span>
-<span id="L2845"><span class="lineNum">    2845</span>              :                 getStringLitAsSlice(entryPointName));</span>
-<span id="L2846"><span class="lineNum">    2846</span> <span class="tlaGNC">           1 :         }</span></span>
-<span id="L2847"><span class="lineNum">    2847</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2842"><span class="lineNum">    2842</span> <span class="tlaGNC">           1 :                 return nullptr;</span></span>
+<span id="L2843"><span class="lineNum">    2843</span> <span class="tlaGNC">           1 :             };</span></span>
+<span id="L2844"><span class="lineNum">    2844</span>              : </span>
+<span id="L2845"><span class="lineNum">    2845</span> <span class="tlaGNC">           1 :             stackHeaderBlock = builder-&gt;emitBlock(llvmFunc);</span></span>
+<span id="L2846"><span class="lineNum">    2846</span>              : </span>
+<span id="L2847"><span class="lineNum">    2847</span> <span class="tlaGNC">           1 :             emitGlobalValueWithCode(func, llvmFunc, epilogue);</span></span>
 <span id="L2848"><span class="lineNum">    2848</span>              : </span>
-<span id="L2849"><span class="lineNum">    2849</span>              :     void emitGlobalFunctions(IRModule* irModule)</span>
-<span id="L2850"><span class="lineNum">    2850</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2851"><span class="lineNum">    2851</span>              :         // Use a separate worklist so that if new functions get added, they</span>
-<span id="L2852"><span class="lineNum">    2852</span>              :         // won&#x27;t get iterated over. That can happen in some circumstances with</span>
-<span id="L2853"><span class="lineNum">    2853</span>              :         // __target_intrinsic.</span>
-<span id="L2854"><span class="lineNum">    2854</span> <span class="tlaGNC">           1 :         List&lt;IRInst*&gt; workList;</span></span>
-<span id="L2855"><span class="lineNum">    2855</span> <span class="tlaGNC">           1 :         for (auto inst : irModule-&gt;getGlobalInsts())</span></span>
-<span id="L2856"><span class="lineNum">    2856</span>              :         {</span>
-<span id="L2857"><span class="lineNum">    2857</span> <span class="tlaGNC">           1 :             workList.add(inst);</span></span>
-<span id="L2858"><span class="lineNum">    2858</span>              :         }</span>
-<span id="L2859"><span class="lineNum">    2859</span>              : </span>
-<span id="L2860"><span class="lineNum">    2860</span> <span class="tlaGNC">           1 :         for (auto inst : workList)</span></span>
-<span id="L2861"><span class="lineNum">    2861</span>              :         {</span>
-<span id="L2862"><span class="lineNum">    2862</span> <span class="tlaGNC">           1 :             if (auto func = as&lt;IRFunc&gt;(inst))</span></span>
-<span id="L2863"><span class="lineNum">    2863</span>              :             {</span>
-<span id="L2864"><span class="lineNum">    2864</span> <span class="tlaGNC">           1 :                 if (isDefinition(func))</span></span>
-<span id="L2865"><span class="lineNum">    2865</span> <span class="tlaGNC">           1 :                     emitFuncDefinition(func);</span></span>
-<span id="L2866"><span class="lineNum">    2866</span>              :             }</span>
-<span id="L2867"><span class="lineNum">    2867</span>              :         }</span>
-<span id="L2868"><span class="lineNum">    2868</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L2869"><span class="lineNum">    2869</span>              : </span>
-<span id="L2870"><span class="lineNum">    2870</span>              :     // Emits all global initializers within a function that gets called during</span>
-<span id="L2871"><span class="lineNum">    2871</span>              :     // the initialization of the program / library (llvm.global_ctors).</span>
-<span id="L2872"><span class="lineNum">    2872</span>              :     void emitGlobalInstructionCtor()</span>
-<span id="L2873"><span class="lineNum">    2873</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2874"><span class="lineNum">    2874</span> <span class="tlaGNC">           1 :         if (deferredGlobalInsts.getCount() == 0 &amp;&amp; deferredGlobalVars.getCount() == 0)</span></span>
-<span id="L2875"><span class="lineNum">    2875</span>              :             return;</span>
-<span id="L2876"><span class="lineNum">    2876</span>              : </span>
-<span id="L2877"><span class="lineNum">    2877</span> <span class="tlaGNC">           1 :         LLVMInst* globalConstructor = builder-&gt;declareGlobalConstructor();</span></span>
-<span id="L2878"><span class="lineNum">    2878</span>              : </span>
-<span id="L2879"><span class="lineNum">    2879</span> <span class="tlaGNC">           1 :         stackHeaderBlock = builder-&gt;emitBlock(globalConstructor);</span></span>
+<span id="L2849"><span class="lineNum">    2849</span>              :             // Finally, we need no more stack variables and can make the</span>
+<span id="L2850"><span class="lineNum">    2850</span>              :             // alloca header jump into the actual entry block.</span>
+<span id="L2851"><span class="lineNum">    2851</span> <span class="tlaGNC">           1 :             builder-&gt;insertIntoBlock(stackHeaderBlock);</span></span>
+<span id="L2852"><span class="lineNum">    2852</span> <span class="tlaGNC">           1 :             builder-&gt;emitBranch(mapInstToLLVM.getValue(func-&gt;getFirstBlock()));</span></span>
+<span id="L2853"><span class="lineNum">    2853</span> <span class="tlaGNC">           1 :             stackHeaderBlock = nullptr;</span></span>
+<span id="L2854"><span class="lineNum">    2854</span>              :         }</span>
+<span id="L2855"><span class="lineNum">    2855</span>              : </span>
+<span id="L2856"><span class="lineNum">    2856</span> <span class="tlaGNC">           1 :         builder-&gt;endFunction(llvmFunc);</span></span>
+<span id="L2857"><span class="lineNum">    2857</span>              : </span>
+<span id="L2858"><span class="lineNum">    2858</span>              :         // We need to emit the dispatching functions for entry points so that</span>
+<span id="L2859"><span class="lineNum">    2859</span>              :         // they can be called.</span>
+<span id="L2860"><span class="lineNum">    2860</span> <span class="tlaGNC">           1 :         auto entryPointDecor = func-&gt;findDecoration&lt;IREntryPointDecoration&gt;();</span></span>
+<span id="L2861"><span class="lineNum">    2861</span> <span class="tlaGNC">           1 :         if (entryPointDecor &amp;&amp; entryPointDecor-&gt;getProfile().getStage() == Stage::Compute)</span></span>
+<span id="L2862"><span class="lineNum">    2862</span>              :         {</span>
+<span id="L2863"><span class="lineNum">    2863</span> <span class="tlaGNC">           1 :             auto groupName = String(entryPointDecor-&gt;getName()-&gt;getStringSlice());</span></span>
+<span id="L2864"><span class="lineNum">    2864</span> <span class="tlaGNC">           1 :             auto numThreadsDecor = func-&gt;findDecoration&lt;IRNumThreadsDecoration&gt;();</span></span>
+<span id="L2865"><span class="lineNum">    2865</span>              : </span>
+<span id="L2866"><span class="lineNum">    2866</span> <span class="tlaGNC">           1 :             LLVMInst* groupFunc = builder-&gt;emitComputeEntryPointWorkGroup(</span></span>
+<span id="L2867"><span class="lineNum">    2867</span>              :                 llvmFunc,</span>
+<span id="L2868"><span class="lineNum">    2868</span>              :                 getStringLitAsSlice(entryPointDecor-&gt;getName()),</span>
+<span id="L2869"><span class="lineNum">    2869</span>              :                 numThreadsDecor ? int(getIntVal(numThreadsDecor-&gt;getX())) : 1,</span>
+<span id="L2870"><span class="lineNum">    2870</span>              :                 numThreadsDecor ? int(getIntVal(numThreadsDecor-&gt;getY())) : 1,</span>
+<span id="L2871"><span class="lineNum">    2871</span>              :                 numThreadsDecor ? int(getIntVal(numThreadsDecor-&gt;getZ())) : 1,</span>
+<span id="L2872"><span class="lineNum">    2872</span>              :                 32);</span>
+<span id="L2873"><span class="lineNum">    2873</span>              : </span>
+<span id="L2874"><span class="lineNum">    2874</span> <span class="tlaGNC">           1 :             auto entryPointName = entryPointDecor-&gt;getName();</span></span>
+<span id="L2875"><span class="lineNum">    2875</span> <span class="tlaGNC">           1 :             builder-&gt;emitComputeEntryPointDispatcher(</span></span>
+<span id="L2876"><span class="lineNum">    2876</span>              :                 groupFunc,</span>
+<span id="L2877"><span class="lineNum">    2877</span>              :                 getStringLitAsSlice(entryPointName));</span>
+<span id="L2878"><span class="lineNum">    2878</span> <span class="tlaGNC">           1 :         }</span></span>
+<span id="L2879"><span class="lineNum">    2879</span> <span class="tlaGNC">           1 :     }</span></span>
 <span id="L2880"><span class="lineNum">    2880</span>              : </span>
-<span id="L2881"><span class="lineNum">    2881</span>              :         // First emit promoted global instructions.</span>
-<span id="L2882"><span class="lineNum">    2882</span> <span class="tlaGNC">           1 :         LLVMInst* initBlock = builder-&gt;emitBlock(globalConstructor);</span></span>
-<span id="L2883"><span class="lineNum">    2883</span> <span class="tlaGNC">           1 :         builder-&gt;insertIntoBlock(initBlock);</span></span>
-<span id="L2884"><span class="lineNum">    2884</span> <span class="tlaGNC">           1 :         currentBlock = initBlock;</span></span>
-<span id="L2885"><span class="lineNum">    2885</span> <span class="tlaGNC">           1 :         inlineGlobalInstructions = true;</span></span>
-<span id="L2886"><span class="lineNum">    2886</span>              : </span>
-<span id="L2887"><span class="lineNum">    2887</span> <span class="tlaGNC">           1 :         for (auto [inst, globalVar] : deferredGlobalInsts)</span></span>
+<span id="L2881"><span class="lineNum">    2881</span>              :     void emitGlobalFunctions(IRModule* irModule)</span>
+<span id="L2882"><span class="lineNum">    2882</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2883"><span class="lineNum">    2883</span>              :         // Use a separate worklist so that if new functions get added, they</span>
+<span id="L2884"><span class="lineNum">    2884</span>              :         // won&#x27;t get iterated over. That can happen in some circumstances with</span>
+<span id="L2885"><span class="lineNum">    2885</span>              :         // __target_intrinsic.</span>
+<span id="L2886"><span class="lineNum">    2886</span> <span class="tlaGNC">           1 :         List&lt;IRInst*&gt; workList;</span></span>
+<span id="L2887"><span class="lineNum">    2887</span> <span class="tlaGNC">           1 :         for (auto inst : irModule-&gt;getGlobalInsts())</span></span>
 <span id="L2888"><span class="lineNum">    2888</span>              :         {</span>
-<span id="L2889"><span class="lineNum">    2889</span>              :             // Emit the instructions needed to construct the value, and store</span>
-<span id="L2890"><span class="lineNum">    2890</span>              :             // the results into the variable as appropriate.</span>
-<span id="L2891"><span class="lineNum">    2891</span> <span class="tlaGNC">           1 :             auto llvmInst = emitLLVMInstruction(inst);</span></span>
-<span id="L2892"><span class="lineNum">    2892</span> <span class="tlaGNC">           1 :             emitStore(globalVar, llvmInst, inst-&gt;getDataType(), defaultPointerRules);</span></span>
-<span id="L2893"><span class="lineNum">    2893</span>              :         }</span>
-<span id="L2894"><span class="lineNum">    2894</span>              : </span>
-<span id="L2895"><span class="lineNum">    2895</span>              :         LLVMInst* prevBlock = initBlock;</span>
-<span id="L2896"><span class="lineNum">    2896</span>              : </span>
-<span id="L2897"><span class="lineNum">    2897</span>              :         // Then, emit the global variables with non-trivial initializers.</span>
-<span id="L2898"><span class="lineNum">    2898</span> <span class="tlaGNC">           1 :         inlineGlobalInstructions = false;</span></span>
-<span id="L2899"><span class="lineNum">    2899</span>              : </span>
-<span id="L2900"><span class="lineNum">    2900</span> <span class="tlaGNC">           1 :         for (auto globalVar : deferredGlobalVars)</span></span>
-<span id="L2901"><span class="lineNum">    2901</span>              :         {</span>
-<span id="L2902"><span class="lineNum">    2902</span> <span class="tlaUNC">           0 :             LLVMInst* llvmVar = mapInstToLLVM.getValue(globalVar);</span></span>
-<span id="L2903"><span class="lineNum">    2903</span>              : </span>
-<span id="L2904"><span class="lineNum">    2904</span> <span class="tlaUNC">           0 :             LLVMInst* afterBlock = builder-&gt;emitBlock(globalConstructor);</span></span>
-<span id="L2905"><span class="lineNum">    2905</span>              : </span>
-<span id="L2906"><span class="lineNum">    2906</span> <span class="tlaUNC">           0 :             auto epilogue = [&amp;](IRReturn* ret) -&gt; LLVMInst*</span></span>
-<span id="L2907"><span class="lineNum">    2907</span> <span class="tlaUNC">           0 :             {</span></span>
-<span id="L2908"><span class="lineNum">    2908</span> <span class="tlaUNC">           0 :                 auto val = ret-&gt;getVal();</span></span>
-<span id="L2909"><span class="lineNum">    2909</span> <span class="tlaUNC">           0 :                 emitStore(llvmVar, findValue(val), val-&gt;getDataType(), defaultPointerRules);</span></span>
-<span id="L2910"><span class="lineNum">    2910</span> <span class="tlaUNC">           0 :                 return builder-&gt;emitBranch(afterBlock);</span></span>
-<span id="L2911"><span class="lineNum">    2911</span> <span class="tlaUNC">           0 :             };</span></span>
-<span id="L2912"><span class="lineNum">    2912</span> <span class="tlaUNC">           0 :             emitGlobalValueWithCode(globalVar, globalConstructor, epilogue);</span></span>
-<span id="L2913"><span class="lineNum">    2913</span>              :             // Generate jump from prevBlock to firstBlock</span>
-<span id="L2914"><span class="lineNum">    2914</span> <span class="tlaUNC">           0 :             LLVMInst* llvmFirstBlock = mapInstToLLVM.getValue(globalVar-&gt;getFirstBlock());</span></span>
-<span id="L2915"><span class="lineNum">    2915</span> <span class="tlaUNC">           0 :             builder-&gt;insertIntoBlock(prevBlock);</span></span>
-<span id="L2916"><span class="lineNum">    2916</span> <span class="tlaUNC">           0 :             builder-&gt;emitBranch(llvmFirstBlock);</span></span>
-<span id="L2917"><span class="lineNum">    2917</span>              : </span>
-<span id="L2918"><span class="lineNum">    2918</span> <span class="tlaUNC">           0 :             prevBlock = afterBlock;</span></span>
-<span id="L2919"><span class="lineNum">    2919</span>              :         }</span>
-<span id="L2920"><span class="lineNum">    2920</span>              : </span>
-<span id="L2921"><span class="lineNum">    2921</span> <span class="tlaGNC">           1 :         builder-&gt;insertIntoBlock(prevBlock);</span></span>
-<span id="L2922"><span class="lineNum">    2922</span> <span class="tlaGNC">           1 :         builder-&gt;emitReturn();</span></span>
-<span id="L2923"><span class="lineNum">    2923</span>              : </span>
-<span id="L2924"><span class="lineNum">    2924</span> <span class="tlaGNC">           1 :         builder-&gt;insertIntoBlock(stackHeaderBlock);</span></span>
-<span id="L2925"><span class="lineNum">    2925</span> <span class="tlaGNC">           1 :         builder-&gt;emitBranch(initBlock);</span></span>
-<span id="L2926"><span class="lineNum">    2926</span> <span class="tlaGNC">           1 :         stackHeaderBlock = nullptr;</span></span>
-<span id="L2927"><span class="lineNum">    2927</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2889"><span class="lineNum">    2889</span> <span class="tlaGNC">           1 :             workList.add(inst);</span></span>
+<span id="L2890"><span class="lineNum">    2890</span>              :         }</span>
+<span id="L2891"><span class="lineNum">    2891</span>              : </span>
+<span id="L2892"><span class="lineNum">    2892</span> <span class="tlaGNC">           1 :         for (auto inst : workList)</span></span>
+<span id="L2893"><span class="lineNum">    2893</span>              :         {</span>
+<span id="L2894"><span class="lineNum">    2894</span> <span class="tlaGNC">           1 :             if (auto func = as&lt;IRFunc&gt;(inst))</span></span>
+<span id="L2895"><span class="lineNum">    2895</span>              :             {</span>
+<span id="L2896"><span class="lineNum">    2896</span> <span class="tlaGNC">           1 :                 if (isDefinition(func))</span></span>
+<span id="L2897"><span class="lineNum">    2897</span> <span class="tlaGNC">           1 :                     emitFuncDefinition(func);</span></span>
+<span id="L2898"><span class="lineNum">    2898</span>              :             }</span>
+<span id="L2899"><span class="lineNum">    2899</span>              :         }</span>
+<span id="L2900"><span class="lineNum">    2900</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2901"><span class="lineNum">    2901</span>              : </span>
+<span id="L2902"><span class="lineNum">    2902</span>              :     // Emits all global initializers within a function that gets called during</span>
+<span id="L2903"><span class="lineNum">    2903</span>              :     // the initialization of the program / library (llvm.global_ctors).</span>
+<span id="L2904"><span class="lineNum">    2904</span>              :     void emitGlobalInstructionCtor()</span>
+<span id="L2905"><span class="lineNum">    2905</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2906"><span class="lineNum">    2906</span> <span class="tlaGNC">           1 :         if (deferredGlobalInsts.getCount() == 0 &amp;&amp; deferredGlobalVars.getCount() == 0)</span></span>
+<span id="L2907"><span class="lineNum">    2907</span>              :             return;</span>
+<span id="L2908"><span class="lineNum">    2908</span>              : </span>
+<span id="L2909"><span class="lineNum">    2909</span> <span class="tlaGNC">           1 :         LLVMInst* globalConstructor = builder-&gt;declareGlobalConstructor();</span></span>
+<span id="L2910"><span class="lineNum">    2910</span>              : </span>
+<span id="L2911"><span class="lineNum">    2911</span> <span class="tlaGNC">           1 :         stackHeaderBlock = builder-&gt;emitBlock(globalConstructor);</span></span>
+<span id="L2912"><span class="lineNum">    2912</span>              : </span>
+<span id="L2913"><span class="lineNum">    2913</span>              :         // First emit promoted global instructions.</span>
+<span id="L2914"><span class="lineNum">    2914</span> <span class="tlaGNC">           1 :         LLVMInst* initBlock = builder-&gt;emitBlock(globalConstructor);</span></span>
+<span id="L2915"><span class="lineNum">    2915</span> <span class="tlaGNC">           1 :         builder-&gt;insertIntoBlock(initBlock);</span></span>
+<span id="L2916"><span class="lineNum">    2916</span> <span class="tlaGNC">           1 :         currentBlock = initBlock;</span></span>
+<span id="L2917"><span class="lineNum">    2917</span> <span class="tlaGNC">           1 :         inlineGlobalInstructions = true;</span></span>
+<span id="L2918"><span class="lineNum">    2918</span>              : </span>
+<span id="L2919"><span class="lineNum">    2919</span> <span class="tlaGNC">           1 :         for (auto [inst, globalVar] : deferredGlobalInsts)</span></span>
+<span id="L2920"><span class="lineNum">    2920</span>              :         {</span>
+<span id="L2921"><span class="lineNum">    2921</span>              :             // Emit the instructions needed to construct the value, and store</span>
+<span id="L2922"><span class="lineNum">    2922</span>              :             // the results into the variable as appropriate.</span>
+<span id="L2923"><span class="lineNum">    2923</span> <span class="tlaGNC">           1 :             auto llvmInst = emitLLVMInstruction(inst);</span></span>
+<span id="L2924"><span class="lineNum">    2924</span> <span class="tlaGNC">           1 :             emitStore(globalVar, llvmInst, inst-&gt;getDataType(), defaultPointerRules);</span></span>
+<span id="L2925"><span class="lineNum">    2925</span>              :         }</span>
+<span id="L2926"><span class="lineNum">    2926</span>              : </span>
+<span id="L2927"><span class="lineNum">    2927</span>              :         LLVMInst* prevBlock = initBlock;</span>
 <span id="L2928"><span class="lineNum">    2928</span>              : </span>
-<span id="L2929"><span class="lineNum">    2929</span>              :     void processModule(IRModule* irModule)</span>
-<span id="L2930"><span class="lineNum">    2930</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L2931"><span class="lineNum">    2931</span>              :         {</span>
-<span id="L2932"><span class="lineNum">    2932</span> <span class="tlaGNC">           1 :             IRBuilder irBuilder(irModule);</span></span>
-<span id="L2933"><span class="lineNum">    2933</span> <span class="tlaGNC">           1 :             defaultPointerRules = getTypeLayoutRuleForBuffer(</span></span>
-<span id="L2934"><span class="lineNum">    2934</span>              :                 codeGenContext-&gt;getTargetProgram(),</span>
-<span id="L2935"><span class="lineNum">    2935</span>              :                 irBuilder.getPtrType(irBuilder.getVoidType()));</span>
-<span id="L2936"><span class="lineNum">    2936</span>              :         }</span>
+<span id="L2929"><span class="lineNum">    2929</span>              :         // Then, emit the global variables with non-trivial initializers.</span>
+<span id="L2930"><span class="lineNum">    2930</span> <span class="tlaGNC">           1 :         inlineGlobalInstructions = false;</span></span>
+<span id="L2931"><span class="lineNum">    2931</span>              : </span>
+<span id="L2932"><span class="lineNum">    2932</span> <span class="tlaGNC">           1 :         for (auto globalVar : deferredGlobalVars)</span></span>
+<span id="L2933"><span class="lineNum">    2933</span>              :         {</span>
+<span id="L2934"><span class="lineNum">    2934</span> <span class="tlaUNC">           0 :             LLVMInst* llvmVar = mapInstToLLVM.getValue(globalVar);</span></span>
+<span id="L2935"><span class="lineNum">    2935</span>              : </span>
+<span id="L2936"><span class="lineNum">    2936</span> <span class="tlaUNC">           0 :             LLVMInst* afterBlock = builder-&gt;emitBlock(globalConstructor);</span></span>
 <span id="L2937"><span class="lineNum">    2937</span>              : </span>
-<span id="L2938"><span class="lineNum">    2938</span> <span class="tlaGNC">           1 :         emitGlobalDebugInfo(irModule);</span></span>
-<span id="L2939"><span class="lineNum">    2939</span> <span class="tlaGNC">           1 :         emitGlobalDeclarations(irModule);</span></span>
-<span id="L2940"><span class="lineNum">    2940</span> <span class="tlaGNC">           1 :         emitGlobalFunctions(irModule);</span></span>
-<span id="L2941"><span class="lineNum">    2941</span> <span class="tlaGNC">           1 :         emitGlobalInstructionCtor();</span></span>
-<span id="L2942"><span class="lineNum">    2942</span>              : </span>
-<span id="L2943"><span class="lineNum">    2943</span>              :         // Some debug types may have been left as forward declared if they</span>
-<span id="L2944"><span class="lineNum">    2944</span>              :         // were self-referential (e.g., struct containing a pointer to itself).</span>
-<span id="L2945"><span class="lineNum">    2945</span>              :         // We have to resolve these last.</span>
-<span id="L2946"><span class="lineNum">    2946</span> <span class="tlaGNC">           1 :         for (auto [fwdDecl, concrete] : types-&gt;forwardDeclaredDebugTypes)</span></span>
-<span id="L2947"><span class="lineNum">    2947</span> <span class="tlaGNC">           1 :             builder-&gt;replaceDebugForwardDeclareType(fwdDecl, concrete);</span></span>
-<span id="L2948"><span class="lineNum">    2948</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L2949"><span class="lineNum">    2949</span>              : };</span>
-<span id="L2950"><span class="lineNum">    2950</span>              : </span>
-<span id="L2951"><span class="lineNum">    2951</span>              : SlangResult emitLLVMAssemblyFromIR(</span>
-<span id="L2952"><span class="lineNum">    2952</span>              :     CodeGenContext* codeGenContext,</span>
-<span id="L2953"><span class="lineNum">    2953</span>              :     IRModule* irModule,</span>
-<span id="L2954"><span class="lineNum">    2954</span>              :     IArtifact** outArtifact)</span>
-<span id="L2955"><span class="lineNum">    2955</span> <span class="tlaUNC">           0 : {</span></span>
-<span id="L2956"><span class="lineNum">    2956</span> <span class="tlaUNC">           0 :     LLVMEmitter emitter;</span></span>
-<span id="L2957"><span class="lineNum">    2957</span> <span class="tlaUNC">           0 :     SLANG_RETURN_ON_FAIL(emitter.init(codeGenContext));</span></span>
-<span id="L2958"><span class="lineNum">    2958</span> <span class="tlaUNC">           0 :     emitter.processModule(irModule);</span></span>
-<span id="L2959"><span class="lineNum">    2959</span> <span class="tlaUNC">           0 :     return emitter.builder-&gt;generateAssembly(outArtifact);</span></span>
-<span id="L2960"><span class="lineNum">    2960</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L2961"><span class="lineNum">    2961</span>              : </span>
-<span id="L2962"><span class="lineNum">    2962</span>              : SlangResult emitLLVMObjectFromIR(</span>
-<span id="L2963"><span class="lineNum">    2963</span>              :     CodeGenContext* codeGenContext,</span>
-<span id="L2964"><span class="lineNum">    2964</span>              :     IRModule* irModule,</span>
-<span id="L2965"><span class="lineNum">    2965</span>              :     IArtifact** outArtifact)</span>
-<span id="L2966"><span class="lineNum">    2966</span> <span class="tlaUNC">           0 : {</span></span>
-<span id="L2967"><span class="lineNum">    2967</span> <span class="tlaUNC">           0 :     LLVMEmitter emitter;</span></span>
-<span id="L2968"><span class="lineNum">    2968</span> <span class="tlaUNC">           0 :     SLANG_RETURN_ON_FAIL(emitter.init(codeGenContext));</span></span>
-<span id="L2969"><span class="lineNum">    2969</span> <span class="tlaUNC">           0 :     emitter.processModule(irModule);</span></span>
-<span id="L2970"><span class="lineNum">    2970</span> <span class="tlaUNC">           0 :     return emitter.builder-&gt;generateObjectCode(outArtifact);</span></span>
-<span id="L2971"><span class="lineNum">    2971</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L2972"><span class="lineNum">    2972</span>              : </span>
-<span id="L2973"><span class="lineNum">    2973</span>              : SlangResult emitLLVMJITFromIR(</span>
-<span id="L2974"><span class="lineNum">    2974</span>              :     CodeGenContext* codeGenContext,</span>
-<span id="L2975"><span class="lineNum">    2975</span>              :     IRModule* irModule,</span>
-<span id="L2976"><span class="lineNum">    2976</span>              :     IArtifact** outArtifact)</span>
-<span id="L2977"><span class="lineNum">    2977</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2978"><span class="lineNum">    2978</span> <span class="tlaGNC">           1 :     LLVMEmitter emitter;</span></span>
-<span id="L2979"><span class="lineNum">    2979</span> <span class="tlaGNC">           1 :     SLANG_RETURN_ON_FAIL(emitter.init(codeGenContext, true));</span></span>
-<span id="L2980"><span class="lineNum">    2980</span> <span class="tlaGNC">           1 :     emitter.processModule(irModule);</span></span>
-<span id="L2981"><span class="lineNum">    2981</span> <span class="tlaGNC">           1 :     return emitter.builder-&gt;generateJITLibrary(outArtifact);</span></span>
-<span id="L2982"><span class="lineNum">    2982</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2983"><span class="lineNum">    2983</span>              : </span>
-<span id="L2984"><span class="lineNum">    2984</span>              : } // namespace Slang</span>
+<span id="L2938"><span class="lineNum">    2938</span> <span class="tlaUNC">           0 :             auto epilogue = [&amp;](IRReturn* ret) -&gt; LLVMInst*</span></span>
+<span id="L2939"><span class="lineNum">    2939</span> <span class="tlaUNC">           0 :             {</span></span>
+<span id="L2940"><span class="lineNum">    2940</span> <span class="tlaUNC">           0 :                 auto val = ret-&gt;getVal();</span></span>
+<span id="L2941"><span class="lineNum">    2941</span> <span class="tlaUNC">           0 :                 emitStore(llvmVar, findValue(val), val-&gt;getDataType(), defaultPointerRules);</span></span>
+<span id="L2942"><span class="lineNum">    2942</span> <span class="tlaUNC">           0 :                 return builder-&gt;emitBranch(afterBlock);</span></span>
+<span id="L2943"><span class="lineNum">    2943</span> <span class="tlaUNC">           0 :             };</span></span>
+<span id="L2944"><span class="lineNum">    2944</span> <span class="tlaUNC">           0 :             emitGlobalValueWithCode(globalVar, globalConstructor, epilogue);</span></span>
+<span id="L2945"><span class="lineNum">    2945</span>              :             // Generate jump from prevBlock to firstBlock</span>
+<span id="L2946"><span class="lineNum">    2946</span> <span class="tlaUNC">           0 :             LLVMInst* llvmFirstBlock = mapInstToLLVM.getValue(globalVar-&gt;getFirstBlock());</span></span>
+<span id="L2947"><span class="lineNum">    2947</span> <span class="tlaUNC">           0 :             builder-&gt;insertIntoBlock(prevBlock);</span></span>
+<span id="L2948"><span class="lineNum">    2948</span> <span class="tlaUNC">           0 :             builder-&gt;emitBranch(llvmFirstBlock);</span></span>
+<span id="L2949"><span class="lineNum">    2949</span>              : </span>
+<span id="L2950"><span class="lineNum">    2950</span> <span class="tlaUNC">           0 :             prevBlock = afterBlock;</span></span>
+<span id="L2951"><span class="lineNum">    2951</span>              :         }</span>
+<span id="L2952"><span class="lineNum">    2952</span>              : </span>
+<span id="L2953"><span class="lineNum">    2953</span> <span class="tlaGNC">           1 :         builder-&gt;insertIntoBlock(prevBlock);</span></span>
+<span id="L2954"><span class="lineNum">    2954</span> <span class="tlaGNC">           1 :         builder-&gt;emitReturn();</span></span>
+<span id="L2955"><span class="lineNum">    2955</span>              : </span>
+<span id="L2956"><span class="lineNum">    2956</span> <span class="tlaGNC">           1 :         builder-&gt;insertIntoBlock(stackHeaderBlock);</span></span>
+<span id="L2957"><span class="lineNum">    2957</span> <span class="tlaGNC">           1 :         builder-&gt;emitBranch(initBlock);</span></span>
+<span id="L2958"><span class="lineNum">    2958</span> <span class="tlaGNC">           1 :         stackHeaderBlock = nullptr;</span></span>
+<span id="L2959"><span class="lineNum">    2959</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2960"><span class="lineNum">    2960</span>              : </span>
+<span id="L2961"><span class="lineNum">    2961</span>              :     void processModule(IRModule* irModule)</span>
+<span id="L2962"><span class="lineNum">    2962</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L2963"><span class="lineNum">    2963</span>              :         {</span>
+<span id="L2964"><span class="lineNum">    2964</span> <span class="tlaGNC">           1 :             IRBuilder irBuilder(irModule);</span></span>
+<span id="L2965"><span class="lineNum">    2965</span> <span class="tlaGNC">           1 :             defaultPointerRules = getTypeLayoutRuleForBuffer(</span></span>
+<span id="L2966"><span class="lineNum">    2966</span>              :                 codeGenContext-&gt;getTargetProgram(),</span>
+<span id="L2967"><span class="lineNum">    2967</span>              :                 irBuilder.getPtrType(irBuilder.getVoidType()));</span>
+<span id="L2968"><span class="lineNum">    2968</span>              :         }</span>
+<span id="L2969"><span class="lineNum">    2969</span>              : </span>
+<span id="L2970"><span class="lineNum">    2970</span> <span class="tlaGNC">           1 :         emitGlobalDebugInfo(irModule);</span></span>
+<span id="L2971"><span class="lineNum">    2971</span> <span class="tlaGNC">           1 :         emitGlobalDeclarations(irModule);</span></span>
+<span id="L2972"><span class="lineNum">    2972</span> <span class="tlaGNC">           1 :         emitGlobalFunctions(irModule);</span></span>
+<span id="L2973"><span class="lineNum">    2973</span> <span class="tlaGNC">           1 :         emitGlobalInstructionCtor();</span></span>
+<span id="L2974"><span class="lineNum">    2974</span>              : </span>
+<span id="L2975"><span class="lineNum">    2975</span>              :         // Some debug types may have been left as forward declared if they</span>
+<span id="L2976"><span class="lineNum">    2976</span>              :         // were self-referential (e.g., struct containing a pointer to itself).</span>
+<span id="L2977"><span class="lineNum">    2977</span>              :         // We have to resolve these last.</span>
+<span id="L2978"><span class="lineNum">    2978</span> <span class="tlaGNC">           1 :         for (auto [fwdDecl, concrete] : types-&gt;forwardDeclaredDebugTypes)</span></span>
+<span id="L2979"><span class="lineNum">    2979</span> <span class="tlaGNC">           1 :             builder-&gt;replaceDebugForwardDeclareType(fwdDecl, concrete);</span></span>
+<span id="L2980"><span class="lineNum">    2980</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2981"><span class="lineNum">    2981</span>              : };</span>
+<span id="L2982"><span class="lineNum">    2982</span>              : </span>
+<span id="L2983"><span class="lineNum">    2983</span>              : SlangResult emitLLVMAssemblyFromIR(</span>
+<span id="L2984"><span class="lineNum">    2984</span>              :     CodeGenContext* codeGenContext,</span>
+<span id="L2985"><span class="lineNum">    2985</span>              :     IRModule* irModule,</span>
+<span id="L2986"><span class="lineNum">    2986</span>              :     IArtifact** outArtifact)</span>
+<span id="L2987"><span class="lineNum">    2987</span> <span class="tlaUNC">           0 : {</span></span>
+<span id="L2988"><span class="lineNum">    2988</span> <span class="tlaUNC">           0 :     LLVMEmitter emitter;</span></span>
+<span id="L2989"><span class="lineNum">    2989</span> <span class="tlaUNC">           0 :     SLANG_RETURN_ON_FAIL(emitter.init(codeGenContext));</span></span>
+<span id="L2990"><span class="lineNum">    2990</span> <span class="tlaUNC">           0 :     emitter.processModule(irModule);</span></span>
+<span id="L2991"><span class="lineNum">    2991</span> <span class="tlaUNC">           0 :     return emitter.builder-&gt;generateAssembly(outArtifact);</span></span>
+<span id="L2992"><span class="lineNum">    2992</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L2993"><span class="lineNum">    2993</span>              : </span>
+<span id="L2994"><span class="lineNum">    2994</span>              : SlangResult emitLLVMObjectFromIR(</span>
+<span id="L2995"><span class="lineNum">    2995</span>              :     CodeGenContext* codeGenContext,</span>
+<span id="L2996"><span class="lineNum">    2996</span>              :     IRModule* irModule,</span>
+<span id="L2997"><span class="lineNum">    2997</span>              :     IArtifact** outArtifact)</span>
+<span id="L2998"><span class="lineNum">    2998</span> <span class="tlaUNC">           0 : {</span></span>
+<span id="L2999"><span class="lineNum">    2999</span> <span class="tlaUNC">           0 :     LLVMEmitter emitter;</span></span>
+<span id="L3000"><span class="lineNum">    3000</span> <span class="tlaUNC">           0 :     SLANG_RETURN_ON_FAIL(emitter.init(codeGenContext));</span></span>
+<span id="L3001"><span class="lineNum">    3001</span> <span class="tlaUNC">           0 :     emitter.processModule(irModule);</span></span>
+<span id="L3002"><span class="lineNum">    3002</span> <span class="tlaUNC">           0 :     return emitter.builder-&gt;generateObjectCode(outArtifact);</span></span>
+<span id="L3003"><span class="lineNum">    3003</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L3004"><span class="lineNum">    3004</span>              : </span>
+<span id="L3005"><span class="lineNum">    3005</span>              : SlangResult emitLLVMJITFromIR(</span>
+<span id="L3006"><span class="lineNum">    3006</span>              :     CodeGenContext* codeGenContext,</span>
+<span id="L3007"><span class="lineNum">    3007</span>              :     IRModule* irModule,</span>
+<span id="L3008"><span class="lineNum">    3008</span>              :     IArtifact** outArtifact)</span>
+<span id="L3009"><span class="lineNum">    3009</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L3010"><span class="lineNum">    3010</span> <span class="tlaGNC">           1 :     LLVMEmitter emitter;</span></span>
+<span id="L3011"><span class="lineNum">    3011</span> <span class="tlaGNC">           1 :     SLANG_RETURN_ON_FAIL(emitter.init(codeGenContext, true));</span></span>
+<span id="L3012"><span class="lineNum">    3012</span> <span class="tlaGNC">           1 :     emitter.processModule(irModule);</span></span>
+<span id="L3013"><span class="lineNum">    3013</span> <span class="tlaGNC">           1 :     return emitter.builder-&gt;generateJITLibrary(outArtifact);</span></span>
+<span id="L3014"><span class="lineNum">    3014</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L3015"><span class="lineNum">    3015</span>              : </span>
+<span id="L3016"><span class="lineNum">    3016</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

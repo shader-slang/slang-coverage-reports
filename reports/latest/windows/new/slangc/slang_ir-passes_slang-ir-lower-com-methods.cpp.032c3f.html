@@ -254,15 +254,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-03 04:26:22 UTC</td>
+      <td class="headerValue">2026-12-04 05:05:52 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
     <div class="metricCard">
       <span class="metricLabel">Lines</span>
-      <span class="metricValue">91.7&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:91.7%;background-color:hsl(108, 70%, 50%)"></div></div>
-      <span class="metricCounts">77 / 84</span>
+      <span class="metricValue">91.8&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:91.8%;background-color:hsl(108, 70%, 50%)"></div></div>
+      <span class="metricCounts">78 / 85</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -409,58 +409,62 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">           1 :             auto implFunc = as&lt;IRFunc&gt;(entry-&gt;getSatisfyingVal());</span></span>
 <span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">           1 :             if (!implFunc)</span></span>
 <span id="L138"><span class="lineNum">     138</span>              :                 continue;</span>
-<span id="L139"><span class="lineNum">     139</span>              :             // If the function already has the same signature as the lowered COM interface method,</span>
-<span id="L140"><span class="lineNum">     140</span>              :             // we don&#x27;t need to do anything.</span>
-<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">           1 :             if (isTypeEqual(</span></span>
-<span id="L142"><span class="lineNum">     142</span>              :                     entry-&gt;getSatisfyingVal()-&gt;getDataType(),</span>
-<span id="L143"><span class="lineNum">     143</span>              :                     (IRType*)interfaceRequirement))</span>
-<span id="L144"><span class="lineNum">     144</span>              :                 continue;</span>
-<span id="L145"><span class="lineNum">     145</span>              :             // Now we need to generate a wrapper function that calls into the original one.</span>
-<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">           1 :             auto nativeFunc = marshalContext.generateDLLExportWrapperFunc(builder, implFunc);</span></span>
-<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">           1 :             entry-&gt;setOperand(1, nativeFunc);</span></span>
-<span id="L148"><span class="lineNum">     148</span>              :         }</span>
-<span id="L149"><span class="lineNum">     149</span>              : </span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">           1 :         auto classType = witnessTable-&gt;getConcreteType();</span></span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">           1 :         builder.addCOMWitnessDecoration(classType, witnessTable);</span></span>
-<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L139"><span class="lineNum">     139</span>              :             // Native code calls `implFunc` through the interface, so its signature follows the</span>
+<span id="L140"><span class="lineNum">     140</span>              :             // same rules as a `[DllExport]` function before any wrapper marshals it.</span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">           1 :             if (!marshalContext.isComMethodSignatureValidForNativeCall(implFunc))</span></span>
+<span id="L142"><span class="lineNum">     142</span>              :                 continue;</span>
+<span id="L143"><span class="lineNum">     143</span>              :             // If the function already has the same signature as the lowered COM interface method,</span>
+<span id="L144"><span class="lineNum">     144</span>              :             // we don&#x27;t need to do anything.</span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">           1 :             if (isTypeEqual(</span></span>
+<span id="L146"><span class="lineNum">     146</span>              :                     entry-&gt;getSatisfyingVal()-&gt;getDataType(),</span>
+<span id="L147"><span class="lineNum">     147</span>              :                     (IRType*)interfaceRequirement))</span>
+<span id="L148"><span class="lineNum">     148</span>              :                 continue;</span>
+<span id="L149"><span class="lineNum">     149</span>              :             // Now we need to generate a wrapper function that calls into the original one.</span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">           1 :             auto nativeFunc = marshalContext.generateDLLExportWrapperFunc(builder, implFunc);</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">           1 :             entry-&gt;setOperand(1, nativeFunc);</span></span>
+<span id="L152"><span class="lineNum">     152</span>              :         }</span>
 <span id="L153"><span class="lineNum">     153</span>              : </span>
-<span id="L154"><span class="lineNum">     154</span>              :     void processModule()</span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L156"><span class="lineNum">     156</span>              :         // Translate all Calls to interface methods.</span>
-<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">           1 :         processInstsOfType&lt;IRCall&gt;(kIROp_Call, [this](IRCall* inst) { processCall(inst); });</span></span>
-<span id="L158"><span class="lineNum">     158</span>              : </span>
-<span id="L159"><span class="lineNum">     159</span>              :         // Update functypes of com callees.</span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">           1 :         for (auto callee : comCallees)</span></span>
-<span id="L161"><span class="lineNum">     161</span>              :         {</span>
-<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">           1 :             IRBuilder builder(module);</span></span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">           1 :             builder.setInsertBefore(callee);</span></span>
-<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">           1 :             auto nativeType =</span></span>
-<span id="L165"><span class="lineNum">     165</span>              :                 marshal.getNativeFuncType(builder, as&lt;IRFuncType&gt;(callee-&gt;getDataType()));</span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">           1 :             callee-&gt;setFullType(nativeType);</span></span>
-<span id="L167"><span class="lineNum">     167</span>              :         }</span>
-<span id="L168"><span class="lineNum">     168</span>              : </span>
-<span id="L169"><span class="lineNum">     169</span>              :         // Update func types of COM interfaces.</span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">           1 :         processInstsOfType&lt;IRInterfaceType&gt;(</span></span>
-<span id="L171"><span class="lineNum">     171</span>              :             kIROp_InterfaceType,</span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">           1 :             [this](IRInterfaceType* inst) { processInterfaceType(inst); });</span></span>
-<span id="L173"><span class="lineNum">     173</span>              : </span>
-<span id="L174"><span class="lineNum">     174</span>              :         // Update witness tables of classes that implement COM interfaces.</span>
-<span id="L175"><span class="lineNum">     175</span>              :         // Generate native-to-managed wrappers for each witness table entry.</span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">           1 :         processInstsOfType&lt;IRWitnessTable&gt;(</span></span>
-<span id="L177"><span class="lineNum">     177</span>              :             kIROp_WitnessTable,</span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">           1 :             [this](IRWitnessTable* table) { processWitnessTable(table); });</span></span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L180"><span class="lineNum">     180</span>              : };</span>
-<span id="L181"><span class="lineNum">     181</span>              : </span>
-<span id="L182"><span class="lineNum">     182</span>              : void lowerComMethods(IRModule* module, DiagnosticSink* sink)</span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">           1 :     ComMethodLoweringContext context(module);</span></span>
-<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">           1 :     context.diagnosticSink = sink;</span></span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">           1 :     context.marshal.diagnosticSink = sink;</span></span>
-<span id="L187"><span class="lineNum">     187</span>              : </span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">           1 :     return context.processModule();</span></span>
-<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L190"><span class="lineNum">     190</span>              : } // namespace Slang</span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">           1 :         auto classType = witnessTable-&gt;getConcreteType();</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">           1 :         builder.addCOMWitnessDecoration(classType, witnessTable);</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L157"><span class="lineNum">     157</span>              : </span>
+<span id="L158"><span class="lineNum">     158</span>              :     void processModule()</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L160"><span class="lineNum">     160</span>              :         // Translate all Calls to interface methods.</span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">           1 :         processInstsOfType&lt;IRCall&gt;(kIROp_Call, [this](IRCall* inst) { processCall(inst); });</span></span>
+<span id="L162"><span class="lineNum">     162</span>              : </span>
+<span id="L163"><span class="lineNum">     163</span>              :         // Update functypes of com callees.</span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">           1 :         for (auto callee : comCallees)</span></span>
+<span id="L165"><span class="lineNum">     165</span>              :         {</span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">           1 :             IRBuilder builder(module);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">           1 :             builder.setInsertBefore(callee);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">           1 :             auto nativeType =</span></span>
+<span id="L169"><span class="lineNum">     169</span>              :                 marshal.getNativeFuncType(builder, as&lt;IRFuncType&gt;(callee-&gt;getDataType()));</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">           1 :             callee-&gt;setFullType(nativeType);</span></span>
+<span id="L171"><span class="lineNum">     171</span>              :         }</span>
+<span id="L172"><span class="lineNum">     172</span>              : </span>
+<span id="L173"><span class="lineNum">     173</span>              :         // Update func types of COM interfaces.</span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">           1 :         processInstsOfType&lt;IRInterfaceType&gt;(</span></span>
+<span id="L175"><span class="lineNum">     175</span>              :             kIROp_InterfaceType,</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">           1 :             [this](IRInterfaceType* inst) { processInterfaceType(inst); });</span></span>
+<span id="L177"><span class="lineNum">     177</span>              : </span>
+<span id="L178"><span class="lineNum">     178</span>              :         // Update witness tables of classes that implement COM interfaces.</span>
+<span id="L179"><span class="lineNum">     179</span>              :         // Generate native-to-managed wrappers for each witness table entry.</span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">           1 :         processInstsOfType&lt;IRWitnessTable&gt;(</span></span>
+<span id="L181"><span class="lineNum">     181</span>              :             kIROp_WitnessTable,</span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">           1 :             [this](IRWitnessTable* table) { processWitnessTable(table); });</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L184"><span class="lineNum">     184</span>              : };</span>
+<span id="L185"><span class="lineNum">     185</span>              : </span>
+<span id="L186"><span class="lineNum">     186</span>              : void lowerComMethods(IRModule* module, DiagnosticSink* sink)</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">           1 :     ComMethodLoweringContext context(module);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">           1 :     context.diagnosticSink = sink;</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           1 :     context.marshal.diagnosticSink = sink;</span></span>
+<span id="L191"><span class="lineNum">     191</span>              : </span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">           1 :     return context.processModule();</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L194"><span class="lineNum">     194</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-03 04:26:22 UTC</td>
+      <td class="headerValue">2026-12-04 05:05:52 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -387,107 +387,109 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L114"><span class="lineNum">     114</span>              :         SLANG_ASSERT(func-&gt;getFirstBlock() == nullptr);</span>
 <span id="L115"><span class="lineNum">     115</span>              : </span>
 <span id="L116"><span class="lineNum">     116</span> <span class="tlaUNC">           0 :         IRBuilder builder(module);</span></span>
-<span id="L117"><span class="lineNum">     117</span> <span class="tlaUNC">           0 :         NativeCallMarshallingContext marshalContext;</span></span>
-<span id="L118"><span class="lineNum">     118</span>              : </span>
-<span id="L119"><span class="lineNum">     119</span> <span class="tlaUNC">           0 :         auto nativeType = marshalContext.getNativeFuncType(builder, func-&gt;getDataType());</span></span>
-<span id="L120"><span class="lineNum">     120</span> <span class="tlaUNC">           0 :         builder.setInsertInto(module-&gt;getModuleInst());</span></span>
-<span id="L121"><span class="lineNum">     121</span> <span class="tlaUNC">           0 :         auto funcPtr = builder.createGlobalVar(nativeType);</span></span>
-<span id="L122"><span class="lineNum">     122</span> <span class="tlaUNC">           0 :         builder.setInsertInto(funcPtr);</span></span>
-<span id="L123"><span class="lineNum">     123</span> <span class="tlaUNC">           0 :         builder.emitBlock();</span></span>
-<span id="L124"><span class="lineNum">     124</span> <span class="tlaUNC">           0 :         builder.emitReturn(builder.getNullVoidPtrValue());</span></span>
-<span id="L125"><span class="lineNum">     125</span>              : </span>
-<span id="L126"><span class="lineNum">     126</span> <span class="tlaUNC">           0 :         builder.setInsertInto(func);</span></span>
-<span id="L127"><span class="lineNum">     127</span> <span class="tlaUNC">           0 :         auto block = builder.emitBlock();</span></span>
-<span id="L128"><span class="lineNum">     128</span> <span class="tlaUNC">           0 :         builder.setInsertInto(block);</span></span>
-<span id="L129"><span class="lineNum">     129</span>              : </span>
-<span id="L130"><span class="lineNum">     130</span>              :         // Emit parameters.</span>
-<span id="L131"><span class="lineNum">     131</span> <span class="tlaUNC">           0 :         auto declaredFuncType = func-&gt;getDataType();</span></span>
-<span id="L132"><span class="lineNum">     132</span> <span class="tlaUNC">           0 :         List&lt;IRParam*&gt; params;</span></span>
-<span id="L133"><span class="lineNum">     133</span> <span class="tlaUNC">           0 :         for (UInt i = 0; i &lt; declaredFuncType-&gt;getParamCount(); ++i)</span></span>
-<span id="L134"><span class="lineNum">     134</span>              :         {</span>
-<span id="L135"><span class="lineNum">     135</span> <span class="tlaUNC">           0 :             auto paramType = declaredFuncType-&gt;getParamType(i);</span></span>
-<span id="L136"><span class="lineNum">     136</span> <span class="tlaUNC">           0 :             params.add(builder.emitParam((IRType*)paramType));</span></span>
-<span id="L137"><span class="lineNum">     137</span>              :         }</span>
-<span id="L138"><span class="lineNum">     138</span>              : </span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaUNC">           0 :         IRInst* cmpArgs[] = {builder.emitLoad(nativeType, funcPtr), builder.getNullVoidPtrValue()};</span></span>
-<span id="L140"><span class="lineNum">     140</span> <span class="tlaUNC">           0 :         auto isUninitialized =</span></span>
-<span id="L141"><span class="lineNum">     141</span>              :             builder.emitIntrinsicInst(builder.getBoolType(), kIROp_Eql, 2, cmpArgs);</span>
-<span id="L142"><span class="lineNum">     142</span>              : </span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaUNC">           0 :         auto trueBlock = builder.emitBlock();</span></span>
-<span id="L144"><span class="lineNum">     144</span> <span class="tlaUNC">           0 :         auto afterBlock = builder.emitBlock();</span></span>
+<span id="L117"><span class="lineNum">     117</span>              :         NativeCallMarshallingContext marshalContext;</span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaUNC">           0 :         marshalContext.diagnosticSink = diagnosticSink;</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaUNC">           0 :         if (!marshalContext.isFunctionSignatureValidForNativeCall(func))</span></span>
+<span id="L120"><span class="lineNum">     120</span>              :             return;</span>
+<span id="L121"><span class="lineNum">     121</span>              : </span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaUNC">           0 :         auto nativeType = marshalContext.getNativeFuncType(builder, func-&gt;getDataType());</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaUNC">           0 :         builder.setInsertInto(module-&gt;getModuleInst());</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaUNC">           0 :         auto funcPtr = builder.createGlobalVar(nativeType);</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaUNC">           0 :         builder.setInsertInto(funcPtr);</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaUNC">           0 :         builder.emitBlock();</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaUNC">           0 :         builder.emitReturn(builder.getNullVoidPtrValue());</span></span>
+<span id="L128"><span class="lineNum">     128</span>              : </span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaUNC">           0 :         builder.setInsertInto(func);</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaUNC">           0 :         auto block = builder.emitBlock();</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaUNC">           0 :         builder.setInsertInto(block);</span></span>
+<span id="L132"><span class="lineNum">     132</span>              : </span>
+<span id="L133"><span class="lineNum">     133</span>              :         // Emit parameters.</span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaUNC">           0 :         auto declaredFuncType = func-&gt;getDataType();</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaUNC">           0 :         List&lt;IRParam*&gt; params;</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaUNC">           0 :         for (UInt i = 0; i &lt; declaredFuncType-&gt;getParamCount(); ++i)</span></span>
+<span id="L137"><span class="lineNum">     137</span>              :         {</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaUNC">           0 :             auto paramType = declaredFuncType-&gt;getParamType(i);</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaUNC">           0 :             params.add(builder.emitParam((IRType*)paramType));</span></span>
+<span id="L140"><span class="lineNum">     140</span>              :         }</span>
+<span id="L141"><span class="lineNum">     141</span>              : </span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaUNC">           0 :         IRInst* cmpArgs[] = {builder.emitLoad(nativeType, funcPtr), builder.getNullVoidPtrValue()};</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaUNC">           0 :         auto isUninitialized =</span></span>
+<span id="L144"><span class="lineNum">     144</span>              :             builder.emitIntrinsicInst(builder.getBoolType(), kIROp_Eql, 2, cmpArgs);</span>
 <span id="L145"><span class="lineNum">     145</span>              : </span>
-<span id="L146"><span class="lineNum">     146</span> <span class="tlaUNC">           0 :         builder.setInsertInto(block);</span></span>
-<span id="L147"><span class="lineNum">     147</span> <span class="tlaUNC">           0 :         builder.emitIf(isUninitialized, trueBlock, afterBlock);</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaUNC">           0 :         auto trueBlock = builder.emitBlock();</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaUNC">           0 :         auto afterBlock = builder.emitBlock();</span></span>
 <span id="L148"><span class="lineNum">     148</span>              : </span>
-<span id="L149"><span class="lineNum">     149</span> <span class="tlaUNC">           0 :         builder.setInsertInto(trueBlock);</span></span>
-<span id="L150"><span class="lineNum">     150</span>              :         IRInst* modulePtr;</span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaUNC">           0 :         builder.setInsertInto(block);</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaUNC">           0 :         builder.emitIf(isUninitialized, trueBlock, afterBlock);</span></span>
 <span id="L151"><span class="lineNum">     151</span>              : </span>
-<span id="L152"><span class="lineNum">     152</span> <span class="tlaUNC">           0 :         if (dllImportDecoration-&gt;getLibraryName() == &quot;&quot;)</span></span>
-<span id="L153"><span class="lineNum">     153</span>              :         {</span>
-<span id="L154"><span class="lineNum">     154</span> <span class="tlaUNC">           0 :             modulePtr = builder.getNullVoidPtrValue();</span></span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaUNC">           0 :         }</span></span>
-<span id="L156"><span class="lineNum">     156</span>              :         else</span>
-<span id="L157"><span class="lineNum">     157</span>              :         {</span>
-<span id="L158"><span class="lineNum">     158</span> <span class="tlaUNC">           0 :             modulePtr = builder.emitCallInst(</span></span>
-<span id="L159"><span class="lineNum">     159</span>              :                 builder.getPtrType(builder.getVoidType()),</span>
-<span id="L160"><span class="lineNum">     160</span>              :                 getLoadDllFunc(),</span>
-<span id="L161"><span class="lineNum">     161</span>              :                 builder.getStringValue(dllImportDecoration-&gt;getLibraryName()));</span>
-<span id="L162"><span class="lineNum">     162</span>              :         }</span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaUNC">           0 :         auto argumentSize =</span></span>
-<span id="L164"><span class="lineNum">     164</span>              :             builder.getIntValue(builder.getUIntType(), getStdCallArgumentSize(func));</span>
-<span id="L165"><span class="lineNum">     165</span>              :         IRInst* loadDllFuncArgs[] = {</span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaUNC">           0 :             modulePtr,</span></span>
-<span id="L167"><span class="lineNum">     167</span> <span class="tlaUNC">           0 :             builder.getStringValue(dllImportDecoration-&gt;getFunctionName()),</span></span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaUNC">           0 :             argumentSize};</span></span>
-<span id="L169"><span class="lineNum">     169</span> <span class="tlaUNC">           0 :         auto loadedNativeFuncPtr = builder.emitCallInst(</span></span>
-<span id="L170"><span class="lineNum">     170</span>              :             builder.getPtrType(builder.getVoidType()),</span>
-<span id="L171"><span class="lineNum">     171</span>              :             getLoadFuncPtrFunc(),</span>
-<span id="L172"><span class="lineNum">     172</span>              :             3,</span>
-<span id="L173"><span class="lineNum">     173</span>              :             loadDllFuncArgs);</span>
-<span id="L174"><span class="lineNum">     174</span> <span class="tlaUNC">           0 :         builder.emitStore(funcPtr, builder.emitBitCast(nativeType, loadedNativeFuncPtr));</span></span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaUNC">           0 :         builder.emitBranch(afterBlock);</span></span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaUNC">           0 :         builder.setInsertInto(afterBlock);</span></span>
-<span id="L177"><span class="lineNum">     177</span>              : </span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaUNC">           0 :         marshalContext.diagnosticSink = diagnosticSink;</span></span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaUNC">           0 :         auto callResult = marshalContext.marshalNativeCall(</span></span>
-<span id="L180"><span class="lineNum">     180</span>              :             builder,</span>
-<span id="L181"><span class="lineNum">     181</span>              :             declaredFuncType,</span>
-<span id="L182"><span class="lineNum">     182</span>              :             nativeType,</span>
-<span id="L183"><span class="lineNum">     183</span>              :             builder.emitLoad(funcPtr),</span>
-<span id="L184"><span class="lineNum">     184</span>              :             params.getCount(),</span>
-<span id="L185"><span class="lineNum">     185</span>              :             (IRInst**)params.getBuffer());</span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaUNC">           0 :         builder.emitReturn(callResult);</span></span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaUNC">           0 :     }</span></span>
-<span id="L188"><span class="lineNum">     188</span>              : </span>
-<span id="L189"><span class="lineNum">     189</span>              :     void processModule()</span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">           1 :         for (auto childFunc : module-&gt;getGlobalInsts())</span></span>
-<span id="L192"><span class="lineNum">     192</span>              :         {</span>
-<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">           1 :             switch (childFunc-&gt;getOp())</span></span>
-<span id="L194"><span class="lineNum">     194</span>              :             {</span>
-<span id="L195"><span class="lineNum">     195</span>              :             case kIROp_Func:</span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">           1 :                 if (auto dllImportDecoration = childFunc-&gt;findDecoration&lt;IRDllImportDecoration&gt;())</span></span>
-<span id="L197"><span class="lineNum">     197</span>              :                 {</span>
-<span id="L198"><span class="lineNum">     198</span> <span class="tlaUNC">           0 :                     processFunc(as&lt;IRFunc&gt;(childFunc), dllImportDecoration);</span></span>
-<span id="L199"><span class="lineNum">     199</span>              :                 }</span>
-<span id="L200"><span class="lineNum">     200</span>              :                 break;</span>
-<span id="L201"><span class="lineNum">     201</span>              :             default:</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaUNC">           0 :         builder.setInsertInto(trueBlock);</span></span>
+<span id="L153"><span class="lineNum">     153</span>              :         IRInst* modulePtr;</span>
+<span id="L154"><span class="lineNum">     154</span>              : </span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaUNC">           0 :         if (dllImportDecoration-&gt;getLibraryName() == &quot;&quot;)</span></span>
+<span id="L156"><span class="lineNum">     156</span>              :         {</span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaUNC">           0 :             modulePtr = builder.getNullVoidPtrValue();</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaUNC">           0 :         }</span></span>
+<span id="L159"><span class="lineNum">     159</span>              :         else</span>
+<span id="L160"><span class="lineNum">     160</span>              :         {</span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaUNC">           0 :             modulePtr = builder.emitCallInst(</span></span>
+<span id="L162"><span class="lineNum">     162</span>              :                 builder.getPtrType(builder.getVoidType()),</span>
+<span id="L163"><span class="lineNum">     163</span>              :                 getLoadDllFunc(),</span>
+<span id="L164"><span class="lineNum">     164</span>              :                 builder.getStringValue(dllImportDecoration-&gt;getLibraryName()));</span>
+<span id="L165"><span class="lineNum">     165</span>              :         }</span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaUNC">           0 :         auto argumentSize =</span></span>
+<span id="L167"><span class="lineNum">     167</span>              :             builder.getIntValue(builder.getUIntType(), getStdCallArgumentSize(func));</span>
+<span id="L168"><span class="lineNum">     168</span>              :         IRInst* loadDllFuncArgs[] = {</span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaUNC">           0 :             modulePtr,</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaUNC">           0 :             builder.getStringValue(dllImportDecoration-&gt;getFunctionName()),</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaUNC">           0 :             argumentSize};</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaUNC">           0 :         auto loadedNativeFuncPtr = builder.emitCallInst(</span></span>
+<span id="L173"><span class="lineNum">     173</span>              :             builder.getPtrType(builder.getVoidType()),</span>
+<span id="L174"><span class="lineNum">     174</span>              :             getLoadFuncPtrFunc(),</span>
+<span id="L175"><span class="lineNum">     175</span>              :             3,</span>
+<span id="L176"><span class="lineNum">     176</span>              :             loadDllFuncArgs);</span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaUNC">           0 :         builder.emitStore(funcPtr, builder.emitBitCast(nativeType, loadedNativeFuncPtr));</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaUNC">           0 :         builder.emitBranch(afterBlock);</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaUNC">           0 :         builder.setInsertInto(afterBlock);</span></span>
+<span id="L180"><span class="lineNum">     180</span>              : </span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaUNC">           0 :         auto callResult = marshalContext.marshalNativeCall(</span></span>
+<span id="L182"><span class="lineNum">     182</span>              :             builder,</span>
+<span id="L183"><span class="lineNum">     183</span>              :             declaredFuncType,</span>
+<span id="L184"><span class="lineNum">     184</span>              :             nativeType,</span>
+<span id="L185"><span class="lineNum">     185</span>              :             builder.emitLoad(funcPtr),</span>
+<span id="L186"><span class="lineNum">     186</span>              :             params.getCount(),</span>
+<span id="L187"><span class="lineNum">     187</span>              :             (IRInst**)params.getBuffer());</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaUNC">           0 :         builder.emitReturn(callResult);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaUNC">           0 :     }</span></span>
+<span id="L190"><span class="lineNum">     190</span>              : </span>
+<span id="L191"><span class="lineNum">     191</span>              :     void processModule()</span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">           1 :         for (auto childFunc : module-&gt;getGlobalInsts())</span></span>
+<span id="L194"><span class="lineNum">     194</span>              :         {</span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">           1 :             switch (childFunc-&gt;getOp())</span></span>
+<span id="L196"><span class="lineNum">     196</span>              :             {</span>
+<span id="L197"><span class="lineNum">     197</span>              :             case kIROp_Func:</span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">           1 :                 if (auto dllImportDecoration = childFunc-&gt;findDecoration&lt;IRDllImportDecoration&gt;())</span></span>
+<span id="L199"><span class="lineNum">     199</span>              :                 {</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaUNC">           0 :                     processFunc(as&lt;IRFunc&gt;(childFunc), dllImportDecoration);</span></span>
+<span id="L201"><span class="lineNum">     201</span>              :                 }</span>
 <span id="L202"><span class="lineNum">     202</span>              :                 break;</span>
-<span id="L203"><span class="lineNum">     203</span>              :             }</span>
-<span id="L204"><span class="lineNum">     204</span>              :         }</span>
-<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L206"><span class="lineNum">     206</span>              : };</span>
-<span id="L207"><span class="lineNum">     207</span>              : </span>
-<span id="L208"><span class="lineNum">     208</span>              : void generateDllImportFuncs(IRModule* module, TargetProgram* targetProgram, DiagnosticSink* sink)</span>
-<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">           1 :     DllImportContext context;</span></span>
-<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">           1 :     context.module = module;</span></span>
-<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">           1 :     context.targetProgram = targetProgram;</span></span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">           1 :     context.diagnosticSink = sink;</span></span>
-<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">           1 :     return context.processModule();</span></span>
-<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L216"><span class="lineNum">     216</span>              : </span>
-<span id="L217"><span class="lineNum">     217</span>              : } // namespace Slang</span>
+<span id="L203"><span class="lineNum">     203</span>              :             default:</span>
+<span id="L204"><span class="lineNum">     204</span>              :                 break;</span>
+<span id="L205"><span class="lineNum">     205</span>              :             }</span>
+<span id="L206"><span class="lineNum">     206</span>              :         }</span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L208"><span class="lineNum">     208</span>              : };</span>
+<span id="L209"><span class="lineNum">     209</span>              : </span>
+<span id="L210"><span class="lineNum">     210</span>              : void generateDllImportFuncs(IRModule* module, TargetProgram* targetProgram, DiagnosticSink* sink)</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">           1 :     DllImportContext context;</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">           1 :     context.module = module;</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">           1 :     context.targetProgram = targetProgram;</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">           1 :     context.diagnosticSink = sink;</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">           1 :     return context.processModule();</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L218"><span class="lineNum">     218</span>              : </span>
+<span id="L219"><span class="lineNum">     219</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

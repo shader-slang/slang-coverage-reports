@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-03 04:26:22 UTC</td>
+      <td class="headerValue">2026-12-04 05:05:52 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -548,40 +548,41 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L275"><span class="lineNum">     275</span>              :                 case kIROp_FieldAddress:</span>
 <span id="L276"><span class="lineNum">     276</span>              :                 case kIROp_Unmodified:</span>
 <span id="L277"><span class="lineNum">     277</span>              :                 case kIROp_DebugValue:</span>
-<span id="L278"><span class="lineNum">     278</span>              :                 case kIROp_GetOffsetPtr:</span>
-<span id="L279"><span class="lineNum">     279</span>              :                     break;</span>
-<span id="L280"><span class="lineNum">     280</span>              :                 default:</span>
-<span id="L281"><span class="lineNum">     281</span>              :                     // An atomic operation reads and modifies its memory in place, so its address</span>
-<span id="L282"><span class="lineNum">     282</span>              :                     // operand has no value form to rewrite into, and we leave the use as is. In</span>
-<span id="L283"><span class="lineNum">     283</span>              :                     // any program that compiles, that memory is a device buffer or `groupshared`:</span>
-<span id="L284"><span class="lineNum">     284</span>              :                     // the atomic-destination validation that runs after autodiff</span>
-<span id="L285"><span class="lineNum">     285</span>              :                     // (`validateAtomicOperations`, E41403) rejects every other address, and SSA</span>
-<span id="L286"><span class="lineNum">     286</span>              :                     // promotion applies to neither. (The use is always the atomic&#x27;s pointer</span>
-<span id="L287"><span class="lineNum">     287</span>              :                     // operand, because `IAtomicable` admits only scalar value types.)</span>
-<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">           1 :                     if (as&lt;IRAtomicOperation&gt;(use-&gt;getUser()))</span></span>
-<span id="L289"><span class="lineNum">     289</span>              :                         break;</span>
-<span id="L290"><span class="lineNum">     290</span> <span class="tlaUNC">           0 :                     sink-&gt;diagnose(Diagnostics::UnsupportedUseOfLValueForAutoDiff{</span></span>
-<span id="L291"><span class="lineNum">     291</span>              :                         .location = use-&gt;getUser()-&gt;sourceLoc,</span>
-<span id="L292"><span class="lineNum">     292</span>              :                     });</span>
-<span id="L293"><span class="lineNum">     293</span>              :                     break;</span>
-<span id="L294"><span class="lineNum">     294</span>              :                 }</span>
-<span id="L295"><span class="lineNum">     295</span>              :                 use = nextUse;</span>
-<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">           1 :             }</span></span>
-<span id="L297"><span class="lineNum">     297</span>              :         }</span>
-<span id="L298"><span class="lineNum">     298</span>              : </span>
-<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">           1 :         return SLANG_OK;</span></span>
-<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L301"><span class="lineNum">     301</span>              : };</span>
-<span id="L302"><span class="lineNum">     302</span>              : </span>
-<span id="L303"><span class="lineNum">     303</span>              : SlangResult eliminateAddressInsts(IRFunc* func, DiagnosticSink* sink)</span>
-<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">           1 :     AddressInstEliminationContext ctx;</span></span>
-<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">           1 :     ctx.module = func-&gt;getModule();</span></span>
-<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">           1 :     ctx.sink = sink;</span></span>
-<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">           1 :     return ctx.eliminateAddressInstsImpl(func, sink);</span></span>
-<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L310"><span class="lineNum">     310</span>              : </span>
-<span id="L311"><span class="lineNum">     311</span>              : } // namespace Slang</span>
+<span id="L278"><span class="lineNum">     278</span>              :                 case kIROp_DebugDeclare:</span>
+<span id="L279"><span class="lineNum">     279</span>              :                 case kIROp_GetOffsetPtr:</span>
+<span id="L280"><span class="lineNum">     280</span>              :                     break;</span>
+<span id="L281"><span class="lineNum">     281</span>              :                 default:</span>
+<span id="L282"><span class="lineNum">     282</span>              :                     // An atomic operation reads and modifies its memory in place, so its address</span>
+<span id="L283"><span class="lineNum">     283</span>              :                     // operand has no value form to rewrite into, and we leave the use as is. In</span>
+<span id="L284"><span class="lineNum">     284</span>              :                     // any program that compiles, that memory is a device buffer or `groupshared`:</span>
+<span id="L285"><span class="lineNum">     285</span>              :                     // the atomic-destination validation that runs after autodiff</span>
+<span id="L286"><span class="lineNum">     286</span>              :                     // (`validateAtomicOperations`, E41403) rejects every other address, and SSA</span>
+<span id="L287"><span class="lineNum">     287</span>              :                     // promotion applies to neither. (The use is always the atomic&#x27;s pointer</span>
+<span id="L288"><span class="lineNum">     288</span>              :                     // operand, because `IAtomicable` admits only scalar value types.)</span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">           1 :                     if (as&lt;IRAtomicOperation&gt;(use-&gt;getUser()))</span></span>
+<span id="L290"><span class="lineNum">     290</span>              :                         break;</span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaUNC">           0 :                     sink-&gt;diagnose(Diagnostics::UnsupportedUseOfLValueForAutoDiff{</span></span>
+<span id="L292"><span class="lineNum">     292</span>              :                         .location = use-&gt;getUser()-&gt;sourceLoc,</span>
+<span id="L293"><span class="lineNum">     293</span>              :                     });</span>
+<span id="L294"><span class="lineNum">     294</span>              :                     break;</span>
+<span id="L295"><span class="lineNum">     295</span>              :                 }</span>
+<span id="L296"><span class="lineNum">     296</span>              :                 use = nextUse;</span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">           1 :             }</span></span>
+<span id="L298"><span class="lineNum">     298</span>              :         }</span>
+<span id="L299"><span class="lineNum">     299</span>              : </span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">           1 :         return SLANG_OK;</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L302"><span class="lineNum">     302</span>              : };</span>
+<span id="L303"><span class="lineNum">     303</span>              : </span>
+<span id="L304"><span class="lineNum">     304</span>              : SlangResult eliminateAddressInsts(IRFunc* func, DiagnosticSink* sink)</span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">           1 :     AddressInstEliminationContext ctx;</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">           1 :     ctx.module = func-&gt;getModule();</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">           1 :     ctx.sink = sink;</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">           1 :     return ctx.eliminateAddressInstsImpl(func, sink);</span></span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L311"><span class="lineNum">     311</span>              : </span>
+<span id="L312"><span class="lineNum">     312</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
