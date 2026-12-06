@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-05 04:58:05 UTC</td>
+      <td class="headerValue">2026-12-06 04:22:49 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -431,12 +431,12 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L140"><span class="lineNum">     140</span>                         : static ReplayContext* s_contextDraining = nullptr;</span>
 <span id="L141"><span class="lineNum">     141</span>                         : </span>
 <span id="L142"><span class="lineNum">     142</span>                         : ReplayContext&amp; ReplayContext::get()</span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">      146202            : {</span></span>
-<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">      146202            :     std::lock_guard&lt;std::mutex&gt; lock(s_contextMutex);</span></span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">      146202 <span class="branchAll" title="br0: 409; br1: 145793">(2/2)</span>      :     if (!s_contextInstance)</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">      145886            : {</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">      145886            :     std::lock_guard&lt;std::mutex&gt; lock(s_contextMutex);</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">      145886 <span class="branchAll" title="br0: 409; br1: 145477">(2/2)</span>      :     if (!s_contextInstance)</span></span>
 <span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">         409            :         s_contextInstance = new ReplayContext();</span></span>
-<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">      146202            :     return *s_contextInstance;</span></span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">      146202            : }</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">      145886            :     return *s_contextInstance;</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">      145886            : }</span></span>
 <span id="L149"><span class="lineNum">     149</span>                         : </span>
 <span id="L150"><span class="lineNum">     150</span>                         : ReplayContext* ReplayContext::tryGet()</span>
 <span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">         242            : {</span></span>
@@ -540,20 +540,20 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">         408            : }</span></span>
 <span id="L250"><span class="lineNum">     250</span>                         : </span>
 <span id="L251"><span class="lineNum">     251</span>                         : void ReplayContext::ensureInitialized()</span>
-<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">        4323            : {</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">        4007            : {</span></span>
 <span id="L253"><span class="lineNum">     253</span>                         :     // Deferred out of the constructor because CharEncoding (used by the file I/O</span>
 <span id="L254"><span class="lineNum">     254</span>                         :     // that setMode(Record) triggers) may not be initialized at static-init time.</span>
 <span id="L255"><span class="lineNum">     255</span>                         :     // call_once so the resolution is thread-safe on the mutex-free idle fast path.</span>
-<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">        4323            :     std::call_once(</span></span>
-<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">        4323            :         m_initFlag,</span></span>
-<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">        4323            :         [this]()</span></span>
-<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">        4323            :         {</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">        4007            :     std::call_once(</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">        4007            :         m_initFlag,</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">        4007            :         [this]()</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">        4007            :         {</span></span>
 <span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">         239 <span class="branchPart" title="br0: 239; br1: 0; br2: 5; br3: 234">(3/4)</span>      :             if (m_mode == Mode::Idle &amp;&amp; isRecordLayerRequested())</span></span>
 <span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">           5            :             {</span></span>
 <span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">           5            :                 setMode(Mode::Record);</span></span>
 <span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">           5            :             }</span></span>
 <span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">         239            :         });</span></span>
-<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">        4323            : }</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">        4007            : }</span></span>
 <span id="L266"><span class="lineNum">     266</span>                         : </span>
 <span id="L267"><span class="lineNum">     267</span>                         : void ReplayContext::reset()</span>
 <span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">         712            : {</span></span>
@@ -774,11 +774,11 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">         726            : }</span></span>
 <span id="L484"><span class="lineNum">     484</span>                         : </span>
 <span id="L485"><span class="lineNum">     485</span>                         : void ReplayContext::writeIndexEntry()</span>
-<span id="L486"><span class="lineNum">     486</span> <span class="tlaGNC">         326            : {</span></span>
-<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">         326            :     CallIndexEntry entry;</span></span>
-<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">         326            :     entry.streamPosition = m_stream.getPosition();</span></span>
-<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">         326            :     m_indexStream.write(&amp;entry, sizeof(entry));</span></span>
-<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">         326            : }</span></span>
+<span id="L486"><span class="lineNum">     486</span> <span class="tlaGNC">         323            : {</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">         323            :     CallIndexEntry entry;</span></span>
+<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">         323            :     entry.streamPosition = m_stream.getPosition();</span></span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">         323            :     m_indexStream.write(&amp;entry, sizeof(entry));</span></span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">         323            : }</span></span>
 <span id="L491"><span class="lineNum">     491</span>                         : </span>
 <span id="L492"><span class="lineNum">     492</span>                         : static size_t getReplayArenaAllocationBudget(size_t streamSize)</span>
 <span id="L493"><span class="lineNum">     493</span> <span class="tlaGNC">         528            : {</span></span>
@@ -850,12 +850,12 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L559"><span class="lineNum">     559</span>                         :     List&lt;String&gt; directories;</span>
 <span id="L560"><span class="lineNum">     560</span>                         : </span>
 <span id="L561"><span class="lineNum">     561</span>                         :     void accept(Path::Type type, const Slang::UnownedStringSlice&amp; filename) override</span>
-<span id="L562"><span class="lineNum">     562</span> <span class="tlaGNC">          15            :     {</span></span>
-<span id="L563"><span class="lineNum">     563</span> <span class="tlaGNC">          15 <span class="branchPart" title="br0: 15; br1: 0">(1/2)</span>      :         if (type == Path::Type::Directory)</span></span>
-<span id="L564"><span class="lineNum">     564</span> <span class="tlaGNC">          15            :         {</span></span>
-<span id="L565"><span class="lineNum">     565</span> <span class="tlaGNC">          15            :             directories.add(String(filename));</span></span>
-<span id="L566"><span class="lineNum">     566</span> <span class="tlaGNC">          15            :         }</span></span>
-<span id="L567"><span class="lineNum">     567</span> <span class="tlaGNC">          15            :     }</span></span>
+<span id="L562"><span class="lineNum">     562</span> <span class="tlaGNC">          16            :     {</span></span>
+<span id="L563"><span class="lineNum">     563</span> <span class="tlaGNC">          16 <span class="branchPart" title="br0: 16; br1: 0">(1/2)</span>      :         if (type == Path::Type::Directory)</span></span>
+<span id="L564"><span class="lineNum">     564</span> <span class="tlaGNC">          16            :         {</span></span>
+<span id="L565"><span class="lineNum">     565</span> <span class="tlaGNC">          16            :             directories.add(String(filename));</span></span>
+<span id="L566"><span class="lineNum">     566</span> <span class="tlaGNC">          16            :         }</span></span>
+<span id="L567"><span class="lineNum">     567</span> <span class="tlaGNC">          16            :     }</span></span>
 <span id="L568"><span class="lineNum">     568</span>                         : };</span>
 <span id="L569"><span class="lineNum">     569</span>                         : </span>
 <span id="L570"><span class="lineNum">     570</span>                         : String ReplayContext::findLatestReplayFolder(const char* baseDir)</span>
@@ -994,7 +994,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L703"><span class="lineNum">     703</span>                         : // =============================================================================</span>
 <span id="L704"><span class="lineNum">     704</span>                         : </span>
 <span id="L705"><span class="lineNum">     705</span>                         : const char* ReplayContext::parseSignature(const char* signature, char* buffer, size_t bufferSize)</span>
-<span id="L706"><span class="lineNum">     706</span> <span class="tlaGNC">         472            : {</span></span>
+<span id="L706"><span class="lineNum">     706</span> <span class="tlaGNC">         469            : {</span></span>
 <span id="L707"><span class="lineNum">     707</span>                         :     // Parse __FUNCSIG__ (MSVC) or __PRETTY_FUNCTION__ (GCC/Clang) to extract</span>
 <span id="L708"><span class="lineNum">     708</span>                         :     // &quot;ClassName::methodName&quot; format.</span>
 <span id="L709"><span class="lineNum">     709</span>                         :     //</span>
@@ -1008,33 +1008,33 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L717"><span class="lineNum">     717</span>                         :     //</span>
 <span id="L718"><span class="lineNum">     718</span>                         :     // We want to extract: &quot;GlobalSessionProxy::createSession&quot;</span>
 <span id="L719"><span class="lineNum">     719</span>                         : </span>
-<span id="L720"><span class="lineNum">     720</span> <span class="tlaGNC">         472 <span class="branchPart" title="br0: 0; br1: 472; br2: 0; br3: 472; br4: 0; br5: 472">(3/6)</span>      :     if (!signature || !buffer || bufferSize == 0)</span></span>
+<span id="L720"><span class="lineNum">     720</span> <span class="tlaGNC">         469 <span class="branchPart" title="br0: 0; br1: 469; br2: 0; br3: 469; br4: 0; br5: 469">(3/6)</span>      :     if (!signature || !buffer || bufferSize == 0)</span></span>
 <span id="L721"><span class="lineNum">     721</span> <span class="tlaUNC">           0            :         return signature;</span></span>
 <span id="L722"><span class="lineNum">     722</span>                         : </span>
-<span id="L723"><span class="lineNum">     723</span> <span class="tlaGNC">         472            :     const char* start = signature;</span></span>
-<span id="L724"><span class="lineNum">     724</span> <span class="tlaGNC">         472            :     const char* end = signature + strlen(signature);</span></span>
+<span id="L723"><span class="lineNum">     723</span> <span class="tlaGNC">         469            :     const char* start = signature;</span></span>
+<span id="L724"><span class="lineNum">     724</span> <span class="tlaGNC">         469            :     const char* end = signature + strlen(signature);</span></span>
 <span id="L725"><span class="lineNum">     725</span>                         : </span>
 <span id="L726"><span class="lineNum">     726</span>                         :     // Find the opening parenthesis (marks end of function name)</span>
-<span id="L727"><span class="lineNum">     727</span> <span class="tlaGNC">         472            :     const char* parenPos = strchr(signature, &#x27;(&#x27;);</span></span>
-<span id="L728"><span class="lineNum">     728</span> <span class="tlaGNC">         472 <span class="branchPart" title="br0: 472; br1: 0">(1/2)</span>      :     if (parenPos)</span></span>
-<span id="L729"><span class="lineNum">     729</span> <span class="tlaGNC">         472            :         end = parenPos;</span></span>
+<span id="L727"><span class="lineNum">     727</span> <span class="tlaGNC">         469            :     const char* parenPos = strchr(signature, &#x27;(&#x27;);</span></span>
+<span id="L728"><span class="lineNum">     728</span> <span class="tlaGNC">         469 <span class="branchPart" title="br0: 469; br1: 0">(1/2)</span>      :     if (parenPos)</span></span>
+<span id="L729"><span class="lineNum">     729</span> <span class="tlaGNC">         469            :         end = parenPos;</span></span>
 <span id="L730"><span class="lineNum">     730</span>                         : </span>
 <span id="L731"><span class="lineNum">     731</span>                         :     // Walk backwards from end to find the function name</span>
 <span id="L732"><span class="lineNum">     732</span>                         :     // Skip any template arguments by counting angle brackets</span>
-<span id="L733"><span class="lineNum">     733</span> <span class="tlaGNC">         472            :     const char* funcEnd = end;</span></span>
-<span id="L734"><span class="lineNum">     734</span> <span class="tlaGNC">         474 <span class="branchPart" title="br0: 474; br1: 0; br2: 2; br3: 472; br4: 0; br5: 472">(4/6)</span>      :     while (funcEnd &gt; start &amp;&amp; (funcEnd[-1] == &#x27; &#x27; || funcEnd[-1] == &#x27;\t&#x27;))</span></span>
+<span id="L733"><span class="lineNum">     733</span> <span class="tlaGNC">         469            :     const char* funcEnd = end;</span></span>
+<span id="L734"><span class="lineNum">     734</span> <span class="tlaGNC">         471 <span class="branchPart" title="br0: 471; br1: 0; br2: 2; br3: 469; br4: 0; br5: 469">(4/6)</span>      :     while (funcEnd &gt; start &amp;&amp; (funcEnd[-1] == &#x27; &#x27; || funcEnd[-1] == &#x27;\t&#x27;))</span></span>
 <span id="L735"><span class="lineNum">     735</span> <span class="tlaGNC">           2            :         funcEnd--;</span></span>
 <span id="L736"><span class="lineNum">     736</span>                         : </span>
 <span id="L737"><span class="lineNum">     737</span>                         :     // Find the start of &quot;ClassName::methodName&quot; by looking for SlangRecord::</span>
 <span id="L738"><span class="lineNum">     738</span>                         :     // or the second-to-last &quot;::&quot; before the function name</span>
-<span id="L739"><span class="lineNum">     739</span> <span class="tlaGNC">         472            :     const char* namespaceMarker = strstr(signature, &quot;SlangRecord::&quot;);</span></span>
-<span id="L740"><span class="lineNum">     740</span> <span class="tlaGNC">         472            :     const char* classStart = nullptr;</span></span>
+<span id="L739"><span class="lineNum">     739</span> <span class="tlaGNC">         469            :     const char* namespaceMarker = strstr(signature, &quot;SlangRecord::&quot;);</span></span>
+<span id="L740"><span class="lineNum">     740</span> <span class="tlaGNC">         469            :     const char* classStart = nullptr;</span></span>
 <span id="L741"><span class="lineNum">     741</span>                         : </span>
-<span id="L742"><span class="lineNum">     742</span> <span class="tlaGNC">         472 <span class="branchPart" title="br0: 412; br1: 60; br2: 412; br3: 0">(3/4)</span>      :     if (namespaceMarker &amp;&amp; namespaceMarker &lt; funcEnd)</span></span>
-<span id="L743"><span class="lineNum">     743</span> <span class="tlaGNC">         412            :     {</span></span>
+<span id="L742"><span class="lineNum">     742</span> <span class="tlaGNC">         469 <span class="branchPart" title="br0: 409; br1: 60; br2: 409; br3: 0">(3/4)</span>      :     if (namespaceMarker &amp;&amp; namespaceMarker &lt; funcEnd)</span></span>
+<span id="L743"><span class="lineNum">     743</span> <span class="tlaGNC">         409            :     {</span></span>
 <span id="L744"><span class="lineNum">     744</span>                         :         // Skip past &quot;SlangRecord::&quot;</span>
-<span id="L745"><span class="lineNum">     745</span> <span class="tlaGNC">         412            :         classStart = namespaceMarker + strlen(&quot;SlangRecord::&quot;);</span></span>
-<span id="L746"><span class="lineNum">     746</span> <span class="tlaGNC">         412            :     }</span></span>
+<span id="L745"><span class="lineNum">     745</span> <span class="tlaGNC">         409            :         classStart = namespaceMarker + strlen(&quot;SlangRecord::&quot;);</span></span>
+<span id="L746"><span class="lineNum">     746</span> <span class="tlaGNC">         409            :     }</span></span>
 <span id="L747"><span class="lineNum">     747</span> <span class="tlaGNC">          60            :     else</span></span>
 <span id="L748"><span class="lineNum">     748</span> <span class="tlaGNC">          60            :     {</span></span>
 <span id="L749"><span class="lineNum">     749</span>                         :         // No SlangRecord:: namespace, look for the class name differently</span>
@@ -1052,15 +1052,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L761"><span class="lineNum">     761</span> <span class="tlaGNC">          60            :     }</span></span>
 <span id="L762"><span class="lineNum">     762</span>                         : </span>
 <span id="L763"><span class="lineNum">     763</span>                         :     // Copy to buffer</span>
-<span id="L764"><span class="lineNum">     764</span> <span class="tlaGNC">         472            :     size_t len = funcEnd - classStart;</span></span>
-<span id="L765"><span class="lineNum">     765</span> <span class="tlaGNC">         472 <span class="branchPart" title="br0: 0; br1: 472">(1/2)</span>      :     if (len &gt;= bufferSize)</span></span>
+<span id="L764"><span class="lineNum">     764</span> <span class="tlaGNC">         469            :     size_t len = funcEnd - classStart;</span></span>
+<span id="L765"><span class="lineNum">     765</span> <span class="tlaGNC">         469 <span class="branchPart" title="br0: 0; br1: 469">(1/2)</span>      :     if (len &gt;= bufferSize)</span></span>
 <span id="L766"><span class="lineNum">     766</span> <span class="tlaUNC">           0            :         len = bufferSize - 1;</span></span>
 <span id="L767"><span class="lineNum">     767</span>                         : </span>
-<span id="L768"><span class="lineNum">     768</span> <span class="tlaGNC">         472            :     memcpy(buffer, classStart, len);</span></span>
-<span id="L769"><span class="lineNum">     769</span> <span class="tlaGNC">         472            :     buffer[len] = &#x27;\0&#x27;;</span></span>
+<span id="L768"><span class="lineNum">     768</span> <span class="tlaGNC">         469            :     memcpy(buffer, classStart, len);</span></span>
+<span id="L769"><span class="lineNum">     769</span> <span class="tlaGNC">         469            :     buffer[len] = &#x27;\0&#x27;;</span></span>
 <span id="L770"><span class="lineNum">     770</span>                         : </span>
-<span id="L771"><span class="lineNum">     771</span> <span class="tlaGNC">         472            :     return buffer;</span></span>
-<span id="L772"><span class="lineNum">     772</span> <span class="tlaGNC">         472            : }</span></span>
+<span id="L771"><span class="lineNum">     771</span> <span class="tlaGNC">         469            :     return buffer;</span></span>
+<span id="L772"><span class="lineNum">     772</span> <span class="tlaGNC">         469            : }</span></span>
 <span id="L773"><span class="lineNum">     773</span>                         : </span>
 <span id="L774"><span class="lineNum">     774</span>                         : uint64_t ReplayContext::testOnlyRegisterProxyImpl(ISlangUnknown* obj)</span>
 <span id="L775"><span class="lineNum">     775</span> <span class="tlaGNC">          80            : {</span></span>
@@ -1249,16 +1249,16 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L958"><span class="lineNum">     958</span>                         : </span>
 <span id="L959"><span class="lineNum">     959</span>                         : // get implementatoin</span>
 <span id="L960"><span class="lineNum">     960</span>                         : ISlangUnknown* ReplayContext::getImplementationImpl(ISlangUnknown* proxy)</span>
-<span id="L961"><span class="lineNum">     961</span> <span class="tlaGNC">         682            : {</span></span>
-<span id="L962"><span class="lineNum">     962</span> <span class="tlaGNC">         682 <span class="branchPart" title="br0: 0; br1: 682">(1/2)</span>      :     if (proxy == nullptr)</span></span>
+<span id="L961"><span class="lineNum">     961</span> <span class="tlaGNC">         679            : {</span></span>
+<span id="L962"><span class="lineNum">     962</span> <span class="tlaGNC">         679 <span class="branchPart" title="br0: 0; br1: 679">(1/2)</span>      :     if (proxy == nullptr)</span></span>
 <span id="L963"><span class="lineNum">     963</span> <span class="tlaUNC">           0            :         return nullptr;</span></span>
 <span id="L964"><span class="lineNum">     964</span>                         : </span>
-<span id="L965"><span class="lineNum">     965</span> <span class="tlaGNC">         682            :     ISlangUnknown** impl = m_proxyToImpl.tryGetValue(proxy);</span></span>
-<span id="L966"><span class="lineNum">     966</span> <span class="tlaGNC">         682 <span class="branchAll" title="br0: 266; br1: 416">(2/2)</span>      :     if (!impl)</span></span>
+<span id="L965"><span class="lineNum">     965</span> <span class="tlaGNC">         679            :     ISlangUnknown** impl = m_proxyToImpl.tryGetValue(proxy);</span></span>
+<span id="L966"><span class="lineNum">     966</span> <span class="tlaGNC">         679 <span class="branchAll" title="br0: 266; br1: 413">(2/2)</span>      :     if (!impl)</span></span>
 <span id="L967"><span class="lineNum">     967</span> <span class="tlaGNC">         266            :         return nullptr;</span></span>
 <span id="L968"><span class="lineNum">     968</span>                         : </span>
-<span id="L969"><span class="lineNum">     969</span> <span class="tlaGNC">         416            :     return *impl;</span></span>
-<span id="L970"><span class="lineNum">     970</span> <span class="tlaGNC">         682            : }</span></span>
+<span id="L969"><span class="lineNum">     969</span> <span class="tlaGNC">         413            :     return *impl;</span></span>
+<span id="L970"><span class="lineNum">     970</span> <span class="tlaGNC">         679            : }</span></span>
 <span id="L971"><span class="lineNum">     971</span>                         : </span>
 <span id="L972"><span class="lineNum">     972</span>                         : bool ReplayContext::isInterfaceRegisteredImpl(ISlangUnknown* obj) const</span>
 <span id="L973"><span class="lineNum">     973</span> <span class="tlaGNC">          10            : {</span></span>
@@ -1268,16 +1268,16 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L977"><span class="lineNum">     977</span> <span class="tlaGNC">          10            : }</span></span>
 <span id="L978"><span class="lineNum">     978</span>                         : </span>
 <span id="L979"><span class="lineNum">     979</span>                         : uint64_t ReplayContext::getProxyHandleImpl(ISlangUnknown* obj) const</span>
-<span id="L980"><span class="lineNum">     980</span> <span class="tlaGNC">         462            : {</span></span>
-<span id="L981"><span class="lineNum">     981</span> <span class="tlaGNC">         462 <span class="branchAll" title="br0: 4; br1: 458">(2/2)</span>      :     if (obj == nullptr)</span></span>
+<span id="L980"><span class="lineNum">     980</span> <span class="tlaGNC">         459            : {</span></span>
+<span id="L981"><span class="lineNum">     981</span> <span class="tlaGNC">         459 <span class="branchAll" title="br0: 4; br1: 455">(2/2)</span>      :     if (obj == nullptr)</span></span>
 <span id="L982"><span class="lineNum">     982</span> <span class="tlaGNC">           4            :         return kNullHandle;</span></span>
 <span id="L983"><span class="lineNum">     983</span>                         : </span>
-<span id="L984"><span class="lineNum">     984</span> <span class="tlaGNC">         458            :     const uint64_t* handle = m_objectToHandle.tryGetValue(obj);</span></span>
-<span id="L985"><span class="lineNum">     985</span> <span class="tlaGNC">         458 <span class="branchAll" title="br0: 2; br1: 456">(2/2)</span>      :     if (!handle)</span></span>
+<span id="L984"><span class="lineNum">     984</span> <span class="tlaGNC">         455            :     const uint64_t* handle = m_objectToHandle.tryGetValue(obj);</span></span>
+<span id="L985"><span class="lineNum">     985</span> <span class="tlaGNC">         455 <span class="branchAll" title="br0: 2; br1: 453">(2/2)</span>      :     if (!handle)</span></span>
 <span id="L986"><span class="lineNum">     986</span> <span class="tlaGNC">           2            :         throw UntrackedInterfaceException(obj);</span></span>
 <span id="L987"><span class="lineNum">     987</span>                         : </span>
-<span id="L988"><span class="lineNum">     988</span> <span class="tlaGNC">         456            :     return *handle;</span></span>
-<span id="L989"><span class="lineNum">     989</span> <span class="tlaGNC">         458            : }</span></span>
+<span id="L988"><span class="lineNum">     988</span> <span class="tlaGNC">         453            :     return *handle;</span></span>
+<span id="L989"><span class="lineNum">     989</span> <span class="tlaGNC">         455            : }</span></span>
 <span id="L990"><span class="lineNum">     990</span>                         : </span>
 <span id="L991"><span class="lineNum">     991</span>                         : ISlangUnknown* ReplayContext::getProxy(uint64_t handle) const</span>
 <span id="L992"><span class="lineNum">     992</span> <span class="tlaGNC">         270            : {</span></span>
