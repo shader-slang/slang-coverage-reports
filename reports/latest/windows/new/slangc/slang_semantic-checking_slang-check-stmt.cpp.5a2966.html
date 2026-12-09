@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-08 05:46:15 UTC</td>
+      <td class="headerValue">2026-12-09 05:46:42 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -453,7 +453,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L180"><span class="lineNum">     180</span>              :     // this `break` is meant to break out of.</span>
 <span id="L181"><span class="lineNum">     181</span>              :     //</span>
 <span id="L182"><span class="lineNum">     182</span>              :     BreakableStmt* targetOuterStmt = nullptr;</span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">           1 :     if (stmt-&gt;targetLabel.type == TokenType::Identifier)</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">           1 :     if (stmt-&gt;targetLabel.getTypeTag() == TokenType::Identifier)</span></span>
 <span id="L184"><span class="lineNum">     184</span>              :     {</span>
 <span id="L185"><span class="lineNum">     185</span>              :         // If this is a `break` statement that specifies</span>
 <span id="L186"><span class="lineNum">     186</span>              :         // an explicit label, then we will search for</span>
@@ -781,8 +781,8 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L508"><span class="lineNum">     508</span> <span class="tlaGNC">           1 :             if (!isStage &amp;&amp; caseStmt-&gt;capability != (int32_t)CapabilityName::Invalid)</span></span>
 <span id="L509"><span class="lineNum">     509</span>              :             {</span>
 <span id="L510"><span class="lineNum">     510</span> <span class="tlaUNC">           0 :                 getSink()-&gt;diagnose(Diagnostics::UnknownStageName{</span></span>
-<span id="L511"><span class="lineNum">     511</span>              :                     .stageName = String(caseStmt-&gt;capabilityToken.getContent()),</span>
-<span id="L512"><span class="lineNum">     512</span>              :                     .location = caseStmt-&gt;capabilityToken.loc});</span>
+<span id="L511"><span class="lineNum">     511</span>              :                     .stageName = String(caseStmt-&gt;capabilityToken.getLogicalSpelling()),</span>
+<span id="L512"><span class="lineNum">     512</span>              :                     .location = caseStmt-&gt;capabilityToken.getLoc()});</span>
 <span id="L513"><span class="lineNum">     513</span>              :             }</span>
 <span id="L514"><span class="lineNum">     514</span> <span class="tlaGNC">           1 :             caseStmt-&gt;capability = (int32_t)canonicalStage;</span></span>
 <span id="L515"><span class="lineNum">     515</span> <span class="tlaGNC">           1 :         }</span></span>
@@ -791,15 +791,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L518"><span class="lineNum">     518</span> <span class="tlaGNC">           1 :             if (isStage)</span></span>
 <span id="L519"><span class="lineNum">     519</span>              :             {</span>
 <span id="L520"><span class="lineNum">     520</span> <span class="tlaUNC">           0 :                 getSink()-&gt;diagnose(Diagnostics::TargetSwitchCaseCannotBeAStage{</span></span>
-<span id="L521"><span class="lineNum">     521</span>              :                     .location = caseStmt-&gt;capabilityToken.loc});</span>
+<span id="L521"><span class="lineNum">     521</span>              :                     .location = caseStmt-&gt;capabilityToken.getLoc()});</span>
 <span id="L522"><span class="lineNum">     522</span> <span class="tlaUNC">           0 :             }</span></span>
 <span id="L523"><span class="lineNum">     523</span>              :             else if (</span>
-<span id="L524"><span class="lineNum">     524</span> <span class="tlaGNC">           1 :                 caseStmt-&gt;capabilityToken.getContentLength() != 0 &amp;&amp;</span></span>
+<span id="L524"><span class="lineNum">     524</span> <span class="tlaGNC">           1 :                 caseStmt-&gt;capabilityToken.getLogicalSpellingLength() != 0 &amp;&amp;</span></span>
 <span id="L525"><span class="lineNum">     525</span>              :                 (set.getCapabilityTargetSets().getCount() != 1 || set.isInvalid() || set.isEmpty()))</span>
 <span id="L526"><span class="lineNum">     526</span>              :             {</span>
 <span id="L527"><span class="lineNum">     527</span> <span class="tlaGNC">           1 :                 getSink()-&gt;diagnose(Diagnostics::InvalidTargetSwitchCase{</span></span>
 <span id="L528"><span class="lineNum">     528</span>              :                     .capability = capabilityNameToString((CapabilityName)caseStmt-&gt;capability),</span>
-<span id="L529"><span class="lineNum">     529</span>              :                     .location = caseStmt-&gt;capabilityToken.loc});</span>
+<span id="L529"><span class="lineNum">     529</span>              :                     .location = caseStmt-&gt;capabilityToken.getLoc()});</span>
 <span id="L530"><span class="lineNum">     530</span>              :             }</span>
 <span id="L531"><span class="lineNum">     531</span>              :         }</span>
 <span id="L532"><span class="lineNum">     532</span>              : </span>

@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-08 05:46:14 UTC</td>
+      <td class="headerValue">2026-12-09 05:46:41 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -1575,7 +1575,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L1302"><span class="lineNum">    1302</span>              :             {</span>
 <span id="L1303"><span class="lineNum">    1303</span> <span class="tlaGNC">           1 :                 getSink()-&gt;diagnose(Diagnostics::UnknownBuiltinName{</span></span>
 <span id="L1304"><span class="lineNum">    1304</span>              :                     .name = nameExpr-&gt;value,</span>
-<span id="L1305"><span class="lineNum">    1305</span>              :                     .location = nameExpr-&gt;token.loc});</span>
+<span id="L1305"><span class="lineNum">    1305</span>              :                     .location = nameExpr-&gt;token.getLoc()});</span>
 <span id="L1306"><span class="lineNum">    1306</span> <span class="tlaGNC">           1 :                 return nullptr;</span></span>
 <span id="L1307"><span class="lineNum">    1307</span>              :             }</span>
 <span id="L1308"><span class="lineNum">    1308</span>              : </span>
@@ -2454,18 +2454,18 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L2181"><span class="lineNum">    2181</span>              : </span>
 <span id="L2182"><span class="lineNum">    2182</span> <span class="tlaGNC">           1 :     if (auto packOffsetModifier = as&lt;HLSLPackOffsetSemantic&gt;(m))</span></span>
 <span id="L2183"><span class="lineNum">    2183</span>              :     {</span>
-<span id="L2184"><span class="lineNum">    2184</span> <span class="tlaGNC">           1 :         if (!packOffsetModifier-&gt;registerName.getContent().startsWith(&quot;c&quot;))</span></span>
+<span id="L2184"><span class="lineNum">    2184</span> <span class="tlaGNC">           1 :         if (!packOffsetModifier-&gt;registerName.getLogicalSpelling().startsWith(&quot;c&quot;))</span></span>
 <span id="L2185"><span class="lineNum">    2185</span>              :         {</span>
 <span id="L2186"><span class="lineNum">    2186</span> <span class="tlaUNC">           0 :             getSink()-&gt;diagnose(Diagnostics::UnknownRegisterClass{</span></span>
-<span id="L2187"><span class="lineNum">    2187</span>              :                 .className = packOffsetModifier-&gt;registerName.getContent(),</span>
+<span id="L2187"><span class="lineNum">    2187</span>              :                 .className = packOffsetModifier-&gt;registerName.getLogicalSpelling(),</span>
 <span id="L2188"><span class="lineNum">    2188</span>              :                 .location = packOffsetModifier-&gt;loc});</span>
 <span id="L2189"><span class="lineNum">    2189</span>              :             return m;</span>
 <span id="L2190"><span class="lineNum">    2190</span>              :         }</span>
 <span id="L2191"><span class="lineNum">    2191</span> <span class="tlaGNC">           1 :         auto uniformOffset =</span></span>
-<span id="L2192"><span class="lineNum">    2192</span>              :             stringToInt(packOffsetModifier-&gt;registerName.getContent().tail(1)) * 16;</span>
-<span id="L2193"><span class="lineNum">    2193</span> <span class="tlaGNC">           1 :         if (packOffsetModifier-&gt;componentMask.getContentLength())</span></span>
+<span id="L2192"><span class="lineNum">    2192</span>              :             stringToInt(packOffsetModifier-&gt;registerName.getLogicalSpelling().tail(1)) * 16;</span>
+<span id="L2193"><span class="lineNum">    2193</span> <span class="tlaGNC">           1 :         if (packOffsetModifier-&gt;componentMask.getLogicalSpellingLength())</span></span>
 <span id="L2194"><span class="lineNum">    2194</span>              :         {</span>
-<span id="L2195"><span class="lineNum">    2195</span> <span class="tlaGNC">           1 :             switch (packOffsetModifier-&gt;componentMask.getContent()[0])</span></span>
+<span id="L2195"><span class="lineNum">    2195</span> <span class="tlaGNC">           1 :             switch (packOffsetModifier-&gt;componentMask.getLogicalSpelling()[0])</span></span>
 <span id="L2196"><span class="lineNum">    2196</span>              :             {</span>
 <span id="L2197"><span class="lineNum">    2197</span>              :             case &#x27;x&#x27;:</span>
 <span id="L2198"><span class="lineNum">    2198</span>              :                 uniformOffset += 0;</span>
@@ -2481,7 +2481,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L2208"><span class="lineNum">    2208</span>              :                 break;</span>
 <span id="L2209"><span class="lineNum">    2209</span>              :             default:</span>
 <span id="L2210"><span class="lineNum">    2210</span> <span class="tlaUNC">           0 :                 getSink()-&gt;diagnose(Diagnostics::InvalidComponentMask{</span></span>
-<span id="L2211"><span class="lineNum">    2211</span>              :                     .mask = packOffsetModifier-&gt;componentMask.getContent(),</span>
+<span id="L2211"><span class="lineNum">    2211</span>              :                     .mask = packOffsetModifier-&gt;componentMask.getLogicalSpelling(),</span>
 <span id="L2212"><span class="lineNum">    2212</span>              :                     .location = packOffsetModifier-&gt;loc});</span>
 <span id="L2213"><span class="lineNum">    2213</span>              :                 break;</span>
 <span id="L2214"><span class="lineNum">    2214</span>              :             }</span>
@@ -2969,12 +2969,12 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L2696"><span class="lineNum">    2696</span>              :         {</span>
 <span id="L2697"><span class="lineNum">    2697</span> <span class="tlaGNC">           1 :             for (auto&amp; stageToken : readModifier-&gt;stageNameTokens)</span></span>
 <span id="L2698"><span class="lineNum">    2698</span>              :             {</span>
-<span id="L2699"><span class="lineNum">    2699</span> <span class="tlaGNC">           1 :                 String stageName = stageToken.getContent();</span></span>
+<span id="L2699"><span class="lineNum">    2699</span> <span class="tlaGNC">           1 :                 String stageName = stageToken.getLogicalSpelling();</span></span>
 <span id="L2700"><span class="lineNum">    2700</span> <span class="tlaGNC">           1 :                 if (!validStages.contains(stageName))</span></span>
 <span id="L2701"><span class="lineNum">    2701</span>              :                 {</span>
 <span id="L2702"><span class="lineNum">    2702</span> <span class="tlaGNC">           1 :                     getSink()-&gt;diagnose(Diagnostics::RayPayloadInvalidStageInAccessQualifier{</span></span>
 <span id="L2703"><span class="lineNum">    2703</span>              :                         .stageName = stageName,</span>
-<span id="L2704"><span class="lineNum">    2704</span>              :                         .location = stageToken.loc});</span>
+<span id="L2704"><span class="lineNum">    2704</span>              :                         .location = stageToken.getLoc()});</span>
 <span id="L2705"><span class="lineNum">    2705</span>              :                 }</span>
 <span id="L2706"><span class="lineNum">    2706</span> <span class="tlaGNC">           1 :             }</span></span>
 <span id="L2707"><span class="lineNum">    2707</span>              :         }</span>
@@ -2984,12 +2984,12 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L2711"><span class="lineNum">    2711</span>              :         {</span>
 <span id="L2712"><span class="lineNum">    2712</span> <span class="tlaGNC">           1 :             for (auto&amp; stageToken : writeModifier-&gt;stageNameTokens)</span></span>
 <span id="L2713"><span class="lineNum">    2713</span>              :             {</span>
-<span id="L2714"><span class="lineNum">    2714</span> <span class="tlaGNC">           1 :                 String stageName = stageToken.getContent();</span></span>
+<span id="L2714"><span class="lineNum">    2714</span> <span class="tlaGNC">           1 :                 String stageName = stageToken.getLogicalSpelling();</span></span>
 <span id="L2715"><span class="lineNum">    2715</span> <span class="tlaGNC">           1 :                 if (!validStages.contains(stageName))</span></span>
 <span id="L2716"><span class="lineNum">    2716</span>              :                 {</span>
 <span id="L2717"><span class="lineNum">    2717</span> <span class="tlaGNC">           1 :                     getSink()-&gt;diagnose(Diagnostics::RayPayloadInvalidStageInAccessQualifier{</span></span>
 <span id="L2718"><span class="lineNum">    2718</span>              :                         .stageName = stageName,</span>
-<span id="L2719"><span class="lineNum">    2719</span>              :                         .location = stageToken.loc});</span>
+<span id="L2719"><span class="lineNum">    2719</span>              :                         .location = stageToken.getLoc()});</span>
 <span id="L2720"><span class="lineNum">    2720</span>              :                 }</span>
 <span id="L2721"><span class="lineNum">    2721</span> <span class="tlaGNC">           1 :             }</span></span>
 <span id="L2722"><span class="lineNum">    2722</span>              :         }</span>

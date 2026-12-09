@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-08 05:45:50 UTC</td>
+      <td class="headerValue">2026-12-09 05:46:09 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -1539,14 +1539,31 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L1254"><span class="lineNum">    1254</span>              : </span>
 <span id="L1255"><span class="lineNum">    1255</span>              : bool isLocalVar(const Decl* decl);</span>
 <span id="L1256"><span class="lineNum">    1256</span>              : </span>
-<span id="L1257"><span class="lineNum">    1257</span>              : </span>
-<span id="L1258"><span class="lineNum">    1258</span>              : void addSiblingScopeForContainerDecl(ASTBuilder* builder, Scope* destScope, ContainerDecl* source);</span>
-<span id="L1259"><span class="lineNum">    1259</span>              : </span>
-<span id="L1260"><span class="lineNum">    1260</span>              : // Cast `decl` to a valid `ContainerDecl*` if its members will become global scope symbols after</span>
-<span id="L1261"><span class="lineNum">    1261</span>              : // lowering to IR. This currently includes: `NamespaceDecl`, `ModuleDecl` and `FileDecl`.</span>
-<span id="L1262"><span class="lineNum">    1262</span>              : ContainerDecl* isStaticScopeDecl(Decl* decl);</span>
-<span id="L1263"><span class="lineNum">    1263</span>              : </span>
-<span id="L1264"><span class="lineNum">    1264</span>              : } // namespace Slang</span>
+<span id="L1257"><span class="lineNum">    1257</span>              : /// The name of the member function that semantic checking adds to every class to destroy an</span>
+<span id="L1258"><span class="lineNum">    1258</span>              : /// instance once its last reference is released. User code cannot spell the name, so it never</span>
+<span id="L1259"><span class="lineNum">    1259</span>              : /// collides with a declared member.</span>
+<span id="L1260"><span class="lineNum">    1260</span>              : extern const UnownedStringSlice kClassDestroyFuncName;</span>
+<span id="L1261"><span class="lineNum">    1261</span>              : </span>
+<span id="L1262"><span class="lineNum">    1262</span>              : /// Return the destroy function of the class `classDecl`, or null if semantic checking has not</span>
+<span id="L1263"><span class="lineNum">    1263</span>              : /// added it yet.</span>
+<span id="L1264"><span class="lineNum">    1264</span>              : ///</span>
+<span id="L1265"><span class="lineNum">    1265</span>              : /// Consider `class Node { int value; Node next; }`. Semantic checking adds a member</span>
+<span id="L1266"><span class="lineNum">    1266</span>              : /// `void $destroy()` with an empty body to `Node`, and lowering makes that body free the object.</span>
+<span id="L1267"><span class="lineNum">    1267</span>              : /// The function is an ordinary member, so it gets its linkage name, its generic parameters, and</span>
+<span id="L1268"><span class="lineNum">    1268</span>              : /// its import into another module the way every member function does.</span>
+<span id="L1269"><span class="lineNum">    1269</span>              : FuncDecl* findClassDestroyFunc(ClassDecl* classDecl);</span>
+<span id="L1270"><span class="lineNum">    1270</span>              : </span>
+<span id="L1271"><span class="lineNum">    1271</span>              : /// Return whether `decl` is the destroy function of a class; see `findClassDestroyFunc`.</span>
+<span id="L1272"><span class="lineNum">    1272</span>              : bool isClassDestroyFunc(Decl* decl);</span>
+<span id="L1273"><span class="lineNum">    1273</span>              : </span>
+<span id="L1274"><span class="lineNum">    1274</span>              : </span>
+<span id="L1275"><span class="lineNum">    1275</span>              : void addSiblingScopeForContainerDecl(ASTBuilder* builder, Scope* destScope, ContainerDecl* source);</span>
+<span id="L1276"><span class="lineNum">    1276</span>              : </span>
+<span id="L1277"><span class="lineNum">    1277</span>              : // Cast `decl` to a valid `ContainerDecl*` if its members will become global scope symbols after</span>
+<span id="L1278"><span class="lineNum">    1278</span>              : // lowering to IR. This currently includes: `NamespaceDecl`, `ModuleDecl` and `FileDecl`.</span>
+<span id="L1279"><span class="lineNum">    1279</span>              : ContainerDecl* isStaticScopeDecl(Decl* decl);</span>
+<span id="L1280"><span class="lineNum">    1280</span>              : </span>
+<span id="L1281"><span class="lineNum">    1281</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

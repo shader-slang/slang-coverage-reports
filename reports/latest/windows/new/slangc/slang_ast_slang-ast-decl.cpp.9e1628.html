@@ -254,15 +254,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-08 05:46:15 UTC</td>
+      <td class="headerValue">2026-12-09 05:46:42 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
     <div class="metricCard">
       <span class="metricLabel">Lines</span>
-      <span class="metricValue">94.3&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:94.3%;background-color:hsl(111, 70%, 50%)"></div></div>
-      <span class="metricCounts">181 / 192</span>
+      <span class="metricValue">94.1&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:94.1%;background-color:hsl(111, 70%, 50%)"></div></div>
+      <span class="metricCounts">191 / 203</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -815,32 +815,52 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L542"><span class="lineNum">     542</span>              :     return false;</span>
 <span id="L543"><span class="lineNum">     543</span> <span class="tlaGNC">           1 : }</span></span>
 <span id="L544"><span class="lineNum">     544</span>              : </span>
-<span id="L545"><span class="lineNum">     545</span>              : ThisTypeDecl* InterfaceDecl::getThisTypeDecl()</span>
-<span id="L546"><span class="lineNum">     546</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L547"><span class="lineNum">     547</span> <span class="tlaGNC">           1 :     auto thisTypeDecl = findFirstDirectMemberDeclOfType&lt;ThisTypeDecl&gt;();</span></span>
-<span id="L548"><span class="lineNum">     548</span> <span class="tlaGNC">           1 :     if (!thisTypeDecl)</span></span>
-<span id="L549"><span class="lineNum">     549</span>              :     {</span>
-<span id="L550"><span class="lineNum">     550</span> <span class="tlaUNC">           0 :         SLANG_UNEXPECTED(&quot;InterfaceDecl does not have a ThisType decl.&quot;);</span></span>
-<span id="L551"><span class="lineNum">     551</span>              :     }</span>
-<span id="L552"><span class="lineNum">     552</span>              :     return thisTypeDecl;</span>
+<span id="L545"><span class="lineNum">     545</span>              : const UnownedStringSlice kClassDestroyFuncName = toSlice(&quot;$destroy&quot;);</span>
+<span id="L546"><span class="lineNum">     546</span>              : </span>
+<span id="L547"><span class="lineNum">     547</span>              : bool isClassDestroyFunc(Decl* decl)</span>
+<span id="L548"><span class="lineNum">     548</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L549"><span class="lineNum">     549</span> <span class="tlaGNC">           1 :     if (!as&lt;FuncDecl&gt;(decl) || !as&lt;ClassDecl&gt;(decl-&gt;parentDecl))</span></span>
+<span id="L550"><span class="lineNum">     550</span>              :         return false;</span>
+<span id="L551"><span class="lineNum">     551</span> <span class="tlaGNC">           1 :     auto name = decl-&gt;getName();</span></span>
+<span id="L552"><span class="lineNum">     552</span> <span class="tlaGNC">           1 :     return name &amp;&amp; name-&gt;text.getUnownedSlice() == kClassDestroyFuncName;</span></span>
 <span id="L553"><span class="lineNum">     553</span> <span class="tlaGNC">           1 : }</span></span>
 <span id="L554"><span class="lineNum">     554</span>              : </span>
-<span id="L555"><span class="lineNum">     555</span>              : InterfaceDecl* ThisTypeConstraintDecl::getInterfaceDecl()</span>
+<span id="L555"><span class="lineNum">     555</span>              : FuncDecl* findClassDestroyFunc(ClassDecl* classDecl)</span>
 <span id="L556"><span class="lineNum">     556</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L557"><span class="lineNum">     557</span> <span class="tlaGNC">           1 :     return as&lt;InterfaceDecl&gt;(parentDecl-&gt;parentDecl);</span></span>
-<span id="L558"><span class="lineNum">     558</span>              : }</span>
-<span id="L559"><span class="lineNum">     559</span>              : </span>
-<span id="L560"><span class="lineNum">     560</span>              : void AggTypeDecl::addTag(TypeTag tag)</span>
-<span id="L561"><span class="lineNum">     561</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L562"><span class="lineNum">     562</span> <span class="tlaGNC">           1 :     typeTags = (TypeTag)((int)typeTags | (int)tag);</span></span>
+<span id="L557"><span class="lineNum">     557</span> <span class="tlaGNC">           1 :     for (auto func : classDecl-&gt;getDirectMemberDeclsOfType&lt;FuncDecl&gt;())</span></span>
+<span id="L558"><span class="lineNum">     558</span>              :     {</span>
+<span id="L559"><span class="lineNum">     559</span> <span class="tlaGNC">           1 :         if (isClassDestroyFunc(func))</span></span>
+<span id="L560"><span class="lineNum">     560</span> <span class="tlaGNC">           1 :             return func;</span></span>
+<span id="L561"><span class="lineNum">     561</span>              :     }</span>
+<span id="L562"><span class="lineNum">     562</span> <span class="tlaUNC">           0 :     return nullptr;</span></span>
 <span id="L563"><span class="lineNum">     563</span> <span class="tlaGNC">           1 : }</span></span>
 <span id="L564"><span class="lineNum">     564</span>              : </span>
-<span id="L565"><span class="lineNum">     565</span>              : bool AggTypeDecl::hasTag(TypeTag tag)</span>
+<span id="L565"><span class="lineNum">     565</span>              : ThisTypeDecl* InterfaceDecl::getThisTypeDecl()</span>
 <span id="L566"><span class="lineNum">     566</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L567"><span class="lineNum">     567</span> <span class="tlaGNC">           1 :     return ((int)typeTags &amp; (int)tag) != 0;</span></span>
-<span id="L568"><span class="lineNum">     568</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L569"><span class="lineNum">     569</span>              : </span>
-<span id="L570"><span class="lineNum">     570</span>              : } // namespace Slang</span>
+<span id="L567"><span class="lineNum">     567</span> <span class="tlaGNC">           1 :     auto thisTypeDecl = findFirstDirectMemberDeclOfType&lt;ThisTypeDecl&gt;();</span></span>
+<span id="L568"><span class="lineNum">     568</span> <span class="tlaGNC">           1 :     if (!thisTypeDecl)</span></span>
+<span id="L569"><span class="lineNum">     569</span>              :     {</span>
+<span id="L570"><span class="lineNum">     570</span> <span class="tlaUNC">           0 :         SLANG_UNEXPECTED(&quot;InterfaceDecl does not have a ThisType decl.&quot;);</span></span>
+<span id="L571"><span class="lineNum">     571</span>              :     }</span>
+<span id="L572"><span class="lineNum">     572</span>              :     return thisTypeDecl;</span>
+<span id="L573"><span class="lineNum">     573</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L574"><span class="lineNum">     574</span>              : </span>
+<span id="L575"><span class="lineNum">     575</span>              : InterfaceDecl* ThisTypeConstraintDecl::getInterfaceDecl()</span>
+<span id="L576"><span class="lineNum">     576</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L577"><span class="lineNum">     577</span> <span class="tlaGNC">           1 :     return as&lt;InterfaceDecl&gt;(parentDecl-&gt;parentDecl);</span></span>
+<span id="L578"><span class="lineNum">     578</span>              : }</span>
+<span id="L579"><span class="lineNum">     579</span>              : </span>
+<span id="L580"><span class="lineNum">     580</span>              : void AggTypeDecl::addTag(TypeTag tag)</span>
+<span id="L581"><span class="lineNum">     581</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L582"><span class="lineNum">     582</span> <span class="tlaGNC">           1 :     typeTags = (TypeTag)((int)typeTags | (int)tag);</span></span>
+<span id="L583"><span class="lineNum">     583</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L584"><span class="lineNum">     584</span>              : </span>
+<span id="L585"><span class="lineNum">     585</span>              : bool AggTypeDecl::hasTag(TypeTag tag)</span>
+<span id="L586"><span class="lineNum">     586</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L587"><span class="lineNum">     587</span> <span class="tlaGNC">           1 :     return ((int)typeTags &amp; (int)tag) != 0;</span></span>
+<span id="L588"><span class="lineNum">     588</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L589"><span class="lineNum">     589</span>              : </span>
+<span id="L590"><span class="lineNum">     590</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

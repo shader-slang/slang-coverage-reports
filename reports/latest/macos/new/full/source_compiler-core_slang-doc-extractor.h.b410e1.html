@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-08 05:46:04 UTC</td>
+      <td class="headerValue">2026-12-09 05:46:28 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -320,8 +320,8 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L29"><span class="lineNum">      29</span>                         :         {</span>
 <span id="L30"><span class="lineNum">      30</span>                         :             Before = 0x1,</span>
 <span id="L31"><span class="lineNum">      31</span>                         :             After = 0x2,</span>
-<span id="L32"><span class="lineNum">      32</span>                         :             IsMultiToken = 0x4, ///&lt; Can use more than one token</span>
-<span id="L33"><span class="lineNum">      33</span>                         :             IsBlock = 0x8,      ///&lt;</span>
+<span id="L32"><span class="lineNum">      32</span>                         :             AllowsMultipleComments = 0x4, ///&lt; Markup can span adjacent line comments.</span>
+<span id="L33"><span class="lineNum">      33</span>                         :             IsBlock = 0x8,                ///&lt;</span>
 <span id="L34"><span class="lineNum">      34</span>                         :         };</span>
 <span id="L35"><span class="lineNum">      35</span>                         :     };</span>
 <span id="L36"><span class="lineNum">      36</span>                         : </span>
@@ -415,82 +415,83 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L124"><span class="lineNum">     124</span>                         :         MarkupVisibility visibilty; ///&lt; Visibility of the item</span>
 <span id="L125"><span class="lineNum">     125</span>                         :     };</span>
 <span id="L126"><span class="lineNum">     126</span>                         : </span>
-<span id="L127"><span class="lineNum">     127</span>                         :     struct FindInfo</span>
-<span id="L128"><span class="lineNum">     128</span>                         :     {</span>
-<span id="L129"><span class="lineNum">     129</span>                         :         SourceView* sourceView; ///&lt; The source view the tokens were generated from</span>
-<span id="L130"><span class="lineNum">     130</span>                         :         TokenList* tokenList;   ///&lt; The token list</span>
-<span id="L131"><span class="lineNum">     131</span>                         :         Index tokenIndex;       ///&lt; The token index location (where searches start from)</span>
-<span id="L132"><span class="lineNum">     132</span>                         :         Index lineIndex;        ///&lt; The line number for the decl</span>
-<span id="L133"><span class="lineNum">     133</span>                         :     };</span>
-<span id="L134"><span class="lineNum">     134</span>                         : </span>
-<span id="L135"><span class="lineNum">     135</span> <span class="tlaUNC">           0            :     void setSearchInOrdinaryComments(bool val) { m_searchInOrindaryComments = val; }</span></span>
-<span id="L136"><span class="lineNum">     136</span>                         : </span>
-<span id="L137"><span class="lineNum">     137</span>                         :     /// Extracts &#x27;markup&#x27; doc information for the specified input items</span>
-<span id="L138"><span class="lineNum">     138</span>                         :     /// The output is placed in out - with the items now in the source order *not* the order of the</span>
-<span id="L139"><span class="lineNum">     139</span>                         :     /// input items The inputIndex on the output holds the input item index The outViews holds the</span>
-<span id="L140"><span class="lineNum">     140</span>                         :     /// views specified in viewIndex in the output, which may be useful for determining where the</span>
-<span id="L141"><span class="lineNum">     141</span>                         :     /// documentation was placed in source</span>
-<span id="L142"><span class="lineNum">     142</span>                         :     SlangResult extract(</span>
-<span id="L143"><span class="lineNum">     143</span>                         :         const SearchItemInput* inputItems,</span>
-<span id="L144"><span class="lineNum">     144</span>                         :         Index inputCount,</span>
-<span id="L145"><span class="lineNum">     145</span>                         :         SourceManager* sourceManager,</span>
-<span id="L146"><span class="lineNum">     146</span>                         :         DiagnosticSink* sink,</span>
-<span id="L147"><span class="lineNum">     147</span>                         :         List&lt;SourceView*&gt;&amp; outViews,</span>
-<span id="L148"><span class="lineNum">     148</span>                         :         List&lt;SearchItemOutput&gt;&amp; out);</span>
-<span id="L149"><span class="lineNum">     149</span>                         : </span>
-<span id="L150"><span class="lineNum">     150</span>                         :     static MarkupFlags getFlags(MarkupType type);</span>
-<span id="L151"><span class="lineNum">     151</span>                         :     static MarkupType findMarkupType(const Token&amp; tok);</span>
-<span id="L152"><span class="lineNum">     152</span>                         :     static UnownedStringSlice removeStart(MarkupType type, const UnownedStringSlice&amp; comment);</span>
-<span id="L153"><span class="lineNum">     153</span>                         : </span>
-<span id="L154"><span class="lineNum">     154</span>                         : protected:</span>
-<span id="L155"><span class="lineNum">     155</span>                         :     /// returns SLANG_E_NOT_FOUND if not found, SLANG_OK on success else an error</span>
-<span id="L156"><span class="lineNum">     156</span>                         :     SlangResult _findMarkup(const FindInfo&amp; info, Location location, FoundMarkup&amp; out);</span>
-<span id="L157"><span class="lineNum">     157</span>                         : </span>
-<span id="L158"><span class="lineNum">     158</span>                         :     /// Locations are processed in order, and the first successful used. If found in another</span>
-<span id="L159"><span class="lineNum">     159</span>                         :     /// location will issue a warning. returns SLANG_E_NOT_FOUND if not found, SLANG_OK on success</span>
-<span id="L160"><span class="lineNum">     160</span>                         :     /// else an error</span>
-<span id="L161"><span class="lineNum">     161</span>                         :     SlangResult _findFirstMarkup(</span>
-<span id="L162"><span class="lineNum">     162</span>                         :         const FindInfo&amp; info,</span>
-<span id="L163"><span class="lineNum">     163</span>                         :         const Location* locs,</span>
-<span id="L164"><span class="lineNum">     164</span>                         :         Index locCount,</span>
-<span id="L165"><span class="lineNum">     165</span>                         :         FoundMarkup&amp; out,</span>
-<span id="L166"><span class="lineNum">     166</span>                         :         Index&amp; outIndex);</span>
-<span id="L167"><span class="lineNum">     167</span>                         : </span>
-<span id="L168"><span class="lineNum">     168</span>                         :     SlangResult _findMarkup(</span>
-<span id="L169"><span class="lineNum">     169</span>                         :         const FindInfo&amp; info,</span>
-<span id="L170"><span class="lineNum">     170</span>                         :         const Location* locs,</span>
-<span id="L171"><span class="lineNum">     171</span>                         :         Index locCount,</span>
-<span id="L172"><span class="lineNum">     172</span>                         :         FoundMarkup&amp; out);</span>
-<span id="L173"><span class="lineNum">     173</span>                         : </span>
-<span id="L174"><span class="lineNum">     174</span>                         :     /// Given the decl, the token stream, and the decls tokenIndex, try to find some associated</span>
-<span id="L175"><span class="lineNum">     175</span>                         :     /// markup</span>
+<span id="L127"><span class="lineNum">     127</span>                         :     /// A declaration&#x27;s position in the lexeme stream for a source view.</span>
+<span id="L128"><span class="lineNum">     128</span>                         :     struct FindInfo</span>
+<span id="L129"><span class="lineNum">     129</span>                         :     {</span>
+<span id="L130"><span class="lineNum">     130</span>                         :         SourceView* sourceView;</span>
+<span id="L131"><span class="lineNum">     131</span>                         :         LexemeList* lexemes;</span>
+<span id="L132"><span class="lineNum">     132</span>                         :         Index lexemeIndex; ///&lt; The index in `lexemes` where the search starts.</span>
+<span id="L133"><span class="lineNum">     133</span>                         :         Index lineIndex;   ///&lt; The declaration&#x27;s line index in the file.</span>
+<span id="L134"><span class="lineNum">     134</span>                         :     };</span>
+<span id="L135"><span class="lineNum">     135</span>                         : </span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaUNC">           0            :     void setSearchInOrdinaryComments(bool val) { m_searchInOrindaryComments = val; }</span></span>
+<span id="L137"><span class="lineNum">     137</span>                         : </span>
+<span id="L138"><span class="lineNum">     138</span>                         :     /// Extracts &#x27;markup&#x27; doc information for the specified input items</span>
+<span id="L139"><span class="lineNum">     139</span>                         :     /// The output is placed in out - with the items now in the source order *not* the order of the</span>
+<span id="L140"><span class="lineNum">     140</span>                         :     /// input items The inputIndex on the output holds the input item index The outViews holds the</span>
+<span id="L141"><span class="lineNum">     141</span>                         :     /// views specified in viewIndex in the output, which may be useful for determining where the</span>
+<span id="L142"><span class="lineNum">     142</span>                         :     /// documentation was placed in source</span>
+<span id="L143"><span class="lineNum">     143</span>                         :     SlangResult extract(</span>
+<span id="L144"><span class="lineNum">     144</span>                         :         const SearchItemInput* inputItems,</span>
+<span id="L145"><span class="lineNum">     145</span>                         :         Index inputCount,</span>
+<span id="L146"><span class="lineNum">     146</span>                         :         SourceManager* sourceManager,</span>
+<span id="L147"><span class="lineNum">     147</span>                         :         DiagnosticSink* sink,</span>
+<span id="L148"><span class="lineNum">     148</span>                         :         List&lt;SourceView*&gt;&amp; outViews,</span>
+<span id="L149"><span class="lineNum">     149</span>                         :         List&lt;SearchItemOutput&gt;&amp; out);</span>
+<span id="L150"><span class="lineNum">     150</span>                         : </span>
+<span id="L151"><span class="lineNum">     151</span>                         :     static MarkupFlags getFlags(MarkupType type);</span>
+<span id="L152"><span class="lineNum">     152</span>                         :     static MarkupType findMarkupType(const Lexeme&amp; lexeme);</span>
+<span id="L153"><span class="lineNum">     153</span>                         :     static UnownedStringSlice removeStart(MarkupType type, const UnownedStringSlice&amp; comment);</span>
+<span id="L154"><span class="lineNum">     154</span>                         : </span>
+<span id="L155"><span class="lineNum">     155</span>                         : protected:</span>
+<span id="L156"><span class="lineNum">     156</span>                         :     /// returns SLANG_E_NOT_FOUND if not found, SLANG_OK on success else an error</span>
+<span id="L157"><span class="lineNum">     157</span>                         :     SlangResult _findMarkup(const FindInfo&amp; info, Location location, FoundMarkup&amp; out);</span>
+<span id="L158"><span class="lineNum">     158</span>                         : </span>
+<span id="L159"><span class="lineNum">     159</span>                         :     /// Locations are processed in order, and the first successful used. If found in another</span>
+<span id="L160"><span class="lineNum">     160</span>                         :     /// location will issue a warning. returns SLANG_E_NOT_FOUND if not found, SLANG_OK on success</span>
+<span id="L161"><span class="lineNum">     161</span>                         :     /// else an error</span>
+<span id="L162"><span class="lineNum">     162</span>                         :     SlangResult _findFirstMarkup(</span>
+<span id="L163"><span class="lineNum">     163</span>                         :         const FindInfo&amp; info,</span>
+<span id="L164"><span class="lineNum">     164</span>                         :         const Location* locs,</span>
+<span id="L165"><span class="lineNum">     165</span>                         :         Index locCount,</span>
+<span id="L166"><span class="lineNum">     166</span>                         :         FoundMarkup&amp; out,</span>
+<span id="L167"><span class="lineNum">     167</span>                         :         Index&amp; outIndex);</span>
+<span id="L168"><span class="lineNum">     168</span>                         : </span>
+<span id="L169"><span class="lineNum">     169</span>                         :     SlangResult _findMarkup(</span>
+<span id="L170"><span class="lineNum">     170</span>                         :         const FindInfo&amp; info,</span>
+<span id="L171"><span class="lineNum">     171</span>                         :         const Location* locs,</span>
+<span id="L172"><span class="lineNum">     172</span>                         :         Index locCount,</span>
+<span id="L173"><span class="lineNum">     173</span>                         :         FoundMarkup&amp; out);</span>
+<span id="L174"><span class="lineNum">     174</span>                         : </span>
+<span id="L175"><span class="lineNum">     175</span>                         :     /// Finds markup for a declaration starting at its lexeme in `info`.</span>
 <span id="L176"><span class="lineNum">     176</span>                         :     SlangResult _findMarkup(const FindInfo&amp; info, SearchStyle searchStyle, FoundMarkup&amp; out);</span>
 <span id="L177"><span class="lineNum">     177</span>                         : </span>
-<span id="L178"><span class="lineNum">     178</span>                         :     /// Given a found markup location extracts the contents of the tokens into out</span>
+<span id="L178"><span class="lineNum">     178</span>                         :     /// Extracts the markup text from the found range of comment lexemes into `out`.</span>
 <span id="L179"><span class="lineNum">     179</span>                         :     SlangResult _extractMarkup(</span>
 <span id="L180"><span class="lineNum">     180</span>                         :         const FindInfo&amp; info,</span>
 <span id="L181"><span class="lineNum">     181</span>                         :         const FoundMarkup&amp; foundMarkup,</span>
 <span id="L182"><span class="lineNum">     182</span>                         :         StringBuilder&amp; out);</span>
 <span id="L183"><span class="lineNum">     183</span>                         : </span>
-<span id="L184"><span class="lineNum">     184</span>                         :     /// Given a location, try to find the first token index that could potentially be markup</span>
-<span id="L185"><span class="lineNum">     185</span>                         :     /// Will return -1 if not found</span>
-<span id="L186"><span class="lineNum">     186</span>                         :     Index _findStartIndex(const FindInfo&amp; info, Location location);</span>
-<span id="L187"><span class="lineNum">     187</span>                         : </span>
-<span id="L188"><span class="lineNum">     188</span>                         :     /// True if the tok is &#x27;on&#x27; lineIndex. Interpretation of &#x27;on&#x27; depends on the markup type.</span>
-<span id="L189"><span class="lineNum">     189</span>                         :     static bool _isTokenOnLineIndex(</span>
-<span id="L190"><span class="lineNum">     190</span>                         :         SourceView* sourceView,</span>
-<span id="L191"><span class="lineNum">     191</span>                         :         MarkupType type,</span>
-<span id="L192"><span class="lineNum">     192</span>                         :         const Token&amp; tok,</span>
-<span id="L193"><span class="lineNum">     193</span>                         :         Index lineIndex);</span>
-<span id="L194"><span class="lineNum">     194</span>                         : </span>
-<span id="L195"><span class="lineNum">     195</span>                         :     DiagnosticSink* m_sink;</span>
-<span id="L196"><span class="lineNum">     196</span>                         : </span>
-<span id="L197"><span class="lineNum">     197</span>                         :     bool m_searchInOrindaryComments = false;</span>
-<span id="L198"><span class="lineNum">     198</span>                         : };</span>
-<span id="L199"><span class="lineNum">     199</span>                         : </span>
-<span id="L200"><span class="lineNum">     200</span>                         : } // namespace Slang</span>
-<span id="L201"><span class="lineNum">     201</span>                         : </span>
-<span id="L202"><span class="lineNum">     202</span>                         : #endif</span>
+<span id="L184"><span class="lineNum">     184</span>                         :     /// Returns the index of the first candidate markup lexeme, or -1 if none is found.</span>
+<span id="L185"><span class="lineNum">     185</span>                         :     Index _findStartLexemeIndex(const FindInfo&amp; info, Location location);</span>
+<span id="L186"><span class="lineNum">     186</span>                         : </span>
+<span id="L187"><span class="lineNum">     187</span>                         :     /// Tests whether the lexeme matches the requested line for this markup type.</span>
+<span id="L188"><span class="lineNum">     188</span>                         :     ///</span>
+<span id="L189"><span class="lineNum">     189</span>                         :     /// Block markup can also match the line at its start plus its logical spelling length.</span>
+<span id="L190"><span class="lineNum">     190</span>                         :     static bool _isLexemeOnLineIndex(</span>
+<span id="L191"><span class="lineNum">     191</span>                         :         SourceView* sourceView,</span>
+<span id="L192"><span class="lineNum">     192</span>                         :         MarkupType type,</span>
+<span id="L193"><span class="lineNum">     193</span>                         :         const Lexeme&amp; lexeme,</span>
+<span id="L194"><span class="lineNum">     194</span>                         :         Index lineIndex);</span>
+<span id="L195"><span class="lineNum">     195</span>                         : </span>
+<span id="L196"><span class="lineNum">     196</span>                         :     DiagnosticSink* m_sink;</span>
+<span id="L197"><span class="lineNum">     197</span>                         : </span>
+<span id="L198"><span class="lineNum">     198</span>                         :     bool m_searchInOrindaryComments = false;</span>
+<span id="L199"><span class="lineNum">     199</span>                         : };</span>
+<span id="L200"><span class="lineNum">     200</span>                         : </span>
+<span id="L201"><span class="lineNum">     201</span>                         : } // namespace Slang</span>
+<span id="L202"><span class="lineNum">     202</span>                         : </span>
+<span id="L203"><span class="lineNum">     203</span>                         : #endif</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
