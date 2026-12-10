@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-09 05:46:09 UTC</td>
+      <td class="headerValue">2026-12-10 04:55:13 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -544,31 +544,66 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L259"><span class="lineNum">     259</span>              : </span>
 <span id="L260"><span class="lineNum">     260</span>              :     SlangResult emitEntryPointsSourceFromIR(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
 <span id="L261"><span class="lineNum">     261</span>              : </span>
-<span id="L262"><span class="lineNum">     262</span>              :     SlangResult emitWithDownstreamForEntryPoints(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
-<span id="L263"><span class="lineNum">     263</span>              :     SlangResult validateEmittedSourceWithDownstream(CodeGenTarget sourceTarget);</span>
-<span id="L264"><span class="lineNum">     264</span>              : </span>
-<span id="L265"><span class="lineNum">     265</span>              :     /* Determines a suitable filename to identify the input for a given entry point being compiled.</span>
-<span id="L266"><span class="lineNum">     266</span>              :     If the end-to-end compile is a pass-through case, will attempt to find the (unique) source file</span>
-<span id="L267"><span class="lineNum">     267</span>              :     pathname for the translation unit containing the entry point at `entryPointIndex.</span>
-<span id="L268"><span class="lineNum">     268</span>              :     If the compilation is not in a pass-through case, then always returns `&quot;slang-generated&quot;`.</span>
-<span id="L269"><span class="lineNum">     269</span>              :     @param endToEndReq The end-to-end compile request which might be using pass-through compilation</span>
-<span id="L270"><span class="lineNum">     270</span>              :     @param entryPointIndex The index of the entry point to compute a filename for.</span>
-<span id="L271"><span class="lineNum">     271</span>              :     @return the appropriate source filename */</span>
-<span id="L272"><span class="lineNum">     272</span>              :     String calcSourcePathForEntryPoints();</span>
-<span id="L273"><span class="lineNum">     273</span>              : </span>
-<span id="L274"><span class="lineNum">     274</span>              :     TranslationUnitRequest* findPassThroughTranslationUnit(Int entryPointIndex);</span>
+<span id="L262"><span class="lineNum">     262</span>              :     /* The source code that a downstream compiler compiles, with what the code that produced it</span>
+<span id="L263"><span class="lineNum">     263</span>              :     knows about it. With pass-through, the source is the original source of the user. Otherwise it</span>
+<span id="L264"><span class="lineNum">     264</span>              :     is the code that Slang emitted. `extensionTracker` holds what the emitter learned about the</span>
+<span id="L265"><span class="lineNum">     265</span>              :     code, such as the CUDA shader model that it needs. `preprocessorDefinitions` and `includePaths`</span>
+<span id="L266"><span class="lineNum">     266</span>              :     are only for pass-through. */</span>
+<span id="L267"><span class="lineNum">     267</span>              :     struct DownstreamCompileInput</span>
+<span id="L268"><span class="lineNum">     268</span>              :     {</span>
+<span id="L269"><span class="lineNum">     269</span>              :         ComPtr&lt;IArtifact&gt; artifact;</span>
+<span id="L270"><span class="lineNum">     270</span>              :         SourceLanguage language = SourceLanguage::Unknown;</span>
+<span id="L271"><span class="lineNum">     271</span>              :         RefPtr&lt;ExtensionTracker&gt; extensionTracker;</span>
+<span id="L272"><span class="lineNum">     272</span>              :         Dictionary&lt;String, String&gt; preprocessorDefinitions;</span>
+<span id="L273"><span class="lineNum">     273</span>              :         List&lt;String&gt; includePaths;</span>
+<span id="L274"><span class="lineNum">     274</span>              :     };</span>
 <span id="L275"><span class="lineNum">     275</span>              : </span>
-<span id="L276"><span class="lineNum">     276</span>              : </span>
-<span id="L277"><span class="lineNum">     277</span>              :     SlangResult _emitEntryPoints(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
-<span id="L278"><span class="lineNum">     278</span>              : </span>
-<span id="L279"><span class="lineNum">     279</span>              : private:</span>
-<span id="L280"><span class="lineNum">     280</span>              :     Shared* m_shared = nullptr;</span>
-<span id="L281"><span class="lineNum">     281</span>              : };</span>
+<span id="L276"><span class="lineNum">     276</span>              :     /* Finds and loads the downstream compiler for the source code of `sourceTarget` and the target</span>
+<span id="L277"><span class="lineNum">     277</span>              :     format. With pass-through, `sourceTarget` is not used. */</span>
+<span id="L278"><span class="lineNum">     278</span>              :     SlangResult findDownstreamCompiler(</span>
+<span id="L279"><span class="lineNum">     279</span>              :         CodeGenTarget sourceTarget,</span>
+<span id="L280"><span class="lineNum">     280</span>              :         PassThroughMode&amp; outCompilerType,</span>
+<span id="L281"><span class="lineNum">     281</span>              :         IDownstreamCompiler*&amp; outCompiler);</span>
 <span id="L282"><span class="lineNum">     282</span>              : </span>
-<span id="L283"><span class="lineNum">     283</span>              : // TODO: The &quot;artifact&quot; system is a scourge.</span>
-<span id="L284"><span class="lineNum">     284</span>              : IArtifact* getSeparateDbgArtifact(IArtifact* artifact);</span>
-<span id="L285"><span class="lineNum">     285</span>              : </span>
-<span id="L286"><span class="lineNum">     286</span>              : } // namespace Slang</span>
+<span id="L283"><span class="lineNum">     283</span>              :     /* Compiles `input` to the target format with `compiler`. It does not emit source code. */</span>
+<span id="L284"><span class="lineNum">     284</span>              :     SlangResult compileSourceWithDownstream(</span>
+<span id="L285"><span class="lineNum">     285</span>              :         const DownstreamCompileInput&amp; input,</span>
+<span id="L286"><span class="lineNum">     286</span>              :         PassThroughMode compilerType,</span>
+<span id="L287"><span class="lineNum">     287</span>              :         IDownstreamCompiler* compiler,</span>
+<span id="L288"><span class="lineNum">     288</span>              :         ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
+<span id="L289"><span class="lineNum">     289</span>              : </span>
+<span id="L290"><span class="lineNum">     290</span>              :     /* Gets the source code for the downstream compiler, and compiles it to the target format. */</span>
+<span id="L291"><span class="lineNum">     291</span>              :     SlangResult emitWithDownstreamForEntryPoints(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
+<span id="L292"><span class="lineNum">     292</span>              : </span>
+<span id="L293"><span class="lineNum">     293</span>              :     /* Compiles `emittedSource`, which was emitted with `emittedSourceTracker` for `sourceTarget`,</span>
+<span id="L294"><span class="lineNum">     294</span>              :     with the downstream compiler of the target, and discards the result. */</span>
+<span id="L295"><span class="lineNum">     295</span>              :     SlangResult validateEmittedSourceWithDownstream(</span>
+<span id="L296"><span class="lineNum">     296</span>              :         CodeGenTarget sourceTarget,</span>
+<span id="L297"><span class="lineNum">     297</span>              :         IArtifact* emittedSource,</span>
+<span id="L298"><span class="lineNum">     298</span>              :         ExtensionTracker* emittedSourceTracker);</span>
+<span id="L299"><span class="lineNum">     299</span>              : </span>
+<span id="L300"><span class="lineNum">     300</span>              :     /* Determines a suitable filename to identify the input for a given entry point being compiled.</span>
+<span id="L301"><span class="lineNum">     301</span>              :     If the end-to-end compile is a pass-through case, will attempt to find the (unique) source file</span>
+<span id="L302"><span class="lineNum">     302</span>              :     pathname for the translation unit containing the entry point at `entryPointIndex.</span>
+<span id="L303"><span class="lineNum">     303</span>              :     If the compilation is not in a pass-through case, then always returns `&quot;slang-generated&quot;`.</span>
+<span id="L304"><span class="lineNum">     304</span>              :     @param endToEndReq The end-to-end compile request which might be using pass-through compilation</span>
+<span id="L305"><span class="lineNum">     305</span>              :     @param entryPointIndex The index of the entry point to compute a filename for.</span>
+<span id="L306"><span class="lineNum">     306</span>              :     @return the appropriate source filename */</span>
+<span id="L307"><span class="lineNum">     307</span>              :     String calcSourcePathForEntryPoints();</span>
+<span id="L308"><span class="lineNum">     308</span>              : </span>
+<span id="L309"><span class="lineNum">     309</span>              :     TranslationUnitRequest* findPassThroughTranslationUnit(Int entryPointIndex);</span>
+<span id="L310"><span class="lineNum">     310</span>              : </span>
+<span id="L311"><span class="lineNum">     311</span>              : </span>
+<span id="L312"><span class="lineNum">     312</span>              :     SlangResult _emitEntryPoints(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
+<span id="L313"><span class="lineNum">     313</span>              : </span>
+<span id="L314"><span class="lineNum">     314</span>              : private:</span>
+<span id="L315"><span class="lineNum">     315</span>              :     Shared* m_shared = nullptr;</span>
+<span id="L316"><span class="lineNum">     316</span>              : };</span>
+<span id="L317"><span class="lineNum">     317</span>              : </span>
+<span id="L318"><span class="lineNum">     318</span>              : // TODO: The &quot;artifact&quot; system is a scourge.</span>
+<span id="L319"><span class="lineNum">     319</span>              : IArtifact* getSeparateDbgArtifact(IArtifact* artifact);</span>
+<span id="L320"><span class="lineNum">     320</span>              : </span>
+<span id="L321"><span class="lineNum">     321</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

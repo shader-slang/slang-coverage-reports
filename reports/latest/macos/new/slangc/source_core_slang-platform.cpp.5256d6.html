@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-09 05:46:35 UTC</td>
+      <td class="headerValue">2026-12-10 04:55:40 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -639,9 +639,9 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">        1273            : }</span></span>
 <span id="L349"><span class="lineNum">     349</span>                         : </span>
 <span id="L350"><span class="lineNum">     350</span>                         : /* static */ void* SharedLibrary::findSymbolAddressByName(Handle handle, char const* name)</span>
-<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">       47025            : {</span></span>
-<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">       47025            :     return dlsym((void*)handle, name);</span></span>
-<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">       47025            : }</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">       47167            : {</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">       47167            :     return dlsym((void*)handle, name);</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">       47167            : }</span></span>
 <span id="L354"><span class="lineNum">     354</span>                         : </span>
 <span id="L355"><span class="lineNum">     355</span>                         : /* static */ void SharedLibrary::appendPlatformFileName(</span>
 <span id="L356"><span class="lineNum">     356</span>                         :     const UnownedStringSlice&amp; name,</span>
@@ -672,110 +672,125 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L381"><span class="lineNum">     381</span>                         : /* static */ SlangResult PlatformUtil::getEnvironmentVariable(</span>
 <span id="L382"><span class="lineNum">     382</span>                         :     const UnownedStringSlice&amp; name,</span>
 <span id="L383"><span class="lineNum">     383</span>                         :     StringBuilder&amp; out)</span>
-<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">       17024            : {</span></span>
+<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">       17064            : {</span></span>
 <span id="L385"><span class="lineNum">     385</span>                         : #ifdef _WIN32</span>
-<span id="L386"><span class="lineNum">     386</span>                         :     char* value = nullptr;</span>
-<span id="L387"><span class="lineNum">     387</span>                         :     size_t len = 0;</span>
-<span id="L388"><span class="lineNum">     388</span>                         :     errno_t err = _dupenv_s(&amp;value, &amp;len, String(name).getBuffer());</span>
-<span id="L389"><span class="lineNum">     389</span>                         :     if (err == 0 &amp;&amp; value != nullptr)</span>
-<span id="L390"><span class="lineNum">     390</span>                         :     {</span>
-<span id="L391"><span class="lineNum">     391</span>                         :         out.append(value);</span>
-<span id="L392"><span class="lineNum">     392</span>                         :         free(value);</span>
-<span id="L393"><span class="lineNum">     393</span>                         :         return SLANG_OK;</span>
-<span id="L394"><span class="lineNum">     394</span>                         :     }</span>
-<span id="L395"><span class="lineNum">     395</span>                         :     return SLANG_E_NOT_FOUND;</span>
-<span id="L396"><span class="lineNum">     396</span>                         : #else</span>
-<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">       17024            :     const char* value = getenv(String(name).getBuffer());</span></span>
-<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">       17024 <span class="branchAll" title="br0: 15616; br1: 1408">(2/2)</span>      :     if (value)</span></span>
-<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">       15616            :     {</span></span>
-<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">       15616            :         out.append(value);</span></span>
-<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">       15616            :         return SLANG_OK;</span></span>
-<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">       15616            :     }</span></span>
-<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">        1408            :     return SLANG_E_NOT_FOUND;</span></span>
-<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">       17024            : #endif</span></span>
-<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">       17024            : }</span></span>
-<span id="L406"><span class="lineNum">     406</span>                         : </span>
-<span id="L407"><span class="lineNum">     407</span>                         : /* static */ PlatformKind PlatformUtil::getPlatformKind()</span>
-<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">         207            : {</span></span>
-<span id="L409"><span class="lineNum">     409</span>                         : #if SLANG_WINRT</span>
-<span id="L410"><span class="lineNum">     410</span>                         :     return PlatformKind::WinRT;</span>
-<span id="L411"><span class="lineNum">     411</span>                         : #elif SLANG_XBOXONE</span>
-<span id="L412"><span class="lineNum">     412</span>                         :     return PlatformKind::XBoxOne;</span>
-<span id="L413"><span class="lineNum">     413</span>                         : #elif SLANG_WIN64</span>
-<span id="L414"><span class="lineNum">     414</span>                         :     return PlatformKind::Win64;</span>
-<span id="L415"><span class="lineNum">     415</span>                         : #elif SLANG_X360</span>
-<span id="L416"><span class="lineNum">     416</span>                         :     return PlatformKind::X360;</span>
-<span id="L417"><span class="lineNum">     417</span>                         : #elif SLANG_WIN32</span>
-<span id="L418"><span class="lineNum">     418</span>                         :     return PlatformKind::Win32;</span>
-<span id="L419"><span class="lineNum">     419</span>                         : #elif SLANG_ANDROID</span>
-<span id="L420"><span class="lineNum">     420</span>                         :     return PlatformKind::Android;</span>
-<span id="L421"><span class="lineNum">     421</span>                         : #elif SLANG_LINUX</span>
-<span id="L422"><span class="lineNum">     422</span>                         :     return PlatformKind::Linux;</span>
-<span id="L423"><span class="lineNum">     423</span>                         : #elif SLANG_IOS</span>
-<span id="L424"><span class="lineNum">     424</span>                         :     return PlatformKind::IOS;</span>
-<span id="L425"><span class="lineNum">     425</span>                         : #elif SLANG_OSX</span>
-<span id="L426"><span class="lineNum">     426</span>                         :     return PlatformKind::OSX;</span>
-<span id="L427"><span class="lineNum">     427</span>                         : #elif SLANG_PS3</span>
-<span id="L428"><span class="lineNum">     428</span>                         :     return PlatformKind::PS3;</span>
-<span id="L429"><span class="lineNum">     429</span>                         : #elif SLANG_SLANG_PS4</span>
-<span id="L430"><span class="lineNum">     430</span>                         :     return PlatformKind::PS4;</span>
-<span id="L431"><span class="lineNum">     431</span>                         : #elif SLANG_PSP2</span>
-<span id="L432"><span class="lineNum">     432</span>                         :     return PlatformKind::PSP2;</span>
-<span id="L433"><span class="lineNum">     433</span>                         : #elif SLANG_WIIU</span>
-<span id="L434"><span class="lineNum">     434</span>                         :     return PlatformKind::WIIU;</span>
-<span id="L435"><span class="lineNum">     435</span>                         : #else</span>
-<span id="L436"><span class="lineNum">     436</span>                         :     return PlatformKind::Unknown;</span>
-<span id="L437"><span class="lineNum">     437</span>                         : #endif</span>
-<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC">         207            : }</span></span>
-<span id="L439"><span class="lineNum">     439</span>                         : </span>
-<span id="L440"><span class="lineNum">     440</span>                         : static const PlatformFlags s_familyFlags[int(PlatformFamily::CountOf)] = {</span>
-<span id="L441"><span class="lineNum">     441</span>                         :     0,                                                               // Unknown</span>
-<span id="L442"><span class="lineNum">     442</span>                         :     PlatformFlag::WinRT | PlatformFlag::Win32 | PlatformFlag::Win64, // Windows</span>
-<span id="L443"><span class="lineNum">     443</span>                         :     PlatformFlag::WinRT | PlatformFlag::Win32 | PlatformFlag::Win64 | PlatformFlag::X360 |</span>
-<span id="L444"><span class="lineNum">     444</span>                         :         PlatformFlag::XBoxOne,                   // Microsoft</span>
-<span id="L445"><span class="lineNum">     445</span>                         :     PlatformFlag::Linux | PlatformFlag::Android, // Linux</span>
-<span id="L446"><span class="lineNum">     446</span>                         :     PlatformFlag::IOS | PlatformFlag::OSX,       // Apple</span>
-<span id="L447"><span class="lineNum">     447</span>                         :     PlatformFlag::Linux | PlatformFlag::Android | PlatformFlag::IOS | PlatformFlag::OSX, // Unix</span>
-<span id="L448"><span class="lineNum">     448</span>                         : };</span>
-<span id="L449"><span class="lineNum">     449</span>                         : </span>
-<span id="L450"><span class="lineNum">     450</span>                         : /* static */ PlatformFlags PlatformUtil::getPlatformFlags(PlatformFamily family)</span>
-<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">         134            : {</span></span>
-<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">         134            :     return s_familyFlags[int(family)];</span></span>
-<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">         134            : }</span></span>
+<span id="L386"><span class="lineNum">     386</span>                         :     // We read the environment block of the process instead of the copy that the C runtime keeps.</span>
+<span id="L387"><span class="lineNum">     387</span>                         :     // A module that links the C runtime statically has its own copy, which the runtime makes on</span>
+<span id="L388"><span class="lineNum">     388</span>                         :     // the first read and which only a `_putenv` call of the same module changes afterwards. A</span>
+<span id="L389"><span class="lineNum">     389</span>                         :     // variable that the application or another module sets later is absent from that copy, while</span>
+<span id="L390"><span class="lineNum">     390</span>                         :     // every `_putenv` and `SetEnvironmentVariable` call changes the process block.</span>
+<span id="L391"><span class="lineNum">     391</span>                         :     const OSString wideName = String(name).toWString();</span>
+<span id="L392"><span class="lineNum">     392</span>                         :     List&lt;wchar_t&gt; value;</span>
+<span id="L393"><span class="lineNum">     393</span>                         :     value.setCount(128);</span>
+<span id="L394"><span class="lineNum">     394</span>                         :     for (;;)</span>
+<span id="L395"><span class="lineNum">     395</span>                         :     {</span>
+<span id="L396"><span class="lineNum">     396</span>                         :         ::SetLastError(ERROR_SUCCESS);</span>
+<span id="L397"><span class="lineNum">     397</span>                         :         const DWORD length =</span>
+<span id="L398"><span class="lineNum">     398</span>                         :             ::GetEnvironmentVariableW(wideName, value.getBuffer(), DWORD(value.getCount()));</span>
+<span id="L399"><span class="lineNum">     399</span>                         :         if (length == 0 &amp;&amp; ::GetLastError() == ERROR_ENVVAR_NOT_FOUND)</span>
+<span id="L400"><span class="lineNum">     400</span>                         :             return SLANG_E_NOT_FOUND;</span>
+<span id="L401"><span class="lineNum">     401</span>                         : </span>
+<span id="L402"><span class="lineNum">     402</span>                         :         // The length counts the characters of the value when the buffer holds it. When the buffer</span>
+<span id="L403"><span class="lineNum">     403</span>                         :         // is too small, the length is the size that the value needs with its terminator.</span>
+<span id="L404"><span class="lineNum">     404</span>                         :         if (length &lt; DWORD(value.getCount()))</span>
+<span id="L405"><span class="lineNum">     405</span>                         :         {</span>
+<span id="L406"><span class="lineNum">     406</span>                         :             out.append(String::fromWString(value.getBuffer(), value.getBuffer() + length));</span>
+<span id="L407"><span class="lineNum">     407</span>                         :             return SLANG_OK;</span>
+<span id="L408"><span class="lineNum">     408</span>                         :         }</span>
+<span id="L409"><span class="lineNum">     409</span>                         :         value.setCount(Index(length));</span>
+<span id="L410"><span class="lineNum">     410</span>                         :     }</span>
+<span id="L411"><span class="lineNum">     411</span>                         : #else</span>
+<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">       17064            :     const char* value = getenv(String(name).getBuffer());</span></span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">       17064 <span class="branchAll" title="br0: 15656; br1: 1408">(2/2)</span>      :     if (value)</span></span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">       15656            :     {</span></span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">       15656            :         out.append(value);</span></span>
+<span id="L416"><span class="lineNum">     416</span> <span class="tlaGNC">       15656            :         return SLANG_OK;</span></span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">       15656            :     }</span></span>
+<span id="L418"><span class="lineNum">     418</span> <span class="tlaGNC">        1408            :     return SLANG_E_NOT_FOUND;</span></span>
+<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">       17064            : #endif</span></span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">       17064            : }</span></span>
+<span id="L421"><span class="lineNum">     421</span>                         : </span>
+<span id="L422"><span class="lineNum">     422</span>                         : /* static */ PlatformKind PlatformUtil::getPlatformKind()</span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">         207            : {</span></span>
+<span id="L424"><span class="lineNum">     424</span>                         : #if SLANG_WINRT</span>
+<span id="L425"><span class="lineNum">     425</span>                         :     return PlatformKind::WinRT;</span>
+<span id="L426"><span class="lineNum">     426</span>                         : #elif SLANG_XBOXONE</span>
+<span id="L427"><span class="lineNum">     427</span>                         :     return PlatformKind::XBoxOne;</span>
+<span id="L428"><span class="lineNum">     428</span>                         : #elif SLANG_WIN64</span>
+<span id="L429"><span class="lineNum">     429</span>                         :     return PlatformKind::Win64;</span>
+<span id="L430"><span class="lineNum">     430</span>                         : #elif SLANG_X360</span>
+<span id="L431"><span class="lineNum">     431</span>                         :     return PlatformKind::X360;</span>
+<span id="L432"><span class="lineNum">     432</span>                         : #elif SLANG_WIN32</span>
+<span id="L433"><span class="lineNum">     433</span>                         :     return PlatformKind::Win32;</span>
+<span id="L434"><span class="lineNum">     434</span>                         : #elif SLANG_ANDROID</span>
+<span id="L435"><span class="lineNum">     435</span>                         :     return PlatformKind::Android;</span>
+<span id="L436"><span class="lineNum">     436</span>                         : #elif SLANG_LINUX</span>
+<span id="L437"><span class="lineNum">     437</span>                         :     return PlatformKind::Linux;</span>
+<span id="L438"><span class="lineNum">     438</span>                         : #elif SLANG_IOS</span>
+<span id="L439"><span class="lineNum">     439</span>                         :     return PlatformKind::IOS;</span>
+<span id="L440"><span class="lineNum">     440</span>                         : #elif SLANG_OSX</span>
+<span id="L441"><span class="lineNum">     441</span>                         :     return PlatformKind::OSX;</span>
+<span id="L442"><span class="lineNum">     442</span>                         : #elif SLANG_PS3</span>
+<span id="L443"><span class="lineNum">     443</span>                         :     return PlatformKind::PS3;</span>
+<span id="L444"><span class="lineNum">     444</span>                         : #elif SLANG_SLANG_PS4</span>
+<span id="L445"><span class="lineNum">     445</span>                         :     return PlatformKind::PS4;</span>
+<span id="L446"><span class="lineNum">     446</span>                         : #elif SLANG_PSP2</span>
+<span id="L447"><span class="lineNum">     447</span>                         :     return PlatformKind::PSP2;</span>
+<span id="L448"><span class="lineNum">     448</span>                         : #elif SLANG_WIIU</span>
+<span id="L449"><span class="lineNum">     449</span>                         :     return PlatformKind::WIIU;</span>
+<span id="L450"><span class="lineNum">     450</span>                         : #else</span>
+<span id="L451"><span class="lineNum">     451</span>                         :     return PlatformKind::Unknown;</span>
+<span id="L452"><span class="lineNum">     452</span>                         : #endif</span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">         207            : }</span></span>
 <span id="L454"><span class="lineNum">     454</span>                         : </span>
-<span id="L455"><span class="lineNum">     455</span>                         : /* static */ SlangResult PlatformUtil::outputDebugMessage([[maybe_unused]] const char* text)</span>
-<span id="L456"><span class="lineNum">     456</span> <span class="tlaUNC">           0            : {</span></span>
-<span id="L457"><span class="lineNum">     457</span>                         : #ifdef _WIN32</span>
-<span id="L458"><span class="lineNum">     458</span>                         :     String textStr(text);</span>
-<span id="L459"><span class="lineNum">     459</span>                         :     OutputDebugStringW(textStr.toWString());</span>
-<span id="L460"><span class="lineNum">     460</span>                         :     return SLANG_OK;</span>
-<span id="L461"><span class="lineNum">     461</span>                         : #else</span>
-<span id="L462"><span class="lineNum">     462</span> <span class="tlaUNC">           0            :     return SLANG_E_NOT_AVAILABLE;</span></span>
-<span id="L463"><span class="lineNum">     463</span> <span class="tlaUNC">           0            : #endif</span></span>
-<span id="L464"><span class="lineNum">     464</span> <span class="tlaUNC">           0            : }</span></span>
-<span id="L465"><span class="lineNum">     465</span>                         : </span>
-<span id="L466"><span class="lineNum">     466</span>                         : /* static */ void PlatformUtil::backtrace()</span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaUNC">           0            : {</span></span>
-<span id="L468"><span class="lineNum">     468</span>                         : #if SLANG_HAS_BACKTRACE</span>
-<span id="L469"><span class="lineNum">     469</span>                         :     // Print stack trace for debugging assistance</span>
-<span id="L470"><span class="lineNum">     470</span>                         :     void* stackTrace[64];</span>
-<span id="L471"><span class="lineNum">     471</span>                         :     int stackDepth = ::backtrace(stackTrace, 64);</span>
-<span id="L472"><span class="lineNum">     472</span>                         :     char** symbols = ::backtrace_symbols(stackTrace, stackDepth);</span>
-<span id="L473"><span class="lineNum">     473</span>                         :     if (symbols)</span>
-<span id="L474"><span class="lineNum">     474</span>                         :     {</span>
-<span id="L475"><span class="lineNum">     475</span>                         :         for (int i = 0; i &lt; stackDepth; ++i)</span>
-<span id="L476"><span class="lineNum">     476</span>                         :         {</span>
-<span id="L477"><span class="lineNum">     477</span>                         :             fprintf(stdout, &quot;%s\n&quot;, symbols[i]);</span>
-<span id="L478"><span class="lineNum">     478</span>                         :         }</span>
-<span id="L479"><span class="lineNum">     479</span>                         :         free(symbols);</span>
-<span id="L480"><span class="lineNum">     480</span>                         :     }</span>
-<span id="L481"><span class="lineNum">     481</span>                         :     fprintf(stdout, &quot;\n&quot;);</span>
-<span id="L482"><span class="lineNum">     482</span>                         : #else</span>
-<span id="L483"><span class="lineNum">     483</span>                         :     fprintf(stdout, &quot;Stack trace not available on this platform.\n&quot;);</span>
-<span id="L484"><span class="lineNum">     484</span> <span class="tlaUNC">           0            : #endif</span></span>
-<span id="L485"><span class="lineNum">     485</span> <span class="tlaUNC">           0            : }</span></span>
-<span id="L486"><span class="lineNum">     486</span>                         : </span>
-<span id="L487"><span class="lineNum">     487</span>                         : } // namespace Slang</span>
+<span id="L455"><span class="lineNum">     455</span>                         : static const PlatformFlags s_familyFlags[int(PlatformFamily::CountOf)] = {</span>
+<span id="L456"><span class="lineNum">     456</span>                         :     0,                                                               // Unknown</span>
+<span id="L457"><span class="lineNum">     457</span>                         :     PlatformFlag::WinRT | PlatformFlag::Win32 | PlatformFlag::Win64, // Windows</span>
+<span id="L458"><span class="lineNum">     458</span>                         :     PlatformFlag::WinRT | PlatformFlag::Win32 | PlatformFlag::Win64 | PlatformFlag::X360 |</span>
+<span id="L459"><span class="lineNum">     459</span>                         :         PlatformFlag::XBoxOne,                   // Microsoft</span>
+<span id="L460"><span class="lineNum">     460</span>                         :     PlatformFlag::Linux | PlatformFlag::Android, // Linux</span>
+<span id="L461"><span class="lineNum">     461</span>                         :     PlatformFlag::IOS | PlatformFlag::OSX,       // Apple</span>
+<span id="L462"><span class="lineNum">     462</span>                         :     PlatformFlag::Linux | PlatformFlag::Android | PlatformFlag::IOS | PlatformFlag::OSX, // Unix</span>
+<span id="L463"><span class="lineNum">     463</span>                         : };</span>
+<span id="L464"><span class="lineNum">     464</span>                         : </span>
+<span id="L465"><span class="lineNum">     465</span>                         : /* static */ PlatformFlags PlatformUtil::getPlatformFlags(PlatformFamily family)</span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">         134            : {</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         134            :     return s_familyFlags[int(family)];</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         134            : }</span></span>
+<span id="L469"><span class="lineNum">     469</span>                         : </span>
+<span id="L470"><span class="lineNum">     470</span>                         : /* static */ SlangResult PlatformUtil::outputDebugMessage([[maybe_unused]] const char* text)</span>
+<span id="L471"><span class="lineNum">     471</span> <span class="tlaUNC">           0            : {</span></span>
+<span id="L472"><span class="lineNum">     472</span>                         : #ifdef _WIN32</span>
+<span id="L473"><span class="lineNum">     473</span>                         :     String textStr(text);</span>
+<span id="L474"><span class="lineNum">     474</span>                         :     OutputDebugStringW(textStr.toWString());</span>
+<span id="L475"><span class="lineNum">     475</span>                         :     return SLANG_OK;</span>
+<span id="L476"><span class="lineNum">     476</span>                         : #else</span>
+<span id="L477"><span class="lineNum">     477</span> <span class="tlaUNC">           0            :     return SLANG_E_NOT_AVAILABLE;</span></span>
+<span id="L478"><span class="lineNum">     478</span> <span class="tlaUNC">           0            : #endif</span></span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaUNC">           0            : }</span></span>
+<span id="L480"><span class="lineNum">     480</span>                         : </span>
+<span id="L481"><span class="lineNum">     481</span>                         : /* static */ void PlatformUtil::backtrace()</span>
+<span id="L482"><span class="lineNum">     482</span> <span class="tlaUNC">           0            : {</span></span>
+<span id="L483"><span class="lineNum">     483</span>                         : #if SLANG_HAS_BACKTRACE</span>
+<span id="L484"><span class="lineNum">     484</span>                         :     // Print stack trace for debugging assistance</span>
+<span id="L485"><span class="lineNum">     485</span>                         :     void* stackTrace[64];</span>
+<span id="L486"><span class="lineNum">     486</span>                         :     int stackDepth = ::backtrace(stackTrace, 64);</span>
+<span id="L487"><span class="lineNum">     487</span>                         :     char** symbols = ::backtrace_symbols(stackTrace, stackDepth);</span>
+<span id="L488"><span class="lineNum">     488</span>                         :     if (symbols)</span>
+<span id="L489"><span class="lineNum">     489</span>                         :     {</span>
+<span id="L490"><span class="lineNum">     490</span>                         :         for (int i = 0; i &lt; stackDepth; ++i)</span>
+<span id="L491"><span class="lineNum">     491</span>                         :         {</span>
+<span id="L492"><span class="lineNum">     492</span>                         :             fprintf(stdout, &quot;%s\n&quot;, symbols[i]);</span>
+<span id="L493"><span class="lineNum">     493</span>                         :         }</span>
+<span id="L494"><span class="lineNum">     494</span>                         :         free(symbols);</span>
+<span id="L495"><span class="lineNum">     495</span>                         :     }</span>
+<span id="L496"><span class="lineNum">     496</span>                         :     fprintf(stdout, &quot;\n&quot;);</span>
+<span id="L497"><span class="lineNum">     497</span>                         : #else</span>
+<span id="L498"><span class="lineNum">     498</span>                         :     fprintf(stdout, &quot;Stack trace not available on this platform.\n&quot;);</span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaUNC">           0            : #endif</span></span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaUNC">           0            : }</span></span>
+<span id="L501"><span class="lineNum">     501</span>                         : </span>
+<span id="L502"><span class="lineNum">     502</span>                         : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

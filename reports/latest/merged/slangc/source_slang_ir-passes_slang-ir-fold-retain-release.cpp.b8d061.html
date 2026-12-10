@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-09 05:45:57 UTC</td>
+      <td class="headerValue">2026-12-10 04:55:02 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -459,36 +459,36 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L168"><span class="lineNum">     168</span>                         : /// effects, we list the ones that are known not to lower a count, and assume that every other</span>
 <span id="L169"><span class="lineNum">     169</span>                         : /// one, such as a `release`, a `freeObject`, or a call, may.</span>
 <span id="L170"><span class="lineNum">     170</span>                         : bool mayDropReference(IRInst* inst)</span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">        2999            : {</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">        3004            : {</span></span>
 <span id="L172"><span class="lineNum">     172</span>                         :     // Debug information does not execute, so debug builds fold the same pairs.</span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">        2999 <span class="branchPart" title="br0: 0; br1: 2999">(1/2)</span>      :     if (isDebugInfoInst(inst))</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">        3004 <span class="branchPart" title="br0: 0; br1: 3004">(1/2)</span>      :     if (isDebugInfoInst(inst))</span></span>
 <span id="L174"><span class="lineNum">     174</span> <span class="tlaUNC">           0            :         return false;</span></span>
 <span id="L175"><span class="lineNum">     175</span>                         : </span>
 <span id="L176"><span class="lineNum">     176</span>                         :     // An atomic operation reads and writes the memory location that its operand names. The</span>
 <span id="L177"><span class="lineNum">     177</span>                         :     // count of an object is not such a location, because a program cannot get its address.</span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">        2999 <span class="branchPart" title="br0: 0; br1: 2999">(1/2)</span>      :     if (as&lt;IRAtomicOperation&gt;(inst))</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">        3004 <span class="branchPart" title="br0: 0; br1: 3004">(1/2)</span>      :     if (as&lt;IRAtomicOperation&gt;(inst))</span></span>
 <span id="L179"><span class="lineNum">     179</span> <span class="tlaUNC">           0            :         return false;</span></span>
 <span id="L180"><span class="lineNum">     180</span>                         : </span>
-<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">        2999            :     switch (inst-&gt;getOp())</span></span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">        2999            :     {</span></span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">         247 <span class="branchAll" title="br0: 247; br1: 2752">(2/2)</span>      :     case kIROp_Store:</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">        3004            :     switch (inst-&gt;getOp())</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">        3004            :     {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">         248 <span class="branchAll" title="br0: 248; br1: 2756">(2/2)</span>      :     case kIROp_Store:</span></span>
 <span id="L184"><span class="lineNum">     184</span>                         :         // A store only writes memory, and the class references it overwrites are released</span>
 <span id="L185"><span class="lineNum">     185</span>                         :         // separately. A COM reference it overwrites is released by the store itself, because</span>
 <span id="L186"><span class="lineNum">     186</span>                         :         // the generated C++ assigns to a `ComPtr`.</span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">         247            :         return holdsComReferences(cast&lt;IRStore&gt;(inst)-&gt;getVal()-&gt;getDataType());</span></span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaUNC">           0 <span class="branchPart" title="br0: 0; br1: 2999">(1/2)</span>      :     case kIROp_Retain:</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">         248            :         return holdsComReferences(cast&lt;IRStore&gt;(inst)-&gt;getVal()-&gt;getDataType());</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaUNC">           0 <span class="branchPart" title="br0: 0; br1: 3004">(1/2)</span>      :     case kIROp_Retain:</span></span>
 <span id="L189"><span class="lineNum">     189</span>                         :         // A retain only raises a count.</span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaUNC">           0 <span class="branchPart" title="br0: 0; br1: 2999">(1/2)</span>      :     case kIROp_SwizzledStore:</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaUNC">           0 <span class="branchPart" title="br0: 0; br1: 3004">(1/2)</span>      :     case kIROp_SwizzledStore:</span></span>
 <span id="L191"><span class="lineNum">     191</span>                         :         // A swizzled store writes elements of a vector, which holds no references.</span>
-<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">          91 <span class="branchAll" title="br0: 91; br1: 2908">(2/2)</span>      :     case kIROp_Printf:</span></span>
-<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">          91 <span class="branchPart" title="br0: 0; br1: 2999">(1/2)</span>      :     case kIROp_IncrementCoverageCounter:</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">          91 <span class="branchAll" title="br0: 91; br1: 2913">(2/2)</span>      :     case kIROp_Printf:</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">          91 <span class="branchPart" title="br0: 0; br1: 3004">(1/2)</span>      :     case kIROp_IncrementCoverageCounter:</span></span>
 <span id="L194"><span class="lineNum">     194</span>                         :         // Printing and coverage counting write to an output stream and to a counter buffer,</span>
 <span id="L195"><span class="lineNum">     195</span>                         :         // neither of which holds a reference.</span>
 <span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">          91            :         return false;</span></span>
-<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">        2661 <span class="branchAll" title="br0: 2661; br1: 338">(2/2)</span>      :     default:</span></span>
-<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        2661            :         return inst-&gt;mightHaveSideEffects();</span></span>
-<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">        2999            :     }</span></span>
-<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">        2999            : }</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">        2665 <span class="branchAll" title="br0: 2665; br1: 339">(2/2)</span>      :     default:</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        2665            :         return inst-&gt;mightHaveSideEffects();</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">        3004            :     }</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">        3004            : }</span></span>
 <span id="L201"><span class="lineNum">     201</span>                         : </span>
 <span id="L202"><span class="lineNum">     202</span>                         : struct FoldRetainReleaseContext</span>
 <span id="L203"><span class="lineNum">     203</span>                         : {</span>
@@ -557,12 +557,12 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L266"><span class="lineNum">     266</span>                         :     /// Return the local variable that `address` points into, or null if `address` is not inside</span>
 <span id="L267"><span class="lineNum">     267</span>                         :     /// a local variable.</span>
 <span id="L268"><span class="lineNum">     268</span>                         :     static IRVar* getRootVariable(IRInst* address)</span>
-<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">        1182            :     {</span></span>
-<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">        1182            :         auto variable = as&lt;IRVar&gt;(getRootAddr(address));</span></span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">        1182 <span class="branchPart" title="br0: 756; br1: 426; br2: 0; br3: 426">(3/4)</span>      :         if (!variable || !as&lt;IRBlock&gt;(variable-&gt;getParent()))</span></span>
-<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">         756            :             return nullptr;</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">        1183            :     {</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">        1183            :         auto variable = as&lt;IRVar&gt;(getRootAddr(address));</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">        1183 <span class="branchPart" title="br0: 757; br1: 426; br2: 0; br3: 426">(3/4)</span>      :         if (!variable || !as&lt;IRBlock&gt;(variable-&gt;getParent()))</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">         757            :             return nullptr;</span></span>
 <span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">         426            :         return variable;</span></span>
-<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">        1182            :     }</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">        1183            :     }</span></span>
 <span id="L275"><span class="lineNum">     275</span>                         : </span>
 <span id="L276"><span class="lineNum">     276</span>                         :     /// Return the local variable that `address` points into, if only the instructions of this</span>
 <span id="L277"><span class="lineNum">     277</span>                         :     /// function and the callees that receive an address inside the variable as an argument can</span>
@@ -610,46 +610,46 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L319"><span class="lineNum">     319</span>                         :     /// passes no address inside that variable; see &quot;Calls and references held by a local</span>
 <span id="L320"><span class="lineNum">     320</span>                         :     /// variable&quot; at the top of this file.</span>
 <span id="L321"><span class="lineNum">     321</span>                         :     static void applyCall(IRCall* call, PendingRetains&amp; pendingRetains, HeldValues&amp; heldValues)</span>
-<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">         422            :     {</span></span>
-<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">         422            :         List&lt;IRVar*&gt; reachableVariables;</span></span>
-<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">         903 <span class="branchAll" title="br0: 481; br1: 422">(2/2)</span>      :         for (UInt i = 0; i &lt; call-&gt;getArgCount(); i++)</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">         423            :     {</span></span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">         423            :         List&lt;IRVar*&gt; reachableVariables;</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">         904 <span class="branchAll" title="br0: 481; br1: 423">(2/2)</span>      :         for (UInt i = 0; i &lt; call-&gt;getArgCount(); i++)</span></span>
 <span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">         481            :         {</span></span>
 <span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">         481 <span class="branchAll" title="br0: 84; br1: 397">(2/2)</span>      :             if (auto variable = getRootVariable(call-&gt;getArg(i)))</span></span>
 <span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">          84            :                 reachableVariables.add(variable);</span></span>
 <span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">         481            :         }</span></span>
-<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">         422 <span class="branchAll" title="br0: 84; br1: 422">(2/2)</span>      :         for (auto variable : reachableVariables)</span></span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">         423 <span class="branchAll" title="br0: 84; br1: 423">(2/2)</span>      :         for (auto variable : reachableVariables)</span></span>
 <span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">          84            :             forgetValuesHeldBy(heldValues, variable);</span></span>
 <span id="L331"><span class="lineNum">     331</span>                         : </span>
-<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">         422            :         List&lt;IRInst*&gt; unprotectedValues;</span></span>
-<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">         422 <span class="branchAll" title="br0: 45; br1: 422">(2/2)</span>      :         for (auto&amp; [value, retains] : pendingRetains)</span></span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">         423            :         List&lt;IRInst*&gt; unprotectedValues;</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">         423 <span class="branchAll" title="br0: 45; br1: 423">(2/2)</span>      :         for (auto&amp; [value, retains] : pendingRetains)</span></span>
 <span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">          45            :         {</span></span>
 <span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">          45 <span class="branchAll" title="br0: 34; br1: 11">(2/2)</span>      :             if (!heldValues.containsKey(value))</span></span>
 <span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">          34            :                 unprotectedValues.add(value);</span></span>
 <span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">          45            :         }</span></span>
-<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">         422 <span class="branchAll" title="br0: 34; br1: 422">(2/2)</span>      :         for (auto value : unprotectedValues)</span></span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">         423 <span class="branchAll" title="br0: 34; br1: 423">(2/2)</span>      :         for (auto value : unprotectedValues)</span></span>
 <span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">          34            :             pendingRetains.remove(value);</span></span>
-<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">         422            :     }</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">         423            :     }</span></span>
 <span id="L341"><span class="lineNum">     341</span>                         : </span>
 <span id="L342"><span class="lineNum">     342</span>                         :     /// Remove every `retain(x)` in `block` that a later `release(x)` in the same block cancels,</span>
 <span id="L343"><span class="lineNum">     343</span>                         :     /// and return whether anything was removed.</span>
 <span id="L344"><span class="lineNum">     344</span>                         :     bool foldRetainReleaseInBlock(IRBlock* block)</span>
-<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">         366            :     {</span></span>
-<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">         366            :         bool changed = false;</span></span>
-<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">         366            :         PendingRetains pendingRetains;</span></span>
-<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">         366            :         HeldValues heldValues;</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">         367            :     {</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">         367            :         bool changed = false;</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">         367            :         PendingRetains pendingRetains;</span></span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">         367            :         HeldValues heldValues;</span></span>
 <span id="L349"><span class="lineNum">     349</span>                         : </span>
-<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">         366            :         IRInst* next = nullptr;</span></span>
-<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">        3585 <span class="branchAll" title="br0: 3219; br1: 366">(2/2)</span>      :         for (auto inst = block-&gt;getFirstInst(); inst; inst = next)</span></span>
-<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">        3219            :         {</span></span>
-<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">        3219            :             next = inst-&gt;getNextInst();</span></span>
-<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">        3219            :             switch (inst-&gt;getOp())</span></span>
-<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">        3219            :             {</span></span>
-<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">         178 <span class="branchAll" title="br0: 178; br1: 3041">(2/2)</span>      :             case kIROp_Retain:</span></span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">         367            :         IRInst* next = nullptr;</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">        3591 <span class="branchAll" title="br0: 3224; br1: 367">(2/2)</span>      :         for (auto inst = block-&gt;getFirstInst(); inst; inst = next)</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">        3224            :         {</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">        3224            :             next = inst-&gt;getNextInst();</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">        3224            :             switch (inst-&gt;getOp())</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">        3224            :             {</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">         178 <span class="branchAll" title="br0: 178; br1: 3046">(2/2)</span>      :             case kIROp_Retain:</span></span>
 <span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">         178            :                 pendingRetains.getOrAddValue(inst-&gt;getOperand(0), List&lt;IRInst*&gt;()).add(inst);</span></span>
 <span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">         178            :                 continue;</span></span>
-<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">         421 <span class="branchAll" title="br0: 421; br1: 2798">(2/2)</span>      :             case kIROp_Release:</span></span>
-<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">         421            :                 if (auto retains = pendingRetains.tryGetValue(inst-&gt;getOperand(0));</span></span>
-<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">         421 <span class="branchPart" title="br0: 42; br1: 379; br2: 42; br3: 0">(3/4)</span>      :                     retains &amp;&amp; retains-&gt;getCount())</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">         422 <span class="branchAll" title="br0: 422; br1: 2802">(2/2)</span>      :             case kIROp_Release:</span></span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">         422            :                 if (auto retains = pendingRetains.tryGetValue(inst-&gt;getOperand(0));</span></span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">         422 <span class="branchPart" title="br0: 42; br1: 380; br2: 42; br3: 0">(3/4)</span>      :                     retains &amp;&amp; retains-&gt;getCount())</span></span>
 <span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">          42            :                 {</span></span>
 <span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">          42            :                     retains-&gt;getLast()-&gt;removeAndDeallocate();</span></span>
 <span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">          42            :                     retains-&gt;removeLast();</span></span>
@@ -657,36 +657,36 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">          42            :                     changed = true;</span></span>
 <span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">          42            :                     continue;</span></span>
 <span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">          42            :                 }</span></span>
-<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">         379            :                 break;</span></span>
-<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">         454 <span class="branchAll" title="br0: 454; br1: 2765">(2/2)</span>      :             case kIROp_Load:</span></span>
+<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">         380            :                 break;</span></span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">         454 <span class="branchAll" title="br0: 454; br1: 2770">(2/2)</span>      :             case kIROp_Load:</span></span>
 <span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">         454 <span class="branchAll" title="br0: 202; br1: 252">(2/2)</span>      :                 if (auto variable = getPrivateRootVariable(cast&lt;IRLoad&gt;(inst)-&gt;getPtr()))</span></span>
 <span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">         202            :                     heldValues[inst] = variable;</span></span>
 <span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">         454            :                 break;</span></span>
-<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">         247 <span class="branchAll" title="br0: 247; br1: 2972">(2/2)</span>      :             case kIROp_Store:</span></span>
-<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">         247 <span class="branchPart" title="br0: 0; br1: 3219">(1/2)</span>      :             case kIROp_SwizzledStore:</span></span>
-<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">         247 <span class="branchAll" title="br0: 140; br1: 107">(2/2)</span>      :                 if (auto variable = getRootVariable(inst-&gt;getOperand(0)))</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">         248 <span class="branchAll" title="br0: 248; br1: 2976">(2/2)</span>      :             case kIROp_Store:</span></span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">         248 <span class="branchPart" title="br0: 0; br1: 3224">(1/2)</span>      :             case kIROp_SwizzledStore:</span></span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">         248 <span class="branchAll" title="br0: 140; br1: 108">(2/2)</span>      :                 if (auto variable = getRootVariable(inst-&gt;getOperand(0)))</span></span>
 <span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">         140            :                     forgetValuesHeldBy(heldValues, variable);</span></span>
-<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">         247            :                 break;</span></span>
-<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">        1919 <span class="branchAll" title="br0: 1919; br1: 1300">(2/2)</span>      :             default:</span></span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">        1919            :                 break;</span></span>
-<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">        3219            :             }</span></span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">         248            :                 break;</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">        1922 <span class="branchAll" title="br0: 1922; br1: 1302">(2/2)</span>      :             default:</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">        1922            :                 break;</span></span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">        3224            :             }</span></span>
 <span id="L382"><span class="lineNum">     382</span>                         : </span>
 <span id="L383"><span class="lineNum">     383</span>                         :             // A retain cannot sink below an instruction that may drop a reference, unless the</span>
 <span id="L384"><span class="lineNum">     384</span>                         :             // instruction is a call that cannot reach the variable holding the retained value.</span>
-<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">        2999 <span class="branchAll" title="br0: 1801; br1: 1198">(2/2)</span>      :             if (!mayDropReference(inst))</span></span>
-<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">        1801            :                 continue;</span></span>
-<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">        1198 <span class="branchAll" title="br0: 422; br1: 776">(2/2)</span>      :             if (auto call = as&lt;IRCall&gt;(inst))</span></span>
-<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">         422            :             {</span></span>
-<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">         422            :                 applyCall(call, pendingRetains, heldValues);</span></span>
-<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">         422            :             }</span></span>
-<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">         776            :             else</span></span>
-<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">         776            :             {</span></span>
-<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">         776            :                 pendingRetains.clear();</span></span>
-<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">         776            :                 heldValues.clear();</span></span>
-<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">         776            :             }</span></span>
-<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">        1198            :         }</span></span>
-<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">         366            :         return changed;</span></span>
-<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">         366            :     }</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">        3004 <span class="branchAll" title="br0: 1803; br1: 1201">(2/2)</span>      :             if (!mayDropReference(inst))</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">        1803            :                 continue;</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">        1201 <span class="branchAll" title="br0: 423; br1: 778">(2/2)</span>      :             if (auto call = as&lt;IRCall&gt;(inst))</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">         423            :             {</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">         423            :                 applyCall(call, pendingRetains, heldValues);</span></span>
+<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">         423            :             }</span></span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">         778            :             else</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">         778            :             {</span></span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">         778            :                 pendingRetains.clear();</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">         778            :                 heldValues.clear();</span></span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">         778            :             }</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">        1201            :         }</span></span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">         367            :         return changed;</span></span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">         367            :     }</span></span>
 <span id="L399"><span class="lineNum">     399</span>                         : </span>
 <span id="L400"><span class="lineNum">     400</span>                         :     // ## Merging the releases on the edges into a join</span>
 <span id="L401"><span class="lineNum">     401</span>                         : </span>
@@ -711,10 +711,10 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L420"><span class="lineNum">     420</span>                         :     /// conditions are listed under &quot;Merging the releases on the edges into a join&quot; at the top of</span>
 <span id="L421"><span class="lineNum">     421</span>                         :     /// this file.</span>
 <span id="L422"><span class="lineNum">     422</span>                         :     static bool mergeReleasesIntoJoin(IRBlock* join, IRDominatorTree* dominatorTree)</span>
-<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">         435            :     {</span></span>
-<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">         435            :         IRInst* value = nullptr;</span></span>
-<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">         435            :         List&lt;IRInst*&gt; releases;</span></span>
-<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">         435 <span class="branchAll" title="br0: 235; br1: 240">(2/2)</span>      :         for (auto predecessor : join-&gt;getPredecessors())</span></span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">         436            :     {</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">         436            :         IRInst* value = nullptr;</span></span>
+<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">         436            :         List&lt;IRInst*&gt; releases;</span></span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">         436 <span class="branchAll" title="br0: 235; br1: 241">(2/2)</span>      :         for (auto predecessor : join-&gt;getPredecessors())</span></span>
 <span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">         235            :         {</span></span>
 <span id="L428"><span class="lineNum">     428</span>                         :             // A back edge enters `join`; a release at the end of a loop iteration stays there.</span>
 <span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">         235 <span class="branchAll" title="br0: 18; br1: 217">(2/2)</span>      :             if (dominatorTree-&gt;dominates(join, predecessor))</span></span>
@@ -732,8 +732,8 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">           3            :                 return false;</span></span>
 <span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">          40            :             releases.add(release);</span></span>
 <span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">          40            :         }</span></span>
-<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">         240 <span class="branchAll" title="br0: 229; br1: 11">(2/2)</span>      :         if (releases.getCount() &lt; 2)</span></span>
-<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">         229            :             return false;</span></span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">         241 <span class="branchAll" title="br0: 230; br1: 11">(2/2)</span>      :         if (releases.getCount() &lt; 2)</span></span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">         230            :             return false;</span></span>
 <span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC">          11 <span class="branchPart" title="br0: 11; br1: 0">(1/2)</span>      :         if (auto definingBlock = as&lt;IRBlock&gt;(value-&gt;getParent()))</span></span>
 <span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">          11            :         {</span></span>
 <span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">          11 <span class="branchPart" title="br0: 0; br1: 11">(1/2)</span>      :             if (!dominatorTree-&gt;properlyDominates(definingBlock, join))</span></span>
@@ -753,46 +753,46 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L462"><span class="lineNum">     462</span>                         :     /// last release first, and a merged release can become the trailing release of its block.</span>
 <span id="L463"><span class="lineNum">     463</span>                         :     /// We therefore repeat until nothing changes.</span>
 <span id="L464"><span class="lineNum">     464</span>                         :     static bool mergeReleasesAtJoins(IRGlobalValueWithCode* code)</span>
-<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">         203            :     {</span></span>
-<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">         203            :         auto dominatorTree = computeDominatorTree(code);</span></span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         203            :         bool changed = false;</span></span>
-<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         417 <span class="branchAll" title="br0: 214; br1: 203">(2/2)</span>      :         for (bool changedInRound = true; changedInRound;)</span></span>
-<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">         214            :         {</span></span>
-<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">         214            :             changedInRound = false;</span></span>
-<span id="L471"><span class="lineNum">     471</span> <span class="tlaGNC">         214 <span class="branchAll" title="br0: 435; br1: 214">(2/2)</span>      :             for (auto block : code-&gt;getBlocks())</span></span>
-<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">         435            :                 changedInRound |= mergeReleasesIntoJoin(block, dominatorTree);</span></span>
-<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC">         214            :             changed |= changedInRound;</span></span>
-<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">         214            :         }</span></span>
-<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">         203            :         return changed;</span></span>
-<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">         203            :     }</span></span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">         204            :     {</span></span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">         204            :         auto dominatorTree = computeDominatorTree(code);</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         204            :         bool changed = false;</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         419 <span class="branchAll" title="br0: 215; br1: 204">(2/2)</span>      :         for (bool changedInRound = true; changedInRound;)</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">         215            :         {</span></span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">         215            :             changedInRound = false;</span></span>
+<span id="L471"><span class="lineNum">     471</span> <span class="tlaGNC">         215 <span class="branchAll" title="br0: 436; br1: 215">(2/2)</span>      :             for (auto block : code-&gt;getBlocks())</span></span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">         436            :                 changedInRound |= mergeReleasesIntoJoin(block, dominatorTree);</span></span>
+<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC">         215            :             changed |= changedInRound;</span></span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">         215            :         }</span></span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">         204            :         return changed;</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">         204            :     }</span></span>
 <span id="L477"><span class="lineNum">     477</span>                         : </span>
 <span id="L478"><span class="lineNum">     478</span>                         :     /// Return whether `code` contains a `retain` or a `release`. Code without either has nothing</span>
 <span id="L479"><span class="lineNum">     479</span>                         :     /// to fold, which is the case for every function that does not handle class instances.</span>
 <span id="L480"><span class="lineNum">     480</span>                         :     static bool hasReferenceCounting(IRGlobalValueWithCode* code)</span>
-<span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">         409            :     {</span></span>
-<span id="L482"><span class="lineNum">     482</span> <span class="tlaGNC">         409 <span class="branchAll" title="br0: 536; br1: 206">(2/2)</span>      :         for (auto block : code-&gt;getBlocks())</span></span>
-<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">         536            :         {</span></span>
-<span id="L484"><span class="lineNum">     484</span> <span class="tlaGNC">         536 <span class="branchAll" title="br0: 2855; br1: 333">(2/2)</span>      :             for (auto inst : block-&gt;getChildren())</span></span>
-<span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">        2855            :             {</span></span>
-<span id="L486"><span class="lineNum">     486</span> <span class="tlaGNC">        2855 <span class="branchAll" title="br0: 96; br1: 2759; br2: 107; br3: 2652">(4/4)</span>      :                 if (inst-&gt;getOp() == kIROp_Retain || inst-&gt;getOp() == kIROp_Release)</span></span>
-<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">         203            :                     return true;</span></span>
-<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">        2855            :             }</span></span>
-<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">         536            :         }</span></span>
-<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">         206            :         return false;</span></span>
-<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">         409            :     }</span></span>
+<span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">         418            :     {</span></span>
+<span id="L482"><span class="lineNum">     482</span> <span class="tlaGNC">         418 <span class="branchAll" title="br0: 548; br1: 214">(2/2)</span>      :         for (auto block : code-&gt;getBlocks())</span></span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">         548            :         {</span></span>
+<span id="L484"><span class="lineNum">     484</span> <span class="tlaGNC">         548 <span class="branchAll" title="br0: 2922; br1: 344">(2/2)</span>      :             for (auto inst : block-&gt;getChildren())</span></span>
+<span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">        2922            :             {</span></span>
+<span id="L486"><span class="lineNum">     486</span> <span class="tlaGNC">        2922 <span class="branchAll" title="br0: 96; br1: 2826; br2: 108; br3: 2718">(4/4)</span>      :                 if (inst-&gt;getOp() == kIROp_Retain || inst-&gt;getOp() == kIROp_Release)</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">         204            :                     return true;</span></span>
+<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">        2922            :             }</span></span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">         548            :         }</span></span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">         214            :         return false;</span></span>
+<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">         418            :     }</span></span>
 <span id="L492"><span class="lineNum">     492</span>                         : </span>
 <span id="L493"><span class="lineNum">     493</span>                         :     bool processCode(IRGlobalValueWithCode* code)</span>
-<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">         409            :     {</span></span>
-<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">         409 <span class="branchAll" title="br0: 206; br1: 203">(2/2)</span>      :         if (!hasReferenceCounting(code))</span></span>
-<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">         206            :             return false;</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">         418            :     {</span></span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">         418 <span class="branchAll" title="br0: 214; br1: 204">(2/2)</span>      :         if (!hasReferenceCounting(code))</span></span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">         214            :             return false;</span></span>
 <span id="L497"><span class="lineNum">     497</span>                         : </span>
-<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">         203            :         m_variableEscapes.clear();</span></span>
-<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         203            :         bool changed = false;</span></span>
-<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">         203 <span class="branchAll" title="br0: 366; br1: 203">(2/2)</span>      :         for (auto block : code-&gt;getBlocks())</span></span>
-<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">         366            :             changed |= foldRetainReleaseInBlock(block);</span></span>
-<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">         203            :         changed |= mergeReleasesAtJoins(code);</span></span>
-<span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">         203            :         return changed;</span></span>
-<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">         409            :     }</span></span>
+<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">         204            :         m_variableEscapes.clear();</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         204            :         bool changed = false;</span></span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">         204 <span class="branchAll" title="br0: 367; br1: 204">(2/2)</span>      :         for (auto block : code-&gt;getBlocks())</span></span>
+<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">         367            :             changed |= foldRetainReleaseInBlock(block);</span></span>
+<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">         204            :         changed |= mergeReleasesAtJoins(code);</span></span>
+<span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">         204            :         return changed;</span></span>
+<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">         418            :     }</span></span>
 <span id="L505"><span class="lineNum">     505</span>                         : </span>
 <span id="L506"><span class="lineNum">     506</span>                         :     // Maps a local variable of the function being processed to whether its address escapes;</span>
 <span id="L507"><span class="lineNum">     507</span>                         :     // see `doesAddressEscape`.</span>
@@ -802,16 +802,16 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L511"><span class="lineNum">     511</span>                         : } // namespace</span>
 <span id="L512"><span class="lineNum">     512</span>                         : </span>
 <span id="L513"><span class="lineNum">     513</span>                         : bool foldRetainRelease(IRModule* module)</span>
-<span id="L514"><span class="lineNum">     514</span> <span class="tlaGNC">          33            : {</span></span>
-<span id="L515"><span class="lineNum">     515</span> <span class="tlaGNC">          33            :     FoldRetainReleaseContext context;</span></span>
-<span id="L516"><span class="lineNum">     516</span> <span class="tlaGNC">          33            :     bool changed = false;</span></span>
-<span id="L517"><span class="lineNum">     517</span> <span class="tlaGNC">          33 <span class="branchAll" title="br0: 6778; br1: 33">(2/2)</span>      :     for (auto inst : module-&gt;getGlobalInsts())</span></span>
-<span id="L518"><span class="lineNum">     518</span> <span class="tlaGNC">        6778            :     {</span></span>
-<span id="L519"><span class="lineNum">     519</span> <span class="tlaGNC">        6778 <span class="branchAll" title="br0: 409; br1: 6369">(2/2)</span>      :         if (auto code = as&lt;IRGlobalValueWithCode&gt;(inst))</span></span>
-<span id="L520"><span class="lineNum">     520</span> <span class="tlaGNC">         409            :             changed |= context.processCode(code);</span></span>
-<span id="L521"><span class="lineNum">     521</span> <span class="tlaGNC">        6778            :     }</span></span>
-<span id="L522"><span class="lineNum">     522</span> <span class="tlaGNC">          33            :     return changed;</span></span>
-<span id="L523"><span class="lineNum">     523</span> <span class="tlaGNC">          33            : }</span></span>
+<span id="L514"><span class="lineNum">     514</span> <span class="tlaGNC">          35            : {</span></span>
+<span id="L515"><span class="lineNum">     515</span> <span class="tlaGNC">          35            :     FoldRetainReleaseContext context;</span></span>
+<span id="L516"><span class="lineNum">     516</span> <span class="tlaGNC">          35            :     bool changed = false;</span></span>
+<span id="L517"><span class="lineNum">     517</span> <span class="tlaGNC">          35 <span class="branchAll" title="br0: 7116; br1: 35">(2/2)</span>      :     for (auto inst : module-&gt;getGlobalInsts())</span></span>
+<span id="L518"><span class="lineNum">     518</span> <span class="tlaGNC">        7116            :     {</span></span>
+<span id="L519"><span class="lineNum">     519</span> <span class="tlaGNC">        7116 <span class="branchAll" title="br0: 418; br1: 6698">(2/2)</span>      :         if (auto code = as&lt;IRGlobalValueWithCode&gt;(inst))</span></span>
+<span id="L520"><span class="lineNum">     520</span> <span class="tlaGNC">         418            :             changed |= context.processCode(code);</span></span>
+<span id="L521"><span class="lineNum">     521</span> <span class="tlaGNC">        7116            :     }</span></span>
+<span id="L522"><span class="lineNum">     522</span> <span class="tlaGNC">          35            :     return changed;</span></span>
+<span id="L523"><span class="lineNum">     523</span> <span class="tlaGNC">          35            : }</span></span>
 <span id="L524"><span class="lineNum">     524</span>                         : </span>
 <span id="L525"><span class="lineNum">     525</span>                         : } // namespace Slang</span>
 </pre>
