@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-11 04:59:43 UTC</td>
+      <td class="headerValue">2026-12-12 05:57:57 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -262,7 +262,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <span class="metricLabel">Lines</span>
       <span class="metricValue">99.1&nbsp;%</span>
       <div class="metricBarMini"><div class="metricBarFill" style="width:99.1%;background-color:hsl(119, 70%, 50%)"></div></div>
-      <span class="metricCounts">108 / 109</span>
+      <span class="metricCounts">110 / 111</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -420,99 +420,105 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L147"><span class="lineNum">     147</span>              : </span>
 <span id="L148"><span class="lineNum">     148</span>              :         // If we are in a throwing function and sees a `return(val)` inst,</span>
 <span id="L149"><span class="lineNum">     149</span>              :         // replace it with a `return makeResultValue(val)`, so that it returns a `Result&lt;T,E&gt;` type.</span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">           1 :         IRBuilder builder(module);</span></span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(ret);</span></span>
-<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">           1 :         auto resultType =</span></span>
-<span id="L153"><span class="lineNum">     153</span>              :             builder.getResultType(funcType-&gt;getResultType(), throwAttr-&gt;getErrorType());</span>
-<span id="L154"><span class="lineNum">     154</span>              :         IRInst* resultVal = nullptr;</span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">           1 :         auto val = cast&lt;IRReturn&gt;(ret)-&gt;getVal();</span></span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">           1 :         resultVal = builder.emitMakeResultValue(resultType, val);</span></span>
-<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">           1 :         builder.emitReturn(resultVal);</span></span>
-<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">           1 :         ret-&gt;removeAndDeallocate();</span></span>
-<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L160"><span class="lineNum">     160</span>              : </span>
-<span id="L161"><span class="lineNum">     161</span>              :     void processThrow(IRThrow* throwInst)</span>
-<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">           1 :         auto parentFunc = getParentFunc(throwInst);</span></span>
-<span id="L164"><span class="lineNum">     164</span>              :         SLANG_ASSERT(parentFunc);</span>
-<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">           1 :         auto funcType = cast&lt;IRFuncType&gt;(parentFunc-&gt;getDataType());</span></span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">           1 :         auto throwAttr = funcType-&gt;findAttr&lt;IRFuncThrowTypeAttr&gt;();</span></span>
-<span id="L167"><span class="lineNum">     167</span>              :         SLANG_ASSERT(throwAttr);</span>
-<span id="L168"><span class="lineNum">     168</span>              : </span>
-<span id="L169"><span class="lineNum">     169</span>              :         // If we are in a throwing function and sees a `throw(e)` inst,</span>
-<span id="L170"><span class="lineNum">     170</span>              :         // replace it with a `return makeResultError(e)`.</span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">           1 :         IRBuilder builder(module);</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(throwInst);</span></span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">           1 :         auto resultType =</span></span>
-<span id="L174"><span class="lineNum">     174</span>              :             builder.getResultType(funcType-&gt;getResultType(), throwAttr-&gt;getErrorType());</span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">           1 :         IRInst* resultVal = builder.emitMakeResultError(resultType, throwInst-&gt;getValue());</span></span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">           1 :         builder.emitReturn(resultVal);</span></span>
-<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">           1 :         throwInst-&gt;removeAndDeallocate();</span></span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L179"><span class="lineNum">     179</span>              : </span>
-<span id="L180"><span class="lineNum">     180</span>              :     void processInst(IRInst* inst)</span>
-<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">           1 :         switch (inst-&gt;getOp())</span></span>
-<span id="L183"><span class="lineNum">     183</span>              :         {</span>
-<span id="L184"><span class="lineNum">     184</span>              :         case kIROp_TryCall:</span>
-<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">           1 :             processTryCall(cast&lt;IRTryCall&gt;(inst));</span></span>
-<span id="L186"><span class="lineNum">     186</span>              :             break;</span>
-<span id="L187"><span class="lineNum">     187</span>              :         case kIROp_Return:</span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">           1 :             processReturn(cast&lt;IRReturn&gt;(inst));</span></span>
-<span id="L189"><span class="lineNum">     189</span>              :             break;</span>
-<span id="L190"><span class="lineNum">     190</span>              :         case kIROp_Throw:</span>
-<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">           1 :             processThrow(cast&lt;IRThrow&gt;(inst));</span></span>
+<span id="L150"><span class="lineNum">     150</span>              :         // The result keeps the location of the `return`, where the lowering of the result</span>
+<span id="L151"><span class="lineNum">     151</span>              :         // reports an error type that has no default value.</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">           1 :         IRBuilder builder(module);</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">           1 :         IRBuilderSourceLocRAII sourceLocScope(&amp;builder, ret-&gt;sourceLoc);</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(ret);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">           1 :         auto resultType =</span></span>
+<span id="L156"><span class="lineNum">     156</span>              :             builder.getResultType(funcType-&gt;getResultType(), throwAttr-&gt;getErrorType());</span>
+<span id="L157"><span class="lineNum">     157</span>              :         IRInst* resultVal = nullptr;</span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">           1 :         auto val = cast&lt;IRReturn&gt;(ret)-&gt;getVal();</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">           1 :         resultVal = builder.emitMakeResultValue(resultType, val);</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">           1 :         builder.emitReturn(resultVal);</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">           1 :         ret-&gt;removeAndDeallocate();</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L163"><span class="lineNum">     163</span>              : </span>
+<span id="L164"><span class="lineNum">     164</span>              :     void processThrow(IRThrow* throwInst)</span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">           1 :         auto parentFunc = getParentFunc(throwInst);</span></span>
+<span id="L167"><span class="lineNum">     167</span>              :         SLANG_ASSERT(parentFunc);</span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">           1 :         auto funcType = cast&lt;IRFuncType&gt;(parentFunc-&gt;getDataType());</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">           1 :         auto throwAttr = funcType-&gt;findAttr&lt;IRFuncThrowTypeAttr&gt;();</span></span>
+<span id="L170"><span class="lineNum">     170</span>              :         SLANG_ASSERT(throwAttr);</span>
+<span id="L171"><span class="lineNum">     171</span>              : </span>
+<span id="L172"><span class="lineNum">     172</span>              :         // If we are in a throwing function and sees a `throw(e)` inst,</span>
+<span id="L173"><span class="lineNum">     173</span>              :         // replace it with a `return makeResultError(e)`. The result keeps the location of the</span>
+<span id="L174"><span class="lineNum">     174</span>              :         // `throw`, where the lowering of the result reports a value type that has no default</span>
+<span id="L175"><span class="lineNum">     175</span>              :         // value.</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">           1 :         IRBuilder builder(module);</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">           1 :         IRBuilderSourceLocRAII sourceLocScope(&amp;builder, throwInst-&gt;sourceLoc);</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(throwInst);</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">           1 :         auto resultType =</span></span>
+<span id="L180"><span class="lineNum">     180</span>              :             builder.getResultType(funcType-&gt;getResultType(), throwAttr-&gt;getErrorType());</span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">           1 :         IRInst* resultVal = builder.emitMakeResultError(resultType, throwInst-&gt;getValue());</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">           1 :         builder.emitReturn(resultVal);</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">           1 :         throwInst-&gt;removeAndDeallocate();</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L185"><span class="lineNum">     185</span>              : </span>
+<span id="L186"><span class="lineNum">     186</span>              :     void processInst(IRInst* inst)</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">           1 :         switch (inst-&gt;getOp())</span></span>
+<span id="L189"><span class="lineNum">     189</span>              :         {</span>
+<span id="L190"><span class="lineNum">     190</span>              :         case kIROp_TryCall:</span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">           1 :             processTryCall(cast&lt;IRTryCall&gt;(inst));</span></span>
 <span id="L192"><span class="lineNum">     192</span>              :             break;</span>
-<span id="L193"><span class="lineNum">     193</span>              :         case kIROp_FuncType:</span>
-<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">           1 :             oldFuncTypes.add(cast&lt;IRFuncType&gt;(inst));</span></span>
+<span id="L193"><span class="lineNum">     193</span>              :         case kIROp_Return:</span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">           1 :             processReturn(cast&lt;IRReturn&gt;(inst));</span></span>
 <span id="L195"><span class="lineNum">     195</span>              :             break;</span>
-<span id="L196"><span class="lineNum">     196</span>              :         default:</span>
-<span id="L197"><span class="lineNum">     197</span>              :             break;</span>
-<span id="L198"><span class="lineNum">     198</span>              :         }</span>
-<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L200"><span class="lineNum">     200</span>              : </span>
-<span id="L201"><span class="lineNum">     201</span>              :     void processInsts()</span>
-<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">           1 :         addToWorkList(module-&gt;getModuleInst());</span></span>
-<span id="L204"><span class="lineNum">     204</span>              : </span>
-<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">           1 :         while (workList.getCount() != 0)</span></span>
-<span id="L206"><span class="lineNum">     206</span>              :         {</span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">           1 :             IRInst* inst = workList.getLast();</span></span>
-<span id="L208"><span class="lineNum">     208</span>              : </span>
-<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">           1 :             workList.removeLast();</span></span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">           1 :             workListSet.remove(inst);</span></span>
-<span id="L211"><span class="lineNum">     211</span>              : </span>
-<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">           1 :             processInst(inst);</span></span>
-<span id="L213"><span class="lineNum">     213</span>              : </span>
-<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">           1 :             for (auto child = inst-&gt;getLastChild(); child; child = child-&gt;getPrevInst())</span></span>
-<span id="L215"><span class="lineNum">     215</span>              :             {</span>
-<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">           1 :                 addToWorkList(child);</span></span>
-<span id="L217"><span class="lineNum">     217</span>              :             }</span>
-<span id="L218"><span class="lineNum">     218</span>              :         }</span>
-<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L220"><span class="lineNum">     220</span>              : </span>
-<span id="L221"><span class="lineNum">     221</span>              :     void processModule()</span>
-<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L223"><span class="lineNum">     223</span>              :         // Translate all IRTryCall, IRThrow, IRReturn.</span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">           1 :         processInsts();</span></span>
-<span id="L225"><span class="lineNum">     225</span>              : </span>
-<span id="L226"><span class="lineNum">     226</span>              :         // Lower all functypes.</span>
-<span id="L227"><span class="lineNum">     227</span>              :         // Function types with an IRThrowTypeAttribute will be translated into a normal function</span>
-<span id="L228"><span class="lineNum">     228</span>              :         // type that returns `Result&lt;T,E&gt;`.</span>
-<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           1 :         for (auto funcType : oldFuncTypes)</span></span>
-<span id="L230"><span class="lineNum">     230</span>              :         {</span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           1 :             processFuncType(funcType);</span></span>
-<span id="L232"><span class="lineNum">     232</span>              :         }</span>
-<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L234"><span class="lineNum">     234</span>              : };</span>
-<span id="L235"><span class="lineNum">     235</span>              : </span>
-<span id="L236"><span class="lineNum">     236</span>              : void lowerErrorHandling(IRModule* module, DiagnosticSink* sink)</span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">           1 :     ErrorHandlingLoweringContext context(module);</span></span>
-<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">           1 :     context.diagnosticSink = sink;</span></span>
-<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">           1 :     return context.processModule();</span></span>
-<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L242"><span class="lineNum">     242</span>              : } // namespace Slang</span>
+<span id="L196"><span class="lineNum">     196</span>              :         case kIROp_Throw:</span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">           1 :             processThrow(cast&lt;IRThrow&gt;(inst));</span></span>
+<span id="L198"><span class="lineNum">     198</span>              :             break;</span>
+<span id="L199"><span class="lineNum">     199</span>              :         case kIROp_FuncType:</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">           1 :             oldFuncTypes.add(cast&lt;IRFuncType&gt;(inst));</span></span>
+<span id="L201"><span class="lineNum">     201</span>              :             break;</span>
+<span id="L202"><span class="lineNum">     202</span>              :         default:</span>
+<span id="L203"><span class="lineNum">     203</span>              :             break;</span>
+<span id="L204"><span class="lineNum">     204</span>              :         }</span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L206"><span class="lineNum">     206</span>              : </span>
+<span id="L207"><span class="lineNum">     207</span>              :     void processInsts()</span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">           1 :         addToWorkList(module-&gt;getModuleInst());</span></span>
+<span id="L210"><span class="lineNum">     210</span>              : </span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">           1 :         while (workList.getCount() != 0)</span></span>
+<span id="L212"><span class="lineNum">     212</span>              :         {</span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">           1 :             IRInst* inst = workList.getLast();</span></span>
+<span id="L214"><span class="lineNum">     214</span>              : </span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">           1 :             workList.removeLast();</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">           1 :             workListSet.remove(inst);</span></span>
+<span id="L217"><span class="lineNum">     217</span>              : </span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">           1 :             processInst(inst);</span></span>
+<span id="L219"><span class="lineNum">     219</span>              : </span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">           1 :             for (auto child = inst-&gt;getLastChild(); child; child = child-&gt;getPrevInst())</span></span>
+<span id="L221"><span class="lineNum">     221</span>              :             {</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           1 :                 addToWorkList(child);</span></span>
+<span id="L223"><span class="lineNum">     223</span>              :             }</span>
+<span id="L224"><span class="lineNum">     224</span>              :         }</span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L226"><span class="lineNum">     226</span>              : </span>
+<span id="L227"><span class="lineNum">     227</span>              :     void processModule()</span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L229"><span class="lineNum">     229</span>              :         // Translate all IRTryCall, IRThrow, IRReturn.</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">           1 :         processInsts();</span></span>
+<span id="L231"><span class="lineNum">     231</span>              : </span>
+<span id="L232"><span class="lineNum">     232</span>              :         // Lower all functypes.</span>
+<span id="L233"><span class="lineNum">     233</span>              :         // Function types with an IRThrowTypeAttribute will be translated into a normal function</span>
+<span id="L234"><span class="lineNum">     234</span>              :         // type that returns `Result&lt;T,E&gt;`.</span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           1 :         for (auto funcType : oldFuncTypes)</span></span>
+<span id="L236"><span class="lineNum">     236</span>              :         {</span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">           1 :             processFuncType(funcType);</span></span>
+<span id="L238"><span class="lineNum">     238</span>              :         }</span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L240"><span class="lineNum">     240</span>              : };</span>
+<span id="L241"><span class="lineNum">     241</span>              : </span>
+<span id="L242"><span class="lineNum">     242</span>              : void lowerErrorHandling(IRModule* module, DiagnosticSink* sink)</span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">           1 :     ErrorHandlingLoweringContext context(module);</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">           1 :     context.diagnosticSink = sink;</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">           1 :     return context.processModule();</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L248"><span class="lineNum">     248</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-11 04:59:30 UTC</td>
+      <td class="headerValue">2026-12-12 05:57:39 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -464,22 +464,27 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">          23            :         throw InternalError(_getMessage(type, message));</span></span>
 <span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">         188            :     }</span></span>
 <span id="L175"><span class="lineNum">     175</span>                         : #else</span>
-<span id="L176"><span class="lineNum">     176</span>                         :     // Attempt to drop out into the debugger. If a debugger isn&#x27;t attached this will likely crash -</span>
-<span id="L177"><span class="lineNum">     177</span>                         :     // which is probably the best we can do.</span>
-<span id="L178"><span class="lineNum">     178</span>                         : </span>
-<span id="L179"><span class="lineNum">     179</span>                         :     SLANG_BREAKPOINT(0);</span>
+<span id="L176"><span class="lineNum">     176</span>                         :     // No catch handler can report this signal when exceptions are disabled. Flush its reason</span>
+<span id="L177"><span class="lineNum">     177</span>                         :     // before the breakpoint, including aborts raised directly without a diagnostic sink.</span>
+<span id="L178"><span class="lineNum">     178</span>                         :     fprintf(stderr, &quot;%s\n&quot;, g_lastSignalMessage.getBuffer());</span>
+<span id="L179"><span class="lineNum">     179</span>                         :     fflush(stderr);</span>
 <span id="L180"><span class="lineNum">     180</span>                         : </span>
-<span id="L181"><span class="lineNum">     181</span>                         :     // &#x27;panic&#x27;. Exit with the internal-compiler-error code as we can&#x27;t throw or catch.</span>
-<span id="L182"><span class="lineNum">     182</span>                         :     exit(int(ToolReturnCode::InternalCompilerError));</span>
-<span id="L183"><span class="lineNum">     183</span>                         : #endif</span>
-<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">         188            : }</span></span>
+<span id="L181"><span class="lineNum">     181</span>                         :     // Attempt to drop out into the debugger. If a debugger isn&#x27;t attached this will likely crash -</span>
+<span id="L182"><span class="lineNum">     182</span>                         :     // which is probably the best we can do.</span>
+<span id="L183"><span class="lineNum">     183</span>                         : </span>
+<span id="L184"><span class="lineNum">     184</span>                         :     SLANG_BREAKPOINT(0);</span>
 <span id="L185"><span class="lineNum">     185</span>                         : </span>
-<span id="L186"><span class="lineNum">     186</span>                         : const char* getLastSignalMessage()</span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaUNC">           0            : {</span></span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaUNC">           0            :     return g_lastSignalMessage.getBuffer();</span></span>
-<span id="L189"><span class="lineNum">     189</span> <span class="tlaUNC">           0            : }</span></span>
+<span id="L186"><span class="lineNum">     186</span>                         :     // &#x27;panic&#x27;. Exit with the internal-compiler-error code as we can&#x27;t throw or catch.</span>
+<span id="L187"><span class="lineNum">     187</span>                         :     exit(int(ToolReturnCode::InternalCompilerError));</span>
+<span id="L188"><span class="lineNum">     188</span>                         : #endif</span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">         188            : }</span></span>
 <span id="L190"><span class="lineNum">     190</span>                         : </span>
-<span id="L191"><span class="lineNum">     191</span>                         : } // namespace Slang</span>
+<span id="L191"><span class="lineNum">     191</span>                         : const char* getLastSignalMessage()</span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaUNC">           0            : {</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaUNC">           0            :     return g_lastSignalMessage.getBuffer();</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaUNC">           0            : }</span></span>
+<span id="L195"><span class="lineNum">     195</span>                         : </span>
+<span id="L196"><span class="lineNum">     196</span>                         : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

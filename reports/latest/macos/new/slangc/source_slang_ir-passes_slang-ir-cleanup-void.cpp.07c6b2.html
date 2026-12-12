@@ -254,15 +254,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-11 04:59:40 UTC</td>
+      <td class="headerValue">2026-12-12 05:57:53 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
     <div class="metricCard">
       <span class="metricLabel">Lines</span>
-      <span class="metricValue">96.5&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:96.5%;background-color:hsl(115, 70%, 50%)"></div></div>
-      <span class="metricCounts">248 / 257</span>
+      <span class="metricValue">96.1&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:96.1%;background-color:hsl(114, 70%, 50%)"></div></div>
+      <span class="metricCounts">222 / 231</span>
     </div>
     <div class="metricCard">
       <span class="metricLabel">Functions</span>
@@ -272,15 +272,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
     </div>
     <div class="metricCard">
       <span class="metricLabel">Branches</span>
-      <span class="metricValue">84.1&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:84.1%;background-color:hsl(96, 70%, 50%)"></div></div>
-      <span class="metricCounts">106 / 126</span>
+      <span class="metricValue">85.7&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:85.7%;background-color:hsl(99, 70%, 50%)"></div></div>
+      <span class="metricCounts">96 / 112</span>
     </div>
     <div class="metricCard">
       <span class="metricLabel">Regions</span>
-      <span class="metricValue">96.7&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:96.7%;background-color:hsl(115, 70%, 50%)"></div></div>
-      <span class="metricCounts">118 / 122</span>
+      <span class="metricValue">96.3&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:96.3%;background-color:hsl(114, 70%, 50%)"></div></div>
+      <span class="metricCounts">103 / 107</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -293,329 +293,294 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L2"><span class="lineNum">       2</span>                         : </span>
 <span id="L3"><span class="lineNum">       3</span>                         : #include &quot;slang-ir-cleanup-void.h&quot;</span>
 <span id="L4"><span class="lineNum">       4</span>                         : </span>
-<span id="L5"><span class="lineNum">       5</span>                         : #include &quot;slang/ir/slang-ir-insts.h&quot;</span>
-<span id="L6"><span class="lineNum">       6</span>                         : #include &quot;slang/ir/slang-ir.h&quot;</span>
-<span id="L7"><span class="lineNum">       7</span>                         : </span>
-<span id="L8"><span class="lineNum">       8</span>                         : namespace Slang</span>
-<span id="L9"><span class="lineNum">       9</span>                         : {</span>
-<span id="L10"><span class="lineNum">      10</span>                         : struct CleanUpVoidContext</span>
-<span id="L11"><span class="lineNum">      11</span>                         : {</span>
-<span id="L12"><span class="lineNum">      12</span>                         :     IRModule* module;</span>
-<span id="L13"><span class="lineNum">      13</span>                         : </span>
-<span id="L14"><span class="lineNum">      14</span>                         :     InstWorkList workList;</span>
-<span id="L15"><span class="lineNum">      15</span>                         :     InstHashSet workListSet;</span>
-<span id="L16"><span class="lineNum">      16</span>                         :     InstHashSet m_instsToRemove;</span>
-<span id="L17"><span class="lineNum">      17</span>                         :     // Maps IRDebugVar old argument index -&gt; new argument index after IRFunc void-parameter removal.</span>
-<span id="L18"><span class="lineNum">      18</span>                         :     // A value of -1 means the corresponding IRFunc parameter was a VoidType and removed.</span>
-<span id="L19"><span class="lineNum">      19</span>                         :     Dictionary&lt;IRFunc*, List&lt;Index&gt;&gt; m_debugVarRemappedArgIndices;</span>
-<span id="L20"><span class="lineNum">      20</span>                         : </span>
-<span id="L21"><span class="lineNum">      21</span>                         :     CleanUpVoidContext(IRModule* inModule)</span>
-<span id="L22"><span class="lineNum">      22</span> <span class="tlaGNC">       33535            :         : module(inModule), workList(inModule), workListSet(inModule), m_instsToRemove(inModule)</span></span>
-<span id="L23"><span class="lineNum">      23</span> <span class="tlaGNC">       33535            :     {</span></span>
-<span id="L24"><span class="lineNum">      24</span> <span class="tlaGNC">       33535            :     }</span></span>
-<span id="L25"><span class="lineNum">      25</span>                         : </span>
-<span id="L26"><span class="lineNum">      26</span>                         :     void addToWorkList(IRInst* inst)</span>
-<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">    15301161            :     {</span></span>
-<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">    45756828 <span class="branchAll" title="br0: 30456061; br1: 15300767">(2/2)</span>      :         for (auto ii = inst-&gt;getParent(); ii; ii = ii-&gt;getParent())</span></span>
-<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">    30456061            :         {</span></span>
-<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">    30456061 <span class="branchAll" title="br0: 394; br1: 30455667">(2/2)</span>      :             if (as&lt;IRGeneric&gt;(ii))</span></span>
-<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC">         394            :                 return;</span></span>
-<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">    30456061            :         }</span></span>
-<span id="L33"><span class="lineNum">      33</span>                         : </span>
-<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">    15300767 <span class="branchPart" title="br0: 0; br1: 15300767">(1/2)</span>      :         if (workListSet.contains(inst))</span></span>
-<span id="L35"><span class="lineNum">      35</span> <span class="tlaUNC">           0            :             return;</span></span>
-<span id="L36"><span class="lineNum">      36</span>                         : </span>
-<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">    15300767            :         workList.add(inst);</span></span>
-<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">    15300767            :         workListSet.add(inst);</span></span>
-<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">    15300767            :     }</span></span>
-<span id="L40"><span class="lineNum">      40</span>                         : </span>
-<span id="L41"><span class="lineNum">      41</span>                         :     void processInst(IRInst* inst)</span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">    15300872            :     {</span></span>
-<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">    15300872            :         switch (inst-&gt;getOp())</span></span>
-<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">    15300872            :         {</span></span>
-<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">      371015 <span class="branchAll" title="br0: 371015; br1: 14929857">(2/2)</span>      :         case kIROp_Call:</span></span>
-<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">      431849 <span class="branchAll" title="br0: 60834; br1: 15240038">(2/2)</span>      :         case kIROp_MakeStruct:</span></span>
-<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">      431849            :             {</span></span>
-<span id="L48"><span class="lineNum">      48</span>                         :                 // Remove void argument.</span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">      431849            :                 List&lt;IRInst*&gt; newArgs;</span></span>
-<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">     1516887 <span class="branchAll" title="br0: 1085038; br1: 431849">(2/2)</span>      :                 for (UInt i = 0; i &lt; inst-&gt;getOperandCount(); i++)</span></span>
-<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">     1085038            :                 {</span></span>
-<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">     1085038            :                     auto arg = inst-&gt;getOperand(i);</span></span>
-<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">     1085038 <span class="branchPart" title="br0: 1085038; br1: 0; br2: 4702; br3: 1080336">(3/4)</span>      :                     if (arg-&gt;getDataType() &amp;&amp; arg-&gt;getDataType()-&gt;getOp() == kIROp_VoidType)</span></span>
-<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">        4702            :                     {</span></span>
-<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">        4702            :                         continue;</span></span>
-<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">        4702            :                     }</span></span>
-<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">     1080336            :                     newArgs.add(arg);</span></span>
-<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">     1080336            :                 }</span></span>
-<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">      431849 <span class="branchAll" title="br0: 4096; br1: 427753">(2/2)</span>      :                 if (newArgs.getCount() != (Index)inst-&gt;getOperandCount())</span></span>
-<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">        4096            :                 {</span></span>
-<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">        4096            :                     IRBuilder builder(module);</span></span>
-<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">        4096            :                     builder.setInsertBefore(inst);</span></span>
-<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">        4096            :                     auto newCall = builder.emitIntrinsicInst(</span></span>
-<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">        4096            :                         inst-&gt;getFullType(),</span></span>
-<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">        4096            :                         inst-&gt;getOp(),</span></span>
-<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">        4096            :                         newArgs.getCount(),</span></span>
-<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">        4096            :                         newArgs.getBuffer());</span></span>
-<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">        4096            :                     inst-&gt;replaceUsesWith(newCall);</span></span>
-<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">        4096            :                     inst-&gt;removeAndDeallocate();</span></span>
-<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">        4096            :                     inst = newCall;</span></span>
-<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">        4096            :                 }</span></span>
-<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">      431849            :             }</span></span>
-<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">      431849            :             break;</span></span>
-<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">      211166 <span class="branchAll" title="br0: 211166; br1: 15089706">(2/2)</span>      :         case kIROp_Func:</span></span>
-<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">      211166            :             {</span></span>
-<span id="L76"><span class="lineNum">      76</span>                         :                 // Remove void parameters.</span>
-<span id="L77"><span class="lineNum">      77</span>                         :                 // To keep the ArgIndex operand of the IRDebugVars</span>
-<span id="L78"><span class="lineNum">      78</span>                         :                 // corresponding to the function parameters correct, we build a</span>
-<span id="L79"><span class="lineNum">      79</span>                         :                 // map to update the IRDebugVar argument indices later.</span>
-<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">      211166            :                 List&lt;IRParam*&gt; paramsToRemove;</span></span>
-<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">      211166            :                 auto func = as&lt;IRFunc&gt;(inst);</span></span>
-<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">      211166            :                 List&lt;Index&gt; argIndexRemap; // Indexed by old ArgIndex, with value of new ArgIndex</span></span>
-<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">      211166            :                 argIndexRemap.reserve(func-&gt;getParamCount());</span></span>
-<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">      211166            :                 Index nextKeptArgIndex = 0;</span></span>
-<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">      211166 <span class="branchAll" title="br0: 344294; br1: 211166">(2/2)</span>      :                 for (auto param : func-&gt;getParams())</span></span>
-<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">      344294            :                 {</span></span>
-<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">      344294            :                     bool needToRemove = (param-&gt;getDataType()-&gt;getOp() == kIROp_VoidType);</span></span>
-<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">      344294 <span class="branchAll" title="br0: 2037; br1: 342257">(2/2)</span>      :                     argIndexRemap.add(needToRemove ? -1 : nextKeptArgIndex);</span></span>
-<span id="L89"><span class="lineNum">      89</span>                         : </span>
-<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">      344294 <span class="branchAll" title="br0: 2037; br1: 342257">(2/2)</span>      :                     if (needToRemove)</span></span>
-<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">        2037            :                     {</span></span>
-<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">        2037            :                         paramsToRemove.add(param);</span></span>
-<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">        2037            :                     }</span></span>
-<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">      342257            :                     else</span></span>
-<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">      342257            :                     {</span></span>
-<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">      342257            :                         nextKeptArgIndex++;</span></span>
-<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">      342257            :                     }</span></span>
-<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">      344294            :                 }</span></span>
-<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">      211166            :                 IRBuilder builder(module);</span></span>
-<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">      211166            :                 builder.setInsertBefore(func);</span></span>
-<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">      211166 <span class="branchAll" title="br0: 2037; br1: 211166">(2/2)</span>      :                 for (auto param : paramsToRemove)</span></span>
-<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">        2037            :                 {</span></span>
-<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">        2037            :                     auto voidVal = builder.getVoidValue();</span></span>
-<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">        2037            :                     param-&gt;replaceUsesWith(voidVal);</span></span>
-<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">        2037            :                     param-&gt;removeAndDeallocate();</span></span>
-<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">        2037            :                 }</span></span>
-<span id="L107"><span class="lineNum">     107</span>                         : </span>
-<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">      211166 <span class="branchAll" title="br0: 1580; br1: 209586">(2/2)</span>      :                 if (paramsToRemove.getCount() != 0)</span></span>
-<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">        1580            :                 {</span></span>
-<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">        1580            :                     m_debugVarRemappedArgIndices.add(func, argIndexRemap);</span></span>
-<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">        1580            :                 }</span></span>
-<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">      211166            :             }</span></span>
-<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">      211166            :             break;</span></span>
-<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">      230354 <span class="branchAll" title="br0: 230354; br1: 15070518">(2/2)</span>      :         case kIROp_DebugValue:</span></span>
-<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">      230354            :             {</span></span>
-<span id="L116"><span class="lineNum">     116</span>                         :                 // Remove void values.</span>
-<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">      230354 <span class="branchPart" title="br0: 230354; br1: 0">(1/2)</span>      :                 if (auto debugValue = as&lt;IRDebugValue&gt;(inst))</span></span>
-<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">      230354            :                 {</span></span>
-<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">      230354 <span class="branchPart" title="br0: 230354; br1: 0">(1/2)</span>      :                     if (auto valueType = debugValue-&gt;getValue()-&gt;getDataType())</span></span>
-<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">      230354            :                     {</span></span>
-<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">      230354 <span class="branchAll" title="br0: 3; br1: 230351">(2/2)</span>      :                         if (valueType-&gt;getOp() == kIROp_VoidType)</span></span>
-<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">           3            :                         {</span></span>
-<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">           3            :                             m_instsToRemove.add(debugValue);</span></span>
-<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">           3            :                         }</span></span>
-<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">      230354            :                     }</span></span>
-<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">      230354            :                 }</span></span>
-<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">      230354            :             }</span></span>
-<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">      230354            :             break;</span></span>
-<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">      166725 <span class="branchAll" title="br0: 166725; br1: 15134147">(2/2)</span>      :         case kIROp_DebugVar:</span></span>
-<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">      166725            :             {</span></span>
-<span id="L131"><span class="lineNum">     131</span>                         :                 // 1. Update the DebugVar&#x27;s ArgIndex operand or mark the</span>
-<span id="L132"><span class="lineNum">     132</span>                         :                 // DebugVar for removal if it was a VoidType parameter when the</span>
-<span id="L133"><span class="lineNum">     133</span>                         :                 // Func was processed.</span>
-<span id="L134"><span class="lineNum">     134</span>                         :                 // 2. Detect VoidType DebugVars</span>
-<span id="L135"><span class="lineNum">     135</span>                         :                 // 3. Remove VoidType DebugVars and any DebugValue users of the DebugVar</span>
-<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">      166725            :                 auto debugVar = as&lt;IRDebugVar&gt;(inst);</span></span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">      166725            :                 bool removeDebugVar = false;</span></span>
-<span id="L138"><span class="lineNum">     138</span>                         : </span>
-<span id="L139"><span class="lineNum">     139</span>                         :                 // DebugVar corresponding to a function parameter?</span>
-<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">      166725 <span class="branchAll" title="br0: 82517; br1: 84208">(2/2)</span>      :                 if (auto argIndexInst = as&lt;IRIntLit&gt;(debugVar-&gt;getArgIndex()))</span></span>
-<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">       82517            :                 {</span></span>
-<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">       82517 <span class="branchPart" title="br0: 82517; br1: 0">(1/2)</span>      :                     if (auto parentFunc = getParentFunc(debugVar))</span></span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">       82517            :                     {</span></span>
-<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">       82517 <span class="branchAll" title="br0: 9; br1: 82508">(2/2)</span>      :                         if (auto remappedArgIndices =</span></span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">       82517            :                                 m_debugVarRemappedArgIndices.tryGetValue(parentFunc))</span></span>
-<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">           9            :                         {</span></span>
-<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">           9            :                             Index oldArgIndex = (Index)argIndexInst-&gt;getValue();</span></span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">           9 <span class="branchPart" title="br0: 9; br1: 0; br2: 9; br3: 0">(2/4)</span>      :                             if (oldArgIndex &gt;= 0 &amp;&amp; oldArgIndex &lt; remappedArgIndices-&gt;getCount())</span></span>
-<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">           9            :                             {</span></span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">           9            :                                 Index newArgIndex = (*remappedArgIndices)[oldArgIndex];</span></span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">           9 <span class="branchAll" title="br0: 8; br1: 1">(2/2)</span>      :                                 if (newArgIndex &lt; 0)</span></span>
-<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">           8            :                                 {</span></span>
-<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">           8            :                                     removeDebugVar = true;</span></span>
-<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">           8            :                                 }</span></span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">           1 <span class="branchPart" title="br0: 1; br1: 0">(1/2)</span>      :                                 else if (newArgIndex != oldArgIndex)</span></span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">           1            :                                 {</span></span>
-<span id="L157"><span class="lineNum">     157</span>                         :                                     // Update the ArgIndex operand</span>
-<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">           1            :                                     IRBuilder builder(module);</span></span>
-<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">           1            :                                     builder.setInsertBefore(debugVar);</span></span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">           1            :                                     debugVar-&gt;setArgIndex(</span></span>
-<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">           1            :                                         builder.getIntValue(builder.getUIntType(), newArgIndex));</span></span>
-<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">           1            :                                 }</span></span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">           9            :                             }</span></span>
-<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">           9            :                         }</span></span>
-<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">       82517            :                     }</span></span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">       82517            :                 }</span></span>
-<span id="L167"><span class="lineNum">     167</span>                         : </span>
-<span id="L168"><span class="lineNum">     168</span>                         :                 // Detect any VoidType DebugVars, e.g. from locally declared</span>
-<span id="L169"><span class="lineNum">     169</span>                         :                 // variables</span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">      166725            :                 auto debugVarType = debugVar-&gt;getDataType();</span></span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">      334153 <span class="branchAll" title="br0: 167428; br1: 166725">(2/2)</span>      :                 while (auto ptrType = as&lt;IRPtrTypeBase&gt;(debugVarType))</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">      167428            :                 {</span></span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">      167428            :                     debugVarType = ptrType-&gt;getValueType();</span></span>
-<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">      167428            :                 }</span></span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">      166725 <span class="branchPart" title="br0: 166725; br1: 0; br2: 10; br3: 166715">(3/4)</span>      :                 if (debugVarType &amp;&amp; debugVarType-&gt;getOp() == kIROp_VoidType)</span></span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">          10            :                 {</span></span>
-<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">          10            :                     removeDebugVar = true;</span></span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">          10            :                 }</span></span>
-<span id="L179"><span class="lineNum">     179</span>                         : </span>
-<span id="L180"><span class="lineNum">     180</span>                         :                 // Remove the VoidType DebugVar and the DebugValue and DebugDeclare users that</span>
-<span id="L181"><span class="lineNum">     181</span>                         :                 // bind it</span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">      166725 <span class="branchAll" title="br0: 16; br1: 166709">(2/2)</span>      :                 if (removeDebugVar)</span></span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">          16            :                 {</span></span>
-<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">          16            :                     List&lt;IRInst*&gt; debugValueUsersToRemove;</span></span>
-<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">          16            :                     bool hasOnlyDebugValueUsers =</span></span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">          16            :                         true; // Keep the DebugVar if it has users that do not bind it</span></span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">          32 <span class="branchAll" title="br0: 16; br1: 16">(2/2)</span>      :                     for (auto use = debugVar-&gt;firstUse; use; use = use-&gt;nextUse)</span></span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">          16            :                     {</span></span>
-<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">          16            :                         auto user = use-&gt;getUser();</span></span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          16 <span class="branchPart" title="br0: 16; br1: 0; br2: -; br3: -">(1/4)</span>      :                         if (as&lt;IRDebugValue&gt;(user) || as&lt;IRDebugDeclare&gt;(user))</span></span>
-<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">          16            :                         {</span></span>
-<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">          16            :                             debugValueUsersToRemove.add(user);</span></span>
-<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">          16            :                         }</span></span>
-<span id="L194"><span class="lineNum">     194</span> <span class="tlaUNC">           0            :                         else</span></span>
-<span id="L195"><span class="lineNum">     195</span> <span class="tlaUNC">           0            :                         {</span></span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaUNC">           0            :                             hasOnlyDebugValueUsers = false;</span></span>
-<span id="L197"><span class="lineNum">     197</span> <span class="tlaUNC">           0            :                         }</span></span>
-<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">          16            :                     }</span></span>
-<span id="L199"><span class="lineNum">     199</span>                         : </span>
-<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">          16 <span class="branchAll" title="br0: 16; br1: 16">(2/2)</span>      :                     for (auto debugValue : debugValueUsersToRemove)</span></span>
-<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">          16            :                     {</span></span>
-<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">          16            :                         m_instsToRemove.add(debugValue);</span></span>
-<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          16            :                     }</span></span>
-<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">          16 <span class="branchPart" title="br0: 16; br1: 0">(1/2)</span>      :                     if (hasOnlyDebugValueUsers)</span></span>
-<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">          16            :                     {</span></span>
-<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">          16            :                         m_instsToRemove.add(debugVar);</span></span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">          16            :                     }</span></span>
-<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">          16            :                 }</span></span>
-<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">      166725            :             }</span></span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">      166725            :             break;</span></span>
-<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">      188711 <span class="branchAll" title="br0: 188711; br1: 15112161">(2/2)</span>      :         case kIROp_FuncType:</span></span>
-<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">      188711            :             {</span></span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">      188711            :                 auto funcType = as&lt;IRFuncType&gt;(inst);</span></span>
-<span id="L214"><span class="lineNum">     214</span>                         :                 // Walk only the actual parameter types (the</span>
-<span id="L215"><span class="lineNum">     215</span>                         :                 // `IRFuncType` accessors skip a trailing `IRAttr`</span>
-<span id="L216"><span class="lineNum">     216</span>                         :                 // operand such as `IRFuncThrowTypeAttr` that</span>
-<span id="L217"><span class="lineNum">     217</span>                         :                 // attributed function types carry). Reading raw</span>
-<span id="L218"><span class="lineNum">     218</span>                         :                 // operands here would mistake the attribute for a</span>
-<span id="L219"><span class="lineNum">     219</span>                         :                 // parameter and rebuild the type without it.</span>
-<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">      188711            :                 List&lt;IRType*&gt; newParamTypes;</span></span>
-<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">      188711 <span class="branchAll" title="br0: 315521; br1: 188711">(2/2)</span>      :                 for (auto paramType : funcType-&gt;getParamTypes())</span></span>
-<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">      315521            :                 {</span></span>
-<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">      315521 <span class="branchAll" title="br0: 1936; br1: 313585">(2/2)</span>      :                     if (paramType-&gt;getOp() == kIROp_VoidType)</span></span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">        1936            :                     {</span></span>
-<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">        1936            :                         continue;</span></span>
-<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">        1936            :                     }</span></span>
-<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">      313585            :                     newParamTypes.add(paramType);</span></span>
-<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">      313585            :                 }</span></span>
-<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">      188711 <span class="branchAll" title="br0: 1489; br1: 187222">(2/2)</span>      :                 if (newParamTypes.getCount() != (Index)funcType-&gt;getParamCount())</span></span>
-<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">        1489            :                 {</span></span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">        1489            :                     IRBuilder builder(module);</span></span>
-<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">        1489            :                     builder.setInsertBefore(funcType);</span></span>
-<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">        1489            :                     auto attr = funcType-&gt;getAttr();</span></span>
-<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">        1489 <span class="branchPart" title="br0: 0; br1: 1489">(1/2)</span>      :                     auto newFuncType = attr ? builder.getFuncType(</span></span>
-<span id="L235"><span class="lineNum">     235</span> <span class="tlaUNC">           0            :                                                   newParamTypes.getCount(),</span></span>
-<span id="L236"><span class="lineNum">     236</span> <span class="tlaUNC">           0            :                                                   newParamTypes.getBuffer(),</span></span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaUNC">           0            :                                                   funcType-&gt;getResultType(),</span></span>
-<span id="L238"><span class="lineNum">     238</span> <span class="tlaUNC">           0            :                                                   attr)</span></span>
-<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">        1489            :                                             : builder.getFuncType(</span></span>
-<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">        1489            :                                                   newParamTypes.getCount(),</span></span>
-<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">        1489            :                                                   newParamTypes.getBuffer(),</span></span>
-<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">        1489            :                                                   funcType-&gt;getResultType());</span></span>
-<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">        1489 <span class="branchPart" title="br0: 1489; br1: 0">(1/2)</span>      :                     if (newFuncType != funcType)</span></span>
-<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">        1489            :                     {</span></span>
-<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">        1489            :                         funcType-&gt;replaceUsesWith(newFuncType);</span></span>
-<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">        1489            :                         funcType-&gt;removeAndDeallocate();</span></span>
-<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">        1489            :                     }</span></span>
-<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">        1489            :                     inst = newFuncType;</span></span>
-<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">        1489            :                 }</span></span>
-<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">      188711            :             }</span></span>
-<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">      188711            :             break;</span></span>
-<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">      108579 <span class="branchAll" title="br0: 108579; br1: 15192293">(2/2)</span>      :         case kIROp_StructType:</span></span>
-<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">      108579            :             {</span></span>
-<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">      108579            :                 List&lt;IRInst*&gt; toRemove;</span></span>
-<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">      108579 <span class="branchAll" title="br0: 171108; br1: 108579">(2/2)</span>      :                 for (auto child : inst-&gt;getChildren())</span></span>
-<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">      171108            :                 {</span></span>
-<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">      171108 <span class="branchPart" title="br0: 171108; br1: 0">(1/2)</span>      :                     if (auto field = as&lt;IRStructField&gt;(child))</span></span>
-<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">      171108            :                     {</span></span>
-<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">      171108 <span class="branchAll" title="br0: 2649; br1: 168459">(2/2)</span>      :                         if (field-&gt;getFieldType()-&gt;getOp() == kIROp_VoidType)</span></span>
-<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">        2649            :                         {</span></span>
-<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">        2649            :                             toRemove.add(field);</span></span>
-<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">        2649            :                         }</span></span>
-<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">      171108            :                     }</span></span>
-<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">      171108            :                 }</span></span>
-<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">      108579 <span class="branchAll" title="br0: 2649; br1: 108579">(2/2)</span>      :                 for (auto ii : toRemove)</span></span>
-<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">        2649            :                     ii-&gt;removeAndDeallocate();</span></span>
-<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">      108579            :             }</span></span>
-<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">      108579            :             break;</span></span>
-<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">    13963500 <span class="branchAll" title="br0: 13963500; br1: 1337372">(2/2)</span>      :         default:</span></span>
-<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">    13963500            :             break;</span></span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">    15300872            :         }</span></span>
-<span id="L272"><span class="lineNum">     272</span>                         : </span>
-<span id="L273"><span class="lineNum">     273</span>                         :         // If inst has void type, all uses of it should be replaced with void val.</span>
-<span id="L274"><span class="lineNum">     274</span>                         :         // We should do this only for a subset of opcodes known to be safe.</span>
-<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">    15300868 <span class="branchAll" title="br0: 1045192; br1: 14255676">(2/2)</span>      :         switch (inst-&gt;getOp())</span></span>
-<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">    15300868            :         {</span></span>
-<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">      421829 <span class="branchAll" title="br0: 421829; br1: 14879039">(2/2)</span>      :         case kIROp_Load:</span></span>
-<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">      545552 <span class="branchAll" title="br0: 123723; br1: 15177145">(2/2)</span>      :         case kIROp_GetElement:</span></span>
-<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">      545552 <span class="branchPart" title="br0: 0; br1: 15300868">(1/2)</span>      :         case kIROp_GetOptionalValue:</span></span>
-<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">      671711 <span class="branchAll" title="br0: 126159; br1: 15174709">(2/2)</span>      :         case kIROp_FieldExtract:</span></span>
-<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">      671711 <span class="branchPart" title="br0: 0; br1: 15300868">(1/2)</span>      :         case kIROp_GetTupleElement:</span></span>
-<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">      671711 <span class="branchPart" title="br0: 0; br1: 15300868">(1/2)</span>      :         case kIROp_GetResultError:</span></span>
-<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">      671711 <span class="branchPart" title="br0: 0; br1: 15300868">(1/2)</span>      :         case kIROp_GetResultValue:</span></span>
-<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">     1042726 <span class="branchAll" title="br0: 371015; br1: 14929853">(2/2)</span>      :         case kIROp_Call:</span></span>
-<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">     1044824 <span class="branchAll" title="br0: 2098; br1: 15298770">(2/2)</span>      :         case kIROp_UpdateElement:</span></span>
-<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">     1045192 <span class="branchAll" title="br0: 368; br1: 15300500">(2/2)</span>      :         case kIROp_GetTargetTupleElement:</span></span>
-<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">     1045192 <span class="branchAll" title="br0: 64763; br1: 980429">(2/2)</span>      :             if (inst-&gt;getDataType()-&gt;getOp() == kIROp_VoidType)</span></span>
-<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">       64763            :             {</span></span>
-<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">       64763            :                 IRBuilder builder(module);</span></span>
-<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">       64763            :                 builder.setInsertBefore(inst);</span></span>
-<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">       64763            :                 inst-&gt;replaceUsesWith(builder.getVoidValue());</span></span>
-<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">       64763            :             }</span></span>
-<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">    15300868            :         }</span></span>
-<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">    15300868            :     }</span></span>
-<span id="L295"><span class="lineNum">     295</span>                         : </span>
-<span id="L296"><span class="lineNum">     296</span>                         :     void processModule()</span>
-<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">       33535            :     {</span></span>
-<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">       33535            :         addToWorkList(module-&gt;getModuleInst());</span></span>
-<span id="L299"><span class="lineNum">     299</span>                         : </span>
-<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">    15334405 <span class="branchAll" title="br0: 15300870; br1: 33535">(2/2)</span>      :         while (workList.getCount() != 0)</span></span>
-<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">    15300870            :         {</span></span>
-<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">    15300870            :             IRInst* inst = workList.getLast();</span></span>
-<span id="L303"><span class="lineNum">     303</span>                         : </span>
-<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">    15300870            :             workList.removeLast();</span></span>
-<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">    15300870            :             workListSet.remove(inst);</span></span>
-<span id="L306"><span class="lineNum">     306</span>                         : </span>
-<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">    15300870            :             processInst(inst);</span></span>
-<span id="L308"><span class="lineNum">     308</span>                         : </span>
-<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">    30568510 <span class="branchAll" title="br0: 15267640; br1: 15300870">(2/2)</span>      :             for (auto child = inst-&gt;getLastChild(); child; child = child-&gt;getPrevInst())</span></span>
-<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">    15267640            :             {</span></span>
-<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">    15267640            :                 addToWorkList(child);</span></span>
-<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">    15267640            :             }</span></span>
-<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">    15300870            :         }</span></span>
-<span id="L314"><span class="lineNum">     314</span>                         : </span>
-<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">       33535 <span class="branchAll" title="br0: 32; br1: 33535">(2/2)</span>      :         for (auto inst : m_instsToRemove.getHashSet())</span></span>
-<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">          32            :         {</span></span>
-<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">          32            :             inst-&gt;removeAndDeallocate();</span></span>
-<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">          32            :         }</span></span>
-<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">       33535            :     }</span></span>
-<span id="L320"><span class="lineNum">     320</span>                         : };</span>
-<span id="L321"><span class="lineNum">     321</span>                         : </span>
-<span id="L322"><span class="lineNum">     322</span>                         : void cleanUpVoidType(IRModule* module)</span>
-<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">       33535            : {</span></span>
-<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">       33535            :     CleanUpVoidContext context(module);</span></span>
-<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">       33535            :     context.processModule();</span></span>
-<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">       33535            : }</span></span>
-<span id="L327"><span class="lineNum">     327</span>                         : } // namespace Slang</span>
+<span id="L5"><span class="lineNum">       5</span>                         : #include &quot;slang-ir-insert-debug-value-store.h&quot;</span>
+<span id="L6"><span class="lineNum">       6</span>                         : #include &quot;slang/ir/slang-ir-insts.h&quot;</span>
+<span id="L7"><span class="lineNum">       7</span>                         : #include &quot;slang/ir/slang-ir.h&quot;</span>
+<span id="L8"><span class="lineNum">       8</span>                         : </span>
+<span id="L9"><span class="lineNum">       9</span>                         : namespace Slang</span>
+<span id="L10"><span class="lineNum">      10</span>                         : {</span>
+<span id="L11"><span class="lineNum">      11</span>                         : struct CleanUpVoidContext</span>
+<span id="L12"><span class="lineNum">      12</span>                         : {</span>
+<span id="L13"><span class="lineNum">      13</span>                         :     IRModule* module;</span>
+<span id="L14"><span class="lineNum">      14</span>                         : </span>
+<span id="L15"><span class="lineNum">      15</span>                         :     InstWorkList workList;</span>
+<span id="L16"><span class="lineNum">      16</span>                         :     InstHashSet workListSet;</span>
+<span id="L17"><span class="lineNum">      17</span>                         :     InstHashSet m_instsToRemove;</span>
+<span id="L18"><span class="lineNum">      18</span>                         : </span>
+<span id="L19"><span class="lineNum">      19</span>                         :     CleanUpVoidContext(IRModule* inModule)</span>
+<span id="L20"><span class="lineNum">      20</span> <span class="tlaGNC">       33663            :         : module(inModule), workList(inModule), workListSet(inModule), m_instsToRemove(inModule)</span></span>
+<span id="L21"><span class="lineNum">      21</span> <span class="tlaGNC">       33663            :     {</span></span>
+<span id="L22"><span class="lineNum">      22</span> <span class="tlaGNC">       33663            :     }</span></span>
+<span id="L23"><span class="lineNum">      23</span>                         : </span>
+<span id="L24"><span class="lineNum">      24</span>                         :     void addToWorkList(IRInst* inst)</span>
+<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">    15438253            :     {</span></span>
+<span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">    46128467 <span class="branchAll" title="br0: 30690608; br1: 15437859">(2/2)</span>      :         for (auto ii = inst-&gt;getParent(); ii; ii = ii-&gt;getParent())</span></span>
+<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">    30690608            :         {</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">    30690608 <span class="branchAll" title="br0: 394; br1: 30690214">(2/2)</span>      :             if (as&lt;IRGeneric&gt;(ii))</span></span>
+<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">         394            :                 return;</span></span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">    30690608            :         }</span></span>
+<span id="L31"><span class="lineNum">      31</span>                         : </span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">    15437859 <span class="branchPart" title="br0: 0; br1: 15437859">(1/2)</span>      :         if (workListSet.contains(inst))</span></span>
+<span id="L33"><span class="lineNum">      33</span> <span class="tlaUNC">           0            :             return;</span></span>
+<span id="L34"><span class="lineNum">      34</span>                         : </span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">    15437859            :         workList.add(inst);</span></span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">    15437859            :         workListSet.add(inst);</span></span>
+<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">    15437859            :     }</span></span>
+<span id="L38"><span class="lineNum">      38</span>                         : </span>
+<span id="L39"><span class="lineNum">      39</span>                         :     void processInst(IRInst* inst)</span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">    15437782            :     {</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">    15437782            :         switch (inst-&gt;getOp())</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">    15437782            :         {</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">      371933 <span class="branchAll" title="br0: 371933; br1: 15065849">(2/2)</span>      :         case kIROp_Call:</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">      433183 <span class="branchAll" title="br0: 61250; br1: 15376532">(2/2)</span>      :         case kIROp_MakeStruct:</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">      433183            :             {</span></span>
+<span id="L46"><span class="lineNum">      46</span>                         :                 // Remove void argument.</span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">      433183            :                 List&lt;IRInst*&gt; newArgs;</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">     1521870 <span class="branchAll" title="br0: 1088687; br1: 433183">(2/2)</span>      :                 for (UInt i = 0; i &lt; inst-&gt;getOperandCount(); i++)</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">     1088687            :                 {</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">     1088687            :                     auto arg = inst-&gt;getOperand(i);</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">     1088687 <span class="branchPart" title="br0: 1088687; br1: 0; br2: 4716; br3: 1083971">(3/4)</span>      :                     if (arg-&gt;getDataType() &amp;&amp; arg-&gt;getDataType()-&gt;getOp() == kIROp_VoidType)</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">        4716            :                     {</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">        4716            :                         continue;</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">        4716            :                     }</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">     1083971            :                     newArgs.add(arg);</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">     1083971            :                 }</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">      433183 <span class="branchAll" title="br0: 4110; br1: 429073">(2/2)</span>      :                 if (newArgs.getCount() != (Index)inst-&gt;getOperandCount())</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">        4110            :                 {</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">        4110            :                     IRBuilder builder(module);</span></span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">        4110            :                     builder.setInsertBefore(inst);</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">        4110            :                     auto newCall = builder.emitIntrinsicInst(</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">        4110            :                         inst-&gt;getFullType(),</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">        4110            :                         inst-&gt;getOp(),</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">        4110            :                         newArgs.getCount(),</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">        4110            :                         newArgs.getBuffer());</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">        4110            :                     inst-&gt;replaceUsesWith(newCall);</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">        4110            :                     inst-&gt;removeAndDeallocate();</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">        4110            :                     inst = newCall;</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">        4110            :                 }</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">      433183            :             }</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">      433183            :             break;</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">      212116 <span class="branchAll" title="br0: 212116; br1: 15225666">(2/2)</span>      :         case kIROp_Func:</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">      212116            :             {</span></span>
+<span id="L74"><span class="lineNum">      74</span>                         :                 // Remove void parameters, and renumber the parameter debug variables so that</span>
+<span id="L75"><span class="lineNum">      75</span>                         :                 // their argument indices keep naming the same parameters. The children of the</span>
+<span id="L76"><span class="lineNum">      76</span>                         :                 // function are processed after it, so the variable of a removed parameter, which</span>
+<span id="L77"><span class="lineNum">      77</span>                         :                 // becomes a local one of void type, is removed below like any other.</span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">      212116            :                 List&lt;IRParam*&gt; paramsToRemove;</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">      212116            :                 auto func = as&lt;IRFunc&gt;(inst);</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">      212116            :                 List&lt;Index&gt; argIndexRemap; // Indexed by old ArgIndex, with value of new ArgIndex</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">      212116            :                 argIndexRemap.reserve(func-&gt;getParamCount());</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">      212116            :                 Index nextKeptArgIndex = 0;</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">      212116 <span class="branchAll" title="br0: 345371; br1: 212116">(2/2)</span>      :                 for (auto param : func-&gt;getParams())</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">      345371            :                 {</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">      345371            :                     bool needToRemove = (param-&gt;getDataType()-&gt;getOp() == kIROp_VoidType);</span></span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">      345371 <span class="branchAll" title="br0: 2039; br1: 343332">(2/2)</span>      :                     argIndexRemap.add(needToRemove ? -1 : nextKeptArgIndex);</span></span>
+<span id="L87"><span class="lineNum">      87</span>                         : </span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">      345371 <span class="branchAll" title="br0: 2039; br1: 343332">(2/2)</span>      :                     if (needToRemove)</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">        2039            :                     {</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">        2039            :                         paramsToRemove.add(param);</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">        2039            :                     }</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">      343332            :                     else</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">      343332            :                     {</span></span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">      343332            :                         nextKeptArgIndex++;</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">      343332            :                     }</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">      345371            :                 }</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">      212116            :                 IRBuilder builder(module);</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">      212116            :                 builder.setInsertBefore(func);</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">      212116 <span class="branchAll" title="br0: 2039; br1: 212116">(2/2)</span>      :                 for (auto param : paramsToRemove)</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">        2039            :                 {</span></span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">        2039            :                     auto voidVal = builder.getVoidValue();</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">        2039            :                     param-&gt;replaceUsesWith(voidVal);</span></span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">        2039            :                     param-&gt;removeAndDeallocate();</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">        2039            :                 }</span></span>
+<span id="L105"><span class="lineNum">     105</span>                         : </span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">      212116 <span class="branchAll" title="br0: 1582; br1: 210534">(2/2)</span>      :                 if (paramsToRemove.getCount() != 0)</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">        1582            :                 {</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">        1582            :                     remapDebugVarArgIndices(func, argIndexRemap.getArrayView());</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">        1582            :                 }</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">      212116            :             }</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">      212116            :             break;</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">      231154 <span class="branchAll" title="br0: 231154; br1: 15206628">(2/2)</span>      :         case kIROp_DebugValue:</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">      231154            :             {</span></span>
+<span id="L114"><span class="lineNum">     114</span>                         :                 // Remove void values.</span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">      231154 <span class="branchPart" title="br0: 231154; br1: 0">(1/2)</span>      :                 if (auto debugValue = as&lt;IRDebugValue&gt;(inst))</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">      231154            :                 {</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">      231154 <span class="branchPart" title="br0: 231154; br1: 0">(1/2)</span>      :                     if (auto valueType = debugValue-&gt;getValue()-&gt;getDataType())</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">      231154            :                     {</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">      231154 <span class="branchAll" title="br0: 3; br1: 231151">(2/2)</span>      :                         if (valueType-&gt;getOp() == kIROp_VoidType)</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">           3            :                         {</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">           3            :                             m_instsToRemove.add(debugValue);</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">           3            :                         }</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">      231154            :                     }</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">      231154            :                 }</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">      231154            :             }</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">      231154            :             break;</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">      167465 <span class="branchAll" title="br0: 167465; br1: 15270317">(2/2)</span>      :         case kIROp_DebugVar:</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">      167465            :             {</span></span>
+<span id="L129"><span class="lineNum">     129</span>                         :                 // Remove VoidType DebugVars and any DebugValue users of the DebugVar.</span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">      167465            :                 auto debugVar = as&lt;IRDebugVar&gt;(inst);</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">      167465            :                 bool removeDebugVar = false;</span></span>
+<span id="L132"><span class="lineNum">     132</span>                         : </span>
+<span id="L133"><span class="lineNum">     133</span>                         :                 // Detect any VoidType DebugVars, e.g. from locally declared</span>
+<span id="L134"><span class="lineNum">     134</span>                         :                 // variables</span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">      167465            :                 auto debugVarType = debugVar-&gt;getDataType();</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">      335635 <span class="branchAll" title="br0: 168170; br1: 167465">(2/2)</span>      :                 while (auto ptrType = as&lt;IRPtrTypeBase&gt;(debugVarType))</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">      168170            :                 {</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">      168170            :                     debugVarType = ptrType-&gt;getValueType();</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">      168170            :                 }</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">      167465 <span class="branchPart" title="br0: 167465; br1: 0; br2: 10; br3: 167455">(3/4)</span>      :                 if (debugVarType &amp;&amp; debugVarType-&gt;getOp() == kIROp_VoidType)</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">          10            :                 {</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">          10            :                     removeDebugVar = true;</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">          10            :                 }</span></span>
+<span id="L144"><span class="lineNum">     144</span>                         : </span>
+<span id="L145"><span class="lineNum">     145</span>                         :                 // Remove the VoidType DebugVar and the DebugValue and DebugDeclare users that</span>
+<span id="L146"><span class="lineNum">     146</span>                         :                 // bind it</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">      167465 <span class="branchAll" title="br0: 10; br1: 167455">(2/2)</span>      :                 if (removeDebugVar)</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">          10            :                 {</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">          10            :                     List&lt;IRInst*&gt; debugValueUsersToRemove;</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">          10            :                     bool hasOnlyDebugValueUsers =</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">          10            :                         true; // Keep the DebugVar if it has users that do not bind it</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">          20 <span class="branchAll" title="br0: 10; br1: 10">(2/2)</span>      :                     for (auto use = debugVar-&gt;firstUse; use; use = use-&gt;nextUse)</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">          10            :                     {</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          10            :                         auto user = use-&gt;getUser();</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">          10 <span class="branchPart" title="br0: 10; br1: 0; br2: -; br3: -">(1/4)</span>      :                         if (as&lt;IRDebugValue&gt;(user) || as&lt;IRDebugDeclare&gt;(user))</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">          10            :                         {</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">          10            :                             debugValueUsersToRemove.add(user);</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">          10            :                         }</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaUNC">           0            :                         else</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaUNC">           0            :                         {</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaUNC">           0            :                             hasOnlyDebugValueUsers = false;</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaUNC">           0            :                         }</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">          10            :                     }</span></span>
+<span id="L164"><span class="lineNum">     164</span>                         : </span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">          10 <span class="branchAll" title="br0: 10; br1: 10">(2/2)</span>      :                     for (auto debugValue : debugValueUsersToRemove)</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">          10            :                     {</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">          10            :                         m_instsToRemove.add(debugValue);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">          10            :                     }</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">          10 <span class="branchPart" title="br0: 10; br1: 0">(1/2)</span>      :                     if (hasOnlyDebugValueUsers)</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">          10            :                     {</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">          10            :                         m_instsToRemove.add(debugVar);</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">          10            :                     }</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">          10            :                 }</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">      167465            :             }</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">      167465            :             break;</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">      189390 <span class="branchAll" title="br0: 189390; br1: 15248392">(2/2)</span>      :         case kIROp_FuncType:</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">      189390            :             {</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">      189390            :                 auto funcType = as&lt;IRFuncType&gt;(inst);</span></span>
+<span id="L179"><span class="lineNum">     179</span>                         :                 // Walk only the actual parameter types (the</span>
+<span id="L180"><span class="lineNum">     180</span>                         :                 // `IRFuncType` accessors skip a trailing `IRAttr`</span>
+<span id="L181"><span class="lineNum">     181</span>                         :                 // operand such as `IRFuncThrowTypeAttr` that</span>
+<span id="L182"><span class="lineNum">     182</span>                         :                 // attributed function types carry). Reading raw</span>
+<span id="L183"><span class="lineNum">     183</span>                         :                 // operands here would mistake the attribute for a</span>
+<span id="L184"><span class="lineNum">     184</span>                         :                 // parameter and rebuild the type without it.</span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">      189390            :                 List&lt;IRType*&gt; newParamTypes;</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">      189390 <span class="branchAll" title="br0: 316538; br1: 189390">(2/2)</span>      :                 for (auto paramType : funcType-&gt;getParamTypes())</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">      316538            :                 {</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">      316538 <span class="branchAll" title="br0: 1938; br1: 314600">(2/2)</span>      :                     if (paramType-&gt;getOp() == kIROp_VoidType)</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">        1938            :                     {</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">        1938            :                         continue;</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">        1938            :                     }</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">      314600            :                     newParamTypes.add(paramType);</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">      314600            :                 }</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">      189390 <span class="branchAll" title="br0: 1491; br1: 187899">(2/2)</span>      :                 if (newParamTypes.getCount() != (Index)funcType-&gt;getParamCount())</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">        1491            :                 {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">        1491            :                     IRBuilder builder(module);</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">        1491            :                     builder.setInsertBefore(funcType);</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        1491            :                     auto attr = funcType-&gt;getAttr();</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">        1491 <span class="branchPart" title="br0: 0; br1: 1491">(1/2)</span>      :                     auto newFuncType = attr ? builder.getFuncType(</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaUNC">           0            :                                                   newParamTypes.getCount(),</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaUNC">           0            :                                                   newParamTypes.getBuffer(),</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaUNC">           0            :                                                   funcType-&gt;getResultType(),</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaUNC">           0            :                                                   attr)</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">        1491            :                                             : builder.getFuncType(</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">        1491            :                                                   newParamTypes.getCount(),</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">        1491            :                                                   newParamTypes.getBuffer(),</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">        1491            :                                                   funcType-&gt;getResultType());</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">        1491 <span class="branchPart" title="br0: 1491; br1: 0">(1/2)</span>      :                     if (newFuncType != funcType)</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">        1491            :                     {</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">        1491            :                         funcType-&gt;replaceUsesWith(newFuncType);</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">        1491            :                         funcType-&gt;removeAndDeallocate();</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">        1491            :                     }</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">        1491            :                     inst = newFuncType;</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">        1491            :                 }</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">      189390            :             }</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">      189390            :             break;</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">      108820 <span class="branchAll" title="br0: 108820; br1: 15328962">(2/2)</span>      :         case kIROp_StructType:</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">      108820            :             {</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">      108820            :                 List&lt;IRInst*&gt; toRemove;</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">      108820 <span class="branchAll" title="br0: 171536; br1: 108820">(2/2)</span>      :                 for (auto child : inst-&gt;getChildren())</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">      171536            :                 {</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">      171536 <span class="branchPart" title="br0: 171536; br1: 0">(1/2)</span>      :                     if (auto field = as&lt;IRStructField&gt;(child))</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">      171536            :                     {</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">      171536 <span class="branchAll" title="br0: 2666; br1: 168870">(2/2)</span>      :                         if (field-&gt;getFieldType()-&gt;getOp() == kIROp_VoidType)</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">        2666            :                         {</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">        2666            :                             toRemove.add(field);</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">        2666            :                         }</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">      171536            :                     }</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">      171536            :                 }</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">      108820 <span class="branchAll" title="br0: 2666; br1: 108820">(2/2)</span>      :                 for (auto ii : toRemove)</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">        2666            :                     ii-&gt;removeAndDeallocate();</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">      108820            :             }</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">      108820            :             break;</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">    14095657 <span class="branchAll" title="br0: 14095657; br1: 1342125">(2/2)</span>      :         default:</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">    14095657            :             break;</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">    15437782            :         }</span></span>
+<span id="L237"><span class="lineNum">     237</span>                         : </span>
+<span id="L238"><span class="lineNum">     238</span>                         :         // If inst has void type, all uses of it should be replaced with void val.</span>
+<span id="L239"><span class="lineNum">     239</span>                         :         // We should do this only for a subset of opcodes known to be safe.</span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">    15437785 <span class="branchAll" title="br0: 1048670; br1: 14389115">(2/2)</span>      :         switch (inst-&gt;getOp())</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">    15437785            :         {</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">      423115 <span class="branchAll" title="br0: 423115; br1: 15014670">(2/2)</span>      :         case kIROp_Load:</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">      547594 <span class="branchAll" title="br0: 124479; br1: 15313306">(2/2)</span>      :         case kIROp_GetElement:</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">      547594 <span class="branchPart" title="br0: 0; br1: 15437785">(1/2)</span>      :         case kIROp_GetOptionalValue:</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">      674223 <span class="branchAll" title="br0: 126629; br1: 15311156">(2/2)</span>      :         case kIROp_FieldExtract:</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">      674223 <span class="branchPart" title="br0: 0; br1: 15437785">(1/2)</span>      :         case kIROp_GetTupleElement:</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">      674223 <span class="branchPart" title="br0: 0; br1: 15437785">(1/2)</span>      :         case kIROp_GetResultError:</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">      674223 <span class="branchPart" title="br0: 0; br1: 15437785">(1/2)</span>      :         case kIROp_GetResultValue:</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">     1046156 <span class="branchAll" title="br0: 371933; br1: 15065852">(2/2)</span>      :         case kIROp_Call:</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">     1048302 <span class="branchAll" title="br0: 2146; br1: 15435639">(2/2)</span>      :         case kIROp_UpdateElement:</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">     1048670 <span class="branchAll" title="br0: 368; br1: 15437417">(2/2)</span>      :         case kIROp_GetTargetTupleElement:</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">     1048670 <span class="branchAll" title="br0: 65420; br1: 983250">(2/2)</span>      :             if (inst-&gt;getDataType()-&gt;getOp() == kIROp_VoidType)</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">       65420            :             {</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">       65420            :                 IRBuilder builder(module);</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">       65420            :                 builder.setInsertBefore(inst);</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">       65420            :                 inst-&gt;replaceUsesWith(builder.getVoidValue());</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">       65420            :             }</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">    15437785            :         }</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">    15437785            :     }</span></span>
+<span id="L260"><span class="lineNum">     260</span>                         : </span>
+<span id="L261"><span class="lineNum">     261</span>                         :     void processModule()</span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">       33663            :     {</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">       33663            :         addToWorkList(module-&gt;getModuleInst());</span></span>
+<span id="L264"><span class="lineNum">     264</span>                         : </span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">    15471446 <span class="branchAll" title="br0: 15437783; br1: 33663">(2/2)</span>      :         while (workList.getCount() != 0)</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">    15437783            :         {</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">    15437783            :             IRInst* inst = workList.getLast();</span></span>
+<span id="L268"><span class="lineNum">     268</span>                         : </span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">    15437783            :             workList.removeLast();</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">    15437783            :             workListSet.remove(inst);</span></span>
+<span id="L271"><span class="lineNum">     271</span>                         : </span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">    15437783            :             processInst(inst);</span></span>
+<span id="L273"><span class="lineNum">     273</span>                         : </span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">    30842379 <span class="branchAll" title="br0: 15404596; br1: 15437783">(2/2)</span>      :             for (auto child = inst-&gt;getLastChild(); child; child = child-&gt;getPrevInst())</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">    15404596            :             {</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">    15404596            :                 addToWorkList(child);</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">    15404596            :             }</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">    15437783            :         }</span></span>
+<span id="L279"><span class="lineNum">     279</span>                         : </span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">       33663 <span class="branchAll" title="br0: 20; br1: 33663">(2/2)</span>      :         for (auto inst : m_instsToRemove.getHashSet())</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">          20            :         {</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">          20            :             inst-&gt;removeAndDeallocate();</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">          20            :         }</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">       33663            :     }</span></span>
+<span id="L285"><span class="lineNum">     285</span>                         : };</span>
+<span id="L286"><span class="lineNum">     286</span>                         : </span>
+<span id="L287"><span class="lineNum">     287</span>                         : void cleanUpVoidType(IRModule* module)</span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">       33663            : {</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">       33663            :     CleanUpVoidContext context(module);</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">       33663            :     context.processModule();</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">       33663            : }</span></span>
+<span id="L292"><span class="lineNum">     292</span>                         : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

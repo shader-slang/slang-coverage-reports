@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-11 04:59:43 UTC</td>
+      <td class="headerValue">2026-12-12 05:57:57 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -262,7 +262,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <span class="metricLabel">Lines</span>
       <span class="metricValue">90.5&nbsp;%</span>
       <div class="metricBarMini"><div class="metricBarFill" style="width:90.5%;background-color:hsl(106, 70%, 50%)"></div></div>
-      <span class="metricCounts">285 / 315</span>
+      <span class="metricCounts">287 / 317</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -517,7 +517,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L244"><span class="lineNum">     244</span>              :             // Block markup comes from a single comment lexeme.</span>
 <span id="L245"><span class="lineNum">     245</span>              :             SLANG_ASSERT(foundMarkup.range.getCount() == 1);</span>
 <span id="L246"><span class="lineNum">     246</span>              : </span>
-<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">           1 :             const auto&amp; lexeme = info.lexemes-&gt;m_tokens[foundMarkup.range.start];</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">           1 :             const auto&amp; lexeme = (*info.lexemes)[foundMarkup.range.start];</span></span>
 <span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">           1 :             uint32_t offset = sourceView-&gt;getRange().getOffset(lexeme.getLoc());</span></span>
 <span id="L249"><span class="lineNum">     249</span>              : </span>
 <span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">           1 :             const UnownedStringSlice startLine = sourceFile-&gt;getLineContainingOffset(offset);</span></span>
@@ -541,14 +541,14 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L268"><span class="lineNum">     268</span>              : </span>
 <span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">           1 :                 if (i == 0)</span></span>
 <span id="L270"><span class="lineNum">     270</span>              :                 {</span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">           1 :                     if (startLine.isMemoryContained(line.begin()))</span></span>
-<span id="L272"><span class="lineNum">     272</span>              :                     {</span>
-<span id="L273"><span class="lineNum">     273</span>              :                         // For now we&#x27;ll ignore tabs, and that the indent amount is, the amount of</span>
-<span id="L274"><span class="lineNum">     274</span>              :                         // *byte* NOTE! This is only appropriate for ASCII without tabs.</span>
-<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">           1 :                         maxIndent =</span></span>
-<span id="L276"><span class="lineNum">     276</span>              :                             _calcIndent(UnownedStringSlice(startLine.begin(), line.begin()));</span>
-<span id="L277"><span class="lineNum">     277</span>              : </span>
-<span id="L278"><span class="lineNum">     278</span>              :                         // Let&#x27;s strip the start stuff</span>
+<span id="L271"><span class="lineNum">     271</span>              :                     // A line splice shortens the logical spelling. When the lengths</span>
+<span id="L272"><span class="lineNum">     272</span>              :                     // agree, we use the location to measure indentation in the file.</span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">           1 :                     const auto* commentStart = sourceFile-&gt;getContent().begin() + offset;</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">           1 :                     if (content.getLength() == lexeme.getSpellingRange().getSize() &amp;&amp;</span></span>
+<span id="L275"><span class="lineNum">     275</span>              :                         startLine.isMemoryContained(commentStart))</span>
+<span id="L276"><span class="lineNum">     276</span>              :                     {</span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           1 :                         maxIndent =</span></span>
+<span id="L278"><span class="lineNum">     278</span>              :                             _calcIndent(UnownedStringSlice(startLine.begin(), commentStart));</span>
 <span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1 :                         line = removeStart(foundMarkup.type, line);</span></span>
 <span id="L280"><span class="lineNum">     280</span>              :                     }</span>
 <span id="L281"><span class="lineNum">     281</span>              :                 }</span>
@@ -597,7 +597,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L324"><span class="lineNum">     324</span>              :             const auto&amp; range = foundMarkup.range;</span>
 <span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">           1 :             for (Index i = range.start; i &lt; range.end; ++i)</span></span>
 <span id="L326"><span class="lineNum">     326</span>              :             {</span>
-<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           1 :                 const auto&amp; lexeme = info.lexemes-&gt;m_tokens[i];</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           1 :                 const auto&amp; lexeme = (*info.lexemes)[i];</span></span>
 <span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">           1 :                 UnownedStringSlice line = lexeme.getLogicalSpelling();</span></span>
 <span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">           1 :                 line = removeStart(foundMarkup.type, line);</span></span>
 <span id="L330"><span class="lineNum">     330</span>              : </span>
@@ -641,7 +641,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">           1 : {</span></span>
 <span id="L369"><span class="lineNum">     369</span>              :     Index openCount = 0;</span>
 <span id="L370"><span class="lineNum">     370</span>              : </span>
-<span id="L371"><span class="lineNum">     371</span>              :     const auto&amp; lexemes = info.lexemes-&gt;m_tokens;</span>
+<span id="L371"><span class="lineNum">     371</span>              :     const auto&amp; lexemes = *info.lexemes;</span>
 <span id="L372"><span class="lineNum">     372</span>              :     const Index lexemeIndex = info.lexemeIndex;</span>
 <span id="L373"><span class="lineNum">     373</span>              : </span>
 <span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           1 :     Index direction = isBefore(location) ? -1 : 1;</span></span>
@@ -801,7 +801,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L528"><span class="lineNum">     528</span> <span class="tlaGNC">           1 : {</span></span>
 <span id="L529"><span class="lineNum">     529</span> <span class="tlaGNC">           1 :     out.reset();</span></span>
 <span id="L530"><span class="lineNum">     530</span>              : </span>
-<span id="L531"><span class="lineNum">     531</span> <span class="tlaGNC">           1 :     const auto&amp; lexemes = info.lexemes-&gt;m_tokens;</span></span>
+<span id="L531"><span class="lineNum">     531</span> <span class="tlaGNC">           1 :     const auto&amp; lexemes = *info.lexemes;</span></span>
 <span id="L532"><span class="lineNum">     532</span>              : </span>
 <span id="L533"><span class="lineNum">     533</span> <span class="tlaGNC">           1 :     Index startIndex = _findStartLexemeIndex(info, location);</span></span>
 <span id="L534"><span class="lineNum">     534</span> <span class="tlaGNC">           1 :     if (startIndex &lt;= 0)</span></span>
@@ -1154,7 +1154,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L881"><span class="lineNum">     881</span> <span class="tlaGNC">           1 :         LexemeList lexemes;</span></span>
 <span id="L882"><span class="lineNum">     882</span> <span class="tlaGNC">           1 :         List&lt;MarkupVisibility&gt; lineVisibility;</span></span>
 <span id="L883"><span class="lineNum">     883</span>              : </span>
-<span id="L884"><span class="lineNum">     884</span> <span class="tlaGNC">           1 :         MemoryArena memoryArena(4096);</span></span>
+<span id="L884"><span class="lineNum">     884</span> <span class="tlaGNC">           1 :         RefPtr&lt;TokenPool&gt; tokenPool;</span></span>
 <span id="L885"><span class="lineNum">     885</span>              : </span>
 <span id="L886"><span class="lineNum">     886</span> <span class="tlaGNC">           1 :         NamePool namePool;</span></span>
 <span id="L887"><span class="lineNum">     887</span>              : </span>
@@ -1185,36 +1185,36 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L912"><span class="lineNum">     912</span> <span class="tlaGNC">           1 :                 viewIndex = entry.viewIndex;</span></span>
 <span id="L913"><span class="lineNum">     913</span> <span class="tlaGNC">           1 :                 sourceView = outViews[viewIndex];</span></span>
 <span id="L914"><span class="lineNum">     914</span>              : </span>
-<span id="L915"><span class="lineNum">     915</span>              :                 // Make all memory free again</span>
-<span id="L916"><span class="lineNum">     916</span> <span class="tlaGNC">           1 :                 memoryArena.reset();</span></span>
-<span id="L917"><span class="lineNum">     917</span>              : </span>
-<span id="L918"><span class="lineNum">     918</span>              :                 // Run the lexer</span>
-<span id="L919"><span class="lineNum">     919</span> <span class="tlaGNC">           1 :                 Lexer lexer;</span></span>
-<span id="L920"><span class="lineNum">     920</span> <span class="tlaGNC">           1 :                 lexer.initialize(sourceView, sink, &amp;namePool, &amp;memoryArena);</span></span>
-<span id="L921"><span class="lineNum">     921</span>              : </span>
-<span id="L922"><span class="lineNum">     922</span> <span class="tlaGNC">           1 :                 lexemes = lexer.lexAllMarkupLexemes();</span></span>
-<span id="L923"><span class="lineNum">     923</span>              : </span>
-<span id="L924"><span class="lineNum">     924</span>              :                 // Let&#x27;s work out the access</span>
-<span id="L925"><span class="lineNum">     925</span>              : </span>
-<span id="L926"><span class="lineNum">     926</span> <span class="tlaGNC">           1 :                 _calcLineVisibility(sourceView, lexemes, lineVisibility);</span></span>
-<span id="L927"><span class="lineNum">     927</span> <span class="tlaGNC">           1 :             }</span></span>
-<span id="L928"><span class="lineNum">     928</span>              : </span>
-<span id="L929"><span class="lineNum">     929</span> <span class="tlaGNC">           1 :             dst.viewIndex = viewIndex;</span></span>
-<span id="L930"><span class="lineNum">     930</span>              : </span>
-<span id="L931"><span class="lineNum">     931</span>              :             // Get the offset within the source file</span>
-<span id="L932"><span class="lineNum">     932</span> <span class="tlaGNC">           1 :             const uint32_t offset = entry.locOrOffset;</span></span>
-<span id="L933"><span class="lineNum">     933</span>              : </span>
-<span id="L934"><span class="lineNum">     934</span>              :             // Convert the file offset to a location in the view that produced the lexemes.</span>
-<span id="L935"><span class="lineNum">     935</span> <span class="tlaGNC">           1 :             const SourceLoc loc = sourceView-&gt;getRange().getSourceLocFromOffset(offset);</span></span>
-<span id="L936"><span class="lineNum">     936</span>              : </span>
-<span id="L937"><span class="lineNum">     937</span>              :             // Work out the line number</span>
-<span id="L938"><span class="lineNum">     938</span> <span class="tlaGNC">           1 :             SourceFile* sourceFile = sourceView-&gt;getSourceFile();</span></span>
-<span id="L939"><span class="lineNum">     939</span> <span class="tlaGNC">           1 :             const Index lineIndex = sourceFile-&gt;calcLineIndexFromOffset(int(offset));</span></span>
-<span id="L940"><span class="lineNum">     940</span>              : </span>
-<span id="L941"><span class="lineNum">     941</span> <span class="tlaGNC">           1 :             dst.visibilty = lineVisibility[lineIndex];</span></span>
-<span id="L942"><span class="lineNum">     942</span>              : </span>
-<span id="L943"><span class="lineNum">     943</span> <span class="tlaGNC">           1 :             Index lexemeIndex =</span></span>
-<span id="L944"><span class="lineNum">     944</span>              :                 _findLexemeIndex(loc, lexemes.m_tokens.getBuffer(), lexemes.m_tokens.getCount());</span>
+<span id="L915"><span class="lineNum">     915</span>              :                 // The markup copied out of the previous view no longer needs its lexemes.</span>
+<span id="L916"><span class="lineNum">     916</span> <span class="tlaGNC">           1 :                 lexemes.clear();</span></span>
+<span id="L917"><span class="lineNum">     917</span> <span class="tlaGNC">           1 :                 tokenPool = new TokenPool();</span></span>
+<span id="L918"><span class="lineNum">     918</span>              : </span>
+<span id="L919"><span class="lineNum">     919</span>              :                 // Run the lexer</span>
+<span id="L920"><span class="lineNum">     920</span> <span class="tlaGNC">           1 :                 Lexer lexer;</span></span>
+<span id="L921"><span class="lineNum">     921</span> <span class="tlaGNC">           1 :                 lexer.initialize(sourceView, sink, &amp;namePool, tokenPool);</span></span>
+<span id="L922"><span class="lineNum">     922</span>              : </span>
+<span id="L923"><span class="lineNum">     923</span> <span class="tlaGNC">           1 :                 lexemes = lexer.readAllMarkupLexemes();</span></span>
+<span id="L924"><span class="lineNum">     924</span>              : </span>
+<span id="L925"><span class="lineNum">     925</span>              :                 // Let&#x27;s work out the access</span>
+<span id="L926"><span class="lineNum">     926</span>              : </span>
+<span id="L927"><span class="lineNum">     927</span> <span class="tlaGNC">           1 :                 _calcLineVisibility(sourceView, lexemes, lineVisibility);</span></span>
+<span id="L928"><span class="lineNum">     928</span> <span class="tlaGNC">           1 :             }</span></span>
+<span id="L929"><span class="lineNum">     929</span>              : </span>
+<span id="L930"><span class="lineNum">     930</span> <span class="tlaGNC">           1 :             dst.viewIndex = viewIndex;</span></span>
+<span id="L931"><span class="lineNum">     931</span>              : </span>
+<span id="L932"><span class="lineNum">     932</span>              :             // Get the offset within the source file</span>
+<span id="L933"><span class="lineNum">     933</span> <span class="tlaGNC">           1 :             const uint32_t offset = entry.locOrOffset;</span></span>
+<span id="L934"><span class="lineNum">     934</span>              : </span>
+<span id="L935"><span class="lineNum">     935</span>              :             // Convert the file offset to a location in the view that produced the lexemes.</span>
+<span id="L936"><span class="lineNum">     936</span> <span class="tlaGNC">           1 :             const SourceLoc loc = sourceView-&gt;getRange().getSourceLocFromOffset(offset);</span></span>
+<span id="L937"><span class="lineNum">     937</span>              : </span>
+<span id="L938"><span class="lineNum">     938</span>              :             // Work out the line number</span>
+<span id="L939"><span class="lineNum">     939</span> <span class="tlaGNC">           1 :             SourceFile* sourceFile = sourceView-&gt;getSourceFile();</span></span>
+<span id="L940"><span class="lineNum">     940</span> <span class="tlaGNC">           1 :             const Index lineIndex = sourceFile-&gt;calcLineIndexFromOffset(int(offset));</span></span>
+<span id="L941"><span class="lineNum">     941</span>              : </span>
+<span id="L942"><span class="lineNum">     942</span> <span class="tlaGNC">           1 :             dst.visibilty = lineVisibility[lineIndex];</span></span>
+<span id="L943"><span class="lineNum">     943</span>              : </span>
+<span id="L944"><span class="lineNum">     944</span> <span class="tlaGNC">           1 :             Index lexemeIndex = _findLexemeIndex(loc, lexemes.getBuffer(), lexemes.getCount());</span></span>
 <span id="L945"><span class="lineNum">     945</span> <span class="tlaGNC">           1 :             if (lexemeIndex &gt;= 0 &amp;&amp; lineIndex &gt;= 0)</span></span>
 <span id="L946"><span class="lineNum">     946</span>              :             {</span>
 <span id="L947"><span class="lineNum">     947</span>              :                 FindInfo findInfo;</span>

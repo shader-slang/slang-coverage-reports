@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-11 04:59:43 UTC</td>
+      <td class="headerValue">2026-12-12 05:57:57 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -262,7 +262,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <span class="metricLabel">Lines</span>
       <span class="metricValue">95.0&nbsp;%</span>
       <div class="metricBarMini"><div class="metricBarFill" style="width:95.0%;background-color:hsl(112, 70%, 50%)"></div></div>
-      <span class="metricCounts">436 / 459</span>
+      <span class="metricCounts">434 / 457</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -1026,324 +1026,322 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L753"><span class="lineNum">     753</span>              :     }</span>
 <span id="L754"><span class="lineNum">     754</span>              :     SLANG_ASSERT(ifElse-&gt;getTrueBlock() == preds[0] &amp;&amp; ifElse-&gt;getFalseBlock() == preds[1]);</span>
 <span id="L755"><span class="lineNum">     755</span>              : </span>
-<span id="L756"><span class="lineNum">     756</span> <span class="tlaGNC">           1 :     List&lt;IRParam*&gt; params;</span></span>
-<span id="L757"><span class="lineNum">     757</span> <span class="tlaGNC">           1 :     for (auto param : block-&gt;getParams())</span></span>
-<span id="L758"><span class="lineNum">     758</span> <span class="tlaGNC">           1 :         params.add(param);</span></span>
-<span id="L759"><span class="lineNum">     759</span> <span class="tlaGNC">           1 :     bool changed = false;</span></span>
-<span id="L760"><span class="lineNum">     760</span> <span class="tlaGNC">           1 :     for (Index i = params.getCount() - 1; i &gt;= 0; i--)</span></span>
-<span id="L761"><span class="lineNum">     761</span>              :     {</span>
-<span id="L762"><span class="lineNum">     762</span> <span class="tlaGNC">           1 :         changed |= simplifyBoolPhiParam(ifElse, preds, params[i], (UInt)i);</span></span>
-<span id="L763"><span class="lineNum">     763</span>              :     }</span>
-<span id="L764"><span class="lineNum">     764</span> <span class="tlaGNC">           1 :     return changed;</span></span>
-<span id="L765"><span class="lineNum">     765</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L766"><span class="lineNum">     766</span>              : </span>
-<span id="L767"><span class="lineNum">     767</span>              : static bool removeTrivialPhiParams(IRBlock* block)</span>
-<span id="L768"><span class="lineNum">     768</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L769"><span class="lineNum">     769</span>              :     // We can remove a phi parameter if:</span>
-<span id="L770"><span class="lineNum">     770</span>              :     // 1. all non-self-referential arguments to a parameter are the same (not really a phi).</span>
-<span id="L771"><span class="lineNum">     771</span>              :     // 2. the arguments to the parameter are always the same as arguments to another existing</span>
-<span id="L772"><span class="lineNum">     772</span>              :     // parameter (duplicate phi).</span>
-<span id="L773"><span class="lineNum">     773</span>              : </span>
-<span id="L774"><span class="lineNum">     774</span> <span class="tlaGNC">           1 :     bool changed = false;</span></span>
-<span id="L775"><span class="lineNum">     775</span> <span class="tlaGNC">           1 :     List&lt;IRParam*&gt; params;</span></span>
-<span id="L776"><span class="lineNum">     776</span>              :     struct ParamState</span>
-<span id="L777"><span class="lineNum">     777</span>              :     {</span>
-<span id="L778"><span class="lineNum">     778</span>              :         bool areKnownValueSame = true;</span>
-<span id="L779"><span class="lineNum">     779</span>              :         IRInst* knownValue = nullptr;</span>
-<span id="L780"><span class="lineNum">     780</span>              :         OrderedHashSet&lt;UInt&gt; sameAsParamSet;</span>
-<span id="L781"><span class="lineNum">     781</span>              :     };</span>
-<span id="L782"><span class="lineNum">     782</span> <span class="tlaGNC">           1 :     List&lt;ParamState&gt; args;</span></span>
-<span id="L783"><span class="lineNum">     783</span> <span class="tlaGNC">           1 :     List&lt;IRUnconditionalBranch*&gt; termInsts;</span></span>
-<span id="L784"><span class="lineNum">     784</span> <span class="tlaGNC">           1 :     for (auto param : block-&gt;getParams())</span></span>
-<span id="L785"><span class="lineNum">     785</span>              :     {</span>
-<span id="L786"><span class="lineNum">     786</span> <span class="tlaGNC">           1 :         params.add(param);</span></span>
-<span id="L787"><span class="lineNum">     787</span> <span class="tlaGNC">           1 :         args.add(ParamState());</span></span>
-<span id="L788"><span class="lineNum">     788</span>              :     }</span>
-<span id="L789"><span class="lineNum">     789</span>              : </span>
-<span id="L790"><span class="lineNum">     790</span> <span class="tlaGNC">           1 :     if (!params.getCount())</span></span>
-<span id="L791"><span class="lineNum">     791</span>              :         return false;</span>
-<span id="L792"><span class="lineNum">     792</span>              : </span>
-<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC">           1 :     for (UInt i = 1; i &lt; (UInt)args.getCount(); i++)</span></span>
-<span id="L794"><span class="lineNum">     794</span> <span class="tlaGNC">           1 :         for (UInt j = 0; j &lt; i; j++)</span></span>
-<span id="L795"><span class="lineNum">     795</span> <span class="tlaGNC">           1 :             args[i].sameAsParamSet.add(j);</span></span>
-<span id="L796"><span class="lineNum">     796</span>              : </span>
-<span id="L797"><span class="lineNum">     797</span> <span class="tlaGNC">           1 :     for (auto pred : block-&gt;getPredecessors())</span></span>
-<span id="L798"><span class="lineNum">     798</span>              :     {</span>
-<span id="L799"><span class="lineNum">     799</span> <span class="tlaGNC">           1 :         auto termInst = as&lt;IRUnconditionalBranch&gt;(pred-&gt;getTerminator());</span></span>
-<span id="L800"><span class="lineNum">     800</span> <span class="tlaGNC">           1 :         if (!termInst)</span></span>
-<span id="L801"><span class="lineNum">     801</span>              :             return false;</span>
-<span id="L802"><span class="lineNum">     802</span>              :         SLANG_ASSERT(termInst-&gt;getArgCount() == (UInt)args.getCount());</span>
-<span id="L803"><span class="lineNum">     803</span> <span class="tlaGNC">           1 :         termInsts.add(termInst);</span></span>
-<span id="L804"><span class="lineNum">     804</span> <span class="tlaGNC">           1 :         for (UInt i = 0; i &lt; termInst-&gt;getArgCount(); i++)</span></span>
-<span id="L805"><span class="lineNum">     805</span>              :         {</span>
-<span id="L806"><span class="lineNum">     806</span>              :             // Self-referential parameters can be skipped, as they cannot</span>
-<span id="L807"><span class="lineNum">     807</span>              :             // introduce a new value. The phi can only have multiple different</span>
-<span id="L808"><span class="lineNum">     808</span>              :             // values if non-self-referential arguments differ.</span>
-<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">           1 :             if (args[i].areKnownValueSame &amp;&amp; termInst-&gt;getArg(i) != params[i])</span></span>
-<span id="L810"><span class="lineNum">     810</span>              :             {</span>
-<span id="L811"><span class="lineNum">     811</span> <span class="tlaGNC">           1 :                 if (args[i].knownValue == nullptr)</span></span>
-<span id="L812"><span class="lineNum">     812</span> <span class="tlaGNC">           1 :                     args[i].knownValue = termInst-&gt;getArg(i);</span></span>
-<span id="L813"><span class="lineNum">     813</span> <span class="tlaGNC">           1 :                 else if (args[i].knownValue != termInst-&gt;getArg(i))</span></span>
-<span id="L814"><span class="lineNum">     814</span> <span class="tlaGNC">           1 :                     args[i].areKnownValueSame = false;</span></span>
-<span id="L815"><span class="lineNum">     815</span>              :             }</span>
-<span id="L816"><span class="lineNum">     816</span> <span class="tlaGNC">           1 :             for (UInt j = 0; j &lt; i; j++)</span></span>
-<span id="L817"><span class="lineNum">     817</span>              :             {</span>
-<span id="L818"><span class="lineNum">     818</span> <span class="tlaGNC">           1 :                 if (termInst-&gt;getArg(i) != termInst-&gt;getArg(j))</span></span>
-<span id="L819"><span class="lineNum">     819</span>              :                 {</span>
-<span id="L820"><span class="lineNum">     820</span> <span class="tlaGNC">           1 :                     args[i].sameAsParamSet.remove(j);</span></span>
-<span id="L821"><span class="lineNum">     821</span>              :                 }</span>
-<span id="L822"><span class="lineNum">     822</span>              :             }</span>
-<span id="L823"><span class="lineNum">     823</span>              :         }</span>
-<span id="L824"><span class="lineNum">     824</span>              :     }</span>
-<span id="L825"><span class="lineNum">     825</span> <span class="tlaGNC">           1 :     for (Index i = args.getCount() - 1; i &gt;= 0; i--)</span></span>
-<span id="L826"><span class="lineNum">     826</span>              :     {</span>
-<span id="L827"><span class="lineNum">     827</span>              :         IRInst* targetVal = nullptr;</span>
-<span id="L828"><span class="lineNum">     828</span> <span class="tlaGNC">           1 :         if (args[i].areKnownValueSame)</span></span>
-<span id="L829"><span class="lineNum">     829</span>              :         {</span>
-<span id="L830"><span class="lineNum">     830</span> <span class="tlaGNC">           1 :             targetVal = args[i].knownValue;</span></span>
-<span id="L831"><span class="lineNum">     831</span> <span class="tlaGNC">           1 :         }</span></span>
-<span id="L832"><span class="lineNum">     832</span> <span class="tlaGNC">           1 :         else if (args[i].sameAsParamSet.getCount())</span></span>
-<span id="L833"><span class="lineNum">     833</span>              :         {</span>
-<span id="L834"><span class="lineNum">     834</span> <span class="tlaGNC">           1 :             auto targetParamId = *args[i].sameAsParamSet.begin();</span></span>
-<span id="L835"><span class="lineNum">     835</span> <span class="tlaGNC">           1 :             targetVal = params[targetParamId];</span></span>
-<span id="L836"><span class="lineNum">     836</span>              :         }</span>
-<span id="L837"><span class="lineNum">     837</span> <span class="tlaGNC">           1 :         if (targetVal)</span></span>
-<span id="L838"><span class="lineNum">     838</span>              :         {</span>
-<span id="L839"><span class="lineNum">     839</span> <span class="tlaGNC">           1 :             params[i]-&gt;replaceUsesWith(targetVal);</span></span>
-<span id="L840"><span class="lineNum">     840</span> <span class="tlaGNC">           1 :             params[i]-&gt;removeAndDeallocate();</span></span>
-<span id="L841"><span class="lineNum">     841</span> <span class="tlaGNC">           1 :             for (auto termInst : termInsts)</span></span>
-<span id="L842"><span class="lineNum">     842</span> <span class="tlaGNC">           1 :                 termInst-&gt;removeArgument((UInt)i);</span></span>
-<span id="L843"><span class="lineNum">     843</span> <span class="tlaGNC">           1 :             changed = true;</span></span>
-<span id="L844"><span class="lineNum">     844</span>              :         }</span>
-<span id="L845"><span class="lineNum">     845</span>              :     }</span>
-<span id="L846"><span class="lineNum">     846</span> <span class="tlaGNC">           1 :     return changed;</span></span>
-<span id="L847"><span class="lineNum">     847</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L848"><span class="lineNum">     848</span>              : </span>
-<span id="L849"><span class="lineNum">     849</span>              : static bool processFunc(IRGlobalValueWithCode* func, CFGSimplificationOptions options)</span>
-<span id="L850"><span class="lineNum">     850</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L851"><span class="lineNum">     851</span> <span class="tlaGNC">           1 :     auto firstBlock = func-&gt;getFirstBlock();</span></span>
-<span id="L852"><span class="lineNum">     852</span> <span class="tlaGNC">           1 :     if (!firstBlock)</span></span>
-<span id="L853"><span class="lineNum">     853</span>              :         return false;</span>
+<span id="L756"><span class="lineNum">     756</span> <span class="tlaGNC">           1 :     auto params = collectParams(block);</span></span>
+<span id="L757"><span class="lineNum">     757</span> <span class="tlaGNC">           1 :     bool changed = false;</span></span>
+<span id="L758"><span class="lineNum">     758</span> <span class="tlaGNC">           1 :     for (Index i = params.getCount() - 1; i &gt;= 0; i--)</span></span>
+<span id="L759"><span class="lineNum">     759</span>              :     {</span>
+<span id="L760"><span class="lineNum">     760</span> <span class="tlaGNC">           1 :         changed |= simplifyBoolPhiParam(ifElse, preds, params[i], (UInt)i);</span></span>
+<span id="L761"><span class="lineNum">     761</span>              :     }</span>
+<span id="L762"><span class="lineNum">     762</span> <span class="tlaGNC">           1 :     return changed;</span></span>
+<span id="L763"><span class="lineNum">     763</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L764"><span class="lineNum">     764</span>              : </span>
+<span id="L765"><span class="lineNum">     765</span>              : static bool removeTrivialPhiParams(IRBlock* block)</span>
+<span id="L766"><span class="lineNum">     766</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L767"><span class="lineNum">     767</span>              :     // We can remove a phi parameter if:</span>
+<span id="L768"><span class="lineNum">     768</span>              :     // 1. all non-self-referential arguments to a parameter are the same (not really a phi).</span>
+<span id="L769"><span class="lineNum">     769</span>              :     // 2. the arguments to the parameter are always the same as arguments to another existing</span>
+<span id="L770"><span class="lineNum">     770</span>              :     // parameter (duplicate phi).</span>
+<span id="L771"><span class="lineNum">     771</span>              : </span>
+<span id="L772"><span class="lineNum">     772</span> <span class="tlaGNC">           1 :     bool changed = false;</span></span>
+<span id="L773"><span class="lineNum">     773</span> <span class="tlaGNC">           1 :     List&lt;IRParam*&gt; params;</span></span>
+<span id="L774"><span class="lineNum">     774</span>              :     struct ParamState</span>
+<span id="L775"><span class="lineNum">     775</span>              :     {</span>
+<span id="L776"><span class="lineNum">     776</span>              :         bool areKnownValueSame = true;</span>
+<span id="L777"><span class="lineNum">     777</span>              :         IRInst* knownValue = nullptr;</span>
+<span id="L778"><span class="lineNum">     778</span>              :         OrderedHashSet&lt;UInt&gt; sameAsParamSet;</span>
+<span id="L779"><span class="lineNum">     779</span>              :     };</span>
+<span id="L780"><span class="lineNum">     780</span> <span class="tlaGNC">           1 :     List&lt;ParamState&gt; args;</span></span>
+<span id="L781"><span class="lineNum">     781</span> <span class="tlaGNC">           1 :     List&lt;IRUnconditionalBranch*&gt; termInsts;</span></span>
+<span id="L782"><span class="lineNum">     782</span> <span class="tlaGNC">           1 :     for (auto param : block-&gt;getParams())</span></span>
+<span id="L783"><span class="lineNum">     783</span>              :     {</span>
+<span id="L784"><span class="lineNum">     784</span> <span class="tlaGNC">           1 :         params.add(param);</span></span>
+<span id="L785"><span class="lineNum">     785</span> <span class="tlaGNC">           1 :         args.add(ParamState());</span></span>
+<span id="L786"><span class="lineNum">     786</span>              :     }</span>
+<span id="L787"><span class="lineNum">     787</span>              : </span>
+<span id="L788"><span class="lineNum">     788</span> <span class="tlaGNC">           1 :     if (!params.getCount())</span></span>
+<span id="L789"><span class="lineNum">     789</span>              :         return false;</span>
+<span id="L790"><span class="lineNum">     790</span>              : </span>
+<span id="L791"><span class="lineNum">     791</span> <span class="tlaGNC">           1 :     for (UInt i = 1; i &lt; (UInt)args.getCount(); i++)</span></span>
+<span id="L792"><span class="lineNum">     792</span> <span class="tlaGNC">           1 :         for (UInt j = 0; j &lt; i; j++)</span></span>
+<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC">           1 :             args[i].sameAsParamSet.add(j);</span></span>
+<span id="L794"><span class="lineNum">     794</span>              : </span>
+<span id="L795"><span class="lineNum">     795</span> <span class="tlaGNC">           1 :     for (auto pred : block-&gt;getPredecessors())</span></span>
+<span id="L796"><span class="lineNum">     796</span>              :     {</span>
+<span id="L797"><span class="lineNum">     797</span> <span class="tlaGNC">           1 :         auto termInst = as&lt;IRUnconditionalBranch&gt;(pred-&gt;getTerminator());</span></span>
+<span id="L798"><span class="lineNum">     798</span> <span class="tlaGNC">           1 :         if (!termInst)</span></span>
+<span id="L799"><span class="lineNum">     799</span>              :             return false;</span>
+<span id="L800"><span class="lineNum">     800</span>              :         SLANG_ASSERT(termInst-&gt;getArgCount() == (UInt)args.getCount());</span>
+<span id="L801"><span class="lineNum">     801</span> <span class="tlaGNC">           1 :         termInsts.add(termInst);</span></span>
+<span id="L802"><span class="lineNum">     802</span> <span class="tlaGNC">           1 :         for (UInt i = 0; i &lt; termInst-&gt;getArgCount(); i++)</span></span>
+<span id="L803"><span class="lineNum">     803</span>              :         {</span>
+<span id="L804"><span class="lineNum">     804</span>              :             // Self-referential parameters can be skipped, as they cannot</span>
+<span id="L805"><span class="lineNum">     805</span>              :             // introduce a new value. The phi can only have multiple different</span>
+<span id="L806"><span class="lineNum">     806</span>              :             // values if non-self-referential arguments differ.</span>
+<span id="L807"><span class="lineNum">     807</span> <span class="tlaGNC">           1 :             if (args[i].areKnownValueSame &amp;&amp; termInst-&gt;getArg(i) != params[i])</span></span>
+<span id="L808"><span class="lineNum">     808</span>              :             {</span>
+<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">           1 :                 if (args[i].knownValue == nullptr)</span></span>
+<span id="L810"><span class="lineNum">     810</span> <span class="tlaGNC">           1 :                     args[i].knownValue = termInst-&gt;getArg(i);</span></span>
+<span id="L811"><span class="lineNum">     811</span> <span class="tlaGNC">           1 :                 else if (args[i].knownValue != termInst-&gt;getArg(i))</span></span>
+<span id="L812"><span class="lineNum">     812</span> <span class="tlaGNC">           1 :                     args[i].areKnownValueSame = false;</span></span>
+<span id="L813"><span class="lineNum">     813</span>              :             }</span>
+<span id="L814"><span class="lineNum">     814</span> <span class="tlaGNC">           1 :             for (UInt j = 0; j &lt; i; j++)</span></span>
+<span id="L815"><span class="lineNum">     815</span>              :             {</span>
+<span id="L816"><span class="lineNum">     816</span> <span class="tlaGNC">           1 :                 if (termInst-&gt;getArg(i) != termInst-&gt;getArg(j))</span></span>
+<span id="L817"><span class="lineNum">     817</span>              :                 {</span>
+<span id="L818"><span class="lineNum">     818</span> <span class="tlaGNC">           1 :                     args[i].sameAsParamSet.remove(j);</span></span>
+<span id="L819"><span class="lineNum">     819</span>              :                 }</span>
+<span id="L820"><span class="lineNum">     820</span>              :             }</span>
+<span id="L821"><span class="lineNum">     821</span>              :         }</span>
+<span id="L822"><span class="lineNum">     822</span>              :     }</span>
+<span id="L823"><span class="lineNum">     823</span> <span class="tlaGNC">           1 :     for (Index i = args.getCount() - 1; i &gt;= 0; i--)</span></span>
+<span id="L824"><span class="lineNum">     824</span>              :     {</span>
+<span id="L825"><span class="lineNum">     825</span>              :         IRInst* targetVal = nullptr;</span>
+<span id="L826"><span class="lineNum">     826</span> <span class="tlaGNC">           1 :         if (args[i].areKnownValueSame)</span></span>
+<span id="L827"><span class="lineNum">     827</span>              :         {</span>
+<span id="L828"><span class="lineNum">     828</span> <span class="tlaGNC">           1 :             targetVal = args[i].knownValue;</span></span>
+<span id="L829"><span class="lineNum">     829</span> <span class="tlaGNC">           1 :         }</span></span>
+<span id="L830"><span class="lineNum">     830</span> <span class="tlaGNC">           1 :         else if (args[i].sameAsParamSet.getCount())</span></span>
+<span id="L831"><span class="lineNum">     831</span>              :         {</span>
+<span id="L832"><span class="lineNum">     832</span> <span class="tlaGNC">           1 :             auto targetParamId = *args[i].sameAsParamSet.begin();</span></span>
+<span id="L833"><span class="lineNum">     833</span> <span class="tlaGNC">           1 :             targetVal = params[targetParamId];</span></span>
+<span id="L834"><span class="lineNum">     834</span>              :         }</span>
+<span id="L835"><span class="lineNum">     835</span> <span class="tlaGNC">           1 :         if (targetVal)</span></span>
+<span id="L836"><span class="lineNum">     836</span>              :         {</span>
+<span id="L837"><span class="lineNum">     837</span> <span class="tlaGNC">           1 :             params[i]-&gt;replaceUsesWith(targetVal);</span></span>
+<span id="L838"><span class="lineNum">     838</span> <span class="tlaGNC">           1 :             params[i]-&gt;removeAndDeallocate();</span></span>
+<span id="L839"><span class="lineNum">     839</span> <span class="tlaGNC">           1 :             for (auto termInst : termInsts)</span></span>
+<span id="L840"><span class="lineNum">     840</span> <span class="tlaGNC">           1 :                 termInst-&gt;removeArgument((UInt)i);</span></span>
+<span id="L841"><span class="lineNum">     841</span> <span class="tlaGNC">           1 :             changed = true;</span></span>
+<span id="L842"><span class="lineNum">     842</span>              :         }</span>
+<span id="L843"><span class="lineNum">     843</span>              :     }</span>
+<span id="L844"><span class="lineNum">     844</span> <span class="tlaGNC">           1 :     return changed;</span></span>
+<span id="L845"><span class="lineNum">     845</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L846"><span class="lineNum">     846</span>              : </span>
+<span id="L847"><span class="lineNum">     847</span>              : static bool processFunc(IRGlobalValueWithCode* func, CFGSimplificationOptions options)</span>
+<span id="L848"><span class="lineNum">     848</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L849"><span class="lineNum">     849</span> <span class="tlaGNC">           1 :     auto firstBlock = func-&gt;getFirstBlock();</span></span>
+<span id="L850"><span class="lineNum">     850</span> <span class="tlaGNC">           1 :     if (!firstBlock)</span></span>
+<span id="L851"><span class="lineNum">     851</span>              :         return false;</span>
+<span id="L852"><span class="lineNum">     852</span>              : </span>
+<span id="L853"><span class="lineNum">     853</span> <span class="tlaGNC">           1 :     IRBuilder builder(func-&gt;getModule());</span></span>
 <span id="L854"><span class="lineNum">     854</span>              : </span>
-<span id="L855"><span class="lineNum">     855</span> <span class="tlaGNC">           1 :     IRBuilder builder(func-&gt;getModule());</span></span>
-<span id="L856"><span class="lineNum">     856</span>              : </span>
-<span id="L857"><span class="lineNum">     857</span> <span class="tlaGNC">           1 :     bool isReachabilityContextValid = false;</span></span>
-<span id="L858"><span class="lineNum">     858</span> <span class="tlaGNC">           1 :     ReachabilityContext reachabilityContext;</span></span>
-<span id="L859"><span class="lineNum">     859</span> <span class="tlaGNC">           1 :     CFGSimplificationContext simplificationContext;</span></span>
-<span id="L860"><span class="lineNum">     860</span>              : </span>
-<span id="L861"><span class="lineNum">     861</span> <span class="tlaGNC">           1 :     bool changed = false;</span></span>
-<span id="L862"><span class="lineNum">     862</span>              :     for (;;)</span>
-<span id="L863"><span class="lineNum">     863</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L864"><span class="lineNum">     864</span> <span class="tlaGNC">           1 :         List&lt;IRBlock*&gt; workList;</span></span>
-<span id="L865"><span class="lineNum">     865</span> <span class="tlaGNC">           1 :         HashSet&lt;IRBlock*&gt; processedBlock;</span></span>
-<span id="L866"><span class="lineNum">     866</span> <span class="tlaGNC">           1 :         workList.add(func-&gt;getFirstBlock());</span></span>
-<span id="L867"><span class="lineNum">     867</span> <span class="tlaGNC">           1 :         while (workList.getCount())</span></span>
-<span id="L868"><span class="lineNum">     868</span>              :         {</span>
-<span id="L869"><span class="lineNum">     869</span> <span class="tlaGNC">           1 :             auto block = workList.getFirst();</span></span>
-<span id="L870"><span class="lineNum">     870</span> <span class="tlaGNC">           1 :             workList.fastRemoveAt(0);</span></span>
-<span id="L871"><span class="lineNum">     871</span> <span class="tlaGNC">           1 :             while (block)</span></span>
-<span id="L872"><span class="lineNum">     872</span>              :             {</span>
-<span id="L873"><span class="lineNum">     873</span>              :                 // If all arguments to a phi parameter are the known to be the same,</span>
-<span id="L874"><span class="lineNum">     874</span>              :                 // we can safely replace the phi parameter with the argument.</span>
-<span id="L875"><span class="lineNum">     875</span> <span class="tlaGNC">           1 :                 if (block != func-&gt;getFirstBlock())</span></span>
-<span id="L876"><span class="lineNum">     876</span>              :                 {</span>
-<span id="L877"><span class="lineNum">     877</span> <span class="tlaGNC">           1 :                     changed |= simplifyBoolPhiParams(block);</span></span>
-<span id="L878"><span class="lineNum">     878</span> <span class="tlaGNC">           1 :                     changed |= removeTrivialPhiParams(block);</span></span>
-<span id="L879"><span class="lineNum">     879</span>              :                 }</span>
-<span id="L880"><span class="lineNum">     880</span>              : </span>
-<span id="L881"><span class="lineNum">     881</span> <span class="tlaGNC">           1 :                 if (auto loop = as&lt;IRLoop&gt;(block-&gt;getTerminator()))</span></span>
-<span id="L882"><span class="lineNum">     882</span>              :                 {</span>
-<span id="L883"><span class="lineNum">     883</span>              :                     // If continue block is unreachable, remove it.</span>
-<span id="L884"><span class="lineNum">     884</span> <span class="tlaGNC">           1 :                     auto continueBlock = loop-&gt;getContinueBlock();</span></span>
-<span id="L885"><span class="lineNum">     885</span> <span class="tlaGNC">           1 :                     if (continueBlock &amp;&amp; !continueBlock-&gt;hasMoreThanOneUse())</span></span>
-<span id="L886"><span class="lineNum">     886</span>              :                     {</span>
-<span id="L887"><span class="lineNum">     887</span> <span class="tlaGNC">           1 :                         loop-&gt;continueBlock.set(loop-&gt;getTargetBlock());</span></span>
-<span id="L888"><span class="lineNum">     888</span> <span class="tlaGNC">           1 :                         continueBlock-&gt;removeAndDeallocate();</span></span>
-<span id="L889"><span class="lineNum">     889</span> <span class="tlaGNC">           1 :                         simplificationContext = CFGSimplificationContext();</span></span>
-<span id="L890"><span class="lineNum">     890</span> <span class="tlaGNC">           1 :                         changed = true;</span></span>
-<span id="L891"><span class="lineNum">     891</span>              :                     }</span>
-<span id="L892"><span class="lineNum">     892</span>              : </span>
-<span id="L893"><span class="lineNum">     893</span>              :                     // If there isn&#x27;t any actual back jumps into loop target and there is a trivial</span>
-<span id="L894"><span class="lineNum">     894</span>              :                     // break at the end of the loop, we can remove the header and turn it into</span>
-<span id="L895"><span class="lineNum">     895</span>              :                     // a normal branch.</span>
-<span id="L896"><span class="lineNum">     896</span> <span class="tlaGNC">           1 :                     auto targetBlock = loop-&gt;getTargetBlock();</span></span>
-<span id="L897"><span class="lineNum">     897</span> <span class="tlaGNC">           1 :                     if (!simplificationContext.domTree)</span></span>
-<span id="L898"><span class="lineNum">     898</span> <span class="tlaGNC">           1 :                         simplificationContext.domTree = computeDominatorTree(func);</span></span>
-<span id="L899"><span class="lineNum">     899</span> <span class="tlaGNC">           1 :                     if (options.removeTrivialSingleIterationLoops &amp;&amp;</span></span>
-<span id="L900"><span class="lineNum">     900</span>              :                         isTrivialSingleIterationLoop(simplificationContext.domTree, func, loop))</span>
-<span id="L901"><span class="lineNum">     901</span>              :                     {</span>
-<span id="L902"><span class="lineNum">     902</span> <span class="tlaGNC">           1 :                         builder.setInsertBefore(loop);</span></span>
-<span id="L903"><span class="lineNum">     903</span> <span class="tlaGNC">           1 :                         List&lt;IRInst*&gt; args;</span></span>
-<span id="L904"><span class="lineNum">     904</span> <span class="tlaGNC">           1 :                         for (UInt i = 0; i &lt; loop-&gt;getArgCount(); i++)</span></span>
-<span id="L905"><span class="lineNum">     905</span>              :                         {</span>
-<span id="L906"><span class="lineNum">     906</span> <span class="tlaUNC">           0 :                             args.add(loop-&gt;getArg(i));</span></span>
-<span id="L907"><span class="lineNum">     907</span>              :                         }</span>
-<span id="L908"><span class="lineNum">     908</span> <span class="tlaGNC">           1 :                         builder.emitBranch(targetBlock, args.getCount(), args.getBuffer());</span></span>
-<span id="L909"><span class="lineNum">     909</span> <span class="tlaGNC">           1 :                         loop-&gt;removeAndDeallocate();</span></span>
-<span id="L910"><span class="lineNum">     910</span> <span class="tlaGNC">           1 :                         simplificationContext = CFGSimplificationContext();</span></span>
-<span id="L911"><span class="lineNum">     911</span> <span class="tlaGNC">           1 :                         changed = true;</span></span>
-<span id="L912"><span class="lineNum">     912</span> <span class="tlaGNC">           1 :                     }</span></span>
-<span id="L913"><span class="lineNum">     913</span> <span class="tlaGNC">           1 :                     else if (options.removeSideEffectFreeLoops)</span></span>
-<span id="L914"><span class="lineNum">     914</span>              :                     {</span>
-<span id="L915"><span class="lineNum">     915</span> <span class="tlaGNC">           1 :                         if (!isReachabilityContextValid)</span></span>
-<span id="L916"><span class="lineNum">     916</span>              :                         {</span>
-<span id="L917"><span class="lineNum">     917</span> <span class="tlaGNC">           1 :                             isReachabilityContextValid = true;</span></span>
-<span id="L918"><span class="lineNum">     918</span> <span class="tlaGNC">           1 :                             reachabilityContext = ReachabilityContext(func);</span></span>
-<span id="L919"><span class="lineNum">     919</span>              :                         }</span>
-<span id="L920"><span class="lineNum">     920</span> <span class="tlaGNC">           1 :                         if (!doesLoopHasSideEffect(</span></span>
-<span id="L921"><span class="lineNum">     921</span>              :                                 simplificationContext,</span>
-<span id="L922"><span class="lineNum">     922</span>              :                                 reachabilityContext,</span>
-<span id="L923"><span class="lineNum">     923</span>              :                                 func,</span>
-<span id="L924"><span class="lineNum">     924</span>              :                                 loop))</span>
-<span id="L925"><span class="lineNum">     925</span>              :                         {</span>
-<span id="L926"><span class="lineNum">     926</span>              :                             // The loop isn&#x27;t computing anything useful outside the loop.</span>
-<span id="L927"><span class="lineNum">     927</span>              :                             // We can delete the entire loop.</span>
-<span id="L928"><span class="lineNum">     928</span> <span class="tlaGNC">           1 :                             builder.setInsertBefore(loop);</span></span>
-<span id="L929"><span class="lineNum">     929</span>              :                             SLANG_ASSERT(loop-&gt;getBreakBlock()-&gt;getFirstParam() == nullptr);</span>
-<span id="L930"><span class="lineNum">     930</span> <span class="tlaGNC">           1 :                             builder.emitBranch(loop-&gt;getBreakBlock());</span></span>
-<span id="L931"><span class="lineNum">     931</span> <span class="tlaGNC">           1 :                             loop-&gt;removeAndDeallocate();</span></span>
-<span id="L932"><span class="lineNum">     932</span>              :                             simplificationContext = CFGSimplificationContext();</span>
-<span id="L933"><span class="lineNum">     933</span>              :                             changed = true;</span>
-<span id="L934"><span class="lineNum">     934</span>              :                         }</span>
-<span id="L935"><span class="lineNum">     935</span>              :                     }</span>
-<span id="L936"><span class="lineNum">     936</span> <span class="tlaGNC">           1 :                 }</span></span>
-<span id="L937"><span class="lineNum">     937</span> <span class="tlaGNC">           1 :                 else if (auto condBranch = as&lt;IRIfElse&gt;(block-&gt;getTerminator()))</span></span>
-<span id="L938"><span class="lineNum">     938</span>              :                 {</span>
-<span id="L939"><span class="lineNum">     939</span> <span class="tlaGNC">           1 :                     if (trySimplifyIfElse(builder, condBranch))</span></span>
-<span id="L940"><span class="lineNum">     940</span>              :                     {</span>
-<span id="L941"><span class="lineNum">     941</span>              :                         simplificationContext = CFGSimplificationContext();</span>
-<span id="L942"><span class="lineNum">     942</span>              :                         changed = true;</span>
-<span id="L943"><span class="lineNum">     943</span>              :                     }</span>
-<span id="L944"><span class="lineNum">     944</span> <span class="tlaGNC">           1 :                 }</span></span>
-<span id="L945"><span class="lineNum">     945</span> <span class="tlaGNC">           1 :                 else if (auto switchBranch = as&lt;IRSwitch&gt;(block-&gt;getTerminator()))</span></span>
-<span id="L946"><span class="lineNum">     946</span>              :                 {</span>
-<span id="L947"><span class="lineNum">     947</span> <span class="tlaGNC">           1 :                     if (trySimplifySwitch(builder, switchBranch))</span></span>
-<span id="L948"><span class="lineNum">     948</span>              :                     {</span>
-<span id="L949"><span class="lineNum">     949</span>              :                         simplificationContext = CFGSimplificationContext();</span>
-<span id="L950"><span class="lineNum">     950</span>              :                         changed = true;</span>
-<span id="L951"><span class="lineNum">     951</span>              :                     }</span>
-<span id="L952"><span class="lineNum">     952</span>              :                 }</span>
-<span id="L953"><span class="lineNum">     953</span>              : </span>
-<span id="L954"><span class="lineNum">     954</span>              :                 // If `block` does not end with an unconditional branch, bail.</span>
-<span id="L955"><span class="lineNum">     955</span> <span class="tlaGNC">           1 :                 if (block-&gt;getTerminator()-&gt;getOp() != kIROp_UnconditionalBranch)</span></span>
-<span id="L956"><span class="lineNum">     956</span>              :                     break;</span>
-<span id="L957"><span class="lineNum">     957</span> <span class="tlaGNC">           1 :                 auto branch = as&lt;IRUnconditionalBranch&gt;(block-&gt;getTerminator());</span></span>
-<span id="L958"><span class="lineNum">     958</span> <span class="tlaGNC">           1 :                 auto successor = branch-&gt;getTargetBlock();</span></span>
-<span id="L959"><span class="lineNum">     959</span>              :                 // Only perform the merge if `block` is the only predecessor of `successor`.</span>
-<span id="L960"><span class="lineNum">     960</span>              :                 // We also need to make sure not to merge a block that serves as the</span>
-<span id="L961"><span class="lineNum">     961</span>              :                 // merge point in CFG. Such blocks will have more than one use.</span>
-<span id="L962"><span class="lineNum">     962</span> <span class="tlaGNC">           1 :                 if (successor-&gt;hasMoreThanOneUse())</span></span>
+<span id="L855"><span class="lineNum">     855</span> <span class="tlaGNC">           1 :     bool isReachabilityContextValid = false;</span></span>
+<span id="L856"><span class="lineNum">     856</span> <span class="tlaGNC">           1 :     ReachabilityContext reachabilityContext;</span></span>
+<span id="L857"><span class="lineNum">     857</span> <span class="tlaGNC">           1 :     CFGSimplificationContext simplificationContext;</span></span>
+<span id="L858"><span class="lineNum">     858</span>              : </span>
+<span id="L859"><span class="lineNum">     859</span> <span class="tlaGNC">           1 :     bool changed = false;</span></span>
+<span id="L860"><span class="lineNum">     860</span>              :     for (;;)</span>
+<span id="L861"><span class="lineNum">     861</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L862"><span class="lineNum">     862</span> <span class="tlaGNC">           1 :         List&lt;IRBlock*&gt; workList;</span></span>
+<span id="L863"><span class="lineNum">     863</span> <span class="tlaGNC">           1 :         HashSet&lt;IRBlock*&gt; processedBlock;</span></span>
+<span id="L864"><span class="lineNum">     864</span> <span class="tlaGNC">           1 :         workList.add(func-&gt;getFirstBlock());</span></span>
+<span id="L865"><span class="lineNum">     865</span> <span class="tlaGNC">           1 :         while (workList.getCount())</span></span>
+<span id="L866"><span class="lineNum">     866</span>              :         {</span>
+<span id="L867"><span class="lineNum">     867</span> <span class="tlaGNC">           1 :             auto block = workList.getFirst();</span></span>
+<span id="L868"><span class="lineNum">     868</span> <span class="tlaGNC">           1 :             workList.fastRemoveAt(0);</span></span>
+<span id="L869"><span class="lineNum">     869</span> <span class="tlaGNC">           1 :             while (block)</span></span>
+<span id="L870"><span class="lineNum">     870</span>              :             {</span>
+<span id="L871"><span class="lineNum">     871</span>              :                 // If all arguments to a phi parameter are the known to be the same,</span>
+<span id="L872"><span class="lineNum">     872</span>              :                 // we can safely replace the phi parameter with the argument.</span>
+<span id="L873"><span class="lineNum">     873</span> <span class="tlaGNC">           1 :                 if (block != func-&gt;getFirstBlock())</span></span>
+<span id="L874"><span class="lineNum">     874</span>              :                 {</span>
+<span id="L875"><span class="lineNum">     875</span> <span class="tlaGNC">           1 :                     changed |= simplifyBoolPhiParams(block);</span></span>
+<span id="L876"><span class="lineNum">     876</span> <span class="tlaGNC">           1 :                     changed |= removeTrivialPhiParams(block);</span></span>
+<span id="L877"><span class="lineNum">     877</span>              :                 }</span>
+<span id="L878"><span class="lineNum">     878</span>              : </span>
+<span id="L879"><span class="lineNum">     879</span> <span class="tlaGNC">           1 :                 if (auto loop = as&lt;IRLoop&gt;(block-&gt;getTerminator()))</span></span>
+<span id="L880"><span class="lineNum">     880</span>              :                 {</span>
+<span id="L881"><span class="lineNum">     881</span>              :                     // If continue block is unreachable, remove it.</span>
+<span id="L882"><span class="lineNum">     882</span> <span class="tlaGNC">           1 :                     auto continueBlock = loop-&gt;getContinueBlock();</span></span>
+<span id="L883"><span class="lineNum">     883</span> <span class="tlaGNC">           1 :                     if (continueBlock &amp;&amp; !continueBlock-&gt;hasMoreThanOneUse())</span></span>
+<span id="L884"><span class="lineNum">     884</span>              :                     {</span>
+<span id="L885"><span class="lineNum">     885</span> <span class="tlaGNC">           1 :                         loop-&gt;continueBlock.set(loop-&gt;getTargetBlock());</span></span>
+<span id="L886"><span class="lineNum">     886</span> <span class="tlaGNC">           1 :                         continueBlock-&gt;removeAndDeallocate();</span></span>
+<span id="L887"><span class="lineNum">     887</span> <span class="tlaGNC">           1 :                         simplificationContext = CFGSimplificationContext();</span></span>
+<span id="L888"><span class="lineNum">     888</span> <span class="tlaGNC">           1 :                         changed = true;</span></span>
+<span id="L889"><span class="lineNum">     889</span>              :                     }</span>
+<span id="L890"><span class="lineNum">     890</span>              : </span>
+<span id="L891"><span class="lineNum">     891</span>              :                     // If there isn&#x27;t any actual back jumps into loop target and there is a trivial</span>
+<span id="L892"><span class="lineNum">     892</span>              :                     // break at the end of the loop, we can remove the header and turn it into</span>
+<span id="L893"><span class="lineNum">     893</span>              :                     // a normal branch.</span>
+<span id="L894"><span class="lineNum">     894</span> <span class="tlaGNC">           1 :                     auto targetBlock = loop-&gt;getTargetBlock();</span></span>
+<span id="L895"><span class="lineNum">     895</span> <span class="tlaGNC">           1 :                     if (!simplificationContext.domTree)</span></span>
+<span id="L896"><span class="lineNum">     896</span> <span class="tlaGNC">           1 :                         simplificationContext.domTree = computeDominatorTree(func);</span></span>
+<span id="L897"><span class="lineNum">     897</span> <span class="tlaGNC">           1 :                     if (options.removeTrivialSingleIterationLoops &amp;&amp;</span></span>
+<span id="L898"><span class="lineNum">     898</span>              :                         isTrivialSingleIterationLoop(simplificationContext.domTree, func, loop))</span>
+<span id="L899"><span class="lineNum">     899</span>              :                     {</span>
+<span id="L900"><span class="lineNum">     900</span> <span class="tlaGNC">           1 :                         builder.setInsertBefore(loop);</span></span>
+<span id="L901"><span class="lineNum">     901</span> <span class="tlaGNC">           1 :                         List&lt;IRInst*&gt; args;</span></span>
+<span id="L902"><span class="lineNum">     902</span> <span class="tlaGNC">           1 :                         for (UInt i = 0; i &lt; loop-&gt;getArgCount(); i++)</span></span>
+<span id="L903"><span class="lineNum">     903</span>              :                         {</span>
+<span id="L904"><span class="lineNum">     904</span> <span class="tlaUNC">           0 :                             args.add(loop-&gt;getArg(i));</span></span>
+<span id="L905"><span class="lineNum">     905</span>              :                         }</span>
+<span id="L906"><span class="lineNum">     906</span> <span class="tlaGNC">           1 :                         builder.emitBranch(targetBlock, args.getCount(), args.getBuffer());</span></span>
+<span id="L907"><span class="lineNum">     907</span> <span class="tlaGNC">           1 :                         loop-&gt;removeAndDeallocate();</span></span>
+<span id="L908"><span class="lineNum">     908</span> <span class="tlaGNC">           1 :                         simplificationContext = CFGSimplificationContext();</span></span>
+<span id="L909"><span class="lineNum">     909</span> <span class="tlaGNC">           1 :                         changed = true;</span></span>
+<span id="L910"><span class="lineNum">     910</span> <span class="tlaGNC">           1 :                     }</span></span>
+<span id="L911"><span class="lineNum">     911</span> <span class="tlaGNC">           1 :                     else if (options.removeSideEffectFreeLoops)</span></span>
+<span id="L912"><span class="lineNum">     912</span>              :                     {</span>
+<span id="L913"><span class="lineNum">     913</span> <span class="tlaGNC">           1 :                         if (!isReachabilityContextValid)</span></span>
+<span id="L914"><span class="lineNum">     914</span>              :                         {</span>
+<span id="L915"><span class="lineNum">     915</span> <span class="tlaGNC">           1 :                             isReachabilityContextValid = true;</span></span>
+<span id="L916"><span class="lineNum">     916</span> <span class="tlaGNC">           1 :                             reachabilityContext = ReachabilityContext(func);</span></span>
+<span id="L917"><span class="lineNum">     917</span>              :                         }</span>
+<span id="L918"><span class="lineNum">     918</span> <span class="tlaGNC">           1 :                         if (!doesLoopHasSideEffect(</span></span>
+<span id="L919"><span class="lineNum">     919</span>              :                                 simplificationContext,</span>
+<span id="L920"><span class="lineNum">     920</span>              :                                 reachabilityContext,</span>
+<span id="L921"><span class="lineNum">     921</span>              :                                 func,</span>
+<span id="L922"><span class="lineNum">     922</span>              :                                 loop))</span>
+<span id="L923"><span class="lineNum">     923</span>              :                         {</span>
+<span id="L924"><span class="lineNum">     924</span>              :                             // The loop isn&#x27;t computing anything useful outside the loop.</span>
+<span id="L925"><span class="lineNum">     925</span>              :                             // We can delete the entire loop.</span>
+<span id="L926"><span class="lineNum">     926</span> <span class="tlaGNC">           1 :                             builder.setInsertBefore(loop);</span></span>
+<span id="L927"><span class="lineNum">     927</span>              :                             SLANG_ASSERT(loop-&gt;getBreakBlock()-&gt;getFirstParam() == nullptr);</span>
+<span id="L928"><span class="lineNum">     928</span> <span class="tlaGNC">           1 :                             builder.emitBranch(loop-&gt;getBreakBlock());</span></span>
+<span id="L929"><span class="lineNum">     929</span> <span class="tlaGNC">           1 :                             loop-&gt;removeAndDeallocate();</span></span>
+<span id="L930"><span class="lineNum">     930</span>              :                             simplificationContext = CFGSimplificationContext();</span>
+<span id="L931"><span class="lineNum">     931</span>              :                             changed = true;</span>
+<span id="L932"><span class="lineNum">     932</span>              :                         }</span>
+<span id="L933"><span class="lineNum">     933</span>              :                     }</span>
+<span id="L934"><span class="lineNum">     934</span> <span class="tlaGNC">           1 :                 }</span></span>
+<span id="L935"><span class="lineNum">     935</span> <span class="tlaGNC">           1 :                 else if (auto condBranch = as&lt;IRIfElse&gt;(block-&gt;getTerminator()))</span></span>
+<span id="L936"><span class="lineNum">     936</span>              :                 {</span>
+<span id="L937"><span class="lineNum">     937</span> <span class="tlaGNC">           1 :                     if (trySimplifyIfElse(builder, condBranch))</span></span>
+<span id="L938"><span class="lineNum">     938</span>              :                     {</span>
+<span id="L939"><span class="lineNum">     939</span>              :                         simplificationContext = CFGSimplificationContext();</span>
+<span id="L940"><span class="lineNum">     940</span>              :                         changed = true;</span>
+<span id="L941"><span class="lineNum">     941</span>              :                     }</span>
+<span id="L942"><span class="lineNum">     942</span> <span class="tlaGNC">           1 :                 }</span></span>
+<span id="L943"><span class="lineNum">     943</span> <span class="tlaGNC">           1 :                 else if (auto switchBranch = as&lt;IRSwitch&gt;(block-&gt;getTerminator()))</span></span>
+<span id="L944"><span class="lineNum">     944</span>              :                 {</span>
+<span id="L945"><span class="lineNum">     945</span> <span class="tlaGNC">           1 :                     if (trySimplifySwitch(builder, switchBranch))</span></span>
+<span id="L946"><span class="lineNum">     946</span>              :                     {</span>
+<span id="L947"><span class="lineNum">     947</span>              :                         simplificationContext = CFGSimplificationContext();</span>
+<span id="L948"><span class="lineNum">     948</span>              :                         changed = true;</span>
+<span id="L949"><span class="lineNum">     949</span>              :                     }</span>
+<span id="L950"><span class="lineNum">     950</span>              :                 }</span>
+<span id="L951"><span class="lineNum">     951</span>              : </span>
+<span id="L952"><span class="lineNum">     952</span>              :                 // If `block` does not end with an unconditional branch, bail.</span>
+<span id="L953"><span class="lineNum">     953</span> <span class="tlaGNC">           1 :                 if (block-&gt;getTerminator()-&gt;getOp() != kIROp_UnconditionalBranch)</span></span>
+<span id="L954"><span class="lineNum">     954</span>              :                     break;</span>
+<span id="L955"><span class="lineNum">     955</span> <span class="tlaGNC">           1 :                 auto branch = as&lt;IRUnconditionalBranch&gt;(block-&gt;getTerminator());</span></span>
+<span id="L956"><span class="lineNum">     956</span> <span class="tlaGNC">           1 :                 auto successor = branch-&gt;getTargetBlock();</span></span>
+<span id="L957"><span class="lineNum">     957</span>              :                 // Only perform the merge if `block` is the only predecessor of `successor`.</span>
+<span id="L958"><span class="lineNum">     958</span>              :                 // We also need to make sure not to merge a block that serves as the</span>
+<span id="L959"><span class="lineNum">     959</span>              :                 // merge point in CFG. Such blocks will have more than one use.</span>
+<span id="L960"><span class="lineNum">     960</span> <span class="tlaGNC">           1 :                 if (successor-&gt;hasMoreThanOneUse())</span></span>
+<span id="L961"><span class="lineNum">     961</span>              :                     break;</span>
+<span id="L962"><span class="lineNum">     962</span> <span class="tlaGNC">           1 :                 if (block-&gt;hasMoreThanOneUse())</span></span>
 <span id="L963"><span class="lineNum">     963</span>              :                     break;</span>
-<span id="L964"><span class="lineNum">     964</span> <span class="tlaGNC">           1 :                 if (block-&gt;hasMoreThanOneUse())</span></span>
-<span id="L965"><span class="lineNum">     965</span>              :                     break;</span>
-<span id="L966"><span class="lineNum">     966</span> <span class="tlaGNC">           1 :                 changed = true;</span></span>
-<span id="L967"><span class="lineNum">     967</span> <span class="tlaGNC">           1 :                 simplificationContext = CFGSimplificationContext();</span></span>
-<span id="L968"><span class="lineNum">     968</span>              :                 // Move the non-parameter instructions first, then replace the parameters. The</span>
-<span id="L969"><span class="lineNum">     969</span>              :                 // order matters both ways: `replaceUsesWith` can re-parent a hoistable user</span>
-<span id="L970"><span class="lineNum">     970</span>              :                 // between the two blocks (global value numbering), so no walk may span a</span>
-<span id="L971"><span class="lineNum">     971</span>              :                 // replacement, and the parameters must outlive this walk because</span>
-<span id="L972"><span class="lineNum">     972</span>              :                 // `branch-&gt;getArg()` is indexed by parameter position below.</span>
-<span id="L973"><span class="lineNum">     973</span> <span class="tlaGNC">           1 :                 auto inst = successor-&gt;getFirstDecorationOrChild();</span></span>
-<span id="L974"><span class="lineNum">     974</span> <span class="tlaGNC">           1 :                 while (inst)</span></span>
-<span id="L975"><span class="lineNum">     975</span>              :                 {</span>
-<span id="L976"><span class="lineNum">     976</span> <span class="tlaGNC">           1 :                     auto next = inst-&gt;getNextInst();</span></span>
-<span id="L977"><span class="lineNum">     977</span> <span class="tlaGNC">           1 :                     if (inst-&gt;getOp() != kIROp_Param)</span></span>
-<span id="L978"><span class="lineNum">     978</span>              :                     {</span>
-<span id="L979"><span class="lineNum">     979</span> <span class="tlaGNC">           1 :                         inst-&gt;removeFromParent();</span></span>
-<span id="L980"><span class="lineNum">     980</span> <span class="tlaGNC">           1 :                         inst-&gt;insertAtEnd(block);</span></span>
-<span id="L981"><span class="lineNum">     981</span>              :                     }</span>
-<span id="L982"><span class="lineNum">     982</span> <span class="tlaGNC">           1 :                     inst = next;</span></span>
-<span id="L983"><span class="lineNum">     983</span>              :                 }</span>
-<span id="L984"><span class="lineNum">     984</span>              :                 // Walk only `successor`&#x27;s parameters, never its children generally.</span>
-<span id="L985"><span class="lineNum">     985</span>              :                 // `replaceUsesWith` can re-parent a hoistable user of the parameter being</span>
-<span id="L986"><span class="lineNum">     986</span>              :                 // replaced, and `addHoistableInst` always places it after the leading parameter</span>
-<span id="L987"><span class="lineNum">     987</span>              :                 // run (`slang-ir.cpp:1875-1878`). Since `param` is not hoistable</span>
-<span id="L988"><span class="lineNum">     988</span>              :                 // (`slang-ir-insts.lua`), the cursor itself is never moved, and `getNextParam`</span>
-<span id="L989"><span class="lineNum">     989</span>              :                 // stops at the first non-parameter — so a re-parented user can never be reached.</span>
-<span id="L990"><span class="lineNum">     990</span>              :                 //</span>
-<span id="L991"><span class="lineNum">     991</span>              :                 // That early stop is also why the positional correspondence below is worth</span>
-<span id="L992"><span class="lineNum">     992</span>              :                 // checking: `getArg` is unchecked, so a parameter run broken by a non-parameter</span>
-<span id="L993"><span class="lineNum">     993</span>              :                 // would silently pair the wrong argument with each parameter. Nothing but the check</span>
-<span id="L994"><span class="lineNum">     994</span>              :                 // consumes the count, so it is computed under the same `_DEBUG` gate the assertion</span>
-<span id="L995"><span class="lineNum">     995</span>              :                 // itself uses.</span>
-<span id="L996"><span class="lineNum">     996</span>              : #ifdef _DEBUG</span>
-<span id="L997"><span class="lineNum">     997</span>              :                 {</span>
-<span id="L998"><span class="lineNum">     998</span>              :                     UInt paramCount = 0;</span>
-<span id="L999"><span class="lineNum">     999</span>              :                     for (auto pp = successor-&gt;getFirstParam(); pp; pp = pp-&gt;getNextParam())</span>
-<span id="L1000"><span class="lineNum">    1000</span>              :                         paramCount++;</span>
-<span id="L1001"><span class="lineNum">    1001</span>              :                     SLANG_ASSERT(branch-&gt;getArgCount() == paramCount);</span>
-<span id="L1002"><span class="lineNum">    1002</span>              :                 }</span>
-<span id="L1003"><span class="lineNum">    1003</span>              : #endif</span>
-<span id="L1004"><span class="lineNum">    1004</span> <span class="tlaGNC">           1 :                 Index paramIndex = 0;</span></span>
-<span id="L1005"><span class="lineNum">    1005</span> <span class="tlaGNC">           1 :                 auto param = successor-&gt;getFirstParam();</span></span>
-<span id="L1006"><span class="lineNum">    1006</span> <span class="tlaGNC">           1 :                 while (param)</span></span>
-<span id="L1007"><span class="lineNum">    1007</span>              :                 {</span>
-<span id="L1008"><span class="lineNum">    1008</span> <span class="tlaGNC">           1 :                     auto nextParam = param-&gt;getNextParam();</span></span>
-<span id="L1009"><span class="lineNum">    1009</span> <span class="tlaGNC">           1 :                     param-&gt;replaceUsesWith(branch-&gt;getArg(paramIndex));</span></span>
-<span id="L1010"><span class="lineNum">    1010</span> <span class="tlaGNC">           1 :                     paramIndex++;</span></span>
-<span id="L1011"><span class="lineNum">    1011</span> <span class="tlaGNC">           1 :                     param = nextParam;</span></span>
-<span id="L1012"><span class="lineNum">    1012</span>              :                 }</span>
-<span id="L1013"><span class="lineNum">    1013</span> <span class="tlaGNC">           1 :                 branch-&gt;removeAndDeallocate();</span></span>
-<span id="L1014"><span class="lineNum">    1014</span>              :                 SLANG_ASSERT(!successor-&gt;hasUses());</span>
-<span id="L1015"><span class="lineNum">    1015</span>              :                 // `hasUses` only covers branches targeting the block, and the deallocation below</span>
-<span id="L1016"><span class="lineNum">    1016</span>              :                 // recurses into children without checking theirs, so assert the emptiness the two</span>
-<span id="L1017"><span class="lineNum">    1017</span>              :                 // walks are responsible for establishing. Parameters legitimately remain: they are</span>
-<span id="L1018"><span class="lineNum">    1018</span>              :                 // replaced, not moved, and are freed by the recursion.</span>
-<span id="L1019"><span class="lineNum">    1019</span>              :                 SLANG_ASSERT(!successor-&gt;getFirstOrdinaryInst());</span>
-<span id="L1020"><span class="lineNum">    1020</span> <span class="tlaGNC">           1 :                 successor-&gt;removeAndDeallocate();</span></span>
-<span id="L1021"><span class="lineNum">    1021</span>              : </span>
-<span id="L1022"><span class="lineNum">    1022</span>              :                 break;</span>
-<span id="L1023"><span class="lineNum">    1023</span>              :             }</span>
-<span id="L1024"><span class="lineNum">    1024</span> <span class="tlaGNC">           1 :             for (auto successor : block-&gt;getSuccessors())</span></span>
-<span id="L1025"><span class="lineNum">    1025</span>              :             {</span>
-<span id="L1026"><span class="lineNum">    1026</span> <span class="tlaGNC">           1 :                 if (processedBlock.add(successor))</span></span>
-<span id="L1027"><span class="lineNum">    1027</span>              :                 {</span>
-<span id="L1028"><span class="lineNum">    1028</span> <span class="tlaGNC">           1 :                     workList.add(successor);</span></span>
-<span id="L1029"><span class="lineNum">    1029</span>              :                 }</span>
-<span id="L1030"><span class="lineNum">    1030</span>              :             }</span>
-<span id="L1031"><span class="lineNum">    1031</span>              :         }</span>
-<span id="L1032"><span class="lineNum">    1032</span> <span class="tlaGNC">           1 :         bool blocksRemoved = removeDeadBlocks(func);</span></span>
-<span id="L1033"><span class="lineNum">    1033</span> <span class="tlaGNC">           1 :         changed |= blocksRemoved;</span></span>
-<span id="L1034"><span class="lineNum">    1034</span> <span class="tlaGNC">           1 :         if (!blocksRemoved)</span></span>
-<span id="L1035"><span class="lineNum">    1035</span> <span class="tlaGNC">           1 :             break;</span></span>
-<span id="L1036"><span class="lineNum">    1036</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L1037"><span class="lineNum">    1037</span> <span class="tlaGNC">           1 :     if (changed)</span></span>
-<span id="L1038"><span class="lineNum">    1038</span>              :     {</span>
-<span id="L1039"><span class="lineNum">    1039</span> <span class="tlaGNC">           1 :         auto module = func-&gt;getModule();</span></span>
-<span id="L1040"><span class="lineNum">    1040</span> <span class="tlaGNC">           1 :         if (module)</span></span>
-<span id="L1041"><span class="lineNum">    1041</span> <span class="tlaGNC">           1 :             module-&gt;invalidateAnalysisForInst(func);</span></span>
-<span id="L1042"><span class="lineNum">    1042</span>              :     }</span>
-<span id="L1043"><span class="lineNum">    1043</span> <span class="tlaGNC">           1 :     return changed;</span></span>
-<span id="L1044"><span class="lineNum">    1044</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1045"><span class="lineNum">    1045</span>              : </span>
-<span id="L1046"><span class="lineNum">    1046</span>              : bool simplifyCFG(IRModule* module, CFGSimplificationOptions options)</span>
-<span id="L1047"><span class="lineNum">    1047</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1048"><span class="lineNum">    1048</span> <span class="tlaGNC">           1 :     bool changed = false;</span></span>
-<span id="L1049"><span class="lineNum">    1049</span> <span class="tlaGNC">           1 :     for (auto inst : module-&gt;getGlobalInsts())</span></span>
-<span id="L1050"><span class="lineNum">    1050</span>              :     {</span>
-<span id="L1051"><span class="lineNum">    1051</span> <span class="tlaGNC">           1 :         if (auto genericInst = as&lt;IRGeneric&gt;(inst))</span></span>
-<span id="L1052"><span class="lineNum">    1052</span>              :         {</span>
-<span id="L1053"><span class="lineNum">    1053</span> <span class="tlaGNC">           1 :             inst = findGenericReturnVal(genericInst);</span></span>
-<span id="L1054"><span class="lineNum">    1054</span>              :         }</span>
-<span id="L1055"><span class="lineNum">    1055</span> <span class="tlaGNC">           1 :         if (auto func = as&lt;IRFunc&gt;(inst))</span></span>
-<span id="L1056"><span class="lineNum">    1056</span>              :         {</span>
-<span id="L1057"><span class="lineNum">    1057</span> <span class="tlaGNC">           1 :             changed |= processFunc(func, options);</span></span>
-<span id="L1058"><span class="lineNum">    1058</span>              :         }</span>
-<span id="L1059"><span class="lineNum">    1059</span>              :     }</span>
-<span id="L1060"><span class="lineNum">    1060</span>              :     return changed;</span>
-<span id="L1061"><span class="lineNum">    1061</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1062"><span class="lineNum">    1062</span>              : </span>
-<span id="L1063"><span class="lineNum">    1063</span>              : bool simplifyCFG(IRGlobalValueWithCode* func, CFGSimplificationOptions options)</span>
-<span id="L1064"><span class="lineNum">    1064</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1065"><span class="lineNum">    1065</span> <span class="tlaGNC">           1 :     if (auto genericFunc = as&lt;IRGeneric&gt;(func))</span></span>
-<span id="L1066"><span class="lineNum">    1066</span>              :     {</span>
-<span id="L1067"><span class="lineNum">    1067</span> <span class="tlaGNC">           1 :         if (auto inner = as&lt;IRFunc&gt;(findGenericReturnVal(genericFunc)))</span></span>
-<span id="L1068"><span class="lineNum">    1068</span> <span class="tlaGNC">           1 :             processFunc(inner, options);</span></span>
-<span id="L1069"><span class="lineNum">    1069</span>              :     }</span>
-<span id="L1070"><span class="lineNum">    1070</span> <span class="tlaGNC">           1 :     return processFunc(func, options);</span></span>
-<span id="L1071"><span class="lineNum">    1071</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1072"><span class="lineNum">    1072</span>              : </span>
-<span id="L1073"><span class="lineNum">    1073</span>              : } // namespace Slang</span>
+<span id="L964"><span class="lineNum">     964</span> <span class="tlaGNC">           1 :                 changed = true;</span></span>
+<span id="L965"><span class="lineNum">     965</span> <span class="tlaGNC">           1 :                 simplificationContext = CFGSimplificationContext();</span></span>
+<span id="L966"><span class="lineNum">     966</span>              :                 // Move the non-parameter instructions first, then replace the parameters. The</span>
+<span id="L967"><span class="lineNum">     967</span>              :                 // order matters both ways: `replaceUsesWith` can re-parent a hoistable user</span>
+<span id="L968"><span class="lineNum">     968</span>              :                 // between the two blocks (global value numbering), so no walk may span a</span>
+<span id="L969"><span class="lineNum">     969</span>              :                 // replacement, and the parameters must outlive this walk because</span>
+<span id="L970"><span class="lineNum">     970</span>              :                 // `branch-&gt;getArg()` is indexed by parameter position below.</span>
+<span id="L971"><span class="lineNum">     971</span> <span class="tlaGNC">           1 :                 auto inst = successor-&gt;getFirstDecorationOrChild();</span></span>
+<span id="L972"><span class="lineNum">     972</span> <span class="tlaGNC">           1 :                 while (inst)</span></span>
+<span id="L973"><span class="lineNum">     973</span>              :                 {</span>
+<span id="L974"><span class="lineNum">     974</span> <span class="tlaGNC">           1 :                     auto next = inst-&gt;getNextInst();</span></span>
+<span id="L975"><span class="lineNum">     975</span> <span class="tlaGNC">           1 :                     if (inst-&gt;getOp() != kIROp_Param)</span></span>
+<span id="L976"><span class="lineNum">     976</span>              :                     {</span>
+<span id="L977"><span class="lineNum">     977</span> <span class="tlaGNC">           1 :                         inst-&gt;removeFromParent();</span></span>
+<span id="L978"><span class="lineNum">     978</span> <span class="tlaGNC">           1 :                         inst-&gt;insertAtEnd(block);</span></span>
+<span id="L979"><span class="lineNum">     979</span>              :                     }</span>
+<span id="L980"><span class="lineNum">     980</span> <span class="tlaGNC">           1 :                     inst = next;</span></span>
+<span id="L981"><span class="lineNum">     981</span>              :                 }</span>
+<span id="L982"><span class="lineNum">     982</span>              :                 // Walk only `successor`&#x27;s parameters, never its children generally.</span>
+<span id="L983"><span class="lineNum">     983</span>              :                 // `replaceUsesWith` can re-parent a hoistable user of the parameter being</span>
+<span id="L984"><span class="lineNum">     984</span>              :                 // replaced, and `addHoistableInst` always places it after the leading parameter</span>
+<span id="L985"><span class="lineNum">     985</span>              :                 // run (`slang-ir.cpp:1875-1878`). Since `param` is not hoistable</span>
+<span id="L986"><span class="lineNum">     986</span>              :                 // (`slang-ir-insts.lua`), the cursor itself is never moved, and `getNextParam`</span>
+<span id="L987"><span class="lineNum">     987</span>              :                 // stops at the first non-parameter — so a re-parented user can never be reached.</span>
+<span id="L988"><span class="lineNum">     988</span>              :                 //</span>
+<span id="L989"><span class="lineNum">     989</span>              :                 // That early stop is also why the positional correspondence below is worth</span>
+<span id="L990"><span class="lineNum">     990</span>              :                 // checking: `getArg` is unchecked, so a parameter run broken by a non-parameter</span>
+<span id="L991"><span class="lineNum">     991</span>              :                 // would silently pair the wrong argument with each parameter. Nothing but the check</span>
+<span id="L992"><span class="lineNum">     992</span>              :                 // consumes the count, so it is computed under the same `_DEBUG` gate the assertion</span>
+<span id="L993"><span class="lineNum">     993</span>              :                 // itself uses.</span>
+<span id="L994"><span class="lineNum">     994</span>              : #ifdef _DEBUG</span>
+<span id="L995"><span class="lineNum">     995</span>              :                 {</span>
+<span id="L996"><span class="lineNum">     996</span>              :                     UInt paramCount = 0;</span>
+<span id="L997"><span class="lineNum">     997</span>              :                     for (auto pp = successor-&gt;getFirstParam(); pp; pp = pp-&gt;getNextParam())</span>
+<span id="L998"><span class="lineNum">     998</span>              :                         paramCount++;</span>
+<span id="L999"><span class="lineNum">     999</span>              :                     SLANG_ASSERT(branch-&gt;getArgCount() == paramCount);</span>
+<span id="L1000"><span class="lineNum">    1000</span>              :                 }</span>
+<span id="L1001"><span class="lineNum">    1001</span>              : #endif</span>
+<span id="L1002"><span class="lineNum">    1002</span> <span class="tlaGNC">           1 :                 Index paramIndex = 0;</span></span>
+<span id="L1003"><span class="lineNum">    1003</span> <span class="tlaGNC">           1 :                 auto param = successor-&gt;getFirstParam();</span></span>
+<span id="L1004"><span class="lineNum">    1004</span> <span class="tlaGNC">           1 :                 while (param)</span></span>
+<span id="L1005"><span class="lineNum">    1005</span>              :                 {</span>
+<span id="L1006"><span class="lineNum">    1006</span> <span class="tlaGNC">           1 :                     auto nextParam = param-&gt;getNextParam();</span></span>
+<span id="L1007"><span class="lineNum">    1007</span> <span class="tlaGNC">           1 :                     param-&gt;replaceUsesWith(branch-&gt;getArg(paramIndex));</span></span>
+<span id="L1008"><span class="lineNum">    1008</span> <span class="tlaGNC">           1 :                     paramIndex++;</span></span>
+<span id="L1009"><span class="lineNum">    1009</span> <span class="tlaGNC">           1 :                     param = nextParam;</span></span>
+<span id="L1010"><span class="lineNum">    1010</span>              :                 }</span>
+<span id="L1011"><span class="lineNum">    1011</span> <span class="tlaGNC">           1 :                 branch-&gt;removeAndDeallocate();</span></span>
+<span id="L1012"><span class="lineNum">    1012</span>              :                 SLANG_ASSERT(!successor-&gt;hasUses());</span>
+<span id="L1013"><span class="lineNum">    1013</span>              :                 // `hasUses` only covers branches targeting the block, and the deallocation below</span>
+<span id="L1014"><span class="lineNum">    1014</span>              :                 // recurses into children without checking theirs, so assert the emptiness the two</span>
+<span id="L1015"><span class="lineNum">    1015</span>              :                 // walks are responsible for establishing. Parameters legitimately remain: they are</span>
+<span id="L1016"><span class="lineNum">    1016</span>              :                 // replaced, not moved, and are freed by the recursion.</span>
+<span id="L1017"><span class="lineNum">    1017</span>              :                 SLANG_ASSERT(!successor-&gt;getFirstOrdinaryInst());</span>
+<span id="L1018"><span class="lineNum">    1018</span> <span class="tlaGNC">           1 :                 successor-&gt;removeAndDeallocate();</span></span>
+<span id="L1019"><span class="lineNum">    1019</span>              : </span>
+<span id="L1020"><span class="lineNum">    1020</span>              :                 break;</span>
+<span id="L1021"><span class="lineNum">    1021</span>              :             }</span>
+<span id="L1022"><span class="lineNum">    1022</span> <span class="tlaGNC">           1 :             for (auto successor : block-&gt;getSuccessors())</span></span>
+<span id="L1023"><span class="lineNum">    1023</span>              :             {</span>
+<span id="L1024"><span class="lineNum">    1024</span> <span class="tlaGNC">           1 :                 if (processedBlock.add(successor))</span></span>
+<span id="L1025"><span class="lineNum">    1025</span>              :                 {</span>
+<span id="L1026"><span class="lineNum">    1026</span> <span class="tlaGNC">           1 :                     workList.add(successor);</span></span>
+<span id="L1027"><span class="lineNum">    1027</span>              :                 }</span>
+<span id="L1028"><span class="lineNum">    1028</span>              :             }</span>
+<span id="L1029"><span class="lineNum">    1029</span>              :         }</span>
+<span id="L1030"><span class="lineNum">    1030</span> <span class="tlaGNC">           1 :         bool blocksRemoved = removeDeadBlocks(func);</span></span>
+<span id="L1031"><span class="lineNum">    1031</span> <span class="tlaGNC">           1 :         changed |= blocksRemoved;</span></span>
+<span id="L1032"><span class="lineNum">    1032</span> <span class="tlaGNC">           1 :         if (!blocksRemoved)</span></span>
+<span id="L1033"><span class="lineNum">    1033</span> <span class="tlaGNC">           1 :             break;</span></span>
+<span id="L1034"><span class="lineNum">    1034</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L1035"><span class="lineNum">    1035</span> <span class="tlaGNC">           1 :     if (changed)</span></span>
+<span id="L1036"><span class="lineNum">    1036</span>              :     {</span>
+<span id="L1037"><span class="lineNum">    1037</span> <span class="tlaGNC">           1 :         auto module = func-&gt;getModule();</span></span>
+<span id="L1038"><span class="lineNum">    1038</span> <span class="tlaGNC">           1 :         if (module)</span></span>
+<span id="L1039"><span class="lineNum">    1039</span> <span class="tlaGNC">           1 :             module-&gt;invalidateAnalysisForInst(func);</span></span>
+<span id="L1040"><span class="lineNum">    1040</span>              :     }</span>
+<span id="L1041"><span class="lineNum">    1041</span> <span class="tlaGNC">           1 :     return changed;</span></span>
+<span id="L1042"><span class="lineNum">    1042</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1043"><span class="lineNum">    1043</span>              : </span>
+<span id="L1044"><span class="lineNum">    1044</span>              : bool simplifyCFG(IRModule* module, CFGSimplificationOptions options)</span>
+<span id="L1045"><span class="lineNum">    1045</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1046"><span class="lineNum">    1046</span> <span class="tlaGNC">           1 :     bool changed = false;</span></span>
+<span id="L1047"><span class="lineNum">    1047</span> <span class="tlaGNC">           1 :     for (auto inst : module-&gt;getGlobalInsts())</span></span>
+<span id="L1048"><span class="lineNum">    1048</span>              :     {</span>
+<span id="L1049"><span class="lineNum">    1049</span> <span class="tlaGNC">           1 :         if (auto genericInst = as&lt;IRGeneric&gt;(inst))</span></span>
+<span id="L1050"><span class="lineNum">    1050</span>              :         {</span>
+<span id="L1051"><span class="lineNum">    1051</span> <span class="tlaGNC">           1 :             inst = findGenericReturnVal(genericInst);</span></span>
+<span id="L1052"><span class="lineNum">    1052</span>              :         }</span>
+<span id="L1053"><span class="lineNum">    1053</span> <span class="tlaGNC">           1 :         if (auto func = as&lt;IRFunc&gt;(inst))</span></span>
+<span id="L1054"><span class="lineNum">    1054</span>              :         {</span>
+<span id="L1055"><span class="lineNum">    1055</span> <span class="tlaGNC">           1 :             changed |= processFunc(func, options);</span></span>
+<span id="L1056"><span class="lineNum">    1056</span>              :         }</span>
+<span id="L1057"><span class="lineNum">    1057</span>              :     }</span>
+<span id="L1058"><span class="lineNum">    1058</span>              :     return changed;</span>
+<span id="L1059"><span class="lineNum">    1059</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1060"><span class="lineNum">    1060</span>              : </span>
+<span id="L1061"><span class="lineNum">    1061</span>              : bool simplifyCFG(IRGlobalValueWithCode* func, CFGSimplificationOptions options)</span>
+<span id="L1062"><span class="lineNum">    1062</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1063"><span class="lineNum">    1063</span> <span class="tlaGNC">           1 :     if (auto genericFunc = as&lt;IRGeneric&gt;(func))</span></span>
+<span id="L1064"><span class="lineNum">    1064</span>              :     {</span>
+<span id="L1065"><span class="lineNum">    1065</span> <span class="tlaGNC">           1 :         if (auto inner = as&lt;IRFunc&gt;(findGenericReturnVal(genericFunc)))</span></span>
+<span id="L1066"><span class="lineNum">    1066</span> <span class="tlaGNC">           1 :             processFunc(inner, options);</span></span>
+<span id="L1067"><span class="lineNum">    1067</span>              :     }</span>
+<span id="L1068"><span class="lineNum">    1068</span> <span class="tlaGNC">           1 :     return processFunc(func, options);</span></span>
+<span id="L1069"><span class="lineNum">    1069</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1070"><span class="lineNum">    1070</span>              : </span>
+<span id="L1071"><span class="lineNum">    1071</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

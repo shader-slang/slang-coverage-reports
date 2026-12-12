@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-11 04:59:43 UTC</td>
+      <td class="headerValue">2026-12-12 05:57:57 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -262,7 +262,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <span class="metricLabel">Lines</span>
       <span class="metricValue">100.0&nbsp;%</span>
       <div class="metricBarMini"><div class="metricBarFill" style="width:100.0%;background-color:hsl(120, 70%, 50%)"></div></div>
-      <span class="metricCounts">181 / 181</span>
+      <span class="metricCounts">214 / 214</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -410,14 +410,14 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">           1 :     auto funcDebugDecor = func-&gt;findDecoration&lt;IRDebugFuncDecoration&gt;();</span></span>
 <span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">           1 :     SLANG_RELEASE_ASSERT(funcDebugDecor &amp;&amp; &quot;function has DebugLocation but no DebugFunc&quot;);</span></span>
 <span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">           1 :     auto debugFunc = funcDebugDecor-&gt;getDebugFunc();</span></span>
-<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">           1 :     List&lt;IRInst*&gt; params;</span></span>
-<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">           1 :     for (auto param : firstBlock-&gt;getParams())</span></span>
-<span id="L142"><span class="lineNum">     142</span>              :     {</span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">           1 :         params.add(param);</span></span>
-<span id="L144"><span class="lineNum">     144</span>              :     }</span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">           1 :     Index paramIndex = 0;</span></span>
-<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">           1 :     for (auto param : params)</span></span>
-<span id="L147"><span class="lineNum">     147</span>              :     {</span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">           1 :     auto params = collectParams(firstBlock);</span></span>
+<span id="L141"><span class="lineNum">     141</span>              :     // The argument index of a parameter&#x27;s debug variable is the parameter&#x27;s position in the</span>
+<span id="L142"><span class="lineNum">     142</span>              :     // function&#x27;s IR signature, counting the parameters that get no debug variable. A pass that</span>
+<span id="L143"><span class="lineNum">     143</span>              :     // changes the parameter list renumbers the variables with `remapDebugVarArgIndices`.</span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">           1 :     Index paramIndex = -1;</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">           1 :     for (auto param : params)</span></span>
+<span id="L146"><span class="lineNum">     146</span>              :     {</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">           1 :         paramIndex++;</span></span>
 <span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(firstBlock-&gt;getFirstOrdinaryInst());</span></span>
 <span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">           1 :         auto paramType = param-&gt;getDataType();</span></span>
 <span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">           1 :         bool isRefParam = false;</span></span>
@@ -488,206 +488,268 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L215"><span class="lineNum">     215</span>              :         {</span>
 <span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">           1 :             builder.emitDebugValue(debugVar, paramVal);</span></span>
 <span id="L217"><span class="lineNum">     217</span>              :         }</span>
-<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">           1 :         paramIndex++;</span></span>
-<span id="L219"><span class="lineNum">     219</span>              :     }</span>
-<span id="L220"><span class="lineNum">     220</span>              : </span>
-<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
-<span id="L222"><span class="lineNum">     222</span>              :     {</span>
-<span id="L223"><span class="lineNum">     223</span>              :         IRInst* nextInst = nullptr;</span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">           1 :         for (auto inst = block-&gt;getFirstInst(); inst; inst = nextInst)</span></span>
-<span id="L225"><span class="lineNum">     225</span>              :         {</span>
-<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">           1 :             nextInst = inst-&gt;getNextInst();</span></span>
-<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">           1 :             if (auto varInst = as&lt;IRVar&gt;(inst))</span></span>
-<span id="L228"><span class="lineNum">     228</span>              :             {</span>
-<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           1 :                 if (auto debugLoc = varInst-&gt;findDecoration&lt;IRDebugLocationDecoration&gt;())</span></span>
-<span id="L230"><span class="lineNum">     230</span>              :                 {</span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           1 :                     auto varType = tryGetPointedToType(&amp;builder, varInst-&gt;getDataType());</span></span>
-<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">           1 :                     builder.setInsertBefore(varInst);</span></span>
-<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           1 :                     if (!isDebugVarTypeSupported(varType))</span></span>
-<span id="L234"><span class="lineNum">     234</span>              :                         continue;</span>
-<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           1 :                     auto debugVar = builder.emitDebugVar(</span></span>
-<span id="L236"><span class="lineNum">     236</span>              :                         varType,</span>
-<span id="L237"><span class="lineNum">     237</span>              :                         debugLoc-&gt;getSource(),</span>
-<span id="L238"><span class="lineNum">     238</span>              :                         debugLoc-&gt;getLine(),</span>
-<span id="L239"><span class="lineNum">     239</span>              :                         debugLoc-&gt;getCol(),</span>
-<span id="L240"><span class="lineNum">     240</span>              :                         debugLoc-&gt;getScope());</span>
-<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">           1 :                     copyNameHintAndDebugDecorations(debugVar, varInst);</span></span>
-<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">           1 :                     mapVarToDebugVar[varInst] = debugVar;</span></span>
-<span id="L243"><span class="lineNum">     243</span>              :                 }</span>
-<span id="L244"><span class="lineNum">     244</span>              :             }</span>
-<span id="L245"><span class="lineNum">     245</span>              :         }</span>
-<span id="L246"><span class="lineNum">     246</span>              :     }</span>
-<span id="L247"><span class="lineNum">     247</span>              : </span>
-<span id="L248"><span class="lineNum">     248</span>              :     // Collect all stores and insert debug value insts to update debug vars.</span>
-<span id="L249"><span class="lineNum">     249</span>              : </span>
-<span id="L250"><span class="lineNum">     250</span>              :     // Helper func to insert debugValue updates.</span>
-<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">           1 :     auto setDebugValue = [&amp;](IRInst* debugVar, IRInst* newValue, ArrayView&lt;IRInst*&gt; accessChain)</span></span>
-<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">           1 :         auto ptr = builder.emitElementAddress(debugVar, accessChain);</span></span>
-<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">           1 :         builder.emitDebugValue(ptr, newValue);</span></span>
-<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">           1 :     };</span></span>
-<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
-<span id="L257"><span class="lineNum">     257</span>              :     {</span>
-<span id="L258"><span class="lineNum">     258</span>              :         IRInst* nextInst = nullptr;</span>
-<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">           1 :         for (auto inst = block-&gt;getFirstInst(); inst; inst = nextInst)</span></span>
-<span id="L260"><span class="lineNum">     260</span>              :         {</span>
-<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">           1 :             nextInst = inst-&gt;getNextInst();</span></span>
-<span id="L262"><span class="lineNum">     262</span>              : </span>
-<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">           1 :             if (auto storeInst = as&lt;IRStore&gt;(inst))</span></span>
-<span id="L264"><span class="lineNum">     264</span>              :             {</span>
-<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">           1 :                 List&lt;IRInst*&gt; accessChain;</span></span>
-<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           1 :                 auto varInst = getRootAddr(storeInst-&gt;getPtr(), accessChain);</span></span>
-<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">           1 :                 IRInst* debugVar = nullptr;</span></span>
-<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">           1 :                 if (mapVarToDebugVar.tryGetValue(varInst, debugVar))</span></span>
-<span id="L269"><span class="lineNum">     269</span>              :                 {</span>
-<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">           1 :                     builder.setInsertAfter(storeInst);</span></span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">           1 :                     setDebugValue(debugVar, storeInst-&gt;getVal(), accessChain.getArrayView());</span></span>
-<span id="L272"><span class="lineNum">     272</span>              :                 }</span>
-<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">           1 :             }</span></span>
-<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">           1 :             else if (auto swizzledStore = as&lt;IRSwizzledStore&gt;(inst))</span></span>
-<span id="L275"><span class="lineNum">     275</span>              :             {</span>
-<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">           1 :                 List&lt;IRInst*&gt; accessChain;</span></span>
-<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           1 :                 auto varInst = getRootAddr(swizzledStore-&gt;getDest(), accessChain);</span></span>
-<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">           1 :                 IRInst* debugVar = nullptr;</span></span>
-<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1 :                 if (mapVarToDebugVar.tryGetValue(varInst, debugVar))</span></span>
-<span id="L280"><span class="lineNum">     280</span>              :                 {</span>
-<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">           1 :                     builder.setInsertAfter(swizzledStore);</span></span>
-<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           1 :                     auto loadVal = builder.emitLoad(swizzledStore-&gt;getDest());</span></span>
-<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">           1 :                     setDebugValue(debugVar, loadVal, accessChain.getArrayView());</span></span>
-<span id="L284"><span class="lineNum">     284</span>              :                 }</span>
-<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">           1 :             }</span></span>
-<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">           1 :             else if (auto callInst = as&lt;IRCall&gt;(inst))</span></span>
-<span id="L287"><span class="lineNum">     287</span>              :             {</span>
-<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">           1 :                 auto funcValue = getResolvedInstForDecorations(callInst-&gt;getCallee());</span></span>
-<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">           1 :                 if (!funcValue)</span></span>
-<span id="L290"><span class="lineNum">     290</span>              :                     continue;</span>
-<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">           1 :                 for (UInt i = 0; i &lt; callInst-&gt;getArgCount(); i++)</span></span>
-<span id="L292"><span class="lineNum">     292</span>              :                 {</span>
-<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">           1 :                     auto arg = callInst-&gt;getArg(i);</span></span>
-<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">           1 :                     if (!as&lt;IRPtrTypeBase&gt;(arg-&gt;getDataType()))</span></span>
-<span id="L295"><span class="lineNum">     295</span>              :                         continue;</span>
-<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">           1 :                     List&lt;IRInst*&gt; accessChain;</span></span>
-<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">           1 :                     auto varInst = getRootAddr(arg, accessChain);</span></span>
-<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">           1 :                     IRInst* debugVar = nullptr;</span></span>
-<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">           1 :                     if (mapVarToDebugVar.tryGetValue(varInst, debugVar))</span></span>
-<span id="L300"><span class="lineNum">     300</span>              :                     {</span>
-<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">           1 :                         builder.setInsertAfter(callInst);</span></span>
-<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">           1 :                         auto loadVal = builder.emitLoad(arg);</span></span>
-<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">           1 :                         setDebugValue(debugVar, loadVal, accessChain.getArrayView());</span></span>
-<span id="L304"><span class="lineNum">     304</span>              :                     }</span>
-<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">           1 :                 }</span></span>
-<span id="L306"><span class="lineNum">     306</span>              :             }</span>
-<span id="L307"><span class="lineNum">     307</span>              :         }</span>
-<span id="L308"><span class="lineNum">     308</span>              :     }</span>
-<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L310"><span class="lineNum">     310</span>              : </span>
-<span id="L311"><span class="lineNum">     311</span>              : void insertDebugValueStore(DebugValueStoreContext&amp; context, IRModule* module)</span>
-<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">           1 :     for (auto globalInst : module-&gt;getGlobalInsts())</span></span>
-<span id="L314"><span class="lineNum">     314</span>              :     {</span>
-<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">           1 :         if (auto genericInst = as&lt;IRGeneric&gt;(globalInst))</span></span>
-<span id="L316"><span class="lineNum">     316</span>              :         {</span>
-<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">           1 :             if (auto func = as&lt;IRFunc&gt;(findGenericReturnVal(genericInst)))</span></span>
-<span id="L318"><span class="lineNum">     318</span>              :             {</span>
-<span id="L319"><span class="lineNum">     319</span>              :                 context.insertDebugValueStore(func);</span>
-<span id="L320"><span class="lineNum">     320</span>              :             }</span>
-<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">           1 :         }</span></span>
-<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">           1 :         else if (auto func = as&lt;IRFunc&gt;(globalInst))</span></span>
-<span id="L323"><span class="lineNum">     323</span>              :         {</span>
-<span id="L324"><span class="lineNum">     324</span>              :             context.insertDebugValueStore(func);</span>
-<span id="L325"><span class="lineNum">     325</span>              :         }</span>
-<span id="L326"><span class="lineNum">     326</span>              :     }</span>
-<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L328"><span class="lineNum">     328</span>              : </span>
-<span id="L329"><span class="lineNum">     329</span>              : /// Removes every `DebugValue` that records a value of the debug variable at `debugVarAddr`, which</span>
-<span id="L330"><span class="lineNum">     330</span>              : /// is a `DebugVar` or an access chain into one, together with the access chains that only those</span>
-<span id="L331"><span class="lineNum">     331</span>              : /// `DebugValue`s used.</span>
-<span id="L332"><span class="lineNum">     332</span>              : static void removeDebugValuesOfDebugVar(IRInst* debugVarAddr)</span>
-<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">           1 :     List&lt;IRInst*&gt; users;</span></span>
-<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">           1 :     for (auto use = debugVarAddr-&gt;firstUse; use; use = use-&gt;nextUse)</span></span>
-<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">           1 :         users.add(use-&gt;getUser());</span></span>
-<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">           1 :     for (auto user : users)</span></span>
-<span id="L338"><span class="lineNum">     338</span>              :     {</span>
-<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">           1 :         if (auto debugValue = as&lt;IRDebugValue&gt;(user))</span></span>
-<span id="L340"><span class="lineNum">     340</span>              :         {</span>
-<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">           1 :             if (debugValue-&gt;getDebugVar() == debugVarAddr)</span></span>
-<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">           1 :                 debugValue-&gt;removeAndDeallocate();</span></span>
-<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">           1 :         }</span></span>
-<span id="L344"><span class="lineNum">     344</span>              :         else if (</span>
-<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">           1 :             (as&lt;IRFieldAddress&gt;(user) || as&lt;IRGetElementPtr&gt;(user)) &amp;&amp;</span></span>
-<span id="L346"><span class="lineNum">     346</span>              :             user-&gt;getOperand(0) == debugVarAddr)</span>
-<span id="L347"><span class="lineNum">     347</span>              :         {</span>
-<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">           1 :             removeDebugValuesOfDebugVar(user);</span></span>
-<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">           1 :             if (!user-&gt;hasUses())</span></span>
-<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">           1 :                 user-&gt;removeAndDeallocate();</span></span>
-<span id="L351"><span class="lineNum">     351</span>              :         }</span>
-<span id="L352"><span class="lineNum">     352</span>              :     }</span>
-<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L354"><span class="lineNum">     354</span>              : </span>
-<span id="L355"><span class="lineNum">     355</span>              : /// Chooses, for each debug variable that has a `DebugDeclare`, between the two descriptions that</span>
-<span id="L356"><span class="lineNum">     356</span>              : /// insertDebugValueStore gives a reference parameter: the declaration of the storage that the</span>
-<span id="L357"><span class="lineNum">     357</span>              : /// variable lives in, and the `DebugValue`s that record what is written through the parameter.</span>
-<span id="L358"><span class="lineNum">     358</span>              : /// Both exist in the IR because the declared address does not always survive to emission: SSA</span>
-<span id="L359"><span class="lineNum">     359</span>              : /// promotion removes the caller&#x27;s storage of an inlined parameter, and a backend may be unable to</span>
-<span id="L360"><span class="lineNum">     360</span>              : /// name an address such as a dynamically indexed buffer element.</span>
-<span id="L361"><span class="lineNum">     361</span>              : ///</span>
-<span id="L362"><span class="lineNum">     362</span>              : /// We choose for the variable as a whole. If `isDeclarationExpressible` accepts every declaration</span>
-<span id="L363"><span class="lineNum">     363</span>              : /// of the variable, we keep the declarations and remove all of its `DebugValue`s. If it rejects</span>
-<span id="L364"><span class="lineNum">     364</span>              : /// any one of them, we remove all of the declarations and keep the `DebugValue`s.</span>
-<span id="L365"><span class="lineNum">     365</span>              : ///</span>
-<span id="L366"><span class="lineNum">     366</span>              : /// We prefer the declarations because a debugger that reads the declared storage sees every write</span>
-<span id="L367"><span class="lineNum">     367</span>              : /// to it, including a write through another reference, whereas a `DebugValue` is a snapshot of one</span>
-<span id="L368"><span class="lineNum">     368</span>              : /// write through this parameter. The values are redundant once the declarations describe the</span>
-<span id="L369"><span class="lineNum">     369</span>              : /// variable, and removing them lets dead-code elimination remove the loads that only they used.</span>
-<span id="L370"><span class="lineNum">     370</span>              : void resolveDebugDeclares(</span>
-<span id="L371"><span class="lineNum">     371</span>              :     IRModule* module,</span>
-<span id="L372"><span class="lineNum">     372</span>              :     const Func&lt;bool, IRDebugDeclare*&gt;&amp; isDeclarationExpressible)</span>
+<span id="L218"><span class="lineNum">     218</span>              :     }</span>
+<span id="L219"><span class="lineNum">     219</span>              : </span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
+<span id="L221"><span class="lineNum">     221</span>              :     {</span>
+<span id="L222"><span class="lineNum">     222</span>              :         IRInst* nextInst = nullptr;</span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">           1 :         for (auto inst = block-&gt;getFirstInst(); inst; inst = nextInst)</span></span>
+<span id="L224"><span class="lineNum">     224</span>              :         {</span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">           1 :             nextInst = inst-&gt;getNextInst();</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">           1 :             if (auto varInst = as&lt;IRVar&gt;(inst))</span></span>
+<span id="L227"><span class="lineNum">     227</span>              :             {</span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           1 :                 if (auto debugLoc = varInst-&gt;findDecoration&lt;IRDebugLocationDecoration&gt;())</span></span>
+<span id="L229"><span class="lineNum">     229</span>              :                 {</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">           1 :                     auto varType = tryGetPointedToType(&amp;builder, varInst-&gt;getDataType());</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           1 :                     builder.setInsertBefore(varInst);</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">           1 :                     if (!isDebugVarTypeSupported(varType))</span></span>
+<span id="L233"><span class="lineNum">     233</span>              :                         continue;</span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           1 :                     auto debugVar = builder.emitDebugVar(</span></span>
+<span id="L235"><span class="lineNum">     235</span>              :                         varType,</span>
+<span id="L236"><span class="lineNum">     236</span>              :                         debugLoc-&gt;getSource(),</span>
+<span id="L237"><span class="lineNum">     237</span>              :                         debugLoc-&gt;getLine(),</span>
+<span id="L238"><span class="lineNum">     238</span>              :                         debugLoc-&gt;getCol(),</span>
+<span id="L239"><span class="lineNum">     239</span>              :                         debugLoc-&gt;getScope());</span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">           1 :                     copyNameHintAndDebugDecorations(debugVar, varInst);</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">           1 :                     mapVarToDebugVar[varInst] = debugVar;</span></span>
+<span id="L242"><span class="lineNum">     242</span>              :                 }</span>
+<span id="L243"><span class="lineNum">     243</span>              :             }</span>
+<span id="L244"><span class="lineNum">     244</span>              :         }</span>
+<span id="L245"><span class="lineNum">     245</span>              :     }</span>
+<span id="L246"><span class="lineNum">     246</span>              : </span>
+<span id="L247"><span class="lineNum">     247</span>              :     // Collect all stores and insert debug value insts to update debug vars.</span>
+<span id="L248"><span class="lineNum">     248</span>              : </span>
+<span id="L249"><span class="lineNum">     249</span>              :     // Helper func to insert debugValue updates.</span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">           1 :     auto setDebugValue = [&amp;](IRInst* debugVar, IRInst* newValue, ArrayView&lt;IRInst*&gt; accessChain)</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">           1 :         auto ptr = builder.emitElementAddress(debugVar, accessChain);</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">           1 :         builder.emitDebugValue(ptr, newValue);</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">           1 :     };</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
+<span id="L256"><span class="lineNum">     256</span>              :     {</span>
+<span id="L257"><span class="lineNum">     257</span>              :         IRInst* nextInst = nullptr;</span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">           1 :         for (auto inst = block-&gt;getFirstInst(); inst; inst = nextInst)</span></span>
+<span id="L259"><span class="lineNum">     259</span>              :         {</span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">           1 :             nextInst = inst-&gt;getNextInst();</span></span>
+<span id="L261"><span class="lineNum">     261</span>              : </span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">           1 :             if (auto storeInst = as&lt;IRStore&gt;(inst))</span></span>
+<span id="L263"><span class="lineNum">     263</span>              :             {</span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           1 :                 List&lt;IRInst*&gt; accessChain;</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">           1 :                 auto varInst = getRootAddr(storeInst-&gt;getPtr(), accessChain);</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           1 :                 IRInst* debugVar = nullptr;</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">           1 :                 if (mapVarToDebugVar.tryGetValue(varInst, debugVar))</span></span>
+<span id="L268"><span class="lineNum">     268</span>              :                 {</span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">           1 :                     builder.setInsertAfter(storeInst);</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">           1 :                     setDebugValue(debugVar, storeInst-&gt;getVal(), accessChain.getArrayView());</span></span>
+<span id="L271"><span class="lineNum">     271</span>              :                 }</span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">           1 :             }</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">           1 :             else if (auto swizzledStore = as&lt;IRSwizzledStore&gt;(inst))</span></span>
+<span id="L274"><span class="lineNum">     274</span>              :             {</span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">           1 :                 List&lt;IRInst*&gt; accessChain;</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">           1 :                 auto varInst = getRootAddr(swizzledStore-&gt;getDest(), accessChain);</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           1 :                 IRInst* debugVar = nullptr;</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">           1 :                 if (mapVarToDebugVar.tryGetValue(varInst, debugVar))</span></span>
+<span id="L279"><span class="lineNum">     279</span>              :                 {</span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">           1 :                     builder.setInsertAfter(swizzledStore);</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">           1 :                     auto loadVal = builder.emitLoad(swizzledStore-&gt;getDest());</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           1 :                     setDebugValue(debugVar, loadVal, accessChain.getArrayView());</span></span>
+<span id="L283"><span class="lineNum">     283</span>              :                 }</span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1 :             }</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">           1 :             else if (auto callInst = as&lt;IRCall&gt;(inst))</span></span>
+<span id="L286"><span class="lineNum">     286</span>              :             {</span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">           1 :                 auto funcValue = getResolvedInstForDecorations(callInst-&gt;getCallee());</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">           1 :                 if (!funcValue)</span></span>
+<span id="L289"><span class="lineNum">     289</span>              :                     continue;</span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">           1 :                 for (UInt i = 0; i &lt; callInst-&gt;getArgCount(); i++)</span></span>
+<span id="L291"><span class="lineNum">     291</span>              :                 {</span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">           1 :                     auto arg = callInst-&gt;getArg(i);</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">           1 :                     if (!as&lt;IRPtrTypeBase&gt;(arg-&gt;getDataType()))</span></span>
+<span id="L294"><span class="lineNum">     294</span>              :                         continue;</span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">           1 :                     List&lt;IRInst*&gt; accessChain;</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">           1 :                     auto varInst = getRootAddr(arg, accessChain);</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">           1 :                     IRInst* debugVar = nullptr;</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">           1 :                     if (mapVarToDebugVar.tryGetValue(varInst, debugVar))</span></span>
+<span id="L299"><span class="lineNum">     299</span>              :                     {</span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">           1 :                         builder.setInsertAfter(callInst);</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">           1 :                         auto loadVal = builder.emitLoad(arg);</span></span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">           1 :                         setDebugValue(debugVar, loadVal, accessChain.getArrayView());</span></span>
+<span id="L303"><span class="lineNum">     303</span>              :                     }</span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">           1 :                 }</span></span>
+<span id="L305"><span class="lineNum">     305</span>              :             }</span>
+<span id="L306"><span class="lineNum">     306</span>              :         }</span>
+<span id="L307"><span class="lineNum">     307</span>              :     }</span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L309"><span class="lineNum">     309</span>              : </span>
+<span id="L310"><span class="lineNum">     310</span>              : void insertDebugValueStore(DebugValueStoreContext&amp; context, IRModule* module)</span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">           1 :     for (auto globalInst : module-&gt;getGlobalInsts())</span></span>
+<span id="L313"><span class="lineNum">     313</span>              :     {</span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">           1 :         if (auto genericInst = as&lt;IRGeneric&gt;(globalInst))</span></span>
+<span id="L315"><span class="lineNum">     315</span>              :         {</span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">           1 :             if (auto func = as&lt;IRFunc&gt;(findGenericReturnVal(genericInst)))</span></span>
+<span id="L317"><span class="lineNum">     317</span>              :             {</span>
+<span id="L318"><span class="lineNum">     318</span>              :                 context.insertDebugValueStore(func);</span>
+<span id="L319"><span class="lineNum">     319</span>              :             }</span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">           1 :         }</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">           1 :         else if (auto func = as&lt;IRFunc&gt;(globalInst))</span></span>
+<span id="L322"><span class="lineNum">     322</span>              :         {</span>
+<span id="L323"><span class="lineNum">     323</span>              :             context.insertDebugValueStore(func);</span>
+<span id="L324"><span class="lineNum">     324</span>              :         }</span>
+<span id="L325"><span class="lineNum">     325</span>              :     }</span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L327"><span class="lineNum">     327</span>              : </span>
+<span id="L328"><span class="lineNum">     328</span>              : void remapDebugVarArgIndices(IRFunc* func, ArrayView&lt;Index&gt; newArgIndices)</span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L330"><span class="lineNum">     330</span>              :     // An inlined callee&#x27;s parameter variables also carry argument indices, but those refer to the</span>
+<span id="L331"><span class="lineNum">     331</span>              :     // callee&#x27;s parameter list, so we renumber only the variables scoped to `func` itself.</span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">           1 :     auto debugFuncDecoration = func-&gt;findDecoration&lt;IRDebugFuncDecoration&gt;();</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">           1 :     if (!debugFuncDecoration)</span></span>
+<span id="L334"><span class="lineNum">     334</span>              :         return;</span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">           1 :     auto debugFunc = debugFuncDecoration-&gt;getDebugFunc();</span></span>
+<span id="L336"><span class="lineNum">     336</span>              : </span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">           1 :     List&lt;IRDebugVar*&gt; paramDebugVars;</span></span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
+<span id="L339"><span class="lineNum">     339</span>              :     {</span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">           1 :         for (auto inst : block-&gt;getChildren())</span></span>
+<span id="L341"><span class="lineNum">     341</span>              :         {</span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">           1 :             auto debugVar = as&lt;IRDebugVar&gt;(inst);</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">           1 :             if (debugVar &amp;&amp; debugVar-&gt;getScope() == debugFunc &amp;&amp; debugVar-&gt;getArgIndex())</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           1 :                 paramDebugVars.add(debugVar);</span></span>
+<span id="L345"><span class="lineNum">     345</span>              :         }</span>
+<span id="L346"><span class="lineNum">     346</span>              :     }</span>
+<span id="L347"><span class="lineNum">     347</span>              : </span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">           1 :     IRBuilder builder(func);</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">           1 :     for (auto debugVar : paramDebugVars)</span></span>
+<span id="L350"><span class="lineNum">     350</span>              :     {</span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">           1 :         auto oldIndex = Index(cast&lt;IRIntLit&gt;(debugVar-&gt;getArgIndex())-&gt;getValue());</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">           1 :         SLANG_RELEASE_ASSERT(oldIndex &gt;= 0 &amp;&amp; oldIndex &lt; newArgIndices.getCount());</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">           1 :         auto newIndex = newArgIndices[oldIndex];</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">           1 :         if (newIndex &gt;= 0)</span></span>
+<span id="L355"><span class="lineNum">     355</span>              :         {</span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">           1 :             if (newIndex != oldIndex)</span></span>
+<span id="L357"><span class="lineNum">     357</span>              :             {</span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">           1 :                 builder.setInsertBefore(debugVar);</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">           1 :                 debugVar-&gt;setArgIndex(builder.getIntValue(builder.getUIntType(), newIndex));</span></span>
+<span id="L360"><span class="lineNum">     360</span>              :             }</span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">           1 :             continue;</span></span>
+<span id="L362"><span class="lineNum">     362</span>              :         }</span>
+<span id="L363"><span class="lineNum">     363</span>              : </span>
+<span id="L364"><span class="lineNum">     364</span>              :         // The parameter no longer exists, but the value that replaced it, such as the global</span>
+<span id="L365"><span class="lineNum">     365</span>              :         // resource that specialization substitutes for a resource parameter, still describes the</span>
+<span id="L366"><span class="lineNum">     366</span>              :         // source variable, so the variable lives on as a local one: we drop its argument index in</span>
+<span id="L367"><span class="lineNum">     367</span>              :         // place, which keeps its identity for the passes that map or clone debug variables.</span>
+<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">           1 :         debugVar-&gt;clearArgIndexOperand();</span></span>
+<span id="L369"><span class="lineNum">     369</span>              :     }</span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L371"><span class="lineNum">     371</span>              : </span>
+<span id="L372"><span class="lineNum">     372</span>              : void remapDebugVarArgIndices(IRFunc* func, ArrayView&lt;IRParam*&gt; originalParams)</span>
 <span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           1 :     List&lt;IRDebugVar*&gt; debugVars;</span></span>
-<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">           1 :     for (auto globalInst : module-&gt;getGlobalInsts())</span></span>
-<span id="L376"><span class="lineNum">     376</span>              :     {</span>
-<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">           1 :         auto code = as&lt;IRGlobalValueWithCode&gt;(globalInst);</span></span>
-<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">           1 :         if (!code)</span></span>
-<span id="L379"><span class="lineNum">     379</span>              :             continue;</span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">           1 :         for (auto block : code-&gt;getBlocks())</span></span>
-<span id="L381"><span class="lineNum">     381</span>              :         {</span>
-<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">           1 :             for (auto inst : block-&gt;getChildren())</span></span>
-<span id="L383"><span class="lineNum">     383</span>              :             {</span>
-<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">           1 :                 if (auto debugVar = as&lt;IRDebugVar&gt;(inst))</span></span>
-<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">           1 :                     debugVars.add(debugVar);</span></span>
-<span id="L386"><span class="lineNum">     386</span>              :             }</span>
-<span id="L387"><span class="lineNum">     387</span>              :         }</span>
-<span id="L388"><span class="lineNum">     388</span>              :     }</span>
-<span id="L389"><span class="lineNum">     389</span>              : </span>
-<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">           1 :     for (auto debugVar : debugVars)</span></span>
-<span id="L391"><span class="lineNum">     391</span>              :     {</span>
-<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">           1 :         List&lt;IRDebugDeclare*&gt; declares;</span></span>
-<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">           1 :         bool expressible = true;</span></span>
-<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">           1 :         for (auto use = debugVar-&gt;firstUse; use; use = use-&gt;nextUse)</span></span>
-<span id="L395"><span class="lineNum">     395</span>              :         {</span>
-<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">           1 :             auto debugDeclare = as&lt;IRDebugDeclare&gt;(use-&gt;getUser());</span></span>
-<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">           1 :             if (!debugDeclare)</span></span>
-<span id="L398"><span class="lineNum">     398</span>              :                 continue;</span>
-<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">           1 :             SLANG_RELEASE_ASSERT(debugDeclare-&gt;getDebugVar() == debugVar);</span></span>
-<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">           1 :             declares.add(debugDeclare);</span></span>
-<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">           1 :             expressible = expressible &amp;&amp; isDeclarationExpressible(debugDeclare);</span></span>
-<span id="L402"><span class="lineNum">     402</span>              :         }</span>
-<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">           1 :         if (declares.getCount() == 0)</span></span>
-<span id="L404"><span class="lineNum">     404</span>              :             continue;</span>
-<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">           1 :         if (expressible)</span></span>
-<span id="L406"><span class="lineNum">     406</span>              :         {</span>
-<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">           1 :             removeDebugValuesOfDebugVar(debugVar);</span></span>
-<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">           1 :         }</span></span>
-<span id="L409"><span class="lineNum">     409</span>              :         else</span>
-<span id="L410"><span class="lineNum">     410</span>              :         {</span>
-<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">           1 :             for (auto debugDeclare : declares)</span></span>
-<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">           1 :                 debugDeclare-&gt;removeAndDeallocate();</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           1 :     auto params = collectParams(func);</span></span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">           1 :     List&lt;Index&gt; newArgIndices;</span></span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">           1 :     for (auto param : originalParams)</span></span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">           1 :         newArgIndices.add(params.indexOf(param));</span></span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">           1 :     remapDebugVarArgIndices(func, newArgIndices.getArrayView());</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L380"><span class="lineNum">     380</span>              : </span>
+<span id="L381"><span class="lineNum">     381</span>              : void remapDebugVarArgIndices(IRFunc* func, ArrayView&lt;IRInst*&gt; oldParamReplacements)</span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L383"><span class="lineNum">     383</span>              :     // A replacement that is not a parameter, such as the global resource that specialization</span>
+<span id="L384"><span class="lineNum">     384</span>              :     // substitutes for a resource parameter, becomes null and so ends its argument index.</span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">           1 :     List&lt;IRParam*&gt; replacementParams;</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">           1 :     for (auto replacement : oldParamReplacements)</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">           1 :         replacementParams.add(as&lt;IRParam&gt;(replacement));</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">           1 :     remapDebugVarArgIndices(func, replacementParams.getArrayView());</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L390"><span class="lineNum">     390</span>              : </span>
+<span id="L391"><span class="lineNum">     391</span>              : /// Removes every `DebugValue` that records a value of the debug variable at `debugVarAddr`, which</span>
+<span id="L392"><span class="lineNum">     392</span>              : /// is a `DebugVar` or an access chain into one, together with the access chains that only those</span>
+<span id="L393"><span class="lineNum">     393</span>              : /// `DebugValue`s used.</span>
+<span id="L394"><span class="lineNum">     394</span>              : static void removeDebugValuesOfDebugVar(IRInst* debugVarAddr)</span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">           1 :     List&lt;IRInst*&gt; users;</span></span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">           1 :     for (auto use = debugVarAddr-&gt;firstUse; use; use = use-&gt;nextUse)</span></span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">           1 :         users.add(use-&gt;getUser());</span></span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">           1 :     for (auto user : users)</span></span>
+<span id="L400"><span class="lineNum">     400</span>              :     {</span>
+<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">           1 :         if (auto debugValue = as&lt;IRDebugValue&gt;(user))</span></span>
+<span id="L402"><span class="lineNum">     402</span>              :         {</span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">           1 :             if (debugValue-&gt;getDebugVar() == debugVarAddr)</span></span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">           1 :                 debugValue-&gt;removeAndDeallocate();</span></span>
+<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">           1 :         }</span></span>
+<span id="L406"><span class="lineNum">     406</span>              :         else if (</span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">           1 :             (as&lt;IRFieldAddress&gt;(user) || as&lt;IRGetElementPtr&gt;(user)) &amp;&amp;</span></span>
+<span id="L408"><span class="lineNum">     408</span>              :             user-&gt;getOperand(0) == debugVarAddr)</span>
+<span id="L409"><span class="lineNum">     409</span>              :         {</span>
+<span id="L410"><span class="lineNum">     410</span> <span class="tlaGNC">           1 :             removeDebugValuesOfDebugVar(user);</span></span>
+<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">           1 :             if (!user-&gt;hasUses())</span></span>
+<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">           1 :                 user-&gt;removeAndDeallocate();</span></span>
 <span id="L413"><span class="lineNum">     413</span>              :         }</span>
 <span id="L414"><span class="lineNum">     414</span>              :     }</span>
 <span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">           1 : }</span></span>
 <span id="L416"><span class="lineNum">     416</span>              : </span>
-<span id="L417"><span class="lineNum">     417</span>              : } // namespace Slang</span>
+<span id="L417"><span class="lineNum">     417</span>              : /// Chooses, for each debug variable that has a `DebugDeclare`, between the two descriptions that</span>
+<span id="L418"><span class="lineNum">     418</span>              : /// insertDebugValueStore gives a reference parameter: the declaration of the storage that the</span>
+<span id="L419"><span class="lineNum">     419</span>              : /// variable lives in, and the `DebugValue`s that record what is written through the parameter.</span>
+<span id="L420"><span class="lineNum">     420</span>              : /// Both exist in the IR because the declared address does not always survive to emission: SSA</span>
+<span id="L421"><span class="lineNum">     421</span>              : /// promotion removes the caller&#x27;s storage of an inlined parameter, and a backend may be unable to</span>
+<span id="L422"><span class="lineNum">     422</span>              : /// name an address such as a dynamically indexed buffer element.</span>
+<span id="L423"><span class="lineNum">     423</span>              : ///</span>
+<span id="L424"><span class="lineNum">     424</span>              : /// We choose for the variable as a whole. If `isDeclarationExpressible` accepts every declaration</span>
+<span id="L425"><span class="lineNum">     425</span>              : /// of the variable, we keep the declarations and remove all of its `DebugValue`s. If it rejects</span>
+<span id="L426"><span class="lineNum">     426</span>              : /// any one of them, we remove all of the declarations and keep the `DebugValue`s.</span>
+<span id="L427"><span class="lineNum">     427</span>              : ///</span>
+<span id="L428"><span class="lineNum">     428</span>              : /// We prefer the declarations because a debugger that reads the declared storage sees every write</span>
+<span id="L429"><span class="lineNum">     429</span>              : /// to it, including a write through another reference, whereas a `DebugValue` is a snapshot of one</span>
+<span id="L430"><span class="lineNum">     430</span>              : /// write through this parameter. The values are redundant once the declarations describe the</span>
+<span id="L431"><span class="lineNum">     431</span>              : /// variable, and removing them lets dead-code elimination remove the loads that only they used.</span>
+<span id="L432"><span class="lineNum">     432</span>              : void resolveDebugDeclares(</span>
+<span id="L433"><span class="lineNum">     433</span>              :     IRModule* module,</span>
+<span id="L434"><span class="lineNum">     434</span>              :     const Func&lt;bool, IRDebugDeclare*&gt;&amp; isDeclarationExpressible)</span>
+<span id="L435"><span class="lineNum">     435</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L436"><span class="lineNum">     436</span> <span class="tlaGNC">           1 :     List&lt;IRDebugVar*&gt; debugVars;</span></span>
+<span id="L437"><span class="lineNum">     437</span> <span class="tlaGNC">           1 :     for (auto globalInst : module-&gt;getGlobalInsts())</span></span>
+<span id="L438"><span class="lineNum">     438</span>              :     {</span>
+<span id="L439"><span class="lineNum">     439</span> <span class="tlaGNC">           1 :         auto code = as&lt;IRGlobalValueWithCode&gt;(globalInst);</span></span>
+<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">           1 :         if (!code)</span></span>
+<span id="L441"><span class="lineNum">     441</span>              :             continue;</span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">           1 :         for (auto block : code-&gt;getBlocks())</span></span>
+<span id="L443"><span class="lineNum">     443</span>              :         {</span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">           1 :             for (auto inst : block-&gt;getChildren())</span></span>
+<span id="L445"><span class="lineNum">     445</span>              :             {</span>
+<span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC">           1 :                 if (auto debugVar = as&lt;IRDebugVar&gt;(inst))</span></span>
+<span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">           1 :                     debugVars.add(debugVar);</span></span>
+<span id="L448"><span class="lineNum">     448</span>              :             }</span>
+<span id="L449"><span class="lineNum">     449</span>              :         }</span>
+<span id="L450"><span class="lineNum">     450</span>              :     }</span>
+<span id="L451"><span class="lineNum">     451</span>              : </span>
+<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">           1 :     for (auto debugVar : debugVars)</span></span>
+<span id="L453"><span class="lineNum">     453</span>              :     {</span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">           1 :         List&lt;IRDebugDeclare*&gt; declares;</span></span>
+<span id="L455"><span class="lineNum">     455</span> <span class="tlaGNC">           1 :         bool expressible = true;</span></span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">           1 :         for (auto use = debugVar-&gt;firstUse; use; use = use-&gt;nextUse)</span></span>
+<span id="L457"><span class="lineNum">     457</span>              :         {</span>
+<span id="L458"><span class="lineNum">     458</span> <span class="tlaGNC">           1 :             auto debugDeclare = as&lt;IRDebugDeclare&gt;(use-&gt;getUser());</span></span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">           1 :             if (!debugDeclare)</span></span>
+<span id="L460"><span class="lineNum">     460</span>              :                 continue;</span>
+<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">           1 :             SLANG_RELEASE_ASSERT(debugDeclare-&gt;getDebugVar() == debugVar);</span></span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">           1 :             declares.add(debugDeclare);</span></span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">           1 :             expressible = expressible &amp;&amp; isDeclarationExpressible(debugDeclare);</span></span>
+<span id="L464"><span class="lineNum">     464</span>              :         }</span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">           1 :         if (declares.getCount() == 0)</span></span>
+<span id="L466"><span class="lineNum">     466</span>              :             continue;</span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">           1 :         if (expressible)</span></span>
+<span id="L468"><span class="lineNum">     468</span>              :         {</span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">           1 :             removeDebugValuesOfDebugVar(debugVar);</span></span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">           1 :         }</span></span>
+<span id="L471"><span class="lineNum">     471</span>              :         else</span>
+<span id="L472"><span class="lineNum">     472</span>              :         {</span>
+<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC">           1 :             for (auto debugDeclare : declares)</span></span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">           1 :                 debugDeclare-&gt;removeAndDeallocate();</span></span>
+<span id="L475"><span class="lineNum">     475</span>              :         }</span>
+<span id="L476"><span class="lineNum">     476</span>              :     }</span>
+<span id="L477"><span class="lineNum">     477</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L478"><span class="lineNum">     478</span>              : </span>
+<span id="L479"><span class="lineNum">     479</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

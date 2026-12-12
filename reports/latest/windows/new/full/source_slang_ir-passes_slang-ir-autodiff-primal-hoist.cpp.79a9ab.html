@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-11 04:59:43 UTC</td>
+      <td class="headerValue">2026-12-12 05:57:57 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -262,7 +262,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <span class="metricLabel">Lines</span>
       <span class="metricValue">90.4&nbsp;%</span>
       <div class="metricBarMini"><div class="metricBarFill" style="width:90.4%;background-color:hsl(106, 70%, 50%)"></div></div>
-      <span class="metricCounts">944 / 1,044</span>
+      <span class="metricCounts">942 / 1,042</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -2608,595 +2608,593 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L2335"><span class="lineNum">    2335</span>              : </span>
 <span id="L2336"><span class="lineNum">    2336</span>              : IRInst* addPhiInputParam(IRBuilder* builder, IRBlock* block, IRType* type, UIndex index)</span>
 <span id="L2337"><span class="lineNum">    2337</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2338"><span class="lineNum">    2338</span> <span class="tlaGNC">           1 :     List&lt;IRParam*&gt; params;</span></span>
-<span id="L2339"><span class="lineNum">    2339</span> <span class="tlaGNC">           1 :     for (auto param : block-&gt;getParams())</span></span>
-<span id="L2340"><span class="lineNum">    2340</span> <span class="tlaGNC">           1 :         params.add(param);</span></span>
+<span id="L2338"><span class="lineNum">    2338</span> <span class="tlaGNC">           1 :     auto params = collectParams(block);</span></span>
+<span id="L2339"><span class="lineNum">    2339</span>              : </span>
+<span id="L2340"><span class="lineNum">    2340</span> <span class="tlaGNC">           1 :     SLANG_RELEASE_ASSERT(index == (UCount)params.getCount());</span></span>
 <span id="L2341"><span class="lineNum">    2341</span>              : </span>
-<span id="L2342"><span class="lineNum">    2342</span> <span class="tlaGNC">           1 :     SLANG_RELEASE_ASSERT(index == (UCount)params.getCount());</span></span>
-<span id="L2343"><span class="lineNum">    2343</span>              : </span>
-<span id="L2344"><span class="lineNum">    2344</span> <span class="tlaGNC">           1 :     return addPhiInputParam(builder, block, type);</span></span>
-<span id="L2345"><span class="lineNum">    2345</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2346"><span class="lineNum">    2346</span>              : </span>
-<span id="L2347"><span class="lineNum">    2347</span>              : static IRBlock* getUpdateBlock(IRLoop* loop)</span>
-<span id="L2348"><span class="lineNum">    2348</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2349"><span class="lineNum">    2349</span> <span class="tlaGNC">           1 :     auto initBlock = cast&lt;IRBlock&gt;(loop-&gt;getParent());</span></span>
+<span id="L2342"><span class="lineNum">    2342</span> <span class="tlaGNC">           1 :     return addPhiInputParam(builder, block, type);</span></span>
+<span id="L2343"><span class="lineNum">    2343</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2344"><span class="lineNum">    2344</span>              : </span>
+<span id="L2345"><span class="lineNum">    2345</span>              : static IRBlock* getUpdateBlock(IRLoop* loop)</span>
+<span id="L2346"><span class="lineNum">    2346</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2347"><span class="lineNum">    2347</span> <span class="tlaGNC">           1 :     auto initBlock = cast&lt;IRBlock&gt;(loop-&gt;getParent());</span></span>
+<span id="L2348"><span class="lineNum">    2348</span>              : </span>
+<span id="L2349"><span class="lineNum">    2349</span> <span class="tlaGNC">           1 :     auto condBlock = loop-&gt;getTargetBlock();</span></span>
 <span id="L2350"><span class="lineNum">    2350</span>              : </span>
-<span id="L2351"><span class="lineNum">    2351</span> <span class="tlaGNC">           1 :     auto condBlock = loop-&gt;getTargetBlock();</span></span>
+<span id="L2351"><span class="lineNum">    2351</span>              :     IRBlock* lastLoopBlock = nullptr;</span>
 <span id="L2352"><span class="lineNum">    2352</span>              : </span>
-<span id="L2353"><span class="lineNum">    2353</span>              :     IRBlock* lastLoopBlock = nullptr;</span>
-<span id="L2354"><span class="lineNum">    2354</span>              : </span>
-<span id="L2355"><span class="lineNum">    2355</span> <span class="tlaGNC">           1 :     for (auto predecessor : condBlock-&gt;getPredecessors())</span></span>
-<span id="L2356"><span class="lineNum">    2356</span>              :     {</span>
-<span id="L2357"><span class="lineNum">    2357</span>              :         if (predecessor != initBlock)</span>
-<span id="L2358"><span class="lineNum">    2358</span>              :             lastLoopBlock = predecessor;</span>
-<span id="L2359"><span class="lineNum">    2359</span>              :     }</span>
-<span id="L2360"><span class="lineNum">    2360</span>              : </span>
-<span id="L2361"><span class="lineNum">    2361</span>              :     // Should find atleast one predecessor that is _not_ the</span>
-<span id="L2362"><span class="lineNum">    2362</span>              :     // init block (that contains the loop info). This</span>
-<span id="L2363"><span class="lineNum">    2363</span>              :     // predecessor would be the last block in the loop</span>
-<span id="L2364"><span class="lineNum">    2364</span>              :     // before looping back to the condition.</span>
-<span id="L2365"><span class="lineNum">    2365</span>              :     //</span>
-<span id="L2366"><span class="lineNum">    2366</span> <span class="tlaGNC">           1 :     SLANG_RELEASE_ASSERT(lastLoopBlock);</span></span>
-<span id="L2367"><span class="lineNum">    2367</span>              : </span>
-<span id="L2368"><span class="lineNum">    2368</span>              :     return lastLoopBlock;</span>
-<span id="L2369"><span class="lineNum">    2369</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2370"><span class="lineNum">    2370</span>              : </span>
-<span id="L2371"><span class="lineNum">    2371</span>              : void lowerIndexedRegion(</span>
-<span id="L2372"><span class="lineNum">    2372</span>              :     IRLoop*&amp; primalLoop,</span>
-<span id="L2373"><span class="lineNum">    2373</span>              :     IRLoop*&amp; diffLoop,</span>
-<span id="L2374"><span class="lineNum">    2374</span>              :     IRInst*&amp; primalCountParam,</span>
-<span id="L2375"><span class="lineNum">    2375</span>              :     IRInst*&amp; diffCountParam)</span>
-<span id="L2376"><span class="lineNum">    2376</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2377"><span class="lineNum">    2377</span> <span class="tlaGNC">           1 :     IRBuilder builder(primalLoop);</span></span>
-<span id="L2378"><span class="lineNum">    2378</span> <span class="tlaGNC">           1 :     IRBuilderSourceLocRAII sourceLocationScope(&amp;builder, primalLoop-&gt;sourceLoc);</span></span>
+<span id="L2353"><span class="lineNum">    2353</span> <span class="tlaGNC">           1 :     for (auto predecessor : condBlock-&gt;getPredecessors())</span></span>
+<span id="L2354"><span class="lineNum">    2354</span>              :     {</span>
+<span id="L2355"><span class="lineNum">    2355</span>              :         if (predecessor != initBlock)</span>
+<span id="L2356"><span class="lineNum">    2356</span>              :             lastLoopBlock = predecessor;</span>
+<span id="L2357"><span class="lineNum">    2357</span>              :     }</span>
+<span id="L2358"><span class="lineNum">    2358</span>              : </span>
+<span id="L2359"><span class="lineNum">    2359</span>              :     // Should find atleast one predecessor that is _not_ the</span>
+<span id="L2360"><span class="lineNum">    2360</span>              :     // init block (that contains the loop info). This</span>
+<span id="L2361"><span class="lineNum">    2361</span>              :     // predecessor would be the last block in the loop</span>
+<span id="L2362"><span class="lineNum">    2362</span>              :     // before looping back to the condition.</span>
+<span id="L2363"><span class="lineNum">    2363</span>              :     //</span>
+<span id="L2364"><span class="lineNum">    2364</span> <span class="tlaGNC">           1 :     SLANG_RELEASE_ASSERT(lastLoopBlock);</span></span>
+<span id="L2365"><span class="lineNum">    2365</span>              : </span>
+<span id="L2366"><span class="lineNum">    2366</span>              :     return lastLoopBlock;</span>
+<span id="L2367"><span class="lineNum">    2367</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2368"><span class="lineNum">    2368</span>              : </span>
+<span id="L2369"><span class="lineNum">    2369</span>              : void lowerIndexedRegion(</span>
+<span id="L2370"><span class="lineNum">    2370</span>              :     IRLoop*&amp; primalLoop,</span>
+<span id="L2371"><span class="lineNum">    2371</span>              :     IRLoop*&amp; diffLoop,</span>
+<span id="L2372"><span class="lineNum">    2372</span>              :     IRInst*&amp; primalCountParam,</span>
+<span id="L2373"><span class="lineNum">    2373</span>              :     IRInst*&amp; diffCountParam)</span>
+<span id="L2374"><span class="lineNum">    2374</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2375"><span class="lineNum">    2375</span> <span class="tlaGNC">           1 :     IRBuilder builder(primalLoop);</span></span>
+<span id="L2376"><span class="lineNum">    2376</span> <span class="tlaGNC">           1 :     IRBuilderSourceLocRAII sourceLocationScope(&amp;builder, primalLoop-&gt;sourceLoc);</span></span>
+<span id="L2377"><span class="lineNum">    2377</span>              : </span>
+<span id="L2378"><span class="lineNum">    2378</span> <span class="tlaGNC">           1 :     primalCountParam = nullptr;</span></span>
 <span id="L2379"><span class="lineNum">    2379</span>              : </span>
-<span id="L2380"><span class="lineNum">    2380</span> <span class="tlaGNC">           1 :     primalCountParam = nullptr;</span></span>
-<span id="L2381"><span class="lineNum">    2381</span>              : </span>
-<span id="L2382"><span class="lineNum">    2382</span>              :     // Grab first primal block.</span>
-<span id="L2383"><span class="lineNum">    2383</span> <span class="tlaGNC">           1 :     IRBlock* primalInitBlock = as&lt;IRBlock&gt;(primalLoop-&gt;getParent());</span></span>
-<span id="L2384"><span class="lineNum">    2384</span> <span class="tlaGNC">           1 :     builder.setInsertBefore(primalInitBlock-&gt;getTerminator());</span></span>
-<span id="L2385"><span class="lineNum">    2385</span>              :     {</span>
-<span id="L2386"><span class="lineNum">    2386</span> <span class="tlaGNC">           1 :         auto primalCondBlock =</span></span>
-<span id="L2387"><span class="lineNum">    2387</span>              :             as&lt;IRUnconditionalBranch&gt;(primalInitBlock-&gt;getTerminator())-&gt;getTargetBlock();</span>
-<span id="L2388"><span class="lineNum">    2388</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(primalInitBlock-&gt;getTerminator());</span></span>
-<span id="L2389"><span class="lineNum">    2389</span>              : </span>
-<span id="L2390"><span class="lineNum">    2390</span> <span class="tlaGNC">           1 :         auto phiCounterArgLoopEntryIndex = addPhiOutputArg(</span></span>
-<span id="L2391"><span class="lineNum">    2391</span>              :             &amp;builder,</span>
-<span id="L2392"><span class="lineNum">    2392</span>              :             primalInitBlock,</span>
-<span id="L2393"><span class="lineNum">    2393</span>              :             *(IRInst**)&amp;primalLoop,</span>
-<span id="L2394"><span class="lineNum">    2394</span>              :             builder.getIntValue(builder.getIntType(), 0));</span>
-<span id="L2395"><span class="lineNum">    2395</span>              : </span>
-<span id="L2396"><span class="lineNum">    2396</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(primalCondBlock-&gt;getTerminator());</span></span>
-<span id="L2397"><span class="lineNum">    2397</span> <span class="tlaGNC">           1 :         primalCountParam = addPhiInputParam(</span></span>
-<span id="L2398"><span class="lineNum">    2398</span>              :             &amp;builder,</span>
-<span id="L2399"><span class="lineNum">    2399</span>              :             primalCondBlock,</span>
-<span id="L2400"><span class="lineNum">    2400</span>              :             builder.getIntType(),</span>
-<span id="L2401"><span class="lineNum">    2401</span>              :             phiCounterArgLoopEntryIndex);</span>
-<span id="L2402"><span class="lineNum">    2402</span> <span class="tlaGNC">           1 :         builder.addLoopCounterDecoration(primalCountParam);</span></span>
-<span id="L2403"><span class="lineNum">    2403</span> <span class="tlaGNC">           1 :         builder.addNameHintDecoration(primalCountParam, UnownedStringSlice(&quot;_pc&quot;));</span></span>
-<span id="L2404"><span class="lineNum">    2404</span> <span class="tlaGNC">           1 :         builder.markInstAsPrimal(primalCountParam);</span></span>
-<span id="L2405"><span class="lineNum">    2405</span>              : </span>
-<span id="L2406"><span class="lineNum">    2406</span> <span class="tlaGNC">           1 :         IRBlock* primalUpdateBlock = getUpdateBlock(primalLoop);</span></span>
-<span id="L2407"><span class="lineNum">    2407</span> <span class="tlaGNC">           1 :         IRInst* terminator = primalUpdateBlock-&gt;getTerminator();</span></span>
-<span id="L2408"><span class="lineNum">    2408</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(primalUpdateBlock-&gt;getTerminator());</span></span>
-<span id="L2409"><span class="lineNum">    2409</span>              : </span>
-<span id="L2410"><span class="lineNum">    2410</span> <span class="tlaGNC">           1 :         auto incCounterVal = builder.emitAdd(</span></span>
-<span id="L2411"><span class="lineNum">    2411</span>              :             builder.getIntType(),</span>
-<span id="L2412"><span class="lineNum">    2412</span>              :             primalCountParam,</span>
-<span id="L2413"><span class="lineNum">    2413</span>              :             builder.getIntValue(builder.getIntType(), 1));</span>
-<span id="L2414"><span class="lineNum">    2414</span> <span class="tlaGNC">           1 :         builder.markInstAsPrimal(incCounterVal);</span></span>
-<span id="L2415"><span class="lineNum">    2415</span>              : </span>
-<span id="L2416"><span class="lineNum">    2416</span> <span class="tlaGNC">           1 :         auto phiCounterArgLoopCycleIndex =</span></span>
-<span id="L2417"><span class="lineNum">    2417</span>              :             addPhiOutputArg(&amp;builder, primalUpdateBlock, terminator, incCounterVal);</span>
-<span id="L2418"><span class="lineNum">    2418</span>              : </span>
-<span id="L2419"><span class="lineNum">    2419</span> <span class="tlaGNC">           1 :         SLANG_RELEASE_ASSERT(phiCounterArgLoopEntryIndex == phiCounterArgLoopCycleIndex);</span></span>
-<span id="L2420"><span class="lineNum">    2420</span>              :     }</span>
-<span id="L2421"><span class="lineNum">    2421</span>              : </span>
-<span id="L2422"><span class="lineNum">    2422</span>              :     {</span>
-<span id="L2423"><span class="lineNum">    2423</span> <span class="tlaGNC">           1 :         IRBlock* diffInitBlock = as&lt;IRBlock&gt;(diffLoop-&gt;getParent());</span></span>
-<span id="L2424"><span class="lineNum">    2424</span>              : </span>
-<span id="L2425"><span class="lineNum">    2425</span> <span class="tlaGNC">           1 :         auto diffCondBlock =</span></span>
-<span id="L2426"><span class="lineNum">    2426</span>              :             as&lt;IRUnconditionalBranch&gt;(diffInitBlock-&gt;getTerminator())-&gt;getTargetBlock();</span>
-<span id="L2427"><span class="lineNum">    2427</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(diffInitBlock-&gt;getTerminator());</span></span>
-<span id="L2428"><span class="lineNum">    2428</span> <span class="tlaGNC">           1 :         auto revCounterInitVal = builder.emitSub(</span></span>
-<span id="L2429"><span class="lineNum">    2429</span>              :             builder.getIntType(),</span>
-<span id="L2430"><span class="lineNum">    2430</span>              :             primalCountParam,</span>
-<span id="L2431"><span class="lineNum">    2431</span>              :             builder.getIntValue(builder.getIntType(), 1));</span>
-<span id="L2432"><span class="lineNum">    2432</span> <span class="tlaGNC">           1 :         auto phiCounterArgLoopEntryIndex =</span></span>
-<span id="L2433"><span class="lineNum">    2433</span>              :             addPhiOutputArg(&amp;builder, diffInitBlock, *(IRInst**)&amp;diffLoop, revCounterInitVal);</span>
+<span id="L2380"><span class="lineNum">    2380</span>              :     // Grab first primal block.</span>
+<span id="L2381"><span class="lineNum">    2381</span> <span class="tlaGNC">           1 :     IRBlock* primalInitBlock = as&lt;IRBlock&gt;(primalLoop-&gt;getParent());</span></span>
+<span id="L2382"><span class="lineNum">    2382</span> <span class="tlaGNC">           1 :     builder.setInsertBefore(primalInitBlock-&gt;getTerminator());</span></span>
+<span id="L2383"><span class="lineNum">    2383</span>              :     {</span>
+<span id="L2384"><span class="lineNum">    2384</span> <span class="tlaGNC">           1 :         auto primalCondBlock =</span></span>
+<span id="L2385"><span class="lineNum">    2385</span>              :             as&lt;IRUnconditionalBranch&gt;(primalInitBlock-&gt;getTerminator())-&gt;getTargetBlock();</span>
+<span id="L2386"><span class="lineNum">    2386</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(primalInitBlock-&gt;getTerminator());</span></span>
+<span id="L2387"><span class="lineNum">    2387</span>              : </span>
+<span id="L2388"><span class="lineNum">    2388</span> <span class="tlaGNC">           1 :         auto phiCounterArgLoopEntryIndex = addPhiOutputArg(</span></span>
+<span id="L2389"><span class="lineNum">    2389</span>              :             &amp;builder,</span>
+<span id="L2390"><span class="lineNum">    2390</span>              :             primalInitBlock,</span>
+<span id="L2391"><span class="lineNum">    2391</span>              :             *(IRInst**)&amp;primalLoop,</span>
+<span id="L2392"><span class="lineNum">    2392</span>              :             builder.getIntValue(builder.getIntType(), 0));</span>
+<span id="L2393"><span class="lineNum">    2393</span>              : </span>
+<span id="L2394"><span class="lineNum">    2394</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(primalCondBlock-&gt;getTerminator());</span></span>
+<span id="L2395"><span class="lineNum">    2395</span> <span class="tlaGNC">           1 :         primalCountParam = addPhiInputParam(</span></span>
+<span id="L2396"><span class="lineNum">    2396</span>              :             &amp;builder,</span>
+<span id="L2397"><span class="lineNum">    2397</span>              :             primalCondBlock,</span>
+<span id="L2398"><span class="lineNum">    2398</span>              :             builder.getIntType(),</span>
+<span id="L2399"><span class="lineNum">    2399</span>              :             phiCounterArgLoopEntryIndex);</span>
+<span id="L2400"><span class="lineNum">    2400</span> <span class="tlaGNC">           1 :         builder.addLoopCounterDecoration(primalCountParam);</span></span>
+<span id="L2401"><span class="lineNum">    2401</span> <span class="tlaGNC">           1 :         builder.addNameHintDecoration(primalCountParam, UnownedStringSlice(&quot;_pc&quot;));</span></span>
+<span id="L2402"><span class="lineNum">    2402</span> <span class="tlaGNC">           1 :         builder.markInstAsPrimal(primalCountParam);</span></span>
+<span id="L2403"><span class="lineNum">    2403</span>              : </span>
+<span id="L2404"><span class="lineNum">    2404</span> <span class="tlaGNC">           1 :         IRBlock* primalUpdateBlock = getUpdateBlock(primalLoop);</span></span>
+<span id="L2405"><span class="lineNum">    2405</span> <span class="tlaGNC">           1 :         IRInst* terminator = primalUpdateBlock-&gt;getTerminator();</span></span>
+<span id="L2406"><span class="lineNum">    2406</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(primalUpdateBlock-&gt;getTerminator());</span></span>
+<span id="L2407"><span class="lineNum">    2407</span>              : </span>
+<span id="L2408"><span class="lineNum">    2408</span> <span class="tlaGNC">           1 :         auto incCounterVal = builder.emitAdd(</span></span>
+<span id="L2409"><span class="lineNum">    2409</span>              :             builder.getIntType(),</span>
+<span id="L2410"><span class="lineNum">    2410</span>              :             primalCountParam,</span>
+<span id="L2411"><span class="lineNum">    2411</span>              :             builder.getIntValue(builder.getIntType(), 1));</span>
+<span id="L2412"><span class="lineNum">    2412</span> <span class="tlaGNC">           1 :         builder.markInstAsPrimal(incCounterVal);</span></span>
+<span id="L2413"><span class="lineNum">    2413</span>              : </span>
+<span id="L2414"><span class="lineNum">    2414</span> <span class="tlaGNC">           1 :         auto phiCounterArgLoopCycleIndex =</span></span>
+<span id="L2415"><span class="lineNum">    2415</span>              :             addPhiOutputArg(&amp;builder, primalUpdateBlock, terminator, incCounterVal);</span>
+<span id="L2416"><span class="lineNum">    2416</span>              : </span>
+<span id="L2417"><span class="lineNum">    2417</span> <span class="tlaGNC">           1 :         SLANG_RELEASE_ASSERT(phiCounterArgLoopEntryIndex == phiCounterArgLoopCycleIndex);</span></span>
+<span id="L2418"><span class="lineNum">    2418</span>              :     }</span>
+<span id="L2419"><span class="lineNum">    2419</span>              : </span>
+<span id="L2420"><span class="lineNum">    2420</span>              :     {</span>
+<span id="L2421"><span class="lineNum">    2421</span> <span class="tlaGNC">           1 :         IRBlock* diffInitBlock = as&lt;IRBlock&gt;(diffLoop-&gt;getParent());</span></span>
+<span id="L2422"><span class="lineNum">    2422</span>              : </span>
+<span id="L2423"><span class="lineNum">    2423</span> <span class="tlaGNC">           1 :         auto diffCondBlock =</span></span>
+<span id="L2424"><span class="lineNum">    2424</span>              :             as&lt;IRUnconditionalBranch&gt;(diffInitBlock-&gt;getTerminator())-&gt;getTargetBlock();</span>
+<span id="L2425"><span class="lineNum">    2425</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(diffInitBlock-&gt;getTerminator());</span></span>
+<span id="L2426"><span class="lineNum">    2426</span> <span class="tlaGNC">           1 :         auto revCounterInitVal = builder.emitSub(</span></span>
+<span id="L2427"><span class="lineNum">    2427</span>              :             builder.getIntType(),</span>
+<span id="L2428"><span class="lineNum">    2428</span>              :             primalCountParam,</span>
+<span id="L2429"><span class="lineNum">    2429</span>              :             builder.getIntValue(builder.getIntType(), 1));</span>
+<span id="L2430"><span class="lineNum">    2430</span> <span class="tlaGNC">           1 :         auto phiCounterArgLoopEntryIndex =</span></span>
+<span id="L2431"><span class="lineNum">    2431</span>              :             addPhiOutputArg(&amp;builder, diffInitBlock, *(IRInst**)&amp;diffLoop, revCounterInitVal);</span>
+<span id="L2432"><span class="lineNum">    2432</span>              : </span>
+<span id="L2433"><span class="lineNum">    2433</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(diffCondBlock-&gt;getTerminator());</span></span>
 <span id="L2434"><span class="lineNum">    2434</span>              : </span>
-<span id="L2435"><span class="lineNum">    2435</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(diffCondBlock-&gt;getTerminator());</span></span>
-<span id="L2436"><span class="lineNum">    2436</span>              : </span>
-<span id="L2437"><span class="lineNum">    2437</span> <span class="tlaGNC">           1 :         diffCountParam = addPhiInputParam(</span></span>
-<span id="L2438"><span class="lineNum">    2438</span>              :             &amp;builder,</span>
-<span id="L2439"><span class="lineNum">    2439</span>              :             diffCondBlock,</span>
-<span id="L2440"><span class="lineNum">    2440</span>              :             builder.getIntType(),</span>
-<span id="L2441"><span class="lineNum">    2441</span>              :             phiCounterArgLoopEntryIndex);</span>
-<span id="L2442"><span class="lineNum">    2442</span> <span class="tlaGNC">           1 :         builder.addNameHintDecoration(diffCountParam, UnownedStringSlice(&quot;_dc&quot;));</span></span>
-<span id="L2443"><span class="lineNum">    2443</span> <span class="tlaGNC">           1 :         builder.markInstAsPrimal(diffCountParam);</span></span>
-<span id="L2444"><span class="lineNum">    2444</span>              : </span>
-<span id="L2445"><span class="lineNum">    2445</span> <span class="tlaGNC">           1 :         IRBlock* diffUpdateBlock = getUpdateBlock(diffLoop);</span></span>
-<span id="L2446"><span class="lineNum">    2446</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(diffUpdateBlock-&gt;getTerminator());</span></span>
-<span id="L2447"><span class="lineNum">    2447</span> <span class="tlaGNC">           1 :         IRInst* terminator = diffUpdateBlock-&gt;getTerminator();</span></span>
-<span id="L2448"><span class="lineNum">    2448</span>              : </span>
-<span id="L2449"><span class="lineNum">    2449</span> <span class="tlaGNC">           1 :         auto decCounterVal = builder.emitSub(</span></span>
-<span id="L2450"><span class="lineNum">    2450</span>              :             builder.getIntType(),</span>
-<span id="L2451"><span class="lineNum">    2451</span>              :             diffCountParam,</span>
-<span id="L2452"><span class="lineNum">    2452</span>              :             builder.getIntValue(builder.getIntType(), 1));</span>
-<span id="L2453"><span class="lineNum">    2453</span> <span class="tlaGNC">           1 :         builder.markInstAsPrimal(decCounterVal);</span></span>
-<span id="L2454"><span class="lineNum">    2454</span>              : </span>
-<span id="L2455"><span class="lineNum">    2455</span> <span class="tlaGNC">           1 :         auto phiCounterArgLoopCycleIndex =</span></span>
-<span id="L2456"><span class="lineNum">    2456</span>              :             addPhiOutputArg(&amp;builder, diffUpdateBlock, terminator, decCounterVal);</span>
-<span id="L2457"><span class="lineNum">    2457</span>              : </span>
-<span id="L2458"><span class="lineNum">    2458</span> <span class="tlaGNC">           1 :         auto ifElse = as&lt;IRIfElse&gt;(diffCondBlock-&gt;getTerminator());</span></span>
-<span id="L2459"><span class="lineNum">    2459</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(ifElse);</span></span>
-<span id="L2460"><span class="lineNum">    2460</span> <span class="tlaGNC">           1 :         auto exitCondition =</span></span>
-<span id="L2461"><span class="lineNum">    2461</span>              :             builder.emitGeq(diffCountParam, builder.getIntValue(builder.getIntType(), 0));</span>
-<span id="L2462"><span class="lineNum">    2462</span> <span class="tlaGNC">           1 :         ifElse-&gt;condition.set(exitCondition);</span></span>
-<span id="L2463"><span class="lineNum">    2463</span>              : </span>
-<span id="L2464"><span class="lineNum">    2464</span> <span class="tlaGNC">           1 :         SLANG_RELEASE_ASSERT(phiCounterArgLoopEntryIndex == phiCounterArgLoopCycleIndex);</span></span>
-<span id="L2465"><span class="lineNum">    2465</span>              :     }</span>
-<span id="L2466"><span class="lineNum">    2466</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2467"><span class="lineNum">    2467</span>              : </span>
-<span id="L2468"><span class="lineNum">    2468</span>              : // Insert iteration counters for all loops to form indexed regions. For loops in</span>
-<span id="L2469"><span class="lineNum">    2469</span>              : // primal blocks, the counter is incremented from 0. For loops in reverse</span>
-<span id="L2470"><span class="lineNum">    2470</span>              : // blocks, the counter is decremented from the final value in primal block</span>
-<span id="L2471"><span class="lineNum">    2471</span>              : // downto 0. Returns a mapping from each block to a list of their enclosing loop</span>
-<span id="L2472"><span class="lineNum">    2472</span>              : // regions. A loop region records the iteration counter for the corresponding</span>
-<span id="L2473"><span class="lineNum">    2473</span>              : // loop in the primal block and the reverse block.</span>
-<span id="L2474"><span class="lineNum">    2474</span>              : //</span>
-<span id="L2475"><span class="lineNum">    2475</span>              : void buildIndexedBlocks(</span>
-<span id="L2476"><span class="lineNum">    2476</span>              :     Dictionary&lt;IRBlock*, List&lt;IndexTrackingInfo&gt;&gt;&amp; info,</span>
-<span id="L2477"><span class="lineNum">    2477</span>              :     IRGlobalValueWithCode* func)</span>
-<span id="L2478"><span class="lineNum">    2478</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2479"><span class="lineNum">    2479</span> <span class="tlaGNC">           1 :     Dictionary&lt;IRLoop*, IndexTrackingInfo&gt; mapLoopToTrackingInfo;</span></span>
-<span id="L2480"><span class="lineNum">    2480</span>              : </span>
-<span id="L2481"><span class="lineNum">    2481</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
-<span id="L2482"><span class="lineNum">    2482</span>              :     {</span>
-<span id="L2483"><span class="lineNum">    2483</span> <span class="tlaGNC">           1 :         auto loop = as&lt;IRLoop&gt;(block-&gt;getTerminator());</span></span>
-<span id="L2484"><span class="lineNum">    2484</span> <span class="tlaGNC">           1 :         if (!loop)</span></span>
-<span id="L2485"><span class="lineNum">    2485</span>              :             continue;</span>
-<span id="L2486"><span class="lineNum">    2486</span> <span class="tlaGNC">           1 :         auto diffDecor = loop-&gt;findDecoration&lt;IRDifferentialInstDecoration&gt;();</span></span>
-<span id="L2487"><span class="lineNum">    2487</span> <span class="tlaGNC">           1 :         if (!diffDecor)</span></span>
-<span id="L2488"><span class="lineNum">    2488</span>              :             continue;</span>
-<span id="L2489"><span class="lineNum">    2489</span> <span class="tlaGNC">           1 :         auto primalLoop = as&lt;IRLoop&gt;(diffDecor-&gt;getPrimalInst());</span></span>
-<span id="L2490"><span class="lineNum">    2490</span> <span class="tlaGNC">           1 :         if (!primalLoop)</span></span>
-<span id="L2491"><span class="lineNum">    2491</span>              :             continue;</span>
-<span id="L2492"><span class="lineNum">    2492</span>              : </span>
-<span id="L2493"><span class="lineNum">    2493</span> <span class="tlaGNC">           1 :         IndexTrackingInfo indexInfo = {};</span></span>
-<span id="L2494"><span class="lineNum">    2494</span> <span class="tlaGNC">           1 :         lowerIndexedRegion(primalLoop, loop, indexInfo.primalCountParam, indexInfo.diffCountParam);</span></span>
+<span id="L2435"><span class="lineNum">    2435</span> <span class="tlaGNC">           1 :         diffCountParam = addPhiInputParam(</span></span>
+<span id="L2436"><span class="lineNum">    2436</span>              :             &amp;builder,</span>
+<span id="L2437"><span class="lineNum">    2437</span>              :             diffCondBlock,</span>
+<span id="L2438"><span class="lineNum">    2438</span>              :             builder.getIntType(),</span>
+<span id="L2439"><span class="lineNum">    2439</span>              :             phiCounterArgLoopEntryIndex);</span>
+<span id="L2440"><span class="lineNum">    2440</span> <span class="tlaGNC">           1 :         builder.addNameHintDecoration(diffCountParam, UnownedStringSlice(&quot;_dc&quot;));</span></span>
+<span id="L2441"><span class="lineNum">    2441</span> <span class="tlaGNC">           1 :         builder.markInstAsPrimal(diffCountParam);</span></span>
+<span id="L2442"><span class="lineNum">    2442</span>              : </span>
+<span id="L2443"><span class="lineNum">    2443</span> <span class="tlaGNC">           1 :         IRBlock* diffUpdateBlock = getUpdateBlock(diffLoop);</span></span>
+<span id="L2444"><span class="lineNum">    2444</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(diffUpdateBlock-&gt;getTerminator());</span></span>
+<span id="L2445"><span class="lineNum">    2445</span> <span class="tlaGNC">           1 :         IRInst* terminator = diffUpdateBlock-&gt;getTerminator();</span></span>
+<span id="L2446"><span class="lineNum">    2446</span>              : </span>
+<span id="L2447"><span class="lineNum">    2447</span> <span class="tlaGNC">           1 :         auto decCounterVal = builder.emitSub(</span></span>
+<span id="L2448"><span class="lineNum">    2448</span>              :             builder.getIntType(),</span>
+<span id="L2449"><span class="lineNum">    2449</span>              :             diffCountParam,</span>
+<span id="L2450"><span class="lineNum">    2450</span>              :             builder.getIntValue(builder.getIntType(), 1));</span>
+<span id="L2451"><span class="lineNum">    2451</span> <span class="tlaGNC">           1 :         builder.markInstAsPrimal(decCounterVal);</span></span>
+<span id="L2452"><span class="lineNum">    2452</span>              : </span>
+<span id="L2453"><span class="lineNum">    2453</span> <span class="tlaGNC">           1 :         auto phiCounterArgLoopCycleIndex =</span></span>
+<span id="L2454"><span class="lineNum">    2454</span>              :             addPhiOutputArg(&amp;builder, diffUpdateBlock, terminator, decCounterVal);</span>
+<span id="L2455"><span class="lineNum">    2455</span>              : </span>
+<span id="L2456"><span class="lineNum">    2456</span> <span class="tlaGNC">           1 :         auto ifElse = as&lt;IRIfElse&gt;(diffCondBlock-&gt;getTerminator());</span></span>
+<span id="L2457"><span class="lineNum">    2457</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(ifElse);</span></span>
+<span id="L2458"><span class="lineNum">    2458</span> <span class="tlaGNC">           1 :         auto exitCondition =</span></span>
+<span id="L2459"><span class="lineNum">    2459</span>              :             builder.emitGeq(diffCountParam, builder.getIntValue(builder.getIntType(), 0));</span>
+<span id="L2460"><span class="lineNum">    2460</span> <span class="tlaGNC">           1 :         ifElse-&gt;condition.set(exitCondition);</span></span>
+<span id="L2461"><span class="lineNum">    2461</span>              : </span>
+<span id="L2462"><span class="lineNum">    2462</span> <span class="tlaGNC">           1 :         SLANG_RELEASE_ASSERT(phiCounterArgLoopEntryIndex == phiCounterArgLoopCycleIndex);</span></span>
+<span id="L2463"><span class="lineNum">    2463</span>              :     }</span>
+<span id="L2464"><span class="lineNum">    2464</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2465"><span class="lineNum">    2465</span>              : </span>
+<span id="L2466"><span class="lineNum">    2466</span>              : // Insert iteration counters for all loops to form indexed regions. For loops in</span>
+<span id="L2467"><span class="lineNum">    2467</span>              : // primal blocks, the counter is incremented from 0. For loops in reverse</span>
+<span id="L2468"><span class="lineNum">    2468</span>              : // blocks, the counter is decremented from the final value in primal block</span>
+<span id="L2469"><span class="lineNum">    2469</span>              : // downto 0. Returns a mapping from each block to a list of their enclosing loop</span>
+<span id="L2470"><span class="lineNum">    2470</span>              : // regions. A loop region records the iteration counter for the corresponding</span>
+<span id="L2471"><span class="lineNum">    2471</span>              : // loop in the primal block and the reverse block.</span>
+<span id="L2472"><span class="lineNum">    2472</span>              : //</span>
+<span id="L2473"><span class="lineNum">    2473</span>              : void buildIndexedBlocks(</span>
+<span id="L2474"><span class="lineNum">    2474</span>              :     Dictionary&lt;IRBlock*, List&lt;IndexTrackingInfo&gt;&gt;&amp; info,</span>
+<span id="L2475"><span class="lineNum">    2475</span>              :     IRGlobalValueWithCode* func)</span>
+<span id="L2476"><span class="lineNum">    2476</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2477"><span class="lineNum">    2477</span> <span class="tlaGNC">           1 :     Dictionary&lt;IRLoop*, IndexTrackingInfo&gt; mapLoopToTrackingInfo;</span></span>
+<span id="L2478"><span class="lineNum">    2478</span>              : </span>
+<span id="L2479"><span class="lineNum">    2479</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
+<span id="L2480"><span class="lineNum">    2480</span>              :     {</span>
+<span id="L2481"><span class="lineNum">    2481</span> <span class="tlaGNC">           1 :         auto loop = as&lt;IRLoop&gt;(block-&gt;getTerminator());</span></span>
+<span id="L2482"><span class="lineNum">    2482</span> <span class="tlaGNC">           1 :         if (!loop)</span></span>
+<span id="L2483"><span class="lineNum">    2483</span>              :             continue;</span>
+<span id="L2484"><span class="lineNum">    2484</span> <span class="tlaGNC">           1 :         auto diffDecor = loop-&gt;findDecoration&lt;IRDifferentialInstDecoration&gt;();</span></span>
+<span id="L2485"><span class="lineNum">    2485</span> <span class="tlaGNC">           1 :         if (!diffDecor)</span></span>
+<span id="L2486"><span class="lineNum">    2486</span>              :             continue;</span>
+<span id="L2487"><span class="lineNum">    2487</span> <span class="tlaGNC">           1 :         auto primalLoop = as&lt;IRLoop&gt;(diffDecor-&gt;getPrimalInst());</span></span>
+<span id="L2488"><span class="lineNum">    2488</span> <span class="tlaGNC">           1 :         if (!primalLoop)</span></span>
+<span id="L2489"><span class="lineNum">    2489</span>              :             continue;</span>
+<span id="L2490"><span class="lineNum">    2490</span>              : </span>
+<span id="L2491"><span class="lineNum">    2491</span> <span class="tlaGNC">           1 :         IndexTrackingInfo indexInfo = {};</span></span>
+<span id="L2492"><span class="lineNum">    2492</span> <span class="tlaGNC">           1 :         lowerIndexedRegion(primalLoop, loop, indexInfo.primalCountParam, indexInfo.diffCountParam);</span></span>
+<span id="L2493"><span class="lineNum">    2493</span>              : </span>
+<span id="L2494"><span class="lineNum">    2494</span> <span class="tlaGNC">           1 :         indexInfo.loopHeaderBlock = getLoopConditionBlock(primalLoop);</span></span>
 <span id="L2495"><span class="lineNum">    2495</span>              : </span>
-<span id="L2496"><span class="lineNum">    2496</span> <span class="tlaGNC">           1 :         indexInfo.loopHeaderBlock = getLoopConditionBlock(primalLoop);</span></span>
-<span id="L2497"><span class="lineNum">    2497</span>              : </span>
-<span id="L2498"><span class="lineNum">    2498</span> <span class="tlaGNC">           1 :         SLANG_RELEASE_ASSERT(indexInfo.primalCountParam);</span></span>
-<span id="L2499"><span class="lineNum">    2499</span> <span class="tlaGNC">           1 :         SLANG_RELEASE_ASSERT(indexInfo.diffCountParam);</span></span>
-<span id="L2500"><span class="lineNum">    2500</span>              : </span>
-<span id="L2501"><span class="lineNum">    2501</span> <span class="tlaGNC">           1 :         mapLoopToTrackingInfo[loop] = indexInfo;</span></span>
-<span id="L2502"><span class="lineNum">    2502</span> <span class="tlaGNC">           1 :         mapLoopToTrackingInfo[primalLoop] = indexInfo;</span></span>
-<span id="L2503"><span class="lineNum">    2503</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2496"><span class="lineNum">    2496</span> <span class="tlaGNC">           1 :         SLANG_RELEASE_ASSERT(indexInfo.primalCountParam);</span></span>
+<span id="L2497"><span class="lineNum">    2497</span> <span class="tlaGNC">           1 :         SLANG_RELEASE_ASSERT(indexInfo.diffCountParam);</span></span>
+<span id="L2498"><span class="lineNum">    2498</span>              : </span>
+<span id="L2499"><span class="lineNum">    2499</span> <span class="tlaGNC">           1 :         mapLoopToTrackingInfo[loop] = indexInfo;</span></span>
+<span id="L2500"><span class="lineNum">    2500</span> <span class="tlaGNC">           1 :         mapLoopToTrackingInfo[primalLoop] = indexInfo;</span></span>
+<span id="L2501"><span class="lineNum">    2501</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2502"><span class="lineNum">    2502</span>              : </span>
+<span id="L2503"><span class="lineNum">    2503</span> <span class="tlaGNC">           1 :     auto regionMap = buildIndexedRegionMap(func);</span></span>
 <span id="L2504"><span class="lineNum">    2504</span>              : </span>
-<span id="L2505"><span class="lineNum">    2505</span> <span class="tlaGNC">           1 :     auto regionMap = buildIndexedRegionMap(func);</span></span>
-<span id="L2506"><span class="lineNum">    2506</span>              : </span>
-<span id="L2507"><span class="lineNum">    2507</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
-<span id="L2508"><span class="lineNum">    2508</span>              :     {</span>
-<span id="L2509"><span class="lineNum">    2509</span> <span class="tlaGNC">           1 :         List&lt;IndexTrackingInfo&gt; trackingInfos;</span></span>
-<span id="L2510"><span class="lineNum">    2510</span> <span class="tlaGNC">           1 :         for (auto region : regionMap-&gt;getAllAncestorRegions(block))</span></span>
-<span id="L2511"><span class="lineNum">    2511</span>              :         {</span>
-<span id="L2512"><span class="lineNum">    2512</span> <span class="tlaGNC">           1 :             IndexTrackingInfo trackingInfo;</span></span>
-<span id="L2513"><span class="lineNum">    2513</span> <span class="tlaGNC">           1 :             if (mapLoopToTrackingInfo.tryGetValue(region-&gt;loop, trackingInfo))</span></span>
-<span id="L2514"><span class="lineNum">    2514</span>              :             {</span>
-<span id="L2515"><span class="lineNum">    2515</span> <span class="tlaGNC">           1 :                 tryInferMaxIndex(region, &amp;trackingInfo);</span></span>
-<span id="L2516"><span class="lineNum">    2516</span> <span class="tlaGNC">           1 :                 trackingInfos.add(trackingInfo);</span></span>
-<span id="L2517"><span class="lineNum">    2517</span>              :             }</span>
-<span id="L2518"><span class="lineNum">    2518</span> <span class="tlaGNC">           1 :         }</span></span>
-<span id="L2519"><span class="lineNum">    2519</span> <span class="tlaGNC">           1 :         info[block] = trackingInfos;</span></span>
-<span id="L2520"><span class="lineNum">    2520</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L2521"><span class="lineNum">    2521</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2522"><span class="lineNum">    2522</span>              : </span>
-<span id="L2523"><span class="lineNum">    2523</span>              : // This function simply turns all CheckpointObject insts into a &#x27;no-op&#x27;.</span>
-<span id="L2524"><span class="lineNum">    2524</span>              : // i.e. simply replaces all uses of CheckpointObject with the original value.</span>
-<span id="L2525"><span class="lineNum">    2525</span>              : //</span>
-<span id="L2526"><span class="lineNum">    2526</span>              : // This operation is &#x27;correct&#x27; because if CheckpointObject&#x27;s operand is visible</span>
-<span id="L2527"><span class="lineNum">    2527</span>              : // in a block, then it is visible in all dominated blocks.</span>
-<span id="L2528"><span class="lineNum">    2528</span>              : //</span>
-<span id="L2529"><span class="lineNum">    2529</span>              : void lowerCheckpointObjectInsts(IRGlobalValueWithCode* func)</span>
-<span id="L2530"><span class="lineNum">    2530</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2531"><span class="lineNum">    2531</span>              :     // For each block in the function</span>
-<span id="L2532"><span class="lineNum">    2532</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
-<span id="L2533"><span class="lineNum">    2533</span>              :     {</span>
-<span id="L2534"><span class="lineNum">    2534</span>              :         // For each instruction in the block</span>
-<span id="L2535"><span class="lineNum">    2535</span> <span class="tlaGNC">           1 :         for (auto inst = block-&gt;getFirstInst(); inst;)</span></span>
-<span id="L2536"><span class="lineNum">    2536</span>              :         {</span>
-<span id="L2537"><span class="lineNum">    2537</span>              :             // Get next inst before potentially removing current one</span>
-<span id="L2538"><span class="lineNum">    2538</span> <span class="tlaGNC">           1 :             auto nextInst = inst-&gt;getNextInst();</span></span>
-<span id="L2539"><span class="lineNum">    2539</span>              : </span>
-<span id="L2540"><span class="lineNum">    2540</span>              :             // Check if this is a CheckpointObject instruction</span>
-<span id="L2541"><span class="lineNum">    2541</span> <span class="tlaGNC">           1 :             if (auto copyInst = as&lt;IRCheckpointObject&gt;(inst))</span></span>
-<span id="L2542"><span class="lineNum">    2542</span>              :             {</span>
-<span id="L2543"><span class="lineNum">    2543</span>              :                 // Replace all uses of the copy with the original value</span>
-<span id="L2544"><span class="lineNum">    2544</span> <span class="tlaGNC">           1 :                 auto originalVal = copyInst-&gt;getVal();</span></span>
-<span id="L2545"><span class="lineNum">    2545</span> <span class="tlaGNC">           1 :                 copyInst-&gt;replaceUsesWith(originalVal);</span></span>
-<span id="L2546"><span class="lineNum">    2546</span>              : </span>
-<span id="L2547"><span class="lineNum">    2547</span>              :                 // Remove the now unused copy instruction</span>
-<span id="L2548"><span class="lineNum">    2548</span> <span class="tlaGNC">           1 :                 inst-&gt;removeAndDeallocate();</span></span>
-<span id="L2549"><span class="lineNum">    2549</span>              :             }</span>
-<span id="L2550"><span class="lineNum">    2550</span>              : </span>
-<span id="L2551"><span class="lineNum">    2551</span> <span class="tlaGNC">           1 :             if (auto loopExitValueInst = as&lt;IRLoopExitValue&gt;(inst))</span></span>
-<span id="L2552"><span class="lineNum">    2552</span>              :             {</span>
-<span id="L2553"><span class="lineNum">    2553</span> <span class="tlaGNC">           1 :                 auto originalVal = loopExitValueInst-&gt;getVal();</span></span>
-<span id="L2554"><span class="lineNum">    2554</span> <span class="tlaGNC">           1 :                 loopExitValueInst-&gt;replaceUsesWith(originalVal);</span></span>
-<span id="L2555"><span class="lineNum">    2555</span> <span class="tlaGNC">           1 :                 loopExitValueInst-&gt;removeAndDeallocate();</span></span>
-<span id="L2556"><span class="lineNum">    2556</span>              :             }</span>
-<span id="L2557"><span class="lineNum">    2557</span>              : </span>
-<span id="L2558"><span class="lineNum">    2558</span> <span class="tlaGNC">           1 :             inst = nextInst;</span></span>
-<span id="L2559"><span class="lineNum">    2559</span>              :         }</span>
-<span id="L2560"><span class="lineNum">    2560</span>              :     }</span>
-<span id="L2561"><span class="lineNum">    2561</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2562"><span class="lineNum">    2562</span>              : </span>
-<span id="L2563"><span class="lineNum">    2563</span>              : // For each primal inst that is used in reverse blocks, decide if we should recompute or store</span>
-<span id="L2564"><span class="lineNum">    2564</span>              : // its value, then make them accessible in reverse blocks based the decision.</span>
-<span id="L2565"><span class="lineNum">    2565</span>              : //</span>
-<span id="L2566"><span class="lineNum">    2566</span>              : RefPtr&lt;HoistedPrimalsInfo&gt; applyCheckpointPolicy(IRGlobalValueWithCode* func)</span>
-<span id="L2567"><span class="lineNum">    2567</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2568"><span class="lineNum">    2568</span> <span class="tlaGNC">           1 :     sortBlocksInFunc(func);</span></span>
-<span id="L2569"><span class="lineNum">    2569</span>              : </span>
-<span id="L2570"><span class="lineNum">    2570</span>              :     // Insert loop counters and establish loop regions.</span>
-<span id="L2571"><span class="lineNum">    2571</span>              :     // Also makes the reverse loops counting downwards from the final iteration count.</span>
-<span id="L2572"><span class="lineNum">    2572</span>              :     //</span>
-<span id="L2573"><span class="lineNum">    2573</span> <span class="tlaGNC">           1 :     Dictionary&lt;IRBlock*, List&lt;IndexTrackingInfo&gt;&gt; indexedBlockInfo;</span></span>
-<span id="L2574"><span class="lineNum">    2574</span> <span class="tlaGNC">           1 :     buildIndexedBlocks(indexedBlockInfo, func);</span></span>
-<span id="L2575"><span class="lineNum">    2575</span>              : </span>
-<span id="L2576"><span class="lineNum">    2576</span>              :     // Split loop condition insts into two if necessary.</span>
-<span id="L2577"><span class="lineNum">    2577</span> <span class="tlaGNC">           1 :     splitLoopConditionBlockInsts(func, indexedBlockInfo);</span></span>
-<span id="L2578"><span class="lineNum">    2578</span>              : </span>
-<span id="L2579"><span class="lineNum">    2579</span>              :     // Create recompute blocks for each region following the same control flow structure</span>
-<span id="L2580"><span class="lineNum">    2580</span>              :     // as in primal code.</span>
-<span id="L2581"><span class="lineNum">    2581</span>              :     //</span>
-<span id="L2582"><span class="lineNum">    2582</span> <span class="tlaGNC">           1 :     RefPtr&lt;IROutOfOrderCloneContext&gt; cloneCtx = new IROutOfOrderCloneContext();</span></span>
-<span id="L2583"><span class="lineNum">    2583</span> <span class="tlaGNC">           1 :     auto recomputeBlockMap = createPrimalRecomputeBlocks(func, indexedBlockInfo, cloneCtx);</span></span>
+<span id="L2505"><span class="lineNum">    2505</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
+<span id="L2506"><span class="lineNum">    2506</span>              :     {</span>
+<span id="L2507"><span class="lineNum">    2507</span> <span class="tlaGNC">           1 :         List&lt;IndexTrackingInfo&gt; trackingInfos;</span></span>
+<span id="L2508"><span class="lineNum">    2508</span> <span class="tlaGNC">           1 :         for (auto region : regionMap-&gt;getAllAncestorRegions(block))</span></span>
+<span id="L2509"><span class="lineNum">    2509</span>              :         {</span>
+<span id="L2510"><span class="lineNum">    2510</span> <span class="tlaGNC">           1 :             IndexTrackingInfo trackingInfo;</span></span>
+<span id="L2511"><span class="lineNum">    2511</span> <span class="tlaGNC">           1 :             if (mapLoopToTrackingInfo.tryGetValue(region-&gt;loop, trackingInfo))</span></span>
+<span id="L2512"><span class="lineNum">    2512</span>              :             {</span>
+<span id="L2513"><span class="lineNum">    2513</span> <span class="tlaGNC">           1 :                 tryInferMaxIndex(region, &amp;trackingInfo);</span></span>
+<span id="L2514"><span class="lineNum">    2514</span> <span class="tlaGNC">           1 :                 trackingInfos.add(trackingInfo);</span></span>
+<span id="L2515"><span class="lineNum">    2515</span>              :             }</span>
+<span id="L2516"><span class="lineNum">    2516</span> <span class="tlaGNC">           1 :         }</span></span>
+<span id="L2517"><span class="lineNum">    2517</span> <span class="tlaGNC">           1 :         info[block] = trackingInfos;</span></span>
+<span id="L2518"><span class="lineNum">    2518</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L2519"><span class="lineNum">    2519</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2520"><span class="lineNum">    2520</span>              : </span>
+<span id="L2521"><span class="lineNum">    2521</span>              : // This function simply turns all CheckpointObject insts into a &#x27;no-op&#x27;.</span>
+<span id="L2522"><span class="lineNum">    2522</span>              : // i.e. simply replaces all uses of CheckpointObject with the original value.</span>
+<span id="L2523"><span class="lineNum">    2523</span>              : //</span>
+<span id="L2524"><span class="lineNum">    2524</span>              : // This operation is &#x27;correct&#x27; because if CheckpointObject&#x27;s operand is visible</span>
+<span id="L2525"><span class="lineNum">    2525</span>              : // in a block, then it is visible in all dominated blocks.</span>
+<span id="L2526"><span class="lineNum">    2526</span>              : //</span>
+<span id="L2527"><span class="lineNum">    2527</span>              : void lowerCheckpointObjectInsts(IRGlobalValueWithCode* func)</span>
+<span id="L2528"><span class="lineNum">    2528</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2529"><span class="lineNum">    2529</span>              :     // For each block in the function</span>
+<span id="L2530"><span class="lineNum">    2530</span> <span class="tlaGNC">           1 :     for (auto block : func-&gt;getBlocks())</span></span>
+<span id="L2531"><span class="lineNum">    2531</span>              :     {</span>
+<span id="L2532"><span class="lineNum">    2532</span>              :         // For each instruction in the block</span>
+<span id="L2533"><span class="lineNum">    2533</span> <span class="tlaGNC">           1 :         for (auto inst = block-&gt;getFirstInst(); inst;)</span></span>
+<span id="L2534"><span class="lineNum">    2534</span>              :         {</span>
+<span id="L2535"><span class="lineNum">    2535</span>              :             // Get next inst before potentially removing current one</span>
+<span id="L2536"><span class="lineNum">    2536</span> <span class="tlaGNC">           1 :             auto nextInst = inst-&gt;getNextInst();</span></span>
+<span id="L2537"><span class="lineNum">    2537</span>              : </span>
+<span id="L2538"><span class="lineNum">    2538</span>              :             // Check if this is a CheckpointObject instruction</span>
+<span id="L2539"><span class="lineNum">    2539</span> <span class="tlaGNC">           1 :             if (auto copyInst = as&lt;IRCheckpointObject&gt;(inst))</span></span>
+<span id="L2540"><span class="lineNum">    2540</span>              :             {</span>
+<span id="L2541"><span class="lineNum">    2541</span>              :                 // Replace all uses of the copy with the original value</span>
+<span id="L2542"><span class="lineNum">    2542</span> <span class="tlaGNC">           1 :                 auto originalVal = copyInst-&gt;getVal();</span></span>
+<span id="L2543"><span class="lineNum">    2543</span> <span class="tlaGNC">           1 :                 copyInst-&gt;replaceUsesWith(originalVal);</span></span>
+<span id="L2544"><span class="lineNum">    2544</span>              : </span>
+<span id="L2545"><span class="lineNum">    2545</span>              :                 // Remove the now unused copy instruction</span>
+<span id="L2546"><span class="lineNum">    2546</span> <span class="tlaGNC">           1 :                 inst-&gt;removeAndDeallocate();</span></span>
+<span id="L2547"><span class="lineNum">    2547</span>              :             }</span>
+<span id="L2548"><span class="lineNum">    2548</span>              : </span>
+<span id="L2549"><span class="lineNum">    2549</span> <span class="tlaGNC">           1 :             if (auto loopExitValueInst = as&lt;IRLoopExitValue&gt;(inst))</span></span>
+<span id="L2550"><span class="lineNum">    2550</span>              :             {</span>
+<span id="L2551"><span class="lineNum">    2551</span> <span class="tlaGNC">           1 :                 auto originalVal = loopExitValueInst-&gt;getVal();</span></span>
+<span id="L2552"><span class="lineNum">    2552</span> <span class="tlaGNC">           1 :                 loopExitValueInst-&gt;replaceUsesWith(originalVal);</span></span>
+<span id="L2553"><span class="lineNum">    2553</span> <span class="tlaGNC">           1 :                 loopExitValueInst-&gt;removeAndDeallocate();</span></span>
+<span id="L2554"><span class="lineNum">    2554</span>              :             }</span>
+<span id="L2555"><span class="lineNum">    2555</span>              : </span>
+<span id="L2556"><span class="lineNum">    2556</span> <span class="tlaGNC">           1 :             inst = nextInst;</span></span>
+<span id="L2557"><span class="lineNum">    2557</span>              :         }</span>
+<span id="L2558"><span class="lineNum">    2558</span>              :     }</span>
+<span id="L2559"><span class="lineNum">    2559</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2560"><span class="lineNum">    2560</span>              : </span>
+<span id="L2561"><span class="lineNum">    2561</span>              : // For each primal inst that is used in reverse blocks, decide if we should recompute or store</span>
+<span id="L2562"><span class="lineNum">    2562</span>              : // its value, then make them accessible in reverse blocks based the decision.</span>
+<span id="L2563"><span class="lineNum">    2563</span>              : //</span>
+<span id="L2564"><span class="lineNum">    2564</span>              : RefPtr&lt;HoistedPrimalsInfo&gt; applyCheckpointPolicy(IRGlobalValueWithCode* func)</span>
+<span id="L2565"><span class="lineNum">    2565</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2566"><span class="lineNum">    2566</span> <span class="tlaGNC">           1 :     sortBlocksInFunc(func);</span></span>
+<span id="L2567"><span class="lineNum">    2567</span>              : </span>
+<span id="L2568"><span class="lineNum">    2568</span>              :     // Insert loop counters and establish loop regions.</span>
+<span id="L2569"><span class="lineNum">    2569</span>              :     // Also makes the reverse loops counting downwards from the final iteration count.</span>
+<span id="L2570"><span class="lineNum">    2570</span>              :     //</span>
+<span id="L2571"><span class="lineNum">    2571</span> <span class="tlaGNC">           1 :     Dictionary&lt;IRBlock*, List&lt;IndexTrackingInfo&gt;&gt; indexedBlockInfo;</span></span>
+<span id="L2572"><span class="lineNum">    2572</span> <span class="tlaGNC">           1 :     buildIndexedBlocks(indexedBlockInfo, func);</span></span>
+<span id="L2573"><span class="lineNum">    2573</span>              : </span>
+<span id="L2574"><span class="lineNum">    2574</span>              :     // Split loop condition insts into two if necessary.</span>
+<span id="L2575"><span class="lineNum">    2575</span> <span class="tlaGNC">           1 :     splitLoopConditionBlockInsts(func, indexedBlockInfo);</span></span>
+<span id="L2576"><span class="lineNum">    2576</span>              : </span>
+<span id="L2577"><span class="lineNum">    2577</span>              :     // Create recompute blocks for each region following the same control flow structure</span>
+<span id="L2578"><span class="lineNum">    2578</span>              :     // as in primal code.</span>
+<span id="L2579"><span class="lineNum">    2579</span>              :     //</span>
+<span id="L2580"><span class="lineNum">    2580</span> <span class="tlaGNC">           1 :     RefPtr&lt;IROutOfOrderCloneContext&gt; cloneCtx = new IROutOfOrderCloneContext();</span></span>
+<span id="L2581"><span class="lineNum">    2581</span> <span class="tlaGNC">           1 :     auto recomputeBlockMap = createPrimalRecomputeBlocks(func, indexedBlockInfo, cloneCtx);</span></span>
+<span id="L2582"><span class="lineNum">    2582</span>              : </span>
+<span id="L2583"><span class="lineNum">    2583</span> <span class="tlaGNC">           1 :     sortBlocksInFunc(func);</span></span>
 <span id="L2584"><span class="lineNum">    2584</span>              : </span>
-<span id="L2585"><span class="lineNum">    2585</span> <span class="tlaGNC">           1 :     sortBlocksInFunc(func);</span></span>
-<span id="L2586"><span class="lineNum">    2586</span>              : </span>
-<span id="L2587"><span class="lineNum">    2587</span>              :     // Dump IR.</span>
-<span id="L2588"><span class="lineNum">    2588</span>              :     /*IRDumpOptions options;</span>
-<span id="L2589"><span class="lineNum">    2589</span>              :     options.flags = IRDumpOptions::Flag::DumpDebugIds;</span>
-<span id="L2590"><span class="lineNum">    2590</span>              :     options.mode = IRDumpOptions::Mode::Detailed;</span>
-<span id="L2591"><span class="lineNum">    2591</span>              :     DiagnosticSinkWriter writer(sink);</span>
-<span id="L2592"><span class="lineNum">    2592</span>              :     writer.write(&quot;### BEFORE-PROCESS-FUNC\n&quot;, strlen(&quot;### BEFORE-PROCESS-FUNC\n&quot;));</span>
-<span id="L2593"><span class="lineNum">    2593</span>              :     dumpIR(func, options, sink-&gt;getSourceManager(), &amp;writer);*/</span>
-<span id="L2594"><span class="lineNum">    2594</span>              : </span>
-<span id="L2595"><span class="lineNum">    2595</span>              :     // Determine the strategy we should use to make a primal inst available.</span>
-<span id="L2596"><span class="lineNum">    2596</span>              :     // If we decide to recompute the inst, emit the recompute inst in the corresponding</span>
-<span id="L2597"><span class="lineNum">    2597</span>              :     // recompute block.</span>
-<span id="L2598"><span class="lineNum">    2598</span>              :     //</span>
-<span id="L2599"><span class="lineNum">    2599</span> <span class="tlaGNC">           1 :     RefPtr&lt;AutodiffCheckpointPolicyBase&gt; chkPolicy = new DefaultCheckpointPolicy(func-&gt;getModule());</span></span>
-<span id="L2600"><span class="lineNum">    2600</span> <span class="tlaGNC">           1 :     chkPolicy-&gt;preparePolicy(func);</span></span>
-<span id="L2601"><span class="lineNum">    2601</span> <span class="tlaGNC">           1 :     auto primalsInfo = chkPolicy-&gt;processFunc(func, recomputeBlockMap, cloneCtx, indexedBlockInfo);</span></span>
-<span id="L2602"><span class="lineNum">    2602</span>              : </span>
-<span id="L2603"><span class="lineNum">    2603</span>              :     // Legalize the primal inst accesses by introducing local variables / arrays and emitting</span>
-<span id="L2604"><span class="lineNum">    2604</span>              :     // necessary load/store logic.</span>
-<span id="L2605"><span class="lineNum">    2605</span>              :     //</span>
-<span id="L2606"><span class="lineNum">    2606</span> <span class="tlaGNC">           1 :     auto hoistedPrimalsInfo = ensurePrimalAvailability(primalsInfo, func, indexedBlockInfo);</span></span>
-<span id="L2607"><span class="lineNum">    2607</span>              : </span>
-<span id="L2608"><span class="lineNum">    2608</span>              :     // Lower CheckpointObject insts to a no-op.</span>
-<span id="L2609"><span class="lineNum">    2609</span> <span class="tlaGNC">           1 :     lowerCheckpointObjectInsts(func);</span></span>
-<span id="L2610"><span class="lineNum">    2610</span>              : </span>
-<span id="L2611"><span class="lineNum">    2611</span> <span class="tlaGNC">           1 :     return hoistedPrimalsInfo;</span></span>
-<span id="L2612"><span class="lineNum">    2612</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2613"><span class="lineNum">    2613</span>              : </span>
-<span id="L2614"><span class="lineNum">    2614</span>              : void DefaultCheckpointPolicy::preparePolicy(IRGlobalValueWithCode* func)</span>
-<span id="L2615"><span class="lineNum">    2615</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2616"><span class="lineNum">    2616</span>              :     SLANG_UNUSED(func)</span>
-<span id="L2617"><span class="lineNum">    2617</span>              :     return;</span>
-<span id="L2618"><span class="lineNum">    2618</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2619"><span class="lineNum">    2619</span>              : </span>
-<span id="L2620"><span class="lineNum">    2620</span>              : CheckpointPreference getCheckpointPreference(IRInst* callee)</span>
-<span id="L2621"><span class="lineNum">    2621</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2622"><span class="lineNum">    2622</span> <span class="tlaGNC">           1 :     callee = getResolvedInstForDecorations(callee, true);</span></span>
-<span id="L2623"><span class="lineNum">    2623</span> <span class="tlaGNC">           1 :     for (auto decor : callee-&gt;getDecorations())</span></span>
-<span id="L2624"><span class="lineNum">    2624</span>              :     {</span>
-<span id="L2625"><span class="lineNum">    2625</span> <span class="tlaGNC">           1 :         switch (decor-&gt;getOp())</span></span>
-<span id="L2626"><span class="lineNum">    2626</span>              :         {</span>
-<span id="L2627"><span class="lineNum">    2627</span>              :         case kIROp_PreferCheckpointDecoration:</span>
-<span id="L2628"><span class="lineNum">    2628</span> <span class="tlaGNC">           1 :             return CheckpointPreference::PreferCheckpoint;</span></span>
-<span id="L2629"><span class="lineNum">    2629</span>              :         case kIROp_PreferRecomputeDecoration:</span>
-<span id="L2630"><span class="lineNum">    2630</span>              :         case kIROp_TargetIntrinsicDecoration:</span>
-<span id="L2631"><span class="lineNum">    2631</span> <span class="tlaGNC">           1 :             return CheckpointPreference::PreferRecompute;</span></span>
-<span id="L2632"><span class="lineNum">    2632</span>              :         }</span>
-<span id="L2633"><span class="lineNum">    2633</span>              :     }</span>
-<span id="L2634"><span class="lineNum">    2634</span> <span class="tlaGNC">           1 :     return CheckpointPreference::None;</span></span>
-<span id="L2635"><span class="lineNum">    2635</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2636"><span class="lineNum">    2636</span>              : </span>
-<span id="L2637"><span class="lineNum">    2637</span>              : static bool isInstInPrimalOrTransposedParameterBlocks(IRInst* inst)</span>
-<span id="L2638"><span class="lineNum">    2638</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2639"><span class="lineNum">    2639</span> <span class="tlaGNC">           1 :     auto func = getParentFunc(inst);</span></span>
-<span id="L2640"><span class="lineNum">    2640</span> <span class="tlaGNC">           1 :     if (!func)</span></span>
-<span id="L2641"><span class="lineNum">    2641</span>              :         return false;</span>
-<span id="L2642"><span class="lineNum">    2642</span> <span class="tlaGNC">           1 :     auto firstBlock = func-&gt;getFirstBlock();</span></span>
-<span id="L2643"><span class="lineNum">    2643</span> <span class="tlaGNC">           1 :     if (inst-&gt;getParent() == firstBlock)</span></span>
-<span id="L2644"><span class="lineNum">    2644</span>              :         return true;</span>
-<span id="L2645"><span class="lineNum">    2645</span> <span class="tlaGNC">           1 :     auto branch = as&lt;IRUnconditionalBranch&gt;(firstBlock-&gt;getTerminator());</span></span>
-<span id="L2646"><span class="lineNum">    2646</span> <span class="tlaGNC">           1 :     if (!branch)</span></span>
-<span id="L2647"><span class="lineNum">    2647</span>              :         return false;</span>
-<span id="L2648"><span class="lineNum">    2648</span> <span class="tlaGNC">           1 :     auto secondBlock = branch-&gt;getTargetBlock();</span></span>
-<span id="L2649"><span class="lineNum">    2649</span> <span class="tlaGNC">           1 :     if (inst-&gt;getParent() == secondBlock)</span></span>
-<span id="L2650"><span class="lineNum">    2650</span> <span class="tlaGNC">           1 :         return true;</span></span>
-<span id="L2651"><span class="lineNum">    2651</span> <span class="tlaUNC">           0 :     return false;</span></span>
-<span id="L2652"><span class="lineNum">    2652</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2653"><span class="lineNum">    2653</span>              : </span>
-<span id="L2654"><span class="lineNum">    2654</span>              : static bool shouldStoreInst(IRInst* inst)</span>
-<span id="L2655"><span class="lineNum">    2655</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2656"><span class="lineNum">    2656</span> <span class="tlaGNC">           1 :     if (!inst-&gt;getDataType())</span></span>
-<span id="L2657"><span class="lineNum">    2657</span>              :     {</span>
-<span id="L2658"><span class="lineNum">    2658</span>              :         return false;</span>
-<span id="L2659"><span class="lineNum">    2659</span>              :     }</span>
-<span id="L2660"><span class="lineNum">    2660</span>              : </span>
-<span id="L2661"><span class="lineNum">    2661</span> <span class="tlaGNC">           1 :     if (!canTypeBeStored(inst-&gt;getDataType()))</span></span>
-<span id="L2662"><span class="lineNum">    2662</span>              :         return false;</span>
-<span id="L2663"><span class="lineNum">    2663</span>              : </span>
-<span id="L2664"><span class="lineNum">    2664</span> <span class="tlaGNC">           1 :     switch (inst-&gt;getOp())</span></span>
-<span id="L2665"><span class="lineNum">    2665</span>              :     {</span>
-<span id="L2666"><span class="lineNum">    2666</span>              :     // Never store these opcodes because they are not real computations.</span>
-<span id="L2667"><span class="lineNum">    2667</span>              :     case kIROp_CastFloatToInt:</span>
-<span id="L2668"><span class="lineNum">    2668</span>              :     case kIROp_CastIntToFloat:</span>
-<span id="L2669"><span class="lineNum">    2669</span>              :     case kIROp_IntCast:</span>
-<span id="L2670"><span class="lineNum">    2670</span>              :     case kIROp_FloatCast:</span>
-<span id="L2671"><span class="lineNum">    2671</span>              :     case kIROp_MakeVectorFromScalar:</span>
-<span id="L2672"><span class="lineNum">    2672</span>              :     case kIROp_MakeMatrixFromScalar:</span>
-<span id="L2673"><span class="lineNum">    2673</span>              :     case kIROp_Reinterpret:</span>
-<span id="L2674"><span class="lineNum">    2674</span>              :     case kIROp_BitCast:</span>
-<span id="L2675"><span class="lineNum">    2675</span>              :     case kIROp_DefaultConstruct:</span>
-<span id="L2676"><span class="lineNum">    2676</span>              :     case kIROp_MakeStruct:</span>
-<span id="L2677"><span class="lineNum">    2677</span>              :     case kIROp_MakeTuple:</span>
-<span id="L2678"><span class="lineNum">    2678</span>              :     case kIROp_MakeArray:</span>
-<span id="L2679"><span class="lineNum">    2679</span>              :     case kIROp_MakeVector:</span>
-<span id="L2680"><span class="lineNum">    2680</span>              :     case kIROp_MakeMatrix:</span>
-<span id="L2681"><span class="lineNum">    2681</span>              :     case kIROp_MakeArrayFromElement:</span>
-<span id="L2682"><span class="lineNum">    2682</span>              :     case kIROp_MakeDifferentialPair:</span>
-<span id="L2683"><span class="lineNum">    2683</span>              :     case kIROp_MakeDifferentialPtrPair:</span>
-<span id="L2684"><span class="lineNum">    2684</span>              :     case kIROp_MakeOptionalNone:</span>
-<span id="L2685"><span class="lineNum">    2685</span>              :     case kIROp_MakeOptionalValue:</span>
-<span id="L2686"><span class="lineNum">    2686</span>              :     case kIROp_MakeExistential:</span>
-<span id="L2687"><span class="lineNum">    2687</span>              :     case kIROp_DifferentialPairGetDifferential:</span>
-<span id="L2688"><span class="lineNum">    2688</span>              :     case kIROp_DifferentialPairGetPrimal:</span>
-<span id="L2689"><span class="lineNum">    2689</span>              :     case kIROp_DifferentialPtrPairGetDifferential:</span>
-<span id="L2690"><span class="lineNum">    2690</span>              :     case kIROp_DifferentialPtrPairGetPrimal:</span>
-<span id="L2691"><span class="lineNum">    2691</span>              :     case kIROp_ExtractExistentialValue:</span>
-<span id="L2692"><span class="lineNum">    2692</span>              :     case kIROp_ExtractExistentialType:</span>
-<span id="L2693"><span class="lineNum">    2693</span>              :     case kIROp_ExtractExistentialWitnessTable:</span>
-<span id="L2694"><span class="lineNum">    2694</span>              :     case kIROp_LoadFromUninitializedMemory:</span>
-<span id="L2695"><span class="lineNum">    2695</span>              :     case kIROp_Poison:</span>
-<span id="L2696"><span class="lineNum">    2696</span>              :     case kIROp_GetSequentialID:</span>
-<span id="L2697"><span class="lineNum">    2697</span>              :     case kIROp_GetStringHash:</span>
-<span id="L2698"><span class="lineNum">    2698</span>              :     case kIROp_Specialize:</span>
-<span id="L2699"><span class="lineNum">    2699</span>              :     case kIROp_LookupWitnessMethod:</span>
-<span id="L2700"><span class="lineNum">    2700</span>              :     case kIROp_Param:</span>
-<span id="L2701"><span class="lineNum">    2701</span>              :     case kIROp_DetachDerivative:</span>
-<span id="L2702"><span class="lineNum">    2702</span>              :         return false;</span>
-<span id="L2703"><span class="lineNum">    2703</span>              : </span>
-<span id="L2704"><span class="lineNum">    2704</span>              :     // Never store these op codes because they are trivial to compute.</span>
-<span id="L2705"><span class="lineNum">    2705</span>              :     case kIROp_Add:</span>
-<span id="L2706"><span class="lineNum">    2706</span>              :     case kIROp_Sub:</span>
-<span id="L2707"><span class="lineNum">    2707</span>              :     case kIROp_Mul:</span>
-<span id="L2708"><span class="lineNum">    2708</span>              :     case kIROp_Div:</span>
-<span id="L2709"><span class="lineNum">    2709</span>              :     case kIROp_Neg:</span>
-<span id="L2710"><span class="lineNum">    2710</span>              :     case kIROp_Geq:</span>
-<span id="L2711"><span class="lineNum">    2711</span>              :     case kIROp_FRem:</span>
-<span id="L2712"><span class="lineNum">    2712</span>              :     case kIROp_IRem:</span>
-<span id="L2713"><span class="lineNum">    2713</span>              :     case kIROp_Leq:</span>
-<span id="L2714"><span class="lineNum">    2714</span>              :     case kIROp_Neq:</span>
-<span id="L2715"><span class="lineNum">    2715</span>              :     case kIROp_Eql:</span>
-<span id="L2716"><span class="lineNum">    2716</span>              :     case kIROp_Greater:</span>
-<span id="L2717"><span class="lineNum">    2717</span>              :     case kIROp_Less:</span>
-<span id="L2718"><span class="lineNum">    2718</span>              :     case kIROp_And:</span>
-<span id="L2719"><span class="lineNum">    2719</span>              :     case kIROp_Or:</span>
-<span id="L2720"><span class="lineNum">    2720</span>              :     case kIROp_Not:</span>
-<span id="L2721"><span class="lineNum">    2721</span>              :     case kIROp_BitNot:</span>
-<span id="L2722"><span class="lineNum">    2722</span>              :     case kIROp_BitAnd:</span>
-<span id="L2723"><span class="lineNum">    2723</span>              :     case kIROp_BitOr:</span>
-<span id="L2724"><span class="lineNum">    2724</span>              :     case kIROp_BitXor:</span>
-<span id="L2725"><span class="lineNum">    2725</span>              :     case kIROp_Lsh:</span>
-<span id="L2726"><span class="lineNum">    2726</span>              :     case kIROp_Rsh:</span>
-<span id="L2727"><span class="lineNum">    2727</span>              :     case kIROp_Select:</span>
-<span id="L2728"><span class="lineNum">    2728</span>              :         return false;</span>
-<span id="L2729"><span class="lineNum">    2729</span>              : </span>
-<span id="L2730"><span class="lineNum">    2730</span>              :     case kIROp_GetElement:</span>
-<span id="L2731"><span class="lineNum">    2731</span>              :     case kIROp_FieldExtract:</span>
-<span id="L2732"><span class="lineNum">    2732</span>              :     case kIROp_Swizzle:</span>
-<span id="L2733"><span class="lineNum">    2733</span>              :     case kIROp_UpdateElement:</span>
-<span id="L2734"><span class="lineNum">    2734</span>              :     case kIROp_OptionalHasValue:</span>
-<span id="L2735"><span class="lineNum">    2735</span>              :     case kIROp_GetOptionalValue:</span>
-<span id="L2736"><span class="lineNum">    2736</span>              :     case kIROp_MatrixReshape:</span>
-<span id="L2737"><span class="lineNum">    2737</span>              :     case kIROp_VectorReshape:</span>
-<span id="L2738"><span class="lineNum">    2738</span>              :     case kIROp_GetTupleElement:</span>
-<span id="L2739"><span class="lineNum">    2739</span>              :     case kIROp_LoopExitValue:</span>
-<span id="L2740"><span class="lineNum">    2740</span>              :         return false;</span>
-<span id="L2741"><span class="lineNum">    2741</span>              : </span>
-<span id="L2742"><span class="lineNum">    2742</span>              :     case kIROp_Load:</span>
-<span id="L2743"><span class="lineNum">    2743</span>              :         // In general, don&#x27;t store loads, because:</span>
-<span id="L2744"><span class="lineNum">    2744</span>              :         //  - Loads to constant data can just be reloaded.</span>
-<span id="L2745"><span class="lineNum">    2745</span>              :         //  - Loads to local variables can only exist for the temp variables used for calls,</span>
-<span id="L2746"><span class="lineNum">    2746</span>              :         //    those variables are written only once so we can always load them anytime.</span>
-<span id="L2747"><span class="lineNum">    2747</span>              :         //  - Loads to global mutable variables are now allowed, but we will capture that</span>
-<span id="L2748"><span class="lineNum">    2748</span>              :         //    case in canRecompute().</span>
-<span id="L2749"><span class="lineNum">    2749</span>              :         //  - The only exception is the load of an inout param, in which case we do need</span>
-<span id="L2750"><span class="lineNum">    2750</span>              :         //    to store it because the param may be modified by the func at exit. Similarly,</span>
-<span id="L2751"><span class="lineNum">    2751</span>              :         //    this will be handled in canRecompute().</span>
-<span id="L2752"><span class="lineNum">    2752</span>              :         return false;</span>
-<span id="L2753"><span class="lineNum">    2753</span>              :     case kIROp_Call:</span>
-<span id="L2754"><span class="lineNum">    2754</span>              :         {</span>
-<span id="L2755"><span class="lineNum">    2755</span>              :             // If the callee has a preference, we should follow it.</span>
-<span id="L2756"><span class="lineNum">    2756</span> <span class="tlaGNC">           1 :             if (getCheckpointPreference(inst-&gt;getOperand(0)) ==</span></span>
-<span id="L2757"><span class="lineNum">    2757</span>              :                 CheckpointPreference::PreferRecompute)</span>
-<span id="L2758"><span class="lineNum">    2758</span>              :             {</span>
-<span id="L2759"><span class="lineNum">    2759</span>              :                 return false;</span>
-<span id="L2760"><span class="lineNum">    2760</span>              :             }</span>
-<span id="L2761"><span class="lineNum">    2761</span>              :             else if (</span>
-<span id="L2762"><span class="lineNum">    2762</span> <span class="tlaGNC">           1 :                 getCheckpointPreference(inst-&gt;getOperand(0)) ==</span></span>
-<span id="L2763"><span class="lineNum">    2763</span>              :                 CheckpointPreference::PreferCheckpoint)</span>
-<span id="L2764"><span class="lineNum">    2764</span>              :             {</span>
-<span id="L2765"><span class="lineNum">    2765</span>              :                 return true;</span>
-<span id="L2766"><span class="lineNum">    2766</span>              :             }</span>
+<span id="L2585"><span class="lineNum">    2585</span>              :     // Dump IR.</span>
+<span id="L2586"><span class="lineNum">    2586</span>              :     /*IRDumpOptions options;</span>
+<span id="L2587"><span class="lineNum">    2587</span>              :     options.flags = IRDumpOptions::Flag::DumpDebugIds;</span>
+<span id="L2588"><span class="lineNum">    2588</span>              :     options.mode = IRDumpOptions::Mode::Detailed;</span>
+<span id="L2589"><span class="lineNum">    2589</span>              :     DiagnosticSinkWriter writer(sink);</span>
+<span id="L2590"><span class="lineNum">    2590</span>              :     writer.write(&quot;### BEFORE-PROCESS-FUNC\n&quot;, strlen(&quot;### BEFORE-PROCESS-FUNC\n&quot;));</span>
+<span id="L2591"><span class="lineNum">    2591</span>              :     dumpIR(func, options, sink-&gt;getSourceManager(), &amp;writer);*/</span>
+<span id="L2592"><span class="lineNum">    2592</span>              : </span>
+<span id="L2593"><span class="lineNum">    2593</span>              :     // Determine the strategy we should use to make a primal inst available.</span>
+<span id="L2594"><span class="lineNum">    2594</span>              :     // If we decide to recompute the inst, emit the recompute inst in the corresponding</span>
+<span id="L2595"><span class="lineNum">    2595</span>              :     // recompute block.</span>
+<span id="L2596"><span class="lineNum">    2596</span>              :     //</span>
+<span id="L2597"><span class="lineNum">    2597</span> <span class="tlaGNC">           1 :     RefPtr&lt;AutodiffCheckpointPolicyBase&gt; chkPolicy = new DefaultCheckpointPolicy(func-&gt;getModule());</span></span>
+<span id="L2598"><span class="lineNum">    2598</span> <span class="tlaGNC">           1 :     chkPolicy-&gt;preparePolicy(func);</span></span>
+<span id="L2599"><span class="lineNum">    2599</span> <span class="tlaGNC">           1 :     auto primalsInfo = chkPolicy-&gt;processFunc(func, recomputeBlockMap, cloneCtx, indexedBlockInfo);</span></span>
+<span id="L2600"><span class="lineNum">    2600</span>              : </span>
+<span id="L2601"><span class="lineNum">    2601</span>              :     // Legalize the primal inst accesses by introducing local variables / arrays and emitting</span>
+<span id="L2602"><span class="lineNum">    2602</span>              :     // necessary load/store logic.</span>
+<span id="L2603"><span class="lineNum">    2603</span>              :     //</span>
+<span id="L2604"><span class="lineNum">    2604</span> <span class="tlaGNC">           1 :     auto hoistedPrimalsInfo = ensurePrimalAvailability(primalsInfo, func, indexedBlockInfo);</span></span>
+<span id="L2605"><span class="lineNum">    2605</span>              : </span>
+<span id="L2606"><span class="lineNum">    2606</span>              :     // Lower CheckpointObject insts to a no-op.</span>
+<span id="L2607"><span class="lineNum">    2607</span> <span class="tlaGNC">           1 :     lowerCheckpointObjectInsts(func);</span></span>
+<span id="L2608"><span class="lineNum">    2608</span>              : </span>
+<span id="L2609"><span class="lineNum">    2609</span> <span class="tlaGNC">           1 :     return hoistedPrimalsInfo;</span></span>
+<span id="L2610"><span class="lineNum">    2610</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2611"><span class="lineNum">    2611</span>              : </span>
+<span id="L2612"><span class="lineNum">    2612</span>              : void DefaultCheckpointPolicy::preparePolicy(IRGlobalValueWithCode* func)</span>
+<span id="L2613"><span class="lineNum">    2613</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2614"><span class="lineNum">    2614</span>              :     SLANG_UNUSED(func)</span>
+<span id="L2615"><span class="lineNum">    2615</span>              :     return;</span>
+<span id="L2616"><span class="lineNum">    2616</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2617"><span class="lineNum">    2617</span>              : </span>
+<span id="L2618"><span class="lineNum">    2618</span>              : CheckpointPreference getCheckpointPreference(IRInst* callee)</span>
+<span id="L2619"><span class="lineNum">    2619</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2620"><span class="lineNum">    2620</span> <span class="tlaGNC">           1 :     callee = getResolvedInstForDecorations(callee, true);</span></span>
+<span id="L2621"><span class="lineNum">    2621</span> <span class="tlaGNC">           1 :     for (auto decor : callee-&gt;getDecorations())</span></span>
+<span id="L2622"><span class="lineNum">    2622</span>              :     {</span>
+<span id="L2623"><span class="lineNum">    2623</span> <span class="tlaGNC">           1 :         switch (decor-&gt;getOp())</span></span>
+<span id="L2624"><span class="lineNum">    2624</span>              :         {</span>
+<span id="L2625"><span class="lineNum">    2625</span>              :         case kIROp_PreferCheckpointDecoration:</span>
+<span id="L2626"><span class="lineNum">    2626</span> <span class="tlaGNC">           1 :             return CheckpointPreference::PreferCheckpoint;</span></span>
+<span id="L2627"><span class="lineNum">    2627</span>              :         case kIROp_PreferRecomputeDecoration:</span>
+<span id="L2628"><span class="lineNum">    2628</span>              :         case kIROp_TargetIntrinsicDecoration:</span>
+<span id="L2629"><span class="lineNum">    2629</span> <span class="tlaGNC">           1 :             return CheckpointPreference::PreferRecompute;</span></span>
+<span id="L2630"><span class="lineNum">    2630</span>              :         }</span>
+<span id="L2631"><span class="lineNum">    2631</span>              :     }</span>
+<span id="L2632"><span class="lineNum">    2632</span> <span class="tlaGNC">           1 :     return CheckpointPreference::None;</span></span>
+<span id="L2633"><span class="lineNum">    2633</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2634"><span class="lineNum">    2634</span>              : </span>
+<span id="L2635"><span class="lineNum">    2635</span>              : static bool isInstInPrimalOrTransposedParameterBlocks(IRInst* inst)</span>
+<span id="L2636"><span class="lineNum">    2636</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2637"><span class="lineNum">    2637</span> <span class="tlaGNC">           1 :     auto func = getParentFunc(inst);</span></span>
+<span id="L2638"><span class="lineNum">    2638</span> <span class="tlaGNC">           1 :     if (!func)</span></span>
+<span id="L2639"><span class="lineNum">    2639</span>              :         return false;</span>
+<span id="L2640"><span class="lineNum">    2640</span> <span class="tlaGNC">           1 :     auto firstBlock = func-&gt;getFirstBlock();</span></span>
+<span id="L2641"><span class="lineNum">    2641</span> <span class="tlaGNC">           1 :     if (inst-&gt;getParent() == firstBlock)</span></span>
+<span id="L2642"><span class="lineNum">    2642</span>              :         return true;</span>
+<span id="L2643"><span class="lineNum">    2643</span> <span class="tlaGNC">           1 :     auto branch = as&lt;IRUnconditionalBranch&gt;(firstBlock-&gt;getTerminator());</span></span>
+<span id="L2644"><span class="lineNum">    2644</span> <span class="tlaGNC">           1 :     if (!branch)</span></span>
+<span id="L2645"><span class="lineNum">    2645</span>              :         return false;</span>
+<span id="L2646"><span class="lineNum">    2646</span> <span class="tlaGNC">           1 :     auto secondBlock = branch-&gt;getTargetBlock();</span></span>
+<span id="L2647"><span class="lineNum">    2647</span> <span class="tlaGNC">           1 :     if (inst-&gt;getParent() == secondBlock)</span></span>
+<span id="L2648"><span class="lineNum">    2648</span> <span class="tlaGNC">           1 :         return true;</span></span>
+<span id="L2649"><span class="lineNum">    2649</span> <span class="tlaUNC">           0 :     return false;</span></span>
+<span id="L2650"><span class="lineNum">    2650</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2651"><span class="lineNum">    2651</span>              : </span>
+<span id="L2652"><span class="lineNum">    2652</span>              : static bool shouldStoreInst(IRInst* inst)</span>
+<span id="L2653"><span class="lineNum">    2653</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2654"><span class="lineNum">    2654</span> <span class="tlaGNC">           1 :     if (!inst-&gt;getDataType())</span></span>
+<span id="L2655"><span class="lineNum">    2655</span>              :     {</span>
+<span id="L2656"><span class="lineNum">    2656</span>              :         return false;</span>
+<span id="L2657"><span class="lineNum">    2657</span>              :     }</span>
+<span id="L2658"><span class="lineNum">    2658</span>              : </span>
+<span id="L2659"><span class="lineNum">    2659</span> <span class="tlaGNC">           1 :     if (!canTypeBeStored(inst-&gt;getDataType()))</span></span>
+<span id="L2660"><span class="lineNum">    2660</span>              :         return false;</span>
+<span id="L2661"><span class="lineNum">    2661</span>              : </span>
+<span id="L2662"><span class="lineNum">    2662</span> <span class="tlaGNC">           1 :     switch (inst-&gt;getOp())</span></span>
+<span id="L2663"><span class="lineNum">    2663</span>              :     {</span>
+<span id="L2664"><span class="lineNum">    2664</span>              :     // Never store these opcodes because they are not real computations.</span>
+<span id="L2665"><span class="lineNum">    2665</span>              :     case kIROp_CastFloatToInt:</span>
+<span id="L2666"><span class="lineNum">    2666</span>              :     case kIROp_CastIntToFloat:</span>
+<span id="L2667"><span class="lineNum">    2667</span>              :     case kIROp_IntCast:</span>
+<span id="L2668"><span class="lineNum">    2668</span>              :     case kIROp_FloatCast:</span>
+<span id="L2669"><span class="lineNum">    2669</span>              :     case kIROp_MakeVectorFromScalar:</span>
+<span id="L2670"><span class="lineNum">    2670</span>              :     case kIROp_MakeMatrixFromScalar:</span>
+<span id="L2671"><span class="lineNum">    2671</span>              :     case kIROp_Reinterpret:</span>
+<span id="L2672"><span class="lineNum">    2672</span>              :     case kIROp_BitCast:</span>
+<span id="L2673"><span class="lineNum">    2673</span>              :     case kIROp_DefaultConstruct:</span>
+<span id="L2674"><span class="lineNum">    2674</span>              :     case kIROp_MakeStruct:</span>
+<span id="L2675"><span class="lineNum">    2675</span>              :     case kIROp_MakeTuple:</span>
+<span id="L2676"><span class="lineNum">    2676</span>              :     case kIROp_MakeArray:</span>
+<span id="L2677"><span class="lineNum">    2677</span>              :     case kIROp_MakeVector:</span>
+<span id="L2678"><span class="lineNum">    2678</span>              :     case kIROp_MakeMatrix:</span>
+<span id="L2679"><span class="lineNum">    2679</span>              :     case kIROp_MakeArrayFromElement:</span>
+<span id="L2680"><span class="lineNum">    2680</span>              :     case kIROp_MakeDifferentialPair:</span>
+<span id="L2681"><span class="lineNum">    2681</span>              :     case kIROp_MakeDifferentialPtrPair:</span>
+<span id="L2682"><span class="lineNum">    2682</span>              :     case kIROp_MakeOptionalNone:</span>
+<span id="L2683"><span class="lineNum">    2683</span>              :     case kIROp_MakeOptionalValue:</span>
+<span id="L2684"><span class="lineNum">    2684</span>              :     case kIROp_MakeExistential:</span>
+<span id="L2685"><span class="lineNum">    2685</span>              :     case kIROp_DifferentialPairGetDifferential:</span>
+<span id="L2686"><span class="lineNum">    2686</span>              :     case kIROp_DifferentialPairGetPrimal:</span>
+<span id="L2687"><span class="lineNum">    2687</span>              :     case kIROp_DifferentialPtrPairGetDifferential:</span>
+<span id="L2688"><span class="lineNum">    2688</span>              :     case kIROp_DifferentialPtrPairGetPrimal:</span>
+<span id="L2689"><span class="lineNum">    2689</span>              :     case kIROp_ExtractExistentialValue:</span>
+<span id="L2690"><span class="lineNum">    2690</span>              :     case kIROp_ExtractExistentialType:</span>
+<span id="L2691"><span class="lineNum">    2691</span>              :     case kIROp_ExtractExistentialWitnessTable:</span>
+<span id="L2692"><span class="lineNum">    2692</span>              :     case kIROp_LoadFromUninitializedMemory:</span>
+<span id="L2693"><span class="lineNum">    2693</span>              :     case kIROp_Poison:</span>
+<span id="L2694"><span class="lineNum">    2694</span>              :     case kIROp_GetSequentialID:</span>
+<span id="L2695"><span class="lineNum">    2695</span>              :     case kIROp_GetStringHash:</span>
+<span id="L2696"><span class="lineNum">    2696</span>              :     case kIROp_Specialize:</span>
+<span id="L2697"><span class="lineNum">    2697</span>              :     case kIROp_LookupWitnessMethod:</span>
+<span id="L2698"><span class="lineNum">    2698</span>              :     case kIROp_Param:</span>
+<span id="L2699"><span class="lineNum">    2699</span>              :     case kIROp_DetachDerivative:</span>
+<span id="L2700"><span class="lineNum">    2700</span>              :         return false;</span>
+<span id="L2701"><span class="lineNum">    2701</span>              : </span>
+<span id="L2702"><span class="lineNum">    2702</span>              :     // Never store these op codes because they are trivial to compute.</span>
+<span id="L2703"><span class="lineNum">    2703</span>              :     case kIROp_Add:</span>
+<span id="L2704"><span class="lineNum">    2704</span>              :     case kIROp_Sub:</span>
+<span id="L2705"><span class="lineNum">    2705</span>              :     case kIROp_Mul:</span>
+<span id="L2706"><span class="lineNum">    2706</span>              :     case kIROp_Div:</span>
+<span id="L2707"><span class="lineNum">    2707</span>              :     case kIROp_Neg:</span>
+<span id="L2708"><span class="lineNum">    2708</span>              :     case kIROp_Geq:</span>
+<span id="L2709"><span class="lineNum">    2709</span>              :     case kIROp_FRem:</span>
+<span id="L2710"><span class="lineNum">    2710</span>              :     case kIROp_IRem:</span>
+<span id="L2711"><span class="lineNum">    2711</span>              :     case kIROp_Leq:</span>
+<span id="L2712"><span class="lineNum">    2712</span>              :     case kIROp_Neq:</span>
+<span id="L2713"><span class="lineNum">    2713</span>              :     case kIROp_Eql:</span>
+<span id="L2714"><span class="lineNum">    2714</span>              :     case kIROp_Greater:</span>
+<span id="L2715"><span class="lineNum">    2715</span>              :     case kIROp_Less:</span>
+<span id="L2716"><span class="lineNum">    2716</span>              :     case kIROp_And:</span>
+<span id="L2717"><span class="lineNum">    2717</span>              :     case kIROp_Or:</span>
+<span id="L2718"><span class="lineNum">    2718</span>              :     case kIROp_Not:</span>
+<span id="L2719"><span class="lineNum">    2719</span>              :     case kIROp_BitNot:</span>
+<span id="L2720"><span class="lineNum">    2720</span>              :     case kIROp_BitAnd:</span>
+<span id="L2721"><span class="lineNum">    2721</span>              :     case kIROp_BitOr:</span>
+<span id="L2722"><span class="lineNum">    2722</span>              :     case kIROp_BitXor:</span>
+<span id="L2723"><span class="lineNum">    2723</span>              :     case kIROp_Lsh:</span>
+<span id="L2724"><span class="lineNum">    2724</span>              :     case kIROp_Rsh:</span>
+<span id="L2725"><span class="lineNum">    2725</span>              :     case kIROp_Select:</span>
+<span id="L2726"><span class="lineNum">    2726</span>              :         return false;</span>
+<span id="L2727"><span class="lineNum">    2727</span>              : </span>
+<span id="L2728"><span class="lineNum">    2728</span>              :     case kIROp_GetElement:</span>
+<span id="L2729"><span class="lineNum">    2729</span>              :     case kIROp_FieldExtract:</span>
+<span id="L2730"><span class="lineNum">    2730</span>              :     case kIROp_Swizzle:</span>
+<span id="L2731"><span class="lineNum">    2731</span>              :     case kIROp_UpdateElement:</span>
+<span id="L2732"><span class="lineNum">    2732</span>              :     case kIROp_OptionalHasValue:</span>
+<span id="L2733"><span class="lineNum">    2733</span>              :     case kIROp_GetOptionalValue:</span>
+<span id="L2734"><span class="lineNum">    2734</span>              :     case kIROp_MatrixReshape:</span>
+<span id="L2735"><span class="lineNum">    2735</span>              :     case kIROp_VectorReshape:</span>
+<span id="L2736"><span class="lineNum">    2736</span>              :     case kIROp_GetTupleElement:</span>
+<span id="L2737"><span class="lineNum">    2737</span>              :     case kIROp_LoopExitValue:</span>
+<span id="L2738"><span class="lineNum">    2738</span>              :         return false;</span>
+<span id="L2739"><span class="lineNum">    2739</span>              : </span>
+<span id="L2740"><span class="lineNum">    2740</span>              :     case kIROp_Load:</span>
+<span id="L2741"><span class="lineNum">    2741</span>              :         // In general, don&#x27;t store loads, because:</span>
+<span id="L2742"><span class="lineNum">    2742</span>              :         //  - Loads to constant data can just be reloaded.</span>
+<span id="L2743"><span class="lineNum">    2743</span>              :         //  - Loads to local variables can only exist for the temp variables used for calls,</span>
+<span id="L2744"><span class="lineNum">    2744</span>              :         //    those variables are written only once so we can always load them anytime.</span>
+<span id="L2745"><span class="lineNum">    2745</span>              :         //  - Loads to global mutable variables are now allowed, but we will capture that</span>
+<span id="L2746"><span class="lineNum">    2746</span>              :         //    case in canRecompute().</span>
+<span id="L2747"><span class="lineNum">    2747</span>              :         //  - The only exception is the load of an inout param, in which case we do need</span>
+<span id="L2748"><span class="lineNum">    2748</span>              :         //    to store it because the param may be modified by the func at exit. Similarly,</span>
+<span id="L2749"><span class="lineNum">    2749</span>              :         //    this will be handled in canRecompute().</span>
+<span id="L2750"><span class="lineNum">    2750</span>              :         return false;</span>
+<span id="L2751"><span class="lineNum">    2751</span>              :     case kIROp_Call:</span>
+<span id="L2752"><span class="lineNum">    2752</span>              :         {</span>
+<span id="L2753"><span class="lineNum">    2753</span>              :             // If the callee has a preference, we should follow it.</span>
+<span id="L2754"><span class="lineNum">    2754</span> <span class="tlaGNC">           1 :             if (getCheckpointPreference(inst-&gt;getOperand(0)) ==</span></span>
+<span id="L2755"><span class="lineNum">    2755</span>              :                 CheckpointPreference::PreferRecompute)</span>
+<span id="L2756"><span class="lineNum">    2756</span>              :             {</span>
+<span id="L2757"><span class="lineNum">    2757</span>              :                 return false;</span>
+<span id="L2758"><span class="lineNum">    2758</span>              :             }</span>
+<span id="L2759"><span class="lineNum">    2759</span>              :             else if (</span>
+<span id="L2760"><span class="lineNum">    2760</span> <span class="tlaGNC">           1 :                 getCheckpointPreference(inst-&gt;getOperand(0)) ==</span></span>
+<span id="L2761"><span class="lineNum">    2761</span>              :                 CheckpointPreference::PreferCheckpoint)</span>
+<span id="L2762"><span class="lineNum">    2762</span>              :             {</span>
+<span id="L2763"><span class="lineNum">    2763</span>              :                 return true;</span>
+<span id="L2764"><span class="lineNum">    2764</span>              :             }</span>
+<span id="L2765"><span class="lineNum">    2765</span>              : </span>
+<span id="L2766"><span class="lineNum">    2766</span> <span class="tlaGNC">           1 :             IRInst* effectiveInst = inst-&gt;getOperand(0);</span></span>
 <span id="L2767"><span class="lineNum">    2767</span>              : </span>
-<span id="L2768"><span class="lineNum">    2768</span> <span class="tlaGNC">           1 :             IRInst* effectiveInst = inst-&gt;getOperand(0);</span></span>
-<span id="L2769"><span class="lineNum">    2769</span>              : </span>
-<span id="L2770"><span class="lineNum">    2770</span>              :             // If not, we&#x27;ll default to recomputing calls that don&#x27;t have side effects &amp; don&#x27;t</span>
-<span id="L2771"><span class="lineNum">    2771</span>              :             // load from non-local variables. A previous data-flow pass should have already tagged</span>
-<span id="L2772"><span class="lineNum">    2772</span>              :             // functions with the appropriate decorations.</span>
-<span id="L2773"><span class="lineNum">    2773</span>              :             //</span>
-<span id="L2774"><span class="lineNum">    2774</span> <span class="tlaGNC">           1 :             if (isReadNoneCallee(effectiveInst))</span></span>
-<span id="L2775"><span class="lineNum">    2775</span>              :                 return false;</span>
-<span id="L2776"><span class="lineNum">    2776</span>              : </span>
-<span id="L2777"><span class="lineNum">    2777</span>              :             break;</span>
-<span id="L2778"><span class="lineNum">    2778</span>              :         }</span>
-<span id="L2779"><span class="lineNum">    2779</span>              :     case kIROp_CheckpointObject:</span>
-<span id="L2780"><span class="lineNum">    2780</span>              :         // Special inst for when a value must be stored.</span>
-<span id="L2781"><span class="lineNum">    2781</span>              :         return true;</span>
-<span id="L2782"><span class="lineNum">    2782</span>              :     default:</span>
-<span id="L2783"><span class="lineNum">    2783</span>              :         break;</span>
-<span id="L2784"><span class="lineNum">    2784</span>              :     }</span>
-<span id="L2785"><span class="lineNum">    2785</span>              : </span>
-<span id="L2786"><span class="lineNum">    2786</span> <span class="tlaGNC">           1 :     if (as&lt;IRType&gt;(inst))</span></span>
-<span id="L2787"><span class="lineNum">    2787</span> <span class="tlaGNC">           1 :         return false;</span></span>
-<span id="L2788"><span class="lineNum">    2788</span>              : </span>
-<span id="L2789"><span class="lineNum">    2789</span> <span class="tlaGNC">           1 :     return true;</span></span>
-<span id="L2790"><span class="lineNum">    2790</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2791"><span class="lineNum">    2791</span>              : </span>
-<span id="L2792"><span class="lineNum">    2792</span>              : static bool shouldStoreVar(IRVar* var)</span>
-<span id="L2793"><span class="lineNum">    2793</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2794"><span class="lineNum">    2794</span> <span class="tlaGNC">           1 :     if (const auto typeDecor = var-&gt;findDecoration&lt;IRBackwardDerivativePrimalContextDecoration&gt;();</span></span>
-<span id="L2795"><span class="lineNum">    2795</span> <span class="tlaGNC">           1 :         typeDecor)</span></span>
-<span id="L2796"><span class="lineNum">    2796</span>              :     {</span>
-<span id="L2797"><span class="lineNum">    2797</span>              :         // If we are specializing a callee&#x27;s intermediate context with types that can&#x27;t be stored,</span>
-<span id="L2798"><span class="lineNum">    2798</span>              :         // we can&#x27;t store the entire context.</span>
-<span id="L2799"><span class="lineNum">    2799</span> <span class="tlaUNC">           0 :         if (auto spec = as&lt;IRSpecialize&gt;(as&lt;IRPtrTypeBase&gt;(var-&gt;getDataType())-&gt;getValueType()))</span></span>
-<span id="L2800"><span class="lineNum">    2800</span>              :         {</span>
-<span id="L2801"><span class="lineNum">    2801</span> <span class="tlaUNC">           0 :             for (UInt i = 0; i &lt; spec-&gt;getArgCount(); i++)</span></span>
-<span id="L2802"><span class="lineNum">    2802</span>              :             {</span>
-<span id="L2803"><span class="lineNum">    2803</span> <span class="tlaUNC">           0 :                 if (!canTypeBeStored(spec-&gt;getArg(i)))</span></span>
-<span id="L2804"><span class="lineNum">    2804</span>              :                     return false;</span>
-<span id="L2805"><span class="lineNum">    2805</span>              :             }</span>
-<span id="L2806"><span class="lineNum">    2806</span>              :         }</span>
-<span id="L2807"><span class="lineNum">    2807</span>              :     }</span>
-<span id="L2808"><span class="lineNum">    2808</span>              : </span>
-<span id="L2809"><span class="lineNum">    2809</span> <span class="tlaGNC">           1 :     auto storeUse = findLatestUniqueWriteUse(var);</span></span>
-<span id="L2810"><span class="lineNum">    2810</span> <span class="tlaGNC">           1 :     if (storeUse)</span></span>
-<span id="L2811"><span class="lineNum">    2811</span>              :     {</span>
-<span id="L2812"><span class="lineNum">    2812</span> <span class="tlaGNC">           1 :         if (!canTypeBeStored(as&lt;IRPtrTypeBase&gt;(var-&gt;getDataType())-&gt;getValueType()))</span></span>
-<span id="L2813"><span class="lineNum">    2813</span>              :             return false;</span>
-<span id="L2814"><span class="lineNum">    2814</span> <span class="tlaGNC">           1 :         if (auto callUser = as&lt;IRCall&gt;(storeUse-&gt;getUser()))</span></span>
-<span id="L2815"><span class="lineNum">    2815</span>              :         {</span>
-<span id="L2816"><span class="lineNum">    2816</span>              :             // If the var is being written to by a call, the decision</span>
-<span id="L2817"><span class="lineNum">    2817</span>              :             // of the var will be the same as the decision for the call.</span>
-<span id="L2818"><span class="lineNum">    2818</span> <span class="tlaGNC">           1 :             return shouldStoreInst(callUser);</span></span>
-<span id="L2819"><span class="lineNum">    2819</span>              :         }</span>
-<span id="L2820"><span class="lineNum">    2820</span>              :         // Default behavior is to recompute stuff.</span>
-<span id="L2821"><span class="lineNum">    2821</span>              :         return false;</span>
-<span id="L2822"><span class="lineNum">    2822</span>              :     }</span>
-<span id="L2823"><span class="lineNum">    2823</span>              :     // If the var has never been written to, don&#x27;t store it.</span>
-<span id="L2824"><span class="lineNum">    2824</span> <span class="tlaUNC">           0 :     return false;</span></span>
-<span id="L2825"><span class="lineNum">    2825</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2826"><span class="lineNum">    2826</span>              : </span>
-<span id="L2827"><span class="lineNum">    2827</span>              : bool DefaultCheckpointPolicy::canRecompute(UseOrPseudoUse use)</span>
-<span id="L2828"><span class="lineNum">    2828</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2829"><span class="lineNum">    2829</span> <span class="tlaGNC">           1 :     if (auto load = as&lt;IRLoad&gt;(use.usedVal))</span></span>
-<span id="L2830"><span class="lineNum">    2830</span>              :     {</span>
-<span id="L2831"><span class="lineNum">    2831</span> <span class="tlaGNC">           1 :         auto ptr = load-&gt;getPtr();</span></span>
-<span id="L2832"><span class="lineNum">    2832</span>              : </span>
-<span id="L2833"><span class="lineNum">    2833</span>              :         // We can&#x27;t recompute a `load` is if it is a load from a global mutable</span>
-<span id="L2834"><span class="lineNum">    2834</span>              :         // variable.</span>
-<span id="L2835"><span class="lineNum">    2835</span> <span class="tlaGNC">           1 :         if (isGlobalOrUnknownMutableAddress(getParentFunc(load), ptr))</span></span>
-<span id="L2836"><span class="lineNum">    2836</span>              :             return false;</span>
-<span id="L2837"><span class="lineNum">    2837</span>              : </span>
-<span id="L2838"><span class="lineNum">    2838</span>              :         // We can&#x27;t recompute a &#x27;load&#x27; from a mutable function parameter.</span>
-<span id="L2839"><span class="lineNum">    2839</span> <span class="tlaGNC">           1 :         if (as&lt;IRParam&gt;(ptr) || as&lt;IRVar&gt;(ptr))</span></span>
-<span id="L2840"><span class="lineNum">    2840</span>              :         {</span>
-<span id="L2841"><span class="lineNum">    2841</span>              :             // An exception is a load of a constref parameter, which should</span>
-<span id="L2842"><span class="lineNum">    2842</span>              :             // remain constant throughout the function.</span>
-<span id="L2843"><span class="lineNum">    2843</span> <span class="tlaGNC">           1 :             if (as&lt;IRBorrowInParamType&gt;(getRootAddr(ptr)-&gt;getDataType()))</span></span>
-<span id="L2844"><span class="lineNum">    2844</span>              :                 return true;</span>
-<span id="L2845"><span class="lineNum">    2845</span> <span class="tlaGNC">           1 :             if (isInstInPrimalOrTransposedParameterBlocks(ptr))</span></span>
-<span id="L2846"><span class="lineNum">    2846</span>              :                 return false;</span>
-<span id="L2847"><span class="lineNum">    2847</span>              :         }</span>
-<span id="L2848"><span class="lineNum">    2848</span>              : </span>
-<span id="L2849"><span class="lineNum">    2849</span>              :         // We also can&#x27;t recompute a `load` from an element of a reference parameter. Address</span>
-<span id="L2850"><span class="lineNum">    2850</span>              :         // elimination leaves a reference parameter in memory, so its elements are loaded through</span>
-<span id="L2851"><span class="lineNum">    2851</span>              :         // element addresses, and the storage may change before the backward pass. No function</span>
-<span id="L2852"><span class="lineNum">    2852</span>              :         // with a reference parameter is differentiated today, so this applies only once that is</span>
-<span id="L2853"><span class="lineNum">    2853</span>              :         // supported.</span>
-<span id="L2854"><span class="lineNum">    2854</span>              :         //</span>
-<span id="L2855"><span class="lineNum">    2855</span> <span class="tlaGNC">           1 :         if (auto rootParam = as&lt;IRParam&gt;(getRootAddr(ptr)))</span></span>
-<span id="L2856"><span class="lineNum">    2856</span>              :         {</span>
-<span id="L2857"><span class="lineNum">    2857</span> <span class="tlaUNC">           0 :             if (as&lt;IRRefParamType&gt;(rootParam-&gt;getDataType()))</span></span>
-<span id="L2858"><span class="lineNum">    2858</span>              :                 return false;</span>
-<span id="L2859"><span class="lineNum">    2859</span>              :         }</span>
-<span id="L2860"><span class="lineNum">    2860</span>              :     }</span>
-<span id="L2861"><span class="lineNum">    2861</span> <span class="tlaGNC">           1 :     else if (auto param = as&lt;IRParam&gt;(use.usedVal))</span></span>
-<span id="L2862"><span class="lineNum">    2862</span>              :     {</span>
-<span id="L2863"><span class="lineNum">    2863</span> <span class="tlaGNC">           1 :         if (inductionValueInsts.containsKey(param))</span></span>
-<span id="L2864"><span class="lineNum">    2864</span>              :             return true;</span>
-<span id="L2865"><span class="lineNum">    2865</span>              : </span>
-<span id="L2866"><span class="lineNum">    2866</span>              :         // We can recompute a phi param if it is not in a loop start block.</span>
-<span id="L2867"><span class="lineNum">    2867</span> <span class="tlaGNC">           1 :         auto parentBlock = as&lt;IRBlock&gt;(param-&gt;getParent());</span></span>
-<span id="L2868"><span class="lineNum">    2868</span> <span class="tlaGNC">           1 :         for (auto pred : parentBlock-&gt;getPredecessors())</span></span>
-<span id="L2869"><span class="lineNum">    2869</span>              :         {</span>
-<span id="L2870"><span class="lineNum">    2870</span> <span class="tlaGNC">           1 :             if (auto loop = as&lt;IRLoop&gt;(pred-&gt;getTerminator()))</span></span>
-<span id="L2871"><span class="lineNum">    2871</span>              :             {</span>
-<span id="L2872"><span class="lineNum">    2872</span> <span class="tlaGNC">           1 :                 if (loop-&gt;getTargetBlock() == parentBlock)</span></span>
-<span id="L2873"><span class="lineNum">    2873</span>              :                     return false;</span>
-<span id="L2874"><span class="lineNum">    2874</span>              :             }</span>
-<span id="L2875"><span class="lineNum">    2875</span>              :         }</span>
-<span id="L2876"><span class="lineNum">    2876</span>              : </span>
-<span id="L2877"><span class="lineNum">    2877</span>              :         // We can&#x27;t recompute function parameters. (param is in the first block of a function)</span>
-<span id="L2878"><span class="lineNum">    2878</span> <span class="tlaGNC">           1 :         if (auto paramParentBlock = as&lt;IRBlock&gt;(param-&gt;getParent()))</span></span>
-<span id="L2879"><span class="lineNum">    2879</span>              :         {</span>
-<span id="L2880"><span class="lineNum">    2880</span> <span class="tlaGNC">           1 :             if (paramParentBlock == paramParentBlock-&gt;getParent()-&gt;getFirstBlock())</span></span>
-<span id="L2881"><span class="lineNum">    2881</span>              :             {</span>
-<span id="L2882"><span class="lineNum">    2882</span>              :                 return false;</span>
-<span id="L2883"><span class="lineNum">    2883</span>              :             }</span>
-<span id="L2884"><span class="lineNum">    2884</span>              :         }</span>
-<span id="L2885"><span class="lineNum">    2885</span>              :     }</span>
-<span id="L2886"><span class="lineNum">    2886</span> <span class="tlaGNC">           1 :     else if (auto exitValue = as&lt;IRLoopExitValue&gt;(use.usedVal))</span></span>
-<span id="L2887"><span class="lineNum">    2887</span>              :     {</span>
-<span id="L2888"><span class="lineNum">    2888</span> <span class="tlaGNC">           1 :         if (loopExitValueInsts.containsKey(exitValue-&gt;getVal()))</span></span>
-<span id="L2889"><span class="lineNum">    2889</span>              :             return true;</span>
-<span id="L2890"><span class="lineNum">    2890</span>              :         else</span>
-<span id="L2891"><span class="lineNum">    2891</span> <span class="tlaGNC">           1 :             return false;</span></span>
-<span id="L2892"><span class="lineNum">    2892</span>              :     }</span>
-<span id="L2893"><span class="lineNum">    2893</span> <span class="tlaGNC">           1 :     return true;</span></span>
-<span id="L2894"><span class="lineNum">    2894</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2895"><span class="lineNum">    2895</span>              : </span>
-<span id="L2896"><span class="lineNum">    2896</span>              : HoistResult DefaultCheckpointPolicy::classify(UseOrPseudoUse use)</span>
-<span id="L2897"><span class="lineNum">    2897</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2898"><span class="lineNum">    2898</span>              :     // Store all that we can.. by default, classify will only be called on relevant differential</span>
-<span id="L2899"><span class="lineNum">    2899</span>              :     // uses (or on uses in a &#x27;recompute&#x27; inst)</span>
-<span id="L2900"><span class="lineNum">    2900</span>              :     //</span>
-<span id="L2901"><span class="lineNum">    2901</span> <span class="tlaGNC">           1 :     if (auto var = as&lt;IRVar&gt;(use.usedVal))</span></span>
-<span id="L2902"><span class="lineNum">    2902</span>              :     {</span>
-<span id="L2903"><span class="lineNum">    2903</span> <span class="tlaGNC">           1 :         if (shouldStoreVar(var))</span></span>
-<span id="L2904"><span class="lineNum">    2904</span>              :             return HoistResult::store(var);</span>
-<span id="L2905"><span class="lineNum">    2905</span>              :         else</span>
-<span id="L2906"><span class="lineNum">    2906</span> <span class="tlaGNC">           1 :             return HoistResult::recompute(var);</span></span>
-<span id="L2907"><span class="lineNum">    2907</span>              :     }</span>
-<span id="L2908"><span class="lineNum">    2908</span>              :     else</span>
-<span id="L2909"><span class="lineNum">    2909</span>              :     {</span>
-<span id="L2910"><span class="lineNum">    2910</span> <span class="tlaGNC">           1 :         if (shouldStoreInst(use.usedVal))</span></span>
-<span id="L2911"><span class="lineNum">    2911</span>              :         {</span>
-<span id="L2912"><span class="lineNum">    2912</span>              :             return HoistResult::store(use.usedVal);</span>
-<span id="L2913"><span class="lineNum">    2913</span>              :         }</span>
-<span id="L2914"><span class="lineNum">    2914</span>              :         else</span>
-<span id="L2915"><span class="lineNum">    2915</span>              :         {</span>
-<span id="L2916"><span class="lineNum">    2916</span>              :             // We may not be able to recompute due to limitations of</span>
-<span id="L2917"><span class="lineNum">    2917</span>              :             // the unzip pass. If so we will store the result.</span>
-<span id="L2918"><span class="lineNum">    2918</span> <span class="tlaGNC">           1 :             if (canRecompute(use))</span></span>
-<span id="L2919"><span class="lineNum">    2919</span> <span class="tlaGNC">           1 :                 return HoistResult::recompute(use.usedVal);</span></span>
-<span id="L2920"><span class="lineNum">    2920</span>              : </span>
-<span id="L2921"><span class="lineNum">    2921</span>              :             // The fallback is to store.</span>
-<span id="L2922"><span class="lineNum">    2922</span> <span class="tlaGNC">           1 :             return HoistResult::store(use.usedVal);</span></span>
-<span id="L2923"><span class="lineNum">    2923</span>              :         }</span>
-<span id="L2924"><span class="lineNum">    2924</span>              :     }</span>
-<span id="L2925"><span class="lineNum">    2925</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2926"><span class="lineNum">    2926</span>              : }; // namespace Slang</span>
+<span id="L2768"><span class="lineNum">    2768</span>              :             // If not, we&#x27;ll default to recomputing calls that don&#x27;t have side effects &amp; don&#x27;t</span>
+<span id="L2769"><span class="lineNum">    2769</span>              :             // load from non-local variables. A previous data-flow pass should have already tagged</span>
+<span id="L2770"><span class="lineNum">    2770</span>              :             // functions with the appropriate decorations.</span>
+<span id="L2771"><span class="lineNum">    2771</span>              :             //</span>
+<span id="L2772"><span class="lineNum">    2772</span> <span class="tlaGNC">           1 :             if (isReadNoneCallee(effectiveInst))</span></span>
+<span id="L2773"><span class="lineNum">    2773</span>              :                 return false;</span>
+<span id="L2774"><span class="lineNum">    2774</span>              : </span>
+<span id="L2775"><span class="lineNum">    2775</span>              :             break;</span>
+<span id="L2776"><span class="lineNum">    2776</span>              :         }</span>
+<span id="L2777"><span class="lineNum">    2777</span>              :     case kIROp_CheckpointObject:</span>
+<span id="L2778"><span class="lineNum">    2778</span>              :         // Special inst for when a value must be stored.</span>
+<span id="L2779"><span class="lineNum">    2779</span>              :         return true;</span>
+<span id="L2780"><span class="lineNum">    2780</span>              :     default:</span>
+<span id="L2781"><span class="lineNum">    2781</span>              :         break;</span>
+<span id="L2782"><span class="lineNum">    2782</span>              :     }</span>
+<span id="L2783"><span class="lineNum">    2783</span>              : </span>
+<span id="L2784"><span class="lineNum">    2784</span> <span class="tlaGNC">           1 :     if (as&lt;IRType&gt;(inst))</span></span>
+<span id="L2785"><span class="lineNum">    2785</span> <span class="tlaGNC">           1 :         return false;</span></span>
+<span id="L2786"><span class="lineNum">    2786</span>              : </span>
+<span id="L2787"><span class="lineNum">    2787</span> <span class="tlaGNC">           1 :     return true;</span></span>
+<span id="L2788"><span class="lineNum">    2788</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2789"><span class="lineNum">    2789</span>              : </span>
+<span id="L2790"><span class="lineNum">    2790</span>              : static bool shouldStoreVar(IRVar* var)</span>
+<span id="L2791"><span class="lineNum">    2791</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2792"><span class="lineNum">    2792</span> <span class="tlaGNC">           1 :     if (const auto typeDecor = var-&gt;findDecoration&lt;IRBackwardDerivativePrimalContextDecoration&gt;();</span></span>
+<span id="L2793"><span class="lineNum">    2793</span> <span class="tlaGNC">           1 :         typeDecor)</span></span>
+<span id="L2794"><span class="lineNum">    2794</span>              :     {</span>
+<span id="L2795"><span class="lineNum">    2795</span>              :         // If we are specializing a callee&#x27;s intermediate context with types that can&#x27;t be stored,</span>
+<span id="L2796"><span class="lineNum">    2796</span>              :         // we can&#x27;t store the entire context.</span>
+<span id="L2797"><span class="lineNum">    2797</span> <span class="tlaUNC">           0 :         if (auto spec = as&lt;IRSpecialize&gt;(as&lt;IRPtrTypeBase&gt;(var-&gt;getDataType())-&gt;getValueType()))</span></span>
+<span id="L2798"><span class="lineNum">    2798</span>              :         {</span>
+<span id="L2799"><span class="lineNum">    2799</span> <span class="tlaUNC">           0 :             for (UInt i = 0; i &lt; spec-&gt;getArgCount(); i++)</span></span>
+<span id="L2800"><span class="lineNum">    2800</span>              :             {</span>
+<span id="L2801"><span class="lineNum">    2801</span> <span class="tlaUNC">           0 :                 if (!canTypeBeStored(spec-&gt;getArg(i)))</span></span>
+<span id="L2802"><span class="lineNum">    2802</span>              :                     return false;</span>
+<span id="L2803"><span class="lineNum">    2803</span>              :             }</span>
+<span id="L2804"><span class="lineNum">    2804</span>              :         }</span>
+<span id="L2805"><span class="lineNum">    2805</span>              :     }</span>
+<span id="L2806"><span class="lineNum">    2806</span>              : </span>
+<span id="L2807"><span class="lineNum">    2807</span> <span class="tlaGNC">           1 :     auto storeUse = findLatestUniqueWriteUse(var);</span></span>
+<span id="L2808"><span class="lineNum">    2808</span> <span class="tlaGNC">           1 :     if (storeUse)</span></span>
+<span id="L2809"><span class="lineNum">    2809</span>              :     {</span>
+<span id="L2810"><span class="lineNum">    2810</span> <span class="tlaGNC">           1 :         if (!canTypeBeStored(as&lt;IRPtrTypeBase&gt;(var-&gt;getDataType())-&gt;getValueType()))</span></span>
+<span id="L2811"><span class="lineNum">    2811</span>              :             return false;</span>
+<span id="L2812"><span class="lineNum">    2812</span> <span class="tlaGNC">           1 :         if (auto callUser = as&lt;IRCall&gt;(storeUse-&gt;getUser()))</span></span>
+<span id="L2813"><span class="lineNum">    2813</span>              :         {</span>
+<span id="L2814"><span class="lineNum">    2814</span>              :             // If the var is being written to by a call, the decision</span>
+<span id="L2815"><span class="lineNum">    2815</span>              :             // of the var will be the same as the decision for the call.</span>
+<span id="L2816"><span class="lineNum">    2816</span> <span class="tlaGNC">           1 :             return shouldStoreInst(callUser);</span></span>
+<span id="L2817"><span class="lineNum">    2817</span>              :         }</span>
+<span id="L2818"><span class="lineNum">    2818</span>              :         // Default behavior is to recompute stuff.</span>
+<span id="L2819"><span class="lineNum">    2819</span>              :         return false;</span>
+<span id="L2820"><span class="lineNum">    2820</span>              :     }</span>
+<span id="L2821"><span class="lineNum">    2821</span>              :     // If the var has never been written to, don&#x27;t store it.</span>
+<span id="L2822"><span class="lineNum">    2822</span> <span class="tlaUNC">           0 :     return false;</span></span>
+<span id="L2823"><span class="lineNum">    2823</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2824"><span class="lineNum">    2824</span>              : </span>
+<span id="L2825"><span class="lineNum">    2825</span>              : bool DefaultCheckpointPolicy::canRecompute(UseOrPseudoUse use)</span>
+<span id="L2826"><span class="lineNum">    2826</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2827"><span class="lineNum">    2827</span> <span class="tlaGNC">           1 :     if (auto load = as&lt;IRLoad&gt;(use.usedVal))</span></span>
+<span id="L2828"><span class="lineNum">    2828</span>              :     {</span>
+<span id="L2829"><span class="lineNum">    2829</span> <span class="tlaGNC">           1 :         auto ptr = load-&gt;getPtr();</span></span>
+<span id="L2830"><span class="lineNum">    2830</span>              : </span>
+<span id="L2831"><span class="lineNum">    2831</span>              :         // We can&#x27;t recompute a `load` is if it is a load from a global mutable</span>
+<span id="L2832"><span class="lineNum">    2832</span>              :         // variable.</span>
+<span id="L2833"><span class="lineNum">    2833</span> <span class="tlaGNC">           1 :         if (isGlobalOrUnknownMutableAddress(getParentFunc(load), ptr))</span></span>
+<span id="L2834"><span class="lineNum">    2834</span>              :             return false;</span>
+<span id="L2835"><span class="lineNum">    2835</span>              : </span>
+<span id="L2836"><span class="lineNum">    2836</span>              :         // We can&#x27;t recompute a &#x27;load&#x27; from a mutable function parameter.</span>
+<span id="L2837"><span class="lineNum">    2837</span> <span class="tlaGNC">           1 :         if (as&lt;IRParam&gt;(ptr) || as&lt;IRVar&gt;(ptr))</span></span>
+<span id="L2838"><span class="lineNum">    2838</span>              :         {</span>
+<span id="L2839"><span class="lineNum">    2839</span>              :             // An exception is a load of a constref parameter, which should</span>
+<span id="L2840"><span class="lineNum">    2840</span>              :             // remain constant throughout the function.</span>
+<span id="L2841"><span class="lineNum">    2841</span> <span class="tlaGNC">           1 :             if (as&lt;IRBorrowInParamType&gt;(getRootAddr(ptr)-&gt;getDataType()))</span></span>
+<span id="L2842"><span class="lineNum">    2842</span>              :                 return true;</span>
+<span id="L2843"><span class="lineNum">    2843</span> <span class="tlaGNC">           1 :             if (isInstInPrimalOrTransposedParameterBlocks(ptr))</span></span>
+<span id="L2844"><span class="lineNum">    2844</span>              :                 return false;</span>
+<span id="L2845"><span class="lineNum">    2845</span>              :         }</span>
+<span id="L2846"><span class="lineNum">    2846</span>              : </span>
+<span id="L2847"><span class="lineNum">    2847</span>              :         // We also can&#x27;t recompute a `load` from an element of a reference parameter. Address</span>
+<span id="L2848"><span class="lineNum">    2848</span>              :         // elimination leaves a reference parameter in memory, so its elements are loaded through</span>
+<span id="L2849"><span class="lineNum">    2849</span>              :         // element addresses, and the storage may change before the backward pass. No function</span>
+<span id="L2850"><span class="lineNum">    2850</span>              :         // with a reference parameter is differentiated today, so this applies only once that is</span>
+<span id="L2851"><span class="lineNum">    2851</span>              :         // supported.</span>
+<span id="L2852"><span class="lineNum">    2852</span>              :         //</span>
+<span id="L2853"><span class="lineNum">    2853</span> <span class="tlaGNC">           1 :         if (auto rootParam = as&lt;IRParam&gt;(getRootAddr(ptr)))</span></span>
+<span id="L2854"><span class="lineNum">    2854</span>              :         {</span>
+<span id="L2855"><span class="lineNum">    2855</span> <span class="tlaUNC">           0 :             if (as&lt;IRRefParamType&gt;(rootParam-&gt;getDataType()))</span></span>
+<span id="L2856"><span class="lineNum">    2856</span>              :                 return false;</span>
+<span id="L2857"><span class="lineNum">    2857</span>              :         }</span>
+<span id="L2858"><span class="lineNum">    2858</span>              :     }</span>
+<span id="L2859"><span class="lineNum">    2859</span> <span class="tlaGNC">           1 :     else if (auto param = as&lt;IRParam&gt;(use.usedVal))</span></span>
+<span id="L2860"><span class="lineNum">    2860</span>              :     {</span>
+<span id="L2861"><span class="lineNum">    2861</span> <span class="tlaGNC">           1 :         if (inductionValueInsts.containsKey(param))</span></span>
+<span id="L2862"><span class="lineNum">    2862</span>              :             return true;</span>
+<span id="L2863"><span class="lineNum">    2863</span>              : </span>
+<span id="L2864"><span class="lineNum">    2864</span>              :         // We can recompute a phi param if it is not in a loop start block.</span>
+<span id="L2865"><span class="lineNum">    2865</span> <span class="tlaGNC">           1 :         auto parentBlock = as&lt;IRBlock&gt;(param-&gt;getParent());</span></span>
+<span id="L2866"><span class="lineNum">    2866</span> <span class="tlaGNC">           1 :         for (auto pred : parentBlock-&gt;getPredecessors())</span></span>
+<span id="L2867"><span class="lineNum">    2867</span>              :         {</span>
+<span id="L2868"><span class="lineNum">    2868</span> <span class="tlaGNC">           1 :             if (auto loop = as&lt;IRLoop&gt;(pred-&gt;getTerminator()))</span></span>
+<span id="L2869"><span class="lineNum">    2869</span>              :             {</span>
+<span id="L2870"><span class="lineNum">    2870</span> <span class="tlaGNC">           1 :                 if (loop-&gt;getTargetBlock() == parentBlock)</span></span>
+<span id="L2871"><span class="lineNum">    2871</span>              :                     return false;</span>
+<span id="L2872"><span class="lineNum">    2872</span>              :             }</span>
+<span id="L2873"><span class="lineNum">    2873</span>              :         }</span>
+<span id="L2874"><span class="lineNum">    2874</span>              : </span>
+<span id="L2875"><span class="lineNum">    2875</span>              :         // We can&#x27;t recompute function parameters. (param is in the first block of a function)</span>
+<span id="L2876"><span class="lineNum">    2876</span> <span class="tlaGNC">           1 :         if (auto paramParentBlock = as&lt;IRBlock&gt;(param-&gt;getParent()))</span></span>
+<span id="L2877"><span class="lineNum">    2877</span>              :         {</span>
+<span id="L2878"><span class="lineNum">    2878</span> <span class="tlaGNC">           1 :             if (paramParentBlock == paramParentBlock-&gt;getParent()-&gt;getFirstBlock())</span></span>
+<span id="L2879"><span class="lineNum">    2879</span>              :             {</span>
+<span id="L2880"><span class="lineNum">    2880</span>              :                 return false;</span>
+<span id="L2881"><span class="lineNum">    2881</span>              :             }</span>
+<span id="L2882"><span class="lineNum">    2882</span>              :         }</span>
+<span id="L2883"><span class="lineNum">    2883</span>              :     }</span>
+<span id="L2884"><span class="lineNum">    2884</span> <span class="tlaGNC">           1 :     else if (auto exitValue = as&lt;IRLoopExitValue&gt;(use.usedVal))</span></span>
+<span id="L2885"><span class="lineNum">    2885</span>              :     {</span>
+<span id="L2886"><span class="lineNum">    2886</span> <span class="tlaGNC">           1 :         if (loopExitValueInsts.containsKey(exitValue-&gt;getVal()))</span></span>
+<span id="L2887"><span class="lineNum">    2887</span>              :             return true;</span>
+<span id="L2888"><span class="lineNum">    2888</span>              :         else</span>
+<span id="L2889"><span class="lineNum">    2889</span> <span class="tlaGNC">           1 :             return false;</span></span>
+<span id="L2890"><span class="lineNum">    2890</span>              :     }</span>
+<span id="L2891"><span class="lineNum">    2891</span> <span class="tlaGNC">           1 :     return true;</span></span>
+<span id="L2892"><span class="lineNum">    2892</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2893"><span class="lineNum">    2893</span>              : </span>
+<span id="L2894"><span class="lineNum">    2894</span>              : HoistResult DefaultCheckpointPolicy::classify(UseOrPseudoUse use)</span>
+<span id="L2895"><span class="lineNum">    2895</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2896"><span class="lineNum">    2896</span>              :     // Store all that we can.. by default, classify will only be called on relevant differential</span>
+<span id="L2897"><span class="lineNum">    2897</span>              :     // uses (or on uses in a &#x27;recompute&#x27; inst)</span>
+<span id="L2898"><span class="lineNum">    2898</span>              :     //</span>
+<span id="L2899"><span class="lineNum">    2899</span> <span class="tlaGNC">           1 :     if (auto var = as&lt;IRVar&gt;(use.usedVal))</span></span>
+<span id="L2900"><span class="lineNum">    2900</span>              :     {</span>
+<span id="L2901"><span class="lineNum">    2901</span> <span class="tlaGNC">           1 :         if (shouldStoreVar(var))</span></span>
+<span id="L2902"><span class="lineNum">    2902</span>              :             return HoistResult::store(var);</span>
+<span id="L2903"><span class="lineNum">    2903</span>              :         else</span>
+<span id="L2904"><span class="lineNum">    2904</span> <span class="tlaGNC">           1 :             return HoistResult::recompute(var);</span></span>
+<span id="L2905"><span class="lineNum">    2905</span>              :     }</span>
+<span id="L2906"><span class="lineNum">    2906</span>              :     else</span>
+<span id="L2907"><span class="lineNum">    2907</span>              :     {</span>
+<span id="L2908"><span class="lineNum">    2908</span> <span class="tlaGNC">           1 :         if (shouldStoreInst(use.usedVal))</span></span>
+<span id="L2909"><span class="lineNum">    2909</span>              :         {</span>
+<span id="L2910"><span class="lineNum">    2910</span>              :             return HoistResult::store(use.usedVal);</span>
+<span id="L2911"><span class="lineNum">    2911</span>              :         }</span>
+<span id="L2912"><span class="lineNum">    2912</span>              :         else</span>
+<span id="L2913"><span class="lineNum">    2913</span>              :         {</span>
+<span id="L2914"><span class="lineNum">    2914</span>              :             // We may not be able to recompute due to limitations of</span>
+<span id="L2915"><span class="lineNum">    2915</span>              :             // the unzip pass. If so we will store the result.</span>
+<span id="L2916"><span class="lineNum">    2916</span> <span class="tlaGNC">           1 :             if (canRecompute(use))</span></span>
+<span id="L2917"><span class="lineNum">    2917</span> <span class="tlaGNC">           1 :                 return HoistResult::recompute(use.usedVal);</span></span>
+<span id="L2918"><span class="lineNum">    2918</span>              : </span>
+<span id="L2919"><span class="lineNum">    2919</span>              :             // The fallback is to store.</span>
+<span id="L2920"><span class="lineNum">    2920</span> <span class="tlaGNC">           1 :             return HoistResult::store(use.usedVal);</span></span>
+<span id="L2921"><span class="lineNum">    2921</span>              :         }</span>
+<span id="L2922"><span class="lineNum">    2922</span>              :     }</span>
+<span id="L2923"><span class="lineNum">    2923</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2924"><span class="lineNum">    2924</span>              : }; // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

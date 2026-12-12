@@ -1,0 +1,638 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Slang linux coverage (new renderer) - source/slang/ir-passes/slang-ir-explicit-ownership.h</title>
+  <style>/* Palette pulled from shader-slang.org:
+   primary teal #105f65, accent orange #F14D1B, success green #2c882c,
+   amber #ffc107, red #dc3545, body bg #fff, subtle gray #f8f9fa.
+   Tier cells use the categorical brand colors; rate bars use a
+   continuous HSL gradient (set per-row inline). */
+:root {
+  --slang-teal:   #105f65;
+  --slang-teal-hover: #0d4d52;
+  --slang-orange: #F14D1B;
+  --tier-hi:      #2c882c;
+  --tier-hi-bg:   #d6ebd5;
+  --tier-med:     #ffc107;
+  --tier-med-bg:  #fff3cd;
+  --tier-lo:      #dc3545;
+  --tier-lo-bg:   #f8d7da;
+  --row-bg:       #f8f9fa;
+  --row-bg-alt:   #ffffff;
+  --row-hover:    #e9ecef;
+  --text:         #212529;
+  --text-muted:   #6c757d;
+  --link:         #105f65;
+}
+
+body { color: var(--text); background-color: #fff;
+       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                    Roboto, Helvetica, Arial, sans-serif;
+       margin: 0; padding: 0 24px; }
+a:link, a:visited { color: var(--link); text-decoration: underline; }
+a:hover           { color: var(--slang-teal-hover); }
+a:active          { color: var(--slang-orange); }
+
+table.chrome { width: 100%; border-collapse: collapse; }
+td.title   { text-align: center; padding: 14px 0 10px; font-size: 22pt;
+             font-weight: 600; color: var(--slang-teal);
+             letter-spacing: 0.02em; }
+td.ruler   { background-color: var(--slang-teal); height: 3px; padding: 0; }
+
+/* Sticky page chrome: title + meta + metric cards stay visible
+   when the user scrolls. The data table's <thead> sticks directly
+   underneath at top: var(--chrome-h), measured by JS on page load. */
+div.topChrome { position: sticky; top: 0; z-index: 20;
+                background-color: #fff;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); }
+table.chromeMeta { width: 100%; border-collapse: collapse;
+                   margin: 6px 0; }
+table.chromeMeta td { padding: 2px 8px; }
+
+/* Per-file summary cards. Wide flex row, one card per metric
+   (Lines / Functions / Branches), each showing the metric name,
+   the rate %, a thin progress bar and the hit/total counts on
+   one line. Replaces the old 4×N transposed grid that was tall
+   and narrow. */
+div.metricCards { display: flex; flex-wrap: wrap; gap: 12px;
+                  margin: 10px 0 12px; }
+div.metricCard  { flex: 1 1 240px; padding: 8px 14px;
+                  background-color: var(--row-bg-alt);
+                  border: 1px solid var(--row-bg);
+                  border-radius: 6px;
+                  display: flex; align-items: center; gap: 12px;
+                  font-size: 90%; }
+span.metricLabel { font-weight: 600; color: var(--text-muted);
+                   text-transform: uppercase; letter-spacing: 0.04em;
+                   font-size: 78%; min-width: 4.5em; }
+span.metricValue { font-size: 16pt; font-weight: 700;
+                   color: var(--text); min-width: 4em;
+                   text-align: right; }
+div.metricBarMini { flex: 1; height: 6px; min-width: 60px;
+                    background-color: #e0e3e6; border-radius: 3px;
+                    overflow: hidden; }
+div.metricBarFill { height: 100%; }
+span.metricCounts { color: var(--text-muted); white-space: nowrap;
+                    min-width: 5em; text-align: right; font-variant-numeric: tabular-nums; }
+
+td.headerItem        { text-align: right; padding-right: 6px; font-weight: 600;
+                       vertical-align: top; white-space: nowrap; color: var(--text-muted); }
+td.headerValue       { text-align: left; color: var(--slang-teal); font-weight: 600;
+                       white-space: nowrap; }
+td.headerCovTableHead { text-align: center; padding: 0 6px; white-space: nowrap;
+                        color: var(--text-muted); }
+td.headerCovTableEntry    { text-align: right; color: var(--text); font-weight: 600;
+                            padding-left: 12px; padding-right: 4px;
+                            background-color: var(--row-bg); white-space: nowrap; }
+
+/* Top-level index table: full window width with a small breathing
+   margin. Both the file-summary table and any embedded fnInner
+   share these column widths so the same metric column lines up
+   vertically across the file row and its expanded function rows. */
+table.indexTable { margin: 0 auto; width: 100%;
+                   border-collapse: collapse; }
+table.indexTable col.colFile   { width: 47%; }
+table.indexTable col.colLBar   { width: 9%; }
+table.indexTable col.colLRate  { width: 5%; }
+table.indexTable col.colLTotal { width: 4%; }
+table.indexTable col.colLHit   { width: 4%; }
+table.indexTable col.colFRate  { width: 5%; }
+table.indexTable col.colFTotal { width: 4%; }
+table.indexTable col.colFHit   { width: 4%; }
+table.indexTable col.colBRate  { width: 5%; }
+table.indexTable col.colBTotal { width: 4%; }
+table.indexTable col.colBHit   { width: 4%; }
+
+td.tableHead { text-align: center; color: #fff; background-color: var(--slang-teal);
+               font-size: 110%; font-weight: 600; padding: 4px 6px;
+               white-space: nowrap; letter-spacing: 0.02em; }
+
+/* Make the index table's <thead> sticky right under the chrome.
+   `--chrome-h` is set by the inline JS at page load to the
+   measured height of `div.topChrome` so the two sticky layers
+   stack without overlap. */
+table.indexTable thead    { position: sticky;
+                            top: var(--chrome-h, 200px);
+                            z-index: 10; }
+table.indexTable thead td { background-color: var(--slang-teal); }
+
+tr.fileSummary > td:not(.coverBar):not(.coverFile):not(.coverDirectory) {
+  text-align: right;
+}
+/* Zebra-stripe ONLY .fileSummary rows. Plain `:nth-child(odd)`
+   counts position among ALL siblings in the <tbody>, which mixes
+   dirHeader / fileSummary / fileFunctions and produces sporadic
+   striping. The CSS-Selectors-Level-4 `of S` form fixes the count
+   to the .fileSummary subset; baseline-widely-available in modern
+   evergreen browsers (Chromium/Firefox/Safari). */
+tr:nth-child(odd of tr.fileSummary) > td.coverFile,
+tr:nth-child(odd of tr.fileSummary) > td.coverNumDflt { background-color: var(--row-bg); }
+
+td.coverFile       { text-align: left; padding: 3px 20px 3px 10px;
+                     color: var(--link); background-color: var(--row-bg-alt);
+                     font-family: ui-monospace, SFMono-Regular, Menlo,
+                                  Monaco, Consolas, monospace;
+                     overflow-wrap: anywhere; }
+/* Directory rows: white background like file rows so they don't get
+   confused with the teal column-header. A 3 px teal stripe on the
+   left edge plus a teal chevron and bold dark-teal text mark them
+   as expandable parents. */
+td.coverDirectory  { text-align: left; padding: 4px 20px 4px 10px;
+                     color: var(--slang-teal);
+                     background-color: var(--row-bg-alt);
+                     border-left: 3px solid var(--slang-teal);
+                     font-family: ui-monospace, SFMono-Regular, Menlo,
+                                  Monaco, Consolas, monospace;
+                     font-weight: 700; }
+td.coverBar        { padding: 3px 10px; background-color: var(--row-bg-alt); }
+tr:nth-child(odd of tr.fileSummary) > td.coverBar { background-color: var(--row-bg); }
+span.coverBarOutline { display: inline-block; height: 10px; width: 100px;
+                       background-color: #cfd4d8; vertical-align: middle;
+                       line-height: 0; border-radius: 1px; overflow: hidden; }
+span.coverBarFill  { display: inline-block; height: 10px; vertical-align: top; }
+span.coverBarRest    { background-color: transparent; display: inline-block;
+                       height: 10px; vertical-align: top; }
+
+/* Rate cells use a continuous gradient background that matches
+   the progress-bar fill. The exact color is computed per-row and
+   set via inline `style="background-color: hsl(...)"`. The class
+   provides only the layout / typography. */
+td.coverPerCell { text-align: right; padding: 3px 10px;
+                  color: var(--text); font-weight: 700; }
+td.coverNumDflt { text-align: right; padding: 3px 10px;
+                  background-color: var(--row-bg-alt); white-space: nowrap; }
+
+td.footnote    { padding: 6px 10px; background-color: var(--row-bg);
+                 color: var(--text-muted); font-style: italic; font-size: 85%; }
+td.versionInfo { text-align: center; padding: 8px; color: var(--text-muted);
+                 font-size: 90%; }
+
+pre.sourceHeading { font-family: ui-monospace, SFMono-Regular, Menlo,
+                                 Monaco, Consolas, monospace;
+                    font-weight: 700; margin: 0; padding: 6px 0;
+                    color: var(--text-muted);
+                    background-color: #fff;
+                    border-bottom: 1px solid var(--row-bg);
+                    position: sticky;
+                    top: var(--chrome-h, 200px);
+                    z-index: 5; }
+pre.source        { font-family: ui-monospace, SFMono-Regular, Menlo,
+                                 Monaco, Consolas, monospace;
+                    margin-top: 2px; }
+span.lineNum      { background-color: #f1f3f5; display: inline-block;
+                    min-width: 6em; text-align: right; padding-right: 4px;
+                    color: var(--text-muted); }
+span.tlaGNC       { background-color: #d6ebd5; }
+span.tlaUNC       { background-color: #f8d7da; }
+
+td.coverFn        { text-align: left; padding: 2px 20px 2px 10px;
+                    color: var(--text);
+                    background-color: var(--row-bg-alt);
+                    font-family: ui-monospace, SFMono-Regular, Menlo,
+                                 Monaco, Consolas, monospace;
+                    word-break: break-all; font-size: 92%; }
+
+span.branchAll   { background-color: var(--tier-hi-bg);  color: var(--text); }
+span.branchPart  { background-color: var(--tier-med-bg); color: var(--text); }
+span.branchNone  { background-color: var(--tier-lo-bg);  color: var(--text); }
+
+/* Expand-chevrons. The placeholder variant reserves the same column
+   width on rows that have no functions, so the file-name column
+   stays vertically aligned across all rows. */
+span.fnToggle, span.fnTogglePlaceholder, span.dirToggle
+                 { display: inline-block; width: 1em;
+                   font-family: ui-monospace, SFMono-Regular, Menlo,
+                                Monaco, Consolas, monospace;
+                   user-select: none; margin-right: 4px; text-align: center; }
+span.fnToggle    { cursor: pointer; color: var(--slang-teal); }
+span.dirToggle   { cursor: pointer; color: var(--slang-teal); }
+span.fnTogglePlaceholder { color: transparent; }
+span.fnToggle:focus, span.dirToggle:focus { outline: 1px dotted var(--slang-orange); }
+tr.fileFunctions[hidden]  { display: none; }
+tr.fileSummary[hidden]    { display: none; }
+/* fileFunctions row's <td> matches the parent indexTable edges
+   (body padding already provides the 24px window inset).  A 3px
+   teal stripe on the left visually marks the expanded region. */
+tr.fileFunctions > td   { background-color: #fdfdfe; padding: 6px 0;
+                          border-left: 3px solid var(--slang-teal); }
+
+/* Embedded function table inside an expanded file row. The colgroup
+   widths mirror the parent indexTable so cells line up vertically
+   across the file row and its expanded function rows.
+   Cells inherit padding / font from their class-specific rules
+   above (coverPerHi/Med/Lo, coverNumDflt, coverBar, coverFn …) —
+   no generic `table.fnInner td` overrides — which is what makes
+   metric cells use the parent's sans-serif and 3px/10px padding,
+   while only the function name cell (td.coverFn) stays monospace. */
+table.fnInner   { border-collapse: collapse; margin: 0; width: 100%;
+                  table-layout: fixed; }
+table.fnInner td { overflow-wrap: break-word; }
+table.fnInner td.tableHead { font-family: -apple-system, BlinkMacSystemFont,
+                             "Segoe UI", Roboto, sans-serif; }
+/* fn-specific cols subdivide the parent's File column (47%) into
+   Name (43%) + Line (4%). The remaining cols reuse the parent's
+   classes so the line-coverage / fn / branch columns line up
+   vertically with the file-summary row above. */
+table.fnInner col.fnNameCol  { width: 43%; }
+table.fnInner col.fnLineCol  { width: 4%; }
+
+.sourceUnavailable { color: var(--slang-orange); font-style: italic;
+                     padding: 8px; }
+</style>
+</head>
+<body>
+<div class="topChrome">
+  <table class="chrome" cellpadding="0" cellspacing="0">
+    <tr><td class="title">Slang linux coverage (new renderer) - source/slang/ir-passes/slang-ir-explicit-ownership.h</td></tr>
+    <tr><td class="ruler"></td></tr>
+  </table>
+  <table class="chromeMeta">
+    <tr>
+      <td class="headerItem">Current view:</td>
+      <td class="headerValue"><a href="index.html" title="Click to go to top-level">top level</a> - source/slang/ir-passes/slang-ir-explicit-ownership.h</td>
+      <td class="headerItem">Test:</td>
+      <td class="headerValue">coverage.lcov</td>
+      <td class="headerItem">Date:</td>
+      <td class="headerValue">2026-12-12 05:57:32 UTC</td>
+    </tr>
+  </table>
+  <div class="metricCards">
+    <div class="metricCard">
+      <span class="metricLabel">Lines</span>
+      <span class="metricValue">100.0&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:100.0%;background-color:hsl(120, 70%, 50%)"></div></div>
+      <span class="metricCounts">3 / 3</span>
+    </div>
+    <div class="metricCard">
+      <span class="metricLabel">Functions</span>
+      <span class="metricValue">100.0&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:100.0%;background-color:hsl(120, 70%, 50%)"></div></div>
+      <span class="metricCounts">1 / 1</span>
+    </div>
+    <div class="metricCard">
+      <span class="metricLabel">Regions</span>
+      <span class="metricValue">100.0&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:100.0%;background-color:hsl(120, 70%, 50%)"></div></div>
+      <span class="metricCounts">2 / 2</span>
+    </div>
+  </div>
+  <table class="chrome" cellpadding="0" cellspacing="0">
+    <tr><td class="ruler"></td></tr>
+  </table>
+</div>
+<pre class="sourceHeading">    Line        Hits    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : // slang-ir-explicit-ownership.h</span>
+<span id="L2"><span class="lineNum">       2</span>              : //</span>
+<span id="L3"><span class="lineNum">       3</span>              : // # Ownership rules for counted references</span>
+<span id="L4"><span class="lineNum">       4</span>              : //</span>
+<span id="L5"><span class="lineNum">       5</span>              : // A class value is a reference to a heap object that lives until its last reference is gone.</span>
+<span id="L6"><span class="lineNum">       6</span>              : // Before `insertExplicitOwnership` runs, a class-typed value is an ordinary value, and copying</span>
+<span id="L7"><span class="lineNum">       7</span>              : // or dropping it has no visible effect in the IR. Afterward, every reference that a value or a</span>
+<span id="L8"><span class="lineNum">       8</span>              : // memory location holds is counted by explicit `retain` and `release` instructions, and the</span>
+<span id="L9"><span class="lineNum">       9</span>              : // destroy function of each class (see `ObjectDestroyFunctionDecoration`) releases the fields of</span>
+<span id="L10"><span class="lineNum">      10</span>              : // an instance before it frees the instance with `freeObject`. The rules below apply to every</span>
+<span id="L11"><span class="lineNum">      11</span>              : // reference-holding type: a class reference, or an aggregate (struct, array, tuple) with a</span>
+<span id="L12"><span class="lineNum">      12</span>              : // reference-holding element.</span>
+<span id="L13"><span class="lineNum">      13</span>              : //</span>
+<span id="L14"><span class="lineNum">      14</span>              : // ## Values and uses</span>
+<span id="L15"><span class="lineNum">      15</span>              : //</span>
+<span id="L16"><span class="lineNum">      16</span>              : // A reference-holding value is either borrowed or owned, and a use of it either borrows or</span>
+<span id="L17"><span class="lineNum">      17</span>              : // acquires it.</span>
+<span id="L18"><span class="lineNum">      18</span>              : //</span>
+<span id="L19"><span class="lineNum">      19</span>              : // * A borrowed value reads references that something else keeps alive, and has no ownership of</span>
+<span id="L20"><span class="lineNum">      20</span>              : //   its own. A parameter of a function is borrowed from the caller. The result of an instruction</span>
+<span id="L21"><span class="lineNum">      21</span>              : //   that reads an existing reference, such as a `load` from memory or a `get_field` of an</span>
+<span id="L22"><span class="lineNum">      22</span>              : //   aggregate, is borrowed from what it reads.</span>
+<span id="L23"><span class="lineNum">      23</span>              : // * An owned value holds a reference of its own, which has to be released, or acquired by a</span>
+<span id="L24"><span class="lineNum">      24</span>              : //   use, exactly once on every path. The result of a call, of `allocObj`, of an aggregate</span>
+<span id="L25"><span class="lineNum">      25</span>              : //   constructor, and every block parameter other than a function parameter is owned.</span>
+<span id="L26"><span class="lineNum">      26</span>              : // * An acquiring use keeps the references its operand holds: the value operand of a `store`, a</span>
+<span id="L27"><span class="lineNum">      27</span>              : //   `return`, an operand of `makeStruct`, `makeArray`, `makeTuple` or `updateElement`, and an</span>
+<span id="L28"><span class="lineNum">      28</span>              : //   argument of an `unconditionalBranch` or `loop`, which goes to the parameter of the target</span>
+<span id="L29"><span class="lineNum">      29</span>              : //   block. The memory location, the caller, the new aggregate, or the block parameter then owns</span>
+<span id="L30"><span class="lineNum">      30</span>              : //   one reference to each object. Every other use borrows its operand.</span>
+<span id="L31"><span class="lineNum">      31</span>              : //</span>
+<span id="L32"><span class="lineNum">      32</span>              : // ## Conventions and invariants</span>
+<span id="L33"><span class="lineNum">      33</span>              : //</span>
+<span id="L34"><span class="lineNum">      34</span>              : // * A function borrows its parameters: the caller keeps them alive, and the callee neither</span>
+<span id="L35"><span class="lineNum">      35</span>              : //   retains nor releases them unless a use acquires one.</span>
+<span id="L36"><span class="lineNum">      36</span>              : // * A function returns an owned reference, which the caller releases.</span>
+<span id="L37"><span class="lineNum">      37</span>              : // * A memory location of a reference-holding type always holds owned references or null. A</span>
+<span id="L38"><span class="lineNum">      38</span>              : //   store releases the value it overwrites, a variable releases its contents when its address</span>
+<span id="L39"><span class="lineNum">      39</span>              : //   is no longer used, and the fields of an object are released when the object is freed.</span>
+<span id="L40"><span class="lineNum">      40</span>              : // * A variable starts out holding null references, which the pass makes explicit. It stores a</span>
+<span id="L41"><span class="lineNum">      41</span>              : //   value in which every reference is null into a local variable that may be read before its</span>
+<span id="L42"><span class="lineNum">      42</span>              : //   first store, and it makes such a value the initializer of a global variable that has none.</span>
+<span id="L43"><span class="lineNum">      43</span>              : // * No reference is left without a defined value after the pass, because a `release` of</span>
+<span id="L44"><span class="lineNum">      44</span>              : //   arbitrary bits would write through a stray pointer. A reference has no defined value in an</span>
+<span id="L45"><span class="lineNum">      45</span>              : //   undefined value (`Poison` or `LoadFromUninitializedMemory`), and none in a</span>
+<span id="L46"><span class="lineNum">      46</span>              : //   `DefaultConstruct` either, because a class has no default value. The pass replaces each</span>
+<span id="L47"><span class="lineNum">      47</span>              : //   such value of a reference-holding type, in a function and in the initializer of a global</span>
+<span id="L48"><span class="lineNum">      48</span>              : //   variable, with a value whose references are null. A back end can therefore treat every</span>
+<span id="L49"><span class="lineNum">      49</span>              : //   undefined value that it meets as having arbitrary contents.</span>
+<span id="L50"><span class="lineNum">      50</span>              : // * A new object has all-zero fields, so its fields hold no references. The pass stores</span>
+<span id="L51"><span class="lineNum">      51</span>              : //   nothing into the fields of the result of `allocObj`: allocating the object with a count of</span>
+<span id="L52"><span class="lineNum">      52</span>              : //   one and with zeroed fields is the contract of that instruction, which every back end that</span>
+<span id="L53"><span class="lineNum">      53</span>              : //   supports classes implements.</span>
+<span id="L54"><span class="lineNum">      54</span>              : //</span>
+<span id="L55"><span class="lineNum">      55</span>              : // ## How the pass rewrites a function</span>
+<span id="L56"><span class="lineNum">      56</span>              : //</span>
+<span id="L57"><span class="lineNum">      57</span>              : // * A borrowed value that is read out of memory or out of another value gets a `retain` right</span>
+<span id="L58"><span class="lineNum">      58</span>              : //   after it, which makes it owned, because what it reads from can change or be released before</span>
+<span id="L59"><span class="lineNum">      59</span>              : //   its last use. A `load` always gets one. A part of an SSA aggregate (`get_field`,</span>
+<span id="L60"><span class="lineNum">      60</span>              : //   `get_element`, `getTupleElement`) gets one only if some use acquires it; otherwise it stays</span>
+<span id="L61"><span class="lineNum">      61</span>              : //   borrowed from the aggregate, which cannot change and stays alive until the last use of the</span>
+<span id="L62"><span class="lineNum">      62</span>              : //   part.</span>
+<span id="L63"><span class="lineNum">      63</span>              : // * A value that stays borrowed gets a `retain` in front of every use that acquires it.</span>
+<span id="L64"><span class="lineNum">      64</span>              : // * An owned value gets a `release` after its last use on every path, and a memory location a</span>
+<span id="L65"><span class="lineNum">      65</span>              : //   `release` of its old contents when it is overwritten. If the last use of an owned value</span>
+<span id="L66"><span class="lineNum">      66</span>              : //   acquires it, the value&#x27;s own reference goes to that use and no `release` is emitted.</span>
+<span id="L67"><span class="lineNum">      67</span>              : // * An owned value that some use acquires before its last use gets a `retain` in front of that</span>
+<span id="L68"><span class="lineNum">      68</span>              : //   use, so that the value keeps a reference of its own until its last use.</span>
+<span id="L69"><span class="lineNum">      69</span>              : //</span>
+<span id="L70"><span class="lineNum">      70</span>              : // A `retain` or `release` that the pass emits applies to a value of any reference-holding type,</span>
+<span id="L71"><span class="lineNum">      71</span>              : // and stands for every reference the value holds. `expandAggregateOps` replaces the ones on</span>
+<span id="L72"><span class="lineNum">      72</span>              : // aggregates with instructions on the references themselves, in the order of the elements.</span>
+<span id="L73"><span class="lineNum">      73</span>              : //</span>
+<span id="L74"><span class="lineNum">      74</span>              : // ## Lifetimes of local variables</span>
+<span id="L75"><span class="lineNum">      75</span>              : //</span>
+<span id="L76"><span class="lineNum">      76</span>              : // A local variable that holds a class reference keeps the objects it refers to alive until it</span>
+<span id="L77"><span class="lineNum">      77</span>              : // is assigned another value or goes out of scope, and the variables of a scope are released in</span>
+<span id="L78"><span class="lineNum">      78</span>              : // the reverse order of their declarations. SSA construction turns most local variables into</span>
+<span id="L79"><span class="lineNum">      79</span>              : // values, which the pass would release after their last use, so lowering marks the value of</span>
+<span id="L80"><span class="lineNum">      80</span>              : // such a variable with `keepAliveUntilHere` at every exit of its scope and in front of every</span>
+<span id="L81"><span class="lineNum">      81</span>              : // assignment to it. Lowering also marks a variable whose type is a generic parameter or an</span>
+<span id="L82"><span class="lineNum">      82</span>              : // interface, because such a variable can hold a class reference once the code is specialized.</span>
+<span id="L83"><span class="lineNum">      83</span>              : // The pass treats a marker as a use of its operand, and removes the markers when it is done.</span>
+<span id="L84"><span class="lineNum">      84</span>              : //</span>
+<span id="L85"><span class="lineNum">      85</span>              : // A program can tell when an object is destroyed only if destroying it runs code of the</span>
+<span id="L86"><span class="lineNum">      86</span>              : // program: the deinitializer of its class, the destruction of another object whose class has</span>
+<span id="L87"><span class="lineNum">      87</span>              : // one, or the release of a COM reference in a field (see `canReleaseRunUserCode`). The pass</span>
+<span id="L88"><span class="lineNum">      88</span>              : // ignores a marker whose operand has no such type, so a value of any other type is still</span>
+<span id="L89"><span class="lineNum">      89</span>              : // released after its last use.</span>
+<span id="L90"><span class="lineNum">      90</span>              : //</span>
+<span id="L91"><span class="lineNum">      91</span>              : // A target runs the pass on SSA form, after every pass that creates or duplicates class values</span>
+<span id="L92"><span class="lineNum">      92</span>              : // and before `eliminatePhis`. Every later pass has to keep three properties of the result: a</span>
+<span id="L93"><span class="lineNum">      93</span>              : // reference-holding value is not used after the `release` that ends its lifetime, a copy of a</span>
+<span id="L94"><span class="lineNum">      94</span>              : // reference-holding value that is not counted replaces the original instead of adding to it, as</span>
+<span id="L95"><span class="lineNum">      95</span>              : // the store and load that `eliminatePhis` makes of a branch argument do, and no reference</span>
+<span id="L96"><span class="lineNum">      96</span>              : // without a defined value is introduced.</span>
+<span id="L97"><span class="lineNum">      97</span>              : </span>
+<span id="L98"><span class="lineNum">      98</span>              : #pragma once</span>
+<span id="L99"><span class="lineNum">      99</span>              : </span>
+<span id="L100"><span class="lineNum">     100</span>              : #include &quot;core/slang-basic.h&quot;</span>
+<span id="L101"><span class="lineNum">     101</span>              : #include &quot;slang-ir-expand-aggregate-ops.h&quot;</span>
+<span id="L102"><span class="lineNum">     102</span>              : </span>
+<span id="L103"><span class="lineNum">     103</span>              : namespace Slang</span>
+<span id="L104"><span class="lineNum">     104</span>              : {</span>
+<span id="L105"><span class="lineNum">     105</span>              : struct IRInst;</span>
+<span id="L106"><span class="lineNum">     106</span>              : struct IRModule;</span>
+<span id="L107"><span class="lineNum">     107</span>              : struct IRType;</span>
+<span id="L108"><span class="lineNum">     108</span>              : </span>
+<span id="L109"><span class="lineNum">     109</span>              : /// Remembers the answers of `holdsCountedReferences`, `holdsComReferences` and</span>
+<span id="L110"><span class="lineNum">     110</span>              : /// `canReleaseRunUserCode`, which the passes that work with counted references ask about the</span>
+<span id="L111"><span class="lineNum">     111</span>              : /// same types for every instruction.</span>
+<span id="L112"><span class="lineNum">     112</span>              : struct ExplicitOwnershipContext</span>
+<span id="L113"><span class="lineNum">     113</span>              : {</span>
+<span id="L114"><span class="lineNum">     114</span>              :     // An answer depends on the fields of the structs and classes that a type is made of, and on</span>
+<span id="L115"><span class="lineNum">     115</span>              :     // whether the destroy function of a class runs a deinitializer. A context is therefore</span>
+<span id="L116"><span class="lineNum">     116</span>              :     // valid for as long as no pass changes or removes those: `insertExplicitOwnership`,</span>
+<span id="L117"><span class="lineNum">     117</span>              :     // `foldRetainRelease` and `expandAggregateOps` do neither, so a target runs them with one</span>
+<span id="L118"><span class="lineNum">     118</span>              :     // context.</span>
+<span id="L119"><span class="lineNum">     119</span>              :     //</span>
+<span id="L120"><span class="lineNum">     120</span>              :     // Each dictionary maps a type to the answer of the function it is named after. A function</span>
+<span id="L121"><span class="lineNum">     121</span>              :     // records only the answer for the type it was asked about, not the answers for the types it</span>
+<span id="L122"><span class="lineNum">     122</span>              :     // visits on the way: the walk of `canReleaseRunUserCode` answers &quot;no&quot; for a class that it</span>
+<span id="L123"><span class="lineNum">     123</span>              :     // is already examining, which is not the answer for that class on its own.</span>
+<span id="L124"><span class="lineNum">     124</span>              :     Dictionary&lt;IRType*, bool&gt; holdsCountedReferencesCache;</span>
+<span id="L125"><span class="lineNum">     125</span>              :     Dictionary&lt;IRType*, bool&gt; holdsComReferencesCache;</span>
+<span id="L126"><span class="lineNum">     126</span>              :     Dictionary&lt;IRType*, bool&gt; canReleaseRunUserCodeCache;</span>
+<span id="L127"><span class="lineNum">     127</span>              : };</span>
+<span id="L128"><span class="lineNum">     128</span>              : </span>
+<span id="L129"><span class="lineNum">     129</span>              : /// Add explicit `retain` and `release` instructions for every counted reference in `module`.</span>
+<span id="L130"><span class="lineNum">     130</span>              : void insertExplicitOwnership(IRModule* module, ExplicitOwnershipContext&amp; context);</span>
+<span id="L131"><span class="lineNum">     131</span>              : </span>
+<span id="L132"><span class="lineNum">     132</span>              : /// Remove every `keepAliveUntilHere` marker from `module`. A target that cannot represent class</span>
+<span id="L133"><span class="lineNum">     133</span>              : /// instances has no reference whose release a marker could delay, so it removes the markers</span>
+<span id="L134"><span class="lineNum">     134</span>              : /// right after linking instead of running `insertExplicitOwnership`.</span>
+<span id="L135"><span class="lineNum">     135</span>              : void removeKeepAliveMarkers(IRModule* module);</span>
+<span id="L136"><span class="lineNum">     136</span>              : </span>
+<span id="L137"><span class="lineNum">     137</span>              : /// Remove the `keepAliveUntilHere` markers of `module` that `insertExplicitOwnership` ignores:</span>
+<span id="L138"><span class="lineNum">     138</span>              : /// the ones whose value has a type for which `canReleaseRunUserCode` is false. A target runs</span>
+<span id="L139"><span class="lineNum">     139</span>              : /// this as soon as `Optional`, interface and tuple values are lowered to structs, so that the</span>
+<span id="L140"><span class="lineNum">     140</span>              : /// type legalization passes see no marker on a value they take apart.</span>
+<span id="L141"><span class="lineNum">     141</span>              : void removeUnobservableKeepAliveMarkers(IRModule* module);</span>
+<span id="L142"><span class="lineNum">     142</span>              : </span>
+<span id="L143"><span class="lineNum">     143</span>              : /// Return whether a value of `type` holds at least one counted reference, either because it is</span>
+<span id="L144"><span class="lineNum">     144</span>              : /// a reference to a class instance or because it is an aggregate with a reference-holding</span>
+<span id="L145"><span class="lineNum">     145</span>              : /// element. For example, `struct Holder { Node node; int count; }` holds one reference, and</span>
+<span id="L146"><span class="lineNum">     146</span>              : /// `Node[4]` holds four.</span>
+<span id="L147"><span class="lineNum">     147</span>              : bool holdsCountedReferences(ExplicitOwnershipContext&amp; context, IRType* type);</span>
+<span id="L148"><span class="lineNum">     148</span>              : </span>
+<span id="L149"><span class="lineNum">     149</span>              : /// Describes `retain` and `release` to `expandAggregateOps`: both apply to every counted</span>
+<span id="L150"><span class="lineNum">     150</span>              : /// reference that their operand holds, so each affects exactly the types for which</span>
+<span id="L151"><span class="lineNum">     151</span>              : /// `holdsCountedReferences` is true.</span>
+<span id="L152"><span class="lineNum">     152</span>              : struct CountedReferenceOpPolicy : ElementwiseOpPolicy</span>
+<span id="L153"><span class="lineNum">     153</span>              : {</span>
+<span id="L154"><span class="lineNum">     154</span>              :     explicit CountedReferenceOpPolicy(ExplicitOwnershipContext&amp; context)</span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">          47 :         : m_context(context)</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">          47 :     {</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">          47 :     }</span></span>
+<span id="L158"><span class="lineNum">     158</span>              : </span>
+<span id="L159"><span class="lineNum">     159</span>              :     bool isElementwiseOp(IROp op) const override;</span>
+<span id="L160"><span class="lineNum">     160</span>              :     bool doesOpAffectType(IROp op, IRType* type) const override;</span>
+<span id="L161"><span class="lineNum">     161</span>              : </span>
+<span id="L162"><span class="lineNum">     162</span>              : private:</span>
+<span id="L163"><span class="lineNum">     163</span>              :     ExplicitOwnershipContext&amp; m_context;</span>
+<span id="L164"><span class="lineNum">     164</span>              : };</span>
+<span id="L165"><span class="lineNum">     165</span>              : </span>
+<span id="L166"><span class="lineNum">     166</span>              : /// Return whether a value of `type` holds at least one reference to a COM interface, either</span>
+<span id="L167"><span class="lineNum">     167</span>              : /// because it is such a reference or because it is an aggregate with an element that holds one.</span>
+<span id="L168"><span class="lineNum">     168</span>              : ///</span>
+<span id="L169"><span class="lineNum">     169</span>              : /// `insertExplicitOwnership` does not count COM references. The C++ back end holds each of them</span>
+<span id="L170"><span class="lineNum">     170</span>              : /// in a `ComPtr`, which releases its reference when it is assigned another one, so overwriting a</span>
+<span id="L171"><span class="lineNum">     171</span>              : /// value of such a type can lower the count of an object without a `release` in the IR.</span>
+<span id="L172"><span class="lineNum">     172</span>              : bool holdsComReferences(ExplicitOwnershipContext&amp; context, IRType* type);</span>
+<span id="L173"><span class="lineNum">     173</span>              : </span>
+<span id="L174"><span class="lineNum">     174</span>              : /// Return whether releasing a value of `type` can run code of the program, which makes the</span>
+<span id="L175"><span class="lineNum">     175</span>              : /// point of the release observable.</span>
+<span id="L176"><span class="lineNum">     176</span>              : ///</span>
+<span id="L177"><span class="lineNum">     177</span>              : /// A release runs such code when it destroys an object of a class that declares `__deinit`, or</span>
+<span id="L178"><span class="lineNum">     178</span>              : /// an object that holds, directly or through other objects, a reference to an object of such a</span>
+<span id="L179"><span class="lineNum">     179</span>              : /// class or a COM reference.</span>
+<span id="L180"><span class="lineNum">     180</span>              : bool canReleaseRunUserCode(ExplicitOwnershipContext&amp; context, IRType* type);</span>
+<span id="L181"><span class="lineNum">     181</span>              : </span>
+<span id="L182"><span class="lineNum">     182</span>              : } // namespace Slang</span>
+</pre>
+  <br>
+  <table class="chrome" cellpadding="0" cellspacing="0">
+    <tr><td class="ruler"></td></tr>
+    <tr><td class="versionInfo">Generated by:
+      <a href="https://github.com/shader-slang/slang">slang-coverage-html</a></td></tr>
+  </table>
+<script>
+(function () {
+  // Measure the sticky chrome's height after layout so any sticky
+  // element below it (table <thead>, source heading, …) can stack
+  // directly underneath via top: var(--chrome-h).
+  //
+  // We listen for several signals because chrome height can shift
+  // after the initial `load`:
+  //   * `load` — basic case after document is ready.
+  //   * `resize` — viewport changes.
+  //   * `document.fonts.ready` — late web-font swap can change
+  //     the title's measured height. Baseline-widely-available.
+  //   * `ResizeObserver` — any other reflow (zoom, expanding an
+  //     auth-summary banner, etc.) re-syncs the variable.
+  function measureChrome() {
+    var c = document.querySelector('.topChrome');
+    if (c) {
+      document.documentElement.style.setProperty(
+        '--chrome-h', c.offsetHeight + 'px'
+      );
+    }
+  }
+  if (document.readyState === 'complete') measureChrome();
+  else window.addEventListener('load', measureChrome);
+  window.addEventListener('resize', measureChrome);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(measureChrome);
+  }
+  if ('ResizeObserver' in window) {
+    var c = document.querySelector('.topChrome');
+    if (c) new ResizeObserver(measureChrome).observe(c);
+  }
+})();
+(function () {
+  // Per-file toggle: reveals the next sibling fileFunctions row,
+  // lazy-cloning the function table from a <template> on first
+  // open so the initial DOM stays small.
+  function ensureFnLoaded(row) {
+    if (row.dataset.loaded === '1') return;
+    var tid = row.getAttribute('data-fn-tmpl');
+    if (tid) {
+      var tmpl = document.getElementById(tid);
+      var td = row.querySelector('td');
+      if (tmpl && td && td.children.length === 0) {
+        td.appendChild(tmpl.content.cloneNode(true));
+      }
+    }
+    row.dataset.loaded = '1';
+  }
+  function toggleFn(el) {
+    var row = el.closest('tr');
+    if (!row) return;
+    var next = row.nextElementSibling;
+    if (!next || !next.classList.contains('fileFunctions')) return;
+    var hidden = next.hasAttribute('hidden');
+    if (hidden) {
+      ensureFnLoaded(next);
+      next.removeAttribute('hidden');
+      el.textContent = '\u25BC';
+      el.setAttribute('aria-expanded', 'true');
+    } else {
+      next.setAttribute('hidden', '');
+      el.textContent = '\u25B6';
+      el.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  // Per-directory toggle: hides every descendant row when collapsing
+  // (anything whose data-dir or data-path lives under this dir's
+  // path); when expanding, reveals only direct children — files
+  // sitting in this dir, plus immediate sub-directory headers — all
+  // in collapsed state. The user can drill further by clicking any
+  // child chevron.
+  function isDescendant(rowKey, parentPath) {
+    if (rowKey === null) return false;
+    if (parentPath === '') return rowKey !== '';
+    return rowKey === parentPath || rowKey.indexOf(parentPath + '/') === 0;
+  }
+  function pathDepth(p) {
+    return p === '' ? 0 : p.split('/').length;
+  }
+  function toggleDir(el) {
+    var path = el.getAttribute('data-path');
+    if (path === null) return;
+    var collapsing = el.getAttribute('aria-expanded') !== 'false';
+    var directChildDepth = pathDepth(path) + 1;
+
+    var rows = document.querySelectorAll(
+      'tr.dirHeader, tr.fileSummary, tr.fileFunctions'
+    );
+    rows.forEach(function (r) {
+      // Skip the dir-header row that owns this toggle.
+      if (r.classList.contains('dirHeader') &&
+          r.getAttribute('data-path') === path) return;
+
+      var rowKey = r.getAttribute('data-dir');
+      if (rowKey === null) rowKey = r.getAttribute('data-path');
+      if (!isDescendant(rowKey, path)) return;
+
+      if (collapsing) {
+        r.setAttribute('hidden', '');
+        // Also reset any toggle widget on a hidden descendant so
+        // the chevron / aria-expanded state matches "hidden" when
+        // the user re-expands later. Without this, deep `fnToggle`
+        // / `dirToggle` widgets keep stale "open" state from a
+        // previous session and the chevron disagrees with the
+        // hidden content for one click.
+        var collapseToggle = r.querySelector('.fnToggle, .dirToggle');
+        if (collapseToggle) {
+          collapseToggle.textContent = '\u25B6';
+          collapseToggle.setAttribute('aria-expanded', 'false');
+        }
+        return;
+      }
+      // Expanding: reveal only direct children of `path`.
+      if (r.classList.contains('fileSummary')) {
+        if (rowKey === path) {
+          r.removeAttribute('hidden');
+          var t = r.querySelector('.fnToggle');
+          if (t) {
+            t.textContent = '\u25B6';
+            t.setAttribute('aria-expanded', 'false');
+          }
+        }
+      } else if (r.classList.contains('dirHeader')) {
+        var rDepth = parseInt(r.getAttribute('data-depth') || '0', 10);
+        if (rDepth === directChildDepth) {
+          r.removeAttribute('hidden');
+          var dt = r.querySelector('.dirToggle');
+          if (dt) {
+            dt.textContent = '\u25B6';
+            dt.setAttribute('aria-expanded', 'false');
+          }
+        }
+      }
+      // fileFunctions rows stay hidden when expanding a directory.
+    });
+
+    el.textContent = collapsing ? '\u25B6' : '\u25BC';
+    el.setAttribute('aria-expanded', collapsing ? 'false' : 'true');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (t.classList.contains('fnToggle'))   toggleFn(t);
+    else if (t.classList.contains('dirToggle')) toggleDir(t);
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (t.classList.contains('fnToggle')) {
+      e.preventDefault();
+      toggleFn(t);
+    } else if (t.classList.contains('dirToggle')) {
+      e.preventDefault();
+      toggleDir(t);
+    }
+  });
+})();
+</script>
+</body>
+</html>

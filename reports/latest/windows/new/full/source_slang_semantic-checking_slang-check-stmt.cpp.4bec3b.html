@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-11 04:59:43 UTC</td>
+      <td class="headerValue">2026-12-12 05:57:57 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -262,7 +262,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <span class="metricLabel">Lines</span>
       <span class="metricValue">92.0&nbsp;%</span>
       <div class="metricBarMini"><div class="metricBarFill" style="width:92.0%;background-color:hsl(108, 70%, 50%)"></div></div>
-      <span class="metricCounts">515 / 560</span>
+      <span class="metricCounts">516 / 561</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -1574,7 +1574,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L1301"><span class="lineNum">    1301</span> <span class="tlaGNC">           1 :         if (auto opName = sideEffectFuncDecl-&gt;getName())</span></span>
 <span id="L1302"><span class="lineNum">    1302</span>              :         {</span>
 <span id="L1303"><span class="lineNum">    1303</span> <span class="tlaGNC">           1 :             if (opName-&gt;text == &quot;++&quot; || opName-&gt;text == &quot;+=&quot;)</span></span>
-<span id="L1304"><span class="lineNum">    1304</span>              :                 stepOp = LoopStepOperator::Add;</span>
+<span id="L1304"><span class="lineNum">    1304</span> <span class="tlaGNC">           1 :                 stepOp = LoopStepOperator::Add;</span></span>
 <span id="L1305"><span class="lineNum">    1305</span> <span class="tlaGNC">           1 :             else if (opName-&gt;text == &quot;--&quot; || opName-&gt;text == &quot;-=&quot;)</span></span>
 <span id="L1306"><span class="lineNum">    1306</span> <span class="tlaGNC">           1 :                 stepOp = LoopStepOperator::Sub;</span></span>
 <span id="L1307"><span class="lineNum">    1307</span>              :             else</span>
@@ -1688,86 +1688,88 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L1415"><span class="lineNum">    1415</span> <span class="tlaGNC">           1 :             auto maxItersAttr = m_astBuilder-&gt;create&lt;InferredMaxItersAttribute&gt;();</span></span>
 <span id="L1416"><span class="lineNum">    1416</span> <span class="tlaGNC">           1 :             auto litExpr = m_astBuilder-&gt;create&lt;IntegerLiteralExpr&gt;();</span></span>
 <span id="L1417"><span class="lineNum">    1417</span> <span class="tlaGNC">           1 :             litExpr-&gt;type.type = m_astBuilder-&gt;getIntType();</span></span>
-<span id="L1418"><span class="lineNum">    1418</span> <span class="tlaGNC">           1 :             litExpr-&gt;token.setName(getNamePool()-&gt;getName(String(loopIterations)));</span></span>
-<span id="L1419"><span class="lineNum">    1419</span> <span class="tlaGNC">           1 :             maxItersAttr-&gt;args.add(litExpr);</span></span>
-<span id="L1420"><span class="lineNum">    1420</span> <span class="tlaGNC">           1 :             maxItersAttr-&gt;intArgVals.add(</span></span>
-<span id="L1421"><span class="lineNum">    1421</span>              :                 m_astBuilder-&gt;getIntVal(m_astBuilder-&gt;getIntType(), loopIterations));</span>
-<span id="L1422"><span class="lineNum">    1422</span> <span class="tlaGNC">           1 :             maxItersAttr-&gt;value = (int32_t)loopIterations;</span></span>
-<span id="L1423"><span class="lineNum">    1423</span> <span class="tlaGNC">           1 :             maxItersAttr-&gt;inductionVar = iteratorVar;</span></span>
-<span id="L1424"><span class="lineNum">    1424</span> <span class="tlaGNC">           1 :             addModifier(stmt, maxItersAttr);</span></span>
-<span id="L1425"><span class="lineNum">    1425</span>              :         }</span>
-<span id="L1426"><span class="lineNum">    1426</span>              :     }</span>
-<span id="L1427"><span class="lineNum">    1427</span>              : </span>
-<span id="L1428"><span class="lineNum">    1428</span> <span class="tlaGNC">           1 :     if (loopIterations != 0)</span></span>
-<span id="L1429"><span class="lineNum">    1429</span>              :     {</span>
-<span id="L1430"><span class="lineNum">    1430</span> <span class="tlaGNC">           1 :         if (stepValue.isPositive())</span></span>
-<span id="L1431"><span class="lineNum">    1431</span>              :         {</span>
-<span id="L1432"><span class="lineNum">    1432</span>              : </span>
-<span id="L1433"><span class="lineNum">    1433</span>              :             if ((stepOp == LoopStepOperator::Add &amp;&amp; (compareOp == BuiltinOperationKind::Greater ||</span>
-<span id="L1434"><span class="lineNum">    1434</span> <span class="tlaGNC">           1 :                                                      compareOp == BuiltinOperationKind::Geq)) ||</span></span>
-<span id="L1435"><span class="lineNum">    1435</span>              :                 (stepOp == LoopStepOperator::Sub &amp;&amp; (compareOp == BuiltinOperationKind::Less ||</span>
-<span id="L1436"><span class="lineNum">    1436</span>              :                                                      compareOp == BuiltinOperationKind::Leq)))</span>
-<span id="L1437"><span class="lineNum">    1437</span>              :             {</span>
-<span id="L1438"><span class="lineNum">    1438</span>              :                 getSink()-&gt;diagnose(</span>
-<span id="L1439"><span class="lineNum">    1439</span>              :                     Diagnostics::ForLoopChangingIterationVariableInOppositeDirection{</span>
-<span id="L1440"><span class="lineNum">    1440</span>              :                         .var = iteratorVar.getDecl(),</span>
-<span id="L1441"><span class="lineNum">    1441</span>              :                         .sideEffect = stmt-&gt;sideEffectExpression});</span>
-<span id="L1442"><span class="lineNum">    1442</span>              :             }</span>
-<span id="L1443"><span class="lineNum">    1443</span>              :         }</span>
-<span id="L1444"><span class="lineNum">    1444</span> <span class="tlaGNC">           1 :         else if (stepValue.isNegative())</span></span>
-<span id="L1445"><span class="lineNum">    1445</span>              :         {</span>
-<span id="L1446"><span class="lineNum">    1446</span>              :             if ((stepOp == LoopStepOperator::Add &amp;&amp; (compareOp == BuiltinOperationKind::Less ||</span>
-<span id="L1447"><span class="lineNum">    1447</span> <span class="tlaGNC">           1 :                                                      compareOp == BuiltinOperationKind::Leq)) ||</span></span>
-<span id="L1448"><span class="lineNum">    1448</span>              :                 (stepOp == LoopStepOperator::Sub &amp;&amp; (compareOp == BuiltinOperationKind::Greater ||</span>
-<span id="L1449"><span class="lineNum">    1449</span>              :                                                      compareOp == BuiltinOperationKind::Geq)))</span>
-<span id="L1450"><span class="lineNum">    1450</span>              :             {</span>
-<span id="L1451"><span class="lineNum">    1451</span>              :                 getSink()-&gt;diagnose(</span>
-<span id="L1452"><span class="lineNum">    1452</span>              :                     Diagnostics::ForLoopChangingIterationVariableInOppositeDirection{</span>
-<span id="L1453"><span class="lineNum">    1453</span>              :                         .var = iteratorVar.getDecl(),</span>
-<span id="L1454"><span class="lineNum">    1454</span>              :                         .sideEffect = stmt-&gt;sideEffectExpression});</span>
-<span id="L1455"><span class="lineNum">    1455</span>              :             }</span>
-<span id="L1456"><span class="lineNum">    1456</span> <span class="tlaGNC">           1 :         }</span></span>
-<span id="L1457"><span class="lineNum">    1457</span>              :         else</span>
-<span id="L1458"><span class="lineNum">    1458</span>              :         {</span>
-<span id="L1459"><span class="lineNum">    1459</span> <span class="tlaGNC">           1 :             getSink()-&gt;diagnose(Diagnostics::ForLoopNotModifyingIterationVariable{</span></span>
-<span id="L1460"><span class="lineNum">    1460</span>              :                 .var = iteratorVar.getDecl(),</span>
-<span id="L1461"><span class="lineNum">    1461</span>              :                 .sideEffect = stmt-&gt;sideEffectExpression});</span>
-<span id="L1462"><span class="lineNum">    1462</span>              :         }</span>
-<span id="L1463"><span class="lineNum">    1463</span>              :     }</span>
-<span id="L1464"><span class="lineNum">    1464</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1465"><span class="lineNum">    1465</span>              : </span>
-<span id="L1466"><span class="lineNum">    1466</span>              : void SemanticsStmtVisitor::checkLoopInDifferentiableFunc(Stmt* stmt)</span>
-<span id="L1467"><span class="lineNum">    1467</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1468"><span class="lineNum">    1468</span>              :     SLANG_UNUSED(stmt);</span>
-<span id="L1469"><span class="lineNum">    1469</span> <span class="tlaGNC">           1 :     if (getParentDifferentiableAttribute())</span></span>
-<span id="L1470"><span class="lineNum">    1470</span>              :     {</span>
-<span id="L1471"><span class="lineNum">    1471</span> <span class="tlaGNC">           1 :         if (!getParentFunc())</span></span>
-<span id="L1472"><span class="lineNum">    1472</span>              :             return;</span>
-<span id="L1473"><span class="lineNum">    1473</span>              : </span>
-<span id="L1474"><span class="lineNum">    1474</span>              :         // If the function is itself a derivative, or has a user defined derivative,</span>
-<span id="L1475"><span class="lineNum">    1475</span>              :         // then we don&#x27;t require anything.</span>
-<span id="L1476"><span class="lineNum">    1476</span>              : </span>
-<span id="L1477"><span class="lineNum">    1477</span> <span class="tlaGNC">           1 :         if (getParentFunc()-&gt;findModifier&lt;ForwardDerivativeOfAttribute&gt;())</span></span>
-<span id="L1478"><span class="lineNum">    1478</span>              :             return;</span>
-<span id="L1479"><span class="lineNum">    1479</span> <span class="tlaGNC">           1 :         if (getParentFunc()-&gt;findModifier&lt;ForwardDerivativeAttribute&gt;())</span></span>
+<span id="L1418"><span class="lineNum">    1418</span> <span class="tlaGNC">           1 :             litExpr-&gt;token = m_astBuilder-&gt;getTokenPool()-&gt;createToken(</span></span>
+<span id="L1419"><span class="lineNum">    1419</span>              :                 TokenType::IntegerLiteral,</span>
+<span id="L1420"><span class="lineNum">    1420</span>              :                 getNamePool()-&gt;getName(String(loopIterations)));</span>
+<span id="L1421"><span class="lineNum">    1421</span> <span class="tlaGNC">           1 :             maxItersAttr-&gt;args.add(litExpr);</span></span>
+<span id="L1422"><span class="lineNum">    1422</span> <span class="tlaGNC">           1 :             maxItersAttr-&gt;intArgVals.add(</span></span>
+<span id="L1423"><span class="lineNum">    1423</span>              :                 m_astBuilder-&gt;getIntVal(m_astBuilder-&gt;getIntType(), loopIterations));</span>
+<span id="L1424"><span class="lineNum">    1424</span> <span class="tlaGNC">           1 :             maxItersAttr-&gt;value = (int32_t)loopIterations;</span></span>
+<span id="L1425"><span class="lineNum">    1425</span> <span class="tlaGNC">           1 :             maxItersAttr-&gt;inductionVar = iteratorVar;</span></span>
+<span id="L1426"><span class="lineNum">    1426</span> <span class="tlaGNC">           1 :             addModifier(stmt, maxItersAttr);</span></span>
+<span id="L1427"><span class="lineNum">    1427</span>              :         }</span>
+<span id="L1428"><span class="lineNum">    1428</span>              :     }</span>
+<span id="L1429"><span class="lineNum">    1429</span>              : </span>
+<span id="L1430"><span class="lineNum">    1430</span> <span class="tlaGNC">           1 :     if (loopIterations != 0)</span></span>
+<span id="L1431"><span class="lineNum">    1431</span>              :     {</span>
+<span id="L1432"><span class="lineNum">    1432</span> <span class="tlaGNC">           1 :         if (stepValue.isPositive())</span></span>
+<span id="L1433"><span class="lineNum">    1433</span>              :         {</span>
+<span id="L1434"><span class="lineNum">    1434</span>              : </span>
+<span id="L1435"><span class="lineNum">    1435</span>              :             if ((stepOp == LoopStepOperator::Add &amp;&amp; (compareOp == BuiltinOperationKind::Greater ||</span>
+<span id="L1436"><span class="lineNum">    1436</span> <span class="tlaGNC">           1 :                                                      compareOp == BuiltinOperationKind::Geq)) ||</span></span>
+<span id="L1437"><span class="lineNum">    1437</span>              :                 (stepOp == LoopStepOperator::Sub &amp;&amp; (compareOp == BuiltinOperationKind::Less ||</span>
+<span id="L1438"><span class="lineNum">    1438</span>              :                                                      compareOp == BuiltinOperationKind::Leq)))</span>
+<span id="L1439"><span class="lineNum">    1439</span>              :             {</span>
+<span id="L1440"><span class="lineNum">    1440</span>              :                 getSink()-&gt;diagnose(</span>
+<span id="L1441"><span class="lineNum">    1441</span>              :                     Diagnostics::ForLoopChangingIterationVariableInOppositeDirection{</span>
+<span id="L1442"><span class="lineNum">    1442</span>              :                         .var = iteratorVar.getDecl(),</span>
+<span id="L1443"><span class="lineNum">    1443</span>              :                         .sideEffect = stmt-&gt;sideEffectExpression});</span>
+<span id="L1444"><span class="lineNum">    1444</span>              :             }</span>
+<span id="L1445"><span class="lineNum">    1445</span>              :         }</span>
+<span id="L1446"><span class="lineNum">    1446</span> <span class="tlaGNC">           1 :         else if (stepValue.isNegative())</span></span>
+<span id="L1447"><span class="lineNum">    1447</span>              :         {</span>
+<span id="L1448"><span class="lineNum">    1448</span>              :             if ((stepOp == LoopStepOperator::Add &amp;&amp; (compareOp == BuiltinOperationKind::Less ||</span>
+<span id="L1449"><span class="lineNum">    1449</span> <span class="tlaGNC">           1 :                                                      compareOp == BuiltinOperationKind::Leq)) ||</span></span>
+<span id="L1450"><span class="lineNum">    1450</span>              :                 (stepOp == LoopStepOperator::Sub &amp;&amp; (compareOp == BuiltinOperationKind::Greater ||</span>
+<span id="L1451"><span class="lineNum">    1451</span>              :                                                      compareOp == BuiltinOperationKind::Geq)))</span>
+<span id="L1452"><span class="lineNum">    1452</span>              :             {</span>
+<span id="L1453"><span class="lineNum">    1453</span>              :                 getSink()-&gt;diagnose(</span>
+<span id="L1454"><span class="lineNum">    1454</span>              :                     Diagnostics::ForLoopChangingIterationVariableInOppositeDirection{</span>
+<span id="L1455"><span class="lineNum">    1455</span>              :                         .var = iteratorVar.getDecl(),</span>
+<span id="L1456"><span class="lineNum">    1456</span>              :                         .sideEffect = stmt-&gt;sideEffectExpression});</span>
+<span id="L1457"><span class="lineNum">    1457</span>              :             }</span>
+<span id="L1458"><span class="lineNum">    1458</span> <span class="tlaGNC">           1 :         }</span></span>
+<span id="L1459"><span class="lineNum">    1459</span>              :         else</span>
+<span id="L1460"><span class="lineNum">    1460</span>              :         {</span>
+<span id="L1461"><span class="lineNum">    1461</span> <span class="tlaGNC">           1 :             getSink()-&gt;diagnose(Diagnostics::ForLoopNotModifyingIterationVariable{</span></span>
+<span id="L1462"><span class="lineNum">    1462</span>              :                 .var = iteratorVar.getDecl(),</span>
+<span id="L1463"><span class="lineNum">    1463</span>              :                 .sideEffect = stmt-&gt;sideEffectExpression});</span>
+<span id="L1464"><span class="lineNum">    1464</span>              :         }</span>
+<span id="L1465"><span class="lineNum">    1465</span>              :     }</span>
+<span id="L1466"><span class="lineNum">    1466</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1467"><span class="lineNum">    1467</span>              : </span>
+<span id="L1468"><span class="lineNum">    1468</span>              : void SemanticsStmtVisitor::checkLoopInDifferentiableFunc(Stmt* stmt)</span>
+<span id="L1469"><span class="lineNum">    1469</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1470"><span class="lineNum">    1470</span>              :     SLANG_UNUSED(stmt);</span>
+<span id="L1471"><span class="lineNum">    1471</span> <span class="tlaGNC">           1 :     if (getParentDifferentiableAttribute())</span></span>
+<span id="L1472"><span class="lineNum">    1472</span>              :     {</span>
+<span id="L1473"><span class="lineNum">    1473</span> <span class="tlaGNC">           1 :         if (!getParentFunc())</span></span>
+<span id="L1474"><span class="lineNum">    1474</span>              :             return;</span>
+<span id="L1475"><span class="lineNum">    1475</span>              : </span>
+<span id="L1476"><span class="lineNum">    1476</span>              :         // If the function is itself a derivative, or has a user defined derivative,</span>
+<span id="L1477"><span class="lineNum">    1477</span>              :         // then we don&#x27;t require anything.</span>
+<span id="L1478"><span class="lineNum">    1478</span>              : </span>
+<span id="L1479"><span class="lineNum">    1479</span> <span class="tlaGNC">           1 :         if (getParentFunc()-&gt;findModifier&lt;ForwardDerivativeOfAttribute&gt;())</span></span>
 <span id="L1480"><span class="lineNum">    1480</span>              :             return;</span>
-<span id="L1481"><span class="lineNum">    1481</span> <span class="tlaGNC">           1 :         if (getParentFunc()-&gt;findModifier&lt;BackwardDerivativeOfAttribute&gt;())</span></span>
+<span id="L1481"><span class="lineNum">    1481</span> <span class="tlaGNC">           1 :         if (getParentFunc()-&gt;findModifier&lt;ForwardDerivativeAttribute&gt;())</span></span>
 <span id="L1482"><span class="lineNum">    1482</span>              :             return;</span>
-<span id="L1483"><span class="lineNum">    1483</span> <span class="tlaGNC">           1 :         if (getParentFunc()-&gt;findModifier&lt;BackwardDerivativeAttribute&gt;())</span></span>
+<span id="L1483"><span class="lineNum">    1483</span> <span class="tlaGNC">           1 :         if (getParentFunc()-&gt;findModifier&lt;BackwardDerivativeOfAttribute&gt;())</span></span>
 <span id="L1484"><span class="lineNum">    1484</span>              :             return;</span>
-<span id="L1485"><span class="lineNum">    1485</span>              :     }</span>
-<span id="L1486"><span class="lineNum">    1486</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1487"><span class="lineNum">    1487</span>              : </span>
-<span id="L1488"><span class="lineNum">    1488</span>              : void SemanticsStmtVisitor::visitGpuForeachStmt(GpuForeachStmt* stmt)</span>
-<span id="L1489"><span class="lineNum">    1489</span> <span class="tlaUNC">           0 : {</span></span>
-<span id="L1490"><span class="lineNum">    1490</span> <span class="tlaUNC">           0 :     stmt-&gt;device = CheckExpr(stmt-&gt;device);</span></span>
-<span id="L1491"><span class="lineNum">    1491</span> <span class="tlaUNC">           0 :     stmt-&gt;gridDims = CheckExpr(stmt-&gt;gridDims);</span></span>
-<span id="L1492"><span class="lineNum">    1492</span> <span class="tlaUNC">           0 :     ensureDeclBase(stmt-&gt;dispatchThreadID, DeclCheckState::DefinitionChecked, this);</span></span>
-<span id="L1493"><span class="lineNum">    1493</span> <span class="tlaUNC">           0 :     WithOuterStmt subContext(this, stmt);</span></span>
-<span id="L1494"><span class="lineNum">    1494</span> <span class="tlaUNC">           0 :     stmt-&gt;kernelCall = subContext.CheckExpr(stmt-&gt;kernelCall);</span></span>
-<span id="L1495"><span class="lineNum">    1495</span>              :     return;</span>
-<span id="L1496"><span class="lineNum">    1496</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1497"><span class="lineNum">    1497</span>              : } // namespace Slang</span>
+<span id="L1485"><span class="lineNum">    1485</span> <span class="tlaGNC">           1 :         if (getParentFunc()-&gt;findModifier&lt;BackwardDerivativeAttribute&gt;())</span></span>
+<span id="L1486"><span class="lineNum">    1486</span>              :             return;</span>
+<span id="L1487"><span class="lineNum">    1487</span>              :     }</span>
+<span id="L1488"><span class="lineNum">    1488</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1489"><span class="lineNum">    1489</span>              : </span>
+<span id="L1490"><span class="lineNum">    1490</span>              : void SemanticsStmtVisitor::visitGpuForeachStmt(GpuForeachStmt* stmt)</span>
+<span id="L1491"><span class="lineNum">    1491</span> <span class="tlaUNC">           0 : {</span></span>
+<span id="L1492"><span class="lineNum">    1492</span> <span class="tlaUNC">           0 :     stmt-&gt;device = CheckExpr(stmt-&gt;device);</span></span>
+<span id="L1493"><span class="lineNum">    1493</span> <span class="tlaUNC">           0 :     stmt-&gt;gridDims = CheckExpr(stmt-&gt;gridDims);</span></span>
+<span id="L1494"><span class="lineNum">    1494</span> <span class="tlaUNC">           0 :     ensureDeclBase(stmt-&gt;dispatchThreadID, DeclCheckState::DefinitionChecked, this);</span></span>
+<span id="L1495"><span class="lineNum">    1495</span> <span class="tlaUNC">           0 :     WithOuterStmt subContext(this, stmt);</span></span>
+<span id="L1496"><span class="lineNum">    1496</span> <span class="tlaUNC">           0 :     stmt-&gt;kernelCall = subContext.CheckExpr(stmt-&gt;kernelCall);</span></span>
+<span id="L1497"><span class="lineNum">    1497</span>              :     return;</span>
+<span id="L1498"><span class="lineNum">    1498</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1499"><span class="lineNum">    1499</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
