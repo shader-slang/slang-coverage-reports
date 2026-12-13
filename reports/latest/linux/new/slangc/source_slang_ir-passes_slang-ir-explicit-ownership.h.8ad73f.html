@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-12 05:57:39 UTC</td>
+      <td class="headerValue">2026-12-13 05:50:40 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -318,153 +318,178 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L33"><span class="lineNum">      33</span>              : //</span>
 <span id="L34"><span class="lineNum">      34</span>              : // * A function borrows its parameters: the caller keeps them alive, and the callee neither</span>
 <span id="L35"><span class="lineNum">      35</span>              : //   retains nor releases them unless a use acquires one.</span>
-<span id="L36"><span class="lineNum">      36</span>              : // * A function returns an owned reference, which the caller releases.</span>
-<span id="L37"><span class="lineNum">      37</span>              : // * A memory location of a reference-holding type always holds owned references or null. A</span>
-<span id="L38"><span class="lineNum">      38</span>              : //   store releases the value it overwrites, a variable releases its contents when its address</span>
-<span id="L39"><span class="lineNum">      39</span>              : //   is no longer used, and the fields of an object are released when the object is freed.</span>
-<span id="L40"><span class="lineNum">      40</span>              : // * A variable starts out holding null references, which the pass makes explicit. It stores a</span>
-<span id="L41"><span class="lineNum">      41</span>              : //   value in which every reference is null into a local variable that may be read before its</span>
-<span id="L42"><span class="lineNum">      42</span>              : //   first store, and it makes such a value the initializer of a global variable that has none.</span>
-<span id="L43"><span class="lineNum">      43</span>              : // * No reference is left without a defined value after the pass, because a `release` of</span>
-<span id="L44"><span class="lineNum">      44</span>              : //   arbitrary bits would write through a stray pointer. A reference has no defined value in an</span>
-<span id="L45"><span class="lineNum">      45</span>              : //   undefined value (`Poison` or `LoadFromUninitializedMemory`), and none in a</span>
-<span id="L46"><span class="lineNum">      46</span>              : //   `DefaultConstruct` either, because a class has no default value. The pass replaces each</span>
-<span id="L47"><span class="lineNum">      47</span>              : //   such value of a reference-holding type, in a function and in the initializer of a global</span>
-<span id="L48"><span class="lineNum">      48</span>              : //   variable, with a value whose references are null. A back end can therefore treat every</span>
-<span id="L49"><span class="lineNum">      49</span>              : //   undefined value that it meets as having arbitrary contents.</span>
-<span id="L50"><span class="lineNum">      50</span>              : // * A new object has all-zero fields, so its fields hold no references. The pass stores</span>
-<span id="L51"><span class="lineNum">      51</span>              : //   nothing into the fields of the result of `allocObj`: allocating the object with a count of</span>
-<span id="L52"><span class="lineNum">      52</span>              : //   one and with zeroed fields is the contract of that instruction, which every back end that</span>
-<span id="L53"><span class="lineNum">      53</span>              : //   supports classes implements.</span>
-<span id="L54"><span class="lineNum">      54</span>              : //</span>
-<span id="L55"><span class="lineNum">      55</span>              : // ## How the pass rewrites a function</span>
-<span id="L56"><span class="lineNum">      56</span>              : //</span>
-<span id="L57"><span class="lineNum">      57</span>              : // * A borrowed value that is read out of memory or out of another value gets a `retain` right</span>
-<span id="L58"><span class="lineNum">      58</span>              : //   after it, which makes it owned, because what it reads from can change or be released before</span>
-<span id="L59"><span class="lineNum">      59</span>              : //   its last use. A `load` always gets one. A part of an SSA aggregate (`get_field`,</span>
-<span id="L60"><span class="lineNum">      60</span>              : //   `get_element`, `getTupleElement`) gets one only if some use acquires it; otherwise it stays</span>
-<span id="L61"><span class="lineNum">      61</span>              : //   borrowed from the aggregate, which cannot change and stays alive until the last use of the</span>
-<span id="L62"><span class="lineNum">      62</span>              : //   part.</span>
-<span id="L63"><span class="lineNum">      63</span>              : // * A value that stays borrowed gets a `retain` in front of every use that acquires it.</span>
-<span id="L64"><span class="lineNum">      64</span>              : // * An owned value gets a `release` after its last use on every path, and a memory location a</span>
-<span id="L65"><span class="lineNum">      65</span>              : //   `release` of its old contents when it is overwritten. If the last use of an owned value</span>
-<span id="L66"><span class="lineNum">      66</span>              : //   acquires it, the value&#x27;s own reference goes to that use and no `release` is emitted.</span>
-<span id="L67"><span class="lineNum">      67</span>              : // * An owned value that some use acquires before its last use gets a `retain` in front of that</span>
-<span id="L68"><span class="lineNum">      68</span>              : //   use, so that the value keeps a reference of its own until its last use.</span>
-<span id="L69"><span class="lineNum">      69</span>              : //</span>
-<span id="L70"><span class="lineNum">      70</span>              : // A `retain` or `release` that the pass emits applies to a value of any reference-holding type,</span>
-<span id="L71"><span class="lineNum">      71</span>              : // and stands for every reference the value holds. `expandAggregateOps` replaces the ones on</span>
-<span id="L72"><span class="lineNum">      72</span>              : // aggregates with instructions on the references themselves, in the order of the elements.</span>
-<span id="L73"><span class="lineNum">      73</span>              : //</span>
-<span id="L74"><span class="lineNum">      74</span>              : // ## Lifetimes of local variables</span>
-<span id="L75"><span class="lineNum">      75</span>              : //</span>
-<span id="L76"><span class="lineNum">      76</span>              : // A local variable that holds a class reference keeps the objects it refers to alive until it</span>
-<span id="L77"><span class="lineNum">      77</span>              : // is assigned another value or goes out of scope, and the variables of a scope are released in</span>
-<span id="L78"><span class="lineNum">      78</span>              : // the reverse order of their declarations. SSA construction turns most local variables into</span>
-<span id="L79"><span class="lineNum">      79</span>              : // values, which the pass would release after their last use, so lowering marks the value of</span>
-<span id="L80"><span class="lineNum">      80</span>              : // such a variable with `keepAliveUntilHere` at every exit of its scope and in front of every</span>
-<span id="L81"><span class="lineNum">      81</span>              : // assignment to it. Lowering also marks a variable whose type is a generic parameter or an</span>
-<span id="L82"><span class="lineNum">      82</span>              : // interface, because such a variable can hold a class reference once the code is specialized.</span>
-<span id="L83"><span class="lineNum">      83</span>              : // The pass treats a marker as a use of its operand, and removes the markers when it is done.</span>
-<span id="L84"><span class="lineNum">      84</span>              : //</span>
-<span id="L85"><span class="lineNum">      85</span>              : // A program can tell when an object is destroyed only if destroying it runs code of the</span>
-<span id="L86"><span class="lineNum">      86</span>              : // program: the deinitializer of its class, the destruction of another object whose class has</span>
-<span id="L87"><span class="lineNum">      87</span>              : // one, or the release of a COM reference in a field (see `canReleaseRunUserCode`). The pass</span>
-<span id="L88"><span class="lineNum">      88</span>              : // ignores a marker whose operand has no such type, so a value of any other type is still</span>
-<span id="L89"><span class="lineNum">      89</span>              : // released after its last use.</span>
-<span id="L90"><span class="lineNum">      90</span>              : //</span>
-<span id="L91"><span class="lineNum">      91</span>              : // A target runs the pass on SSA form, after every pass that creates or duplicates class values</span>
-<span id="L92"><span class="lineNum">      92</span>              : // and before `eliminatePhis`. Every later pass has to keep three properties of the result: a</span>
-<span id="L93"><span class="lineNum">      93</span>              : // reference-holding value is not used after the `release` that ends its lifetime, a copy of a</span>
-<span id="L94"><span class="lineNum">      94</span>              : // reference-holding value that is not counted replaces the original instead of adding to it, as</span>
-<span id="L95"><span class="lineNum">      95</span>              : // the store and load that `eliminatePhis` makes of a branch argument do, and no reference</span>
-<span id="L96"><span class="lineNum">      96</span>              : // without a defined value is introduced.</span>
-<span id="L97"><span class="lineNum">      97</span>              : </span>
-<span id="L98"><span class="lineNum">      98</span>              : #pragma once</span>
-<span id="L99"><span class="lineNum">      99</span>              : </span>
-<span id="L100"><span class="lineNum">     100</span>              : #include &quot;core/slang-basic.h&quot;</span>
-<span id="L101"><span class="lineNum">     101</span>              : #include &quot;slang-ir-expand-aggregate-ops.h&quot;</span>
-<span id="L102"><span class="lineNum">     102</span>              : </span>
-<span id="L103"><span class="lineNum">     103</span>              : namespace Slang</span>
-<span id="L104"><span class="lineNum">     104</span>              : {</span>
-<span id="L105"><span class="lineNum">     105</span>              : struct IRInst;</span>
-<span id="L106"><span class="lineNum">     106</span>              : struct IRModule;</span>
-<span id="L107"><span class="lineNum">     107</span>              : struct IRType;</span>
-<span id="L108"><span class="lineNum">     108</span>              : </span>
-<span id="L109"><span class="lineNum">     109</span>              : /// Remembers the answers of `holdsCountedReferences`, `holdsComReferences` and</span>
-<span id="L110"><span class="lineNum">     110</span>              : /// `canReleaseRunUserCode`, which the passes that work with counted references ask about the</span>
-<span id="L111"><span class="lineNum">     111</span>              : /// same types for every instruction.</span>
-<span id="L112"><span class="lineNum">     112</span>              : struct ExplicitOwnershipContext</span>
-<span id="L113"><span class="lineNum">     113</span>              : {</span>
-<span id="L114"><span class="lineNum">     114</span>              :     // An answer depends on the fields of the structs and classes that a type is made of, and on</span>
-<span id="L115"><span class="lineNum">     115</span>              :     // whether the destroy function of a class runs a deinitializer. A context is therefore</span>
-<span id="L116"><span class="lineNum">     116</span>              :     // valid for as long as no pass changes or removes those: `insertExplicitOwnership`,</span>
-<span id="L117"><span class="lineNum">     117</span>              :     // `foldRetainRelease` and `expandAggregateOps` do neither, so a target runs them with one</span>
-<span id="L118"><span class="lineNum">     118</span>              :     // context.</span>
-<span id="L119"><span class="lineNum">     119</span>              :     //</span>
-<span id="L120"><span class="lineNum">     120</span>              :     // Each dictionary maps a type to the answer of the function it is named after. A function</span>
-<span id="L121"><span class="lineNum">     121</span>              :     // records only the answer for the type it was asked about, not the answers for the types it</span>
-<span id="L122"><span class="lineNum">     122</span>              :     // visits on the way: the walk of `canReleaseRunUserCode` answers &quot;no&quot; for a class that it</span>
-<span id="L123"><span class="lineNum">     123</span>              :     // is already examining, which is not the answer for that class on its own.</span>
-<span id="L124"><span class="lineNum">     124</span>              :     Dictionary&lt;IRType*, bool&gt; holdsCountedReferencesCache;</span>
-<span id="L125"><span class="lineNum">     125</span>              :     Dictionary&lt;IRType*, bool&gt; holdsComReferencesCache;</span>
-<span id="L126"><span class="lineNum">     126</span>              :     Dictionary&lt;IRType*, bool&gt; canReleaseRunUserCodeCache;</span>
-<span id="L127"><span class="lineNum">     127</span>              : };</span>
-<span id="L128"><span class="lineNum">     128</span>              : </span>
-<span id="L129"><span class="lineNum">     129</span>              : /// Add explicit `retain` and `release` instructions for every counted reference in `module`.</span>
-<span id="L130"><span class="lineNum">     130</span>              : void insertExplicitOwnership(IRModule* module, ExplicitOwnershipContext&amp; context);</span>
-<span id="L131"><span class="lineNum">     131</span>              : </span>
-<span id="L132"><span class="lineNum">     132</span>              : /// Remove every `keepAliveUntilHere` marker from `module`. A target that cannot represent class</span>
-<span id="L133"><span class="lineNum">     133</span>              : /// instances has no reference whose release a marker could delay, so it removes the markers</span>
-<span id="L134"><span class="lineNum">     134</span>              : /// right after linking instead of running `insertExplicitOwnership`.</span>
-<span id="L135"><span class="lineNum">     135</span>              : void removeKeepAliveMarkers(IRModule* module);</span>
-<span id="L136"><span class="lineNum">     136</span>              : </span>
-<span id="L137"><span class="lineNum">     137</span>              : /// Remove the `keepAliveUntilHere` markers of `module` that `insertExplicitOwnership` ignores:</span>
-<span id="L138"><span class="lineNum">     138</span>              : /// the ones whose value has a type for which `canReleaseRunUserCode` is false. A target runs</span>
-<span id="L139"><span class="lineNum">     139</span>              : /// this as soon as `Optional`, interface and tuple values are lowered to structs, so that the</span>
-<span id="L140"><span class="lineNum">     140</span>              : /// type legalization passes see no marker on a value they take apart.</span>
-<span id="L141"><span class="lineNum">     141</span>              : void removeUnobservableKeepAliveMarkers(IRModule* module);</span>
-<span id="L142"><span class="lineNum">     142</span>              : </span>
-<span id="L143"><span class="lineNum">     143</span>              : /// Return whether a value of `type` holds at least one counted reference, either because it is</span>
-<span id="L144"><span class="lineNum">     144</span>              : /// a reference to a class instance or because it is an aggregate with a reference-holding</span>
-<span id="L145"><span class="lineNum">     145</span>              : /// element. For example, `struct Holder { Node node; int count; }` holds one reference, and</span>
-<span id="L146"><span class="lineNum">     146</span>              : /// `Node[4]` holds four.</span>
-<span id="L147"><span class="lineNum">     147</span>              : bool holdsCountedReferences(ExplicitOwnershipContext&amp; context, IRType* type);</span>
-<span id="L148"><span class="lineNum">     148</span>              : </span>
-<span id="L149"><span class="lineNum">     149</span>              : /// Describes `retain` and `release` to `expandAggregateOps`: both apply to every counted</span>
-<span id="L150"><span class="lineNum">     150</span>              : /// reference that their operand holds, so each affects exactly the types for which</span>
-<span id="L151"><span class="lineNum">     151</span>              : /// `holdsCountedReferences` is true.</span>
-<span id="L152"><span class="lineNum">     152</span>              : struct CountedReferenceOpPolicy : ElementwiseOpPolicy</span>
-<span id="L153"><span class="lineNum">     153</span>              : {</span>
-<span id="L154"><span class="lineNum">     154</span>              :     explicit CountedReferenceOpPolicy(ExplicitOwnershipContext&amp; context)</span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">          47 :         : m_context(context)</span></span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">          47 :     {</span></span>
-<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">          47 :     }</span></span>
-<span id="L158"><span class="lineNum">     158</span>              : </span>
-<span id="L159"><span class="lineNum">     159</span>              :     bool isElementwiseOp(IROp op) const override;</span>
-<span id="L160"><span class="lineNum">     160</span>              :     bool doesOpAffectType(IROp op, IRType* type) const override;</span>
+<span id="L36"><span class="lineNum">      36</span>              : // * A function returns an owned reference, which the caller releases. The initializer of a</span>
+<span id="L37"><span class="lineNum">      37</span>              : //   global variable returns the initial value in the same way, and the variable keeps it.</span>
+<span id="L38"><span class="lineNum">      38</span>              : // * A memory location of a reference-holding type always holds owned references or null. A</span>
+<span id="L39"><span class="lineNum">      39</span>              : //   store releases the value it overwrites, a variable releases its contents when its address</span>
+<span id="L40"><span class="lineNum">      40</span>              : //   is no longer used, and the fields of an object are released when the object is freed.</span>
+<span id="L41"><span class="lineNum">      41</span>              : // * A variable starts out holding null references, which the pass makes explicit. It stores a</span>
+<span id="L42"><span class="lineNum">      42</span>              : //   value in which every reference is null into a local variable that may be read before its</span>
+<span id="L43"><span class="lineNum">      43</span>              : //   first store, and it makes such a value the initializer of a global variable that has none.</span>
+<span id="L44"><span class="lineNum">      44</span>              : // * No reference is left without a defined value after the pass, because a `release` of</span>
+<span id="L45"><span class="lineNum">      45</span>              : //   arbitrary bits would write through a stray pointer. A reference has no defined value in an</span>
+<span id="L46"><span class="lineNum">      46</span>              : //   undefined value (`Poison` or `LoadFromUninitializedMemory`), and none in a</span>
+<span id="L47"><span class="lineNum">      47</span>              : //   `DefaultConstruct` either, because a class has no default value. The pass replaces each</span>
+<span id="L48"><span class="lineNum">      48</span>              : //   such value of a reference-holding type, in a function and in the initializer of a global</span>
+<span id="L49"><span class="lineNum">      49</span>              : //   variable, with a value whose references are null. A back end can therefore treat every</span>
+<span id="L50"><span class="lineNum">      50</span>              : //   undefined value that it meets as having arbitrary contents.</span>
+<span id="L51"><span class="lineNum">      51</span>              : // * A new object has all-zero fields, so its fields hold no references. The pass stores</span>
+<span id="L52"><span class="lineNum">      52</span>              : //   nothing into the fields of the result of `allocObj`: allocating the object with a count of</span>
+<span id="L53"><span class="lineNum">      53</span>              : //   one and with zeroed fields is the contract of that instruction, which every back end that</span>
+<span id="L54"><span class="lineNum">      54</span>              : //   supports classes implements.</span>
+<span id="L55"><span class="lineNum">      55</span>              : //</span>
+<span id="L56"><span class="lineNum">      56</span>              : // ## How the pass rewrites a function</span>
+<span id="L57"><span class="lineNum">      57</span>              : //</span>
+<span id="L58"><span class="lineNum">      58</span>              : // * A borrowed value that is read out of memory or out of another value gets a `retain` right</span>
+<span id="L59"><span class="lineNum">      59</span>              : //   after it, which makes it owned, because what it reads from can change or be released before</span>
+<span id="L60"><span class="lineNum">      60</span>              : //   its last use. A `load` always gets one. A part of an SSA aggregate (`get_field`,</span>
+<span id="L61"><span class="lineNum">      61</span>              : //   `get_element`, `getTupleElement`) gets one only if some use acquires it; otherwise it stays</span>
+<span id="L62"><span class="lineNum">      62</span>              : //   borrowed from the aggregate, which cannot change and stays alive until the last use of the</span>
+<span id="L63"><span class="lineNum">      63</span>              : //   part.</span>
+<span id="L64"><span class="lineNum">      64</span>              : // * A value that stays borrowed gets a `retain` in front of every use that acquires it.</span>
+<span id="L65"><span class="lineNum">      65</span>              : // * An owned value gets a `release` after its last use on every path, and a memory location a</span>
+<span id="L66"><span class="lineNum">      66</span>              : //   `release` of its old contents when it is overwritten. If the last use of an owned value</span>
+<span id="L67"><span class="lineNum">      67</span>              : //   acquires it, the value&#x27;s own reference goes to that use and no `release` is emitted.</span>
+<span id="L68"><span class="lineNum">      68</span>              : // * An owned value that some use acquires before its last use gets a `retain` in front of that</span>
+<span id="L69"><span class="lineNum">      69</span>              : //   use, so that the value keeps a reference of its own until its last use.</span>
+<span id="L70"><span class="lineNum">      70</span>              : //</span>
+<span id="L71"><span class="lineNum">      71</span>              : // A `retain` or `release` that the pass emits applies to a value of any reference-holding type,</span>
+<span id="L72"><span class="lineNum">      72</span>              : // and stands for every reference the value holds. `expandAggregateOps` replaces the ones on</span>
+<span id="L73"><span class="lineNum">      73</span>              : // aggregates with instructions on the references themselves, in the order of the elements.</span>
+<span id="L74"><span class="lineNum">      74</span>              : //</span>
+<span id="L75"><span class="lineNum">      75</span>              : // ## Lifetimes of local variables</span>
+<span id="L76"><span class="lineNum">      76</span>              : //</span>
+<span id="L77"><span class="lineNum">      77</span>              : // A local variable that holds a class reference keeps the objects it refers to alive until it</span>
+<span id="L78"><span class="lineNum">      78</span>              : // is assigned another value or goes out of scope, and the variables of a scope are released in</span>
+<span id="L79"><span class="lineNum">      79</span>              : // the reverse order of their declarations. SSA construction turns most local variables into</span>
+<span id="L80"><span class="lineNum">      80</span>              : // values, which the pass would release after their last use, so lowering marks the value of</span>
+<span id="L81"><span class="lineNum">      81</span>              : // such a variable with `keepAliveUntilHere` at every exit of its scope and in front of every</span>
+<span id="L82"><span class="lineNum">      82</span>              : // assignment to it. Lowering also marks a variable whose type is a generic parameter or an</span>
+<span id="L83"><span class="lineNum">      83</span>              : // interface, because such a variable can hold a class reference once the code is specialized.</span>
+<span id="L84"><span class="lineNum">      84</span>              : // The pass treats a marker as a use of its operand, and removes the markers when it is done.</span>
+<span id="L85"><span class="lineNum">      85</span>              : //</span>
+<span id="L86"><span class="lineNum">      86</span>              : // ## Lifetimes of temporaries</span>
+<span id="L87"><span class="lineNum">      87</span>              : //</span>
+<span id="L88"><span class="lineNum">      88</span>              : // The result of a call that no variable takes over is a temporary, which stays alive until the</span>
+<span id="L89"><span class="lineNum">      89</span>              : // full expression that contains the call has been evaluated: in `useHandle(makeFile().handle)`</span>
+<span id="L90"><span class="lineNum">      90</span>              : // the file is closed after `useHandle` has returned. This holds for every temporary of the</span>
+<span id="L91"><span class="lineNum">      91</span>              : // full expression, also for one that an operand of `?:`, `&amp;&amp;` or `||` creates on one path</span>
+<span id="L92"><span class="lineNum">      92</span>              : // only, and for the one that each element of the pattern of an `expand` creates. The</span>
+<span id="L93"><span class="lineNum">      93</span>              : // temporaries of a full expression are released in the reverse order of their creation. The</span>
+<span id="L94"><span class="lineNum">      94</span>              : // initial value of a global variable is a full expression as well, so its temporaries are</span>
+<span id="L95"><span class="lineNum">      95</span>              : // released before the initializer returns.</span>
+<span id="L96"><span class="lineNum">      96</span>              : //</span>
+<span id="L97"><span class="lineNum">      97</span>              : // Lowering encloses the code of a full expression in a temp scope (`beginTempScope` and</span>
+<span id="L98"><span class="lineNum">      98</span>              : // `endTempScope`) and holds each such result in the scope with `holdLifetimeInTempScope`.</span>
+<span id="L99"><span class="lineNum">      99</span>              : // `materializeTempScopes` runs once the types are specialized and every `expand` is replaced</span>
+<span id="L100"><span class="lineNum">     100</span>              : // by its elements. It gives each reference that a scope holds a local variable that is null</span>
+<span id="L101"><span class="lineNum">     101</span>              : // until the hold stores into it, and marks the variable with `keepAliveUntilHere` where the</span>
+<span id="L102"><span class="lineNum">     102</span>              : // scope ends, so the rules for local variables above cover temporaries as well.</span>
+<span id="L103"><span class="lineNum">     103</span>              : //</span>
+<span id="L104"><span class="lineNum">     104</span>              : // A program can tell when an object is destroyed only if destroying it runs code of the</span>
+<span id="L105"><span class="lineNum">     105</span>              : // program: the deinitializer of its class, the destruction of another object whose class has</span>
+<span id="L106"><span class="lineNum">     106</span>              : // one, or the release of a COM reference in a field (see `canReleaseRunUserCode`). The pass</span>
+<span id="L107"><span class="lineNum">     107</span>              : // ignores a marker whose operand has no such type, so a value of any other type is still</span>
+<span id="L108"><span class="lineNum">     108</span>              : // released after its last use.</span>
+<span id="L109"><span class="lineNum">     109</span>              : //</span>
+<span id="L110"><span class="lineNum">     110</span>              : // A target runs the pass on SSA form, after every pass that creates or duplicates class values</span>
+<span id="L111"><span class="lineNum">     111</span>              : // and before `eliminatePhis`. Every later pass has to keep three properties of the result: a</span>
+<span id="L112"><span class="lineNum">     112</span>              : // reference-holding value is not used after the `release` that ends its lifetime, a copy of a</span>
+<span id="L113"><span class="lineNum">     113</span>              : // reference-holding value that is not counted replaces the original instead of adding to it, as</span>
+<span id="L114"><span class="lineNum">     114</span>              : // the store and load that `eliminatePhis` makes of a branch argument do, and no reference</span>
+<span id="L115"><span class="lineNum">     115</span>              : // without a defined value is introduced.</span>
+<span id="L116"><span class="lineNum">     116</span>              : </span>
+<span id="L117"><span class="lineNum">     117</span>              : #pragma once</span>
+<span id="L118"><span class="lineNum">     118</span>              : </span>
+<span id="L119"><span class="lineNum">     119</span>              : #include &quot;core/slang-basic.h&quot;</span>
+<span id="L120"><span class="lineNum">     120</span>              : #include &quot;slang-ir-expand-aggregate-ops.h&quot;</span>
+<span id="L121"><span class="lineNum">     121</span>              : </span>
+<span id="L122"><span class="lineNum">     122</span>              : namespace Slang</span>
+<span id="L123"><span class="lineNum">     123</span>              : {</span>
+<span id="L124"><span class="lineNum">     124</span>              : struct IRInst;</span>
+<span id="L125"><span class="lineNum">     125</span>              : struct IRModule;</span>
+<span id="L126"><span class="lineNum">     126</span>              : struct IRType;</span>
+<span id="L127"><span class="lineNum">     127</span>              : </span>
+<span id="L128"><span class="lineNum">     128</span>              : /// Remembers the answers of `holdsCountedReferences`, `holdsComReferences` and</span>
+<span id="L129"><span class="lineNum">     129</span>              : /// `canReleaseRunUserCode`, which the passes that work with counted references ask about the</span>
+<span id="L130"><span class="lineNum">     130</span>              : /// same types for every instruction.</span>
+<span id="L131"><span class="lineNum">     131</span>              : struct ExplicitOwnershipContext</span>
+<span id="L132"><span class="lineNum">     132</span>              : {</span>
+<span id="L133"><span class="lineNum">     133</span>              :     // An answer depends on the fields of the structs and classes that a type is made of, and on</span>
+<span id="L134"><span class="lineNum">     134</span>              :     // whether the destroy function of a class runs a deinitializer. A context is therefore</span>
+<span id="L135"><span class="lineNum">     135</span>              :     // valid for as long as no pass changes or removes those: `insertExplicitOwnership`,</span>
+<span id="L136"><span class="lineNum">     136</span>              :     // `foldRetainRelease` and `expandAggregateOps` do neither, so a target runs them with one</span>
+<span id="L137"><span class="lineNum">     137</span>              :     // context.</span>
+<span id="L138"><span class="lineNum">     138</span>              :     //</span>
+<span id="L139"><span class="lineNum">     139</span>              :     // Each dictionary maps a type to the answer of the function it is named after. A function</span>
+<span id="L140"><span class="lineNum">     140</span>              :     // records only the answer for the type it was asked about, not the answers for the types it</span>
+<span id="L141"><span class="lineNum">     141</span>              :     // visits on the way: the walk of `canReleaseRunUserCode` answers &quot;no&quot; for a class that it</span>
+<span id="L142"><span class="lineNum">     142</span>              :     // is already examining, which is not the answer for that class on its own.</span>
+<span id="L143"><span class="lineNum">     143</span>              :     Dictionary&lt;IRType*, bool&gt; holdsCountedReferencesCache;</span>
+<span id="L144"><span class="lineNum">     144</span>              :     Dictionary&lt;IRType*, bool&gt; holdsComReferencesCache;</span>
+<span id="L145"><span class="lineNum">     145</span>              :     Dictionary&lt;IRType*, bool&gt; canReleaseRunUserCodeCache;</span>
+<span id="L146"><span class="lineNum">     146</span>              : };</span>
+<span id="L147"><span class="lineNum">     147</span>              : </span>
+<span id="L148"><span class="lineNum">     148</span>              : /// Add explicit `retain` and `release` instructions for every counted reference in `module`.</span>
+<span id="L149"><span class="lineNum">     149</span>              : void insertExplicitOwnership(IRModule* module, ExplicitOwnershipContext&amp; context);</span>
+<span id="L150"><span class="lineNum">     150</span>              : </span>
+<span id="L151"><span class="lineNum">     151</span>              : /// Remove every `keepAliveUntilHere` marker and every temp scope from `module`. A target that</span>
+<span id="L152"><span class="lineNum">     152</span>              : /// cannot represent class instances has no reference whose release they could delay, so it</span>
+<span id="L153"><span class="lineNum">     153</span>              : /// removes them right after linking instead of running `insertExplicitOwnership`.</span>
+<span id="L154"><span class="lineNum">     154</span>              : void removeLifetimeMarkers(IRModule* module);</span>
+<span id="L155"><span class="lineNum">     155</span>              : </span>
+<span id="L156"><span class="lineNum">     156</span>              : /// Replace the temp scopes of `module` with local variables that hold the references whose</span>
+<span id="L157"><span class="lineNum">     157</span>              : /// release the program can observe, and that are marked with `keepAliveUntilHere` where their</span>
+<span id="L158"><span class="lineNum">     158</span>              : /// scope ends. A target runs this as soon as `Optional`, interface and tuple values are</span>
+<span id="L159"><span class="lineNum">     159</span>              : /// lowered to structs, which is when it can tell the references that a held value contains.</span>
+<span id="L160"><span class="lineNum">     160</span>              : void materializeTempScopes(IRModule* module);</span>
 <span id="L161"><span class="lineNum">     161</span>              : </span>
-<span id="L162"><span class="lineNum">     162</span>              : private:</span>
-<span id="L163"><span class="lineNum">     163</span>              :     ExplicitOwnershipContext&amp; m_context;</span>
-<span id="L164"><span class="lineNum">     164</span>              : };</span>
-<span id="L165"><span class="lineNum">     165</span>              : </span>
-<span id="L166"><span class="lineNum">     166</span>              : /// Return whether a value of `type` holds at least one reference to a COM interface, either</span>
-<span id="L167"><span class="lineNum">     167</span>              : /// because it is such a reference or because it is an aggregate with an element that holds one.</span>
-<span id="L168"><span class="lineNum">     168</span>              : ///</span>
-<span id="L169"><span class="lineNum">     169</span>              : /// `insertExplicitOwnership` does not count COM references. The C++ back end holds each of them</span>
-<span id="L170"><span class="lineNum">     170</span>              : /// in a `ComPtr`, which releases its reference when it is assigned another one, so overwriting a</span>
-<span id="L171"><span class="lineNum">     171</span>              : /// value of such a type can lower the count of an object without a `release` in the IR.</span>
-<span id="L172"><span class="lineNum">     172</span>              : bool holdsComReferences(ExplicitOwnershipContext&amp; context, IRType* type);</span>
+<span id="L162"><span class="lineNum">     162</span>              : /// Remove the `keepAliveUntilHere` markers of `module` that `insertExplicitOwnership` ignores:</span>
+<span id="L163"><span class="lineNum">     163</span>              : /// the ones whose value has a type for which `canReleaseRunUserCode` is false. A target runs</span>
+<span id="L164"><span class="lineNum">     164</span>              : /// this as soon as `Optional`, interface and tuple values are lowered to structs, so that the</span>
+<span id="L165"><span class="lineNum">     165</span>              : /// type legalization passes see no marker on a value they take apart.</span>
+<span id="L166"><span class="lineNum">     166</span>              : void removeUnobservableKeepAliveMarkers(IRModule* module);</span>
+<span id="L167"><span class="lineNum">     167</span>              : </span>
+<span id="L168"><span class="lineNum">     168</span>              : /// Return whether a value of `type` holds at least one counted reference, either because it is</span>
+<span id="L169"><span class="lineNum">     169</span>              : /// a reference to a class instance or because it is an aggregate with a reference-holding</span>
+<span id="L170"><span class="lineNum">     170</span>              : /// element. For example, `struct Holder { Node node; int count; }` holds one reference, and</span>
+<span id="L171"><span class="lineNum">     171</span>              : /// `Node[4]` holds four.</span>
+<span id="L172"><span class="lineNum">     172</span>              : bool holdsCountedReferences(ExplicitOwnershipContext&amp; context, IRType* type);</span>
 <span id="L173"><span class="lineNum">     173</span>              : </span>
-<span id="L174"><span class="lineNum">     174</span>              : /// Return whether releasing a value of `type` can run code of the program, which makes the</span>
-<span id="L175"><span class="lineNum">     175</span>              : /// point of the release observable.</span>
-<span id="L176"><span class="lineNum">     176</span>              : ///</span>
-<span id="L177"><span class="lineNum">     177</span>              : /// A release runs such code when it destroys an object of a class that declares `__deinit`, or</span>
-<span id="L178"><span class="lineNum">     178</span>              : /// an object that holds, directly or through other objects, a reference to an object of such a</span>
-<span id="L179"><span class="lineNum">     179</span>              : /// class or a COM reference.</span>
-<span id="L180"><span class="lineNum">     180</span>              : bool canReleaseRunUserCode(ExplicitOwnershipContext&amp; context, IRType* type);</span>
-<span id="L181"><span class="lineNum">     181</span>              : </span>
-<span id="L182"><span class="lineNum">     182</span>              : } // namespace Slang</span>
+<span id="L174"><span class="lineNum">     174</span>              : /// Describes `retain` and `release` to `expandAggregateOps`: both apply to every counted</span>
+<span id="L175"><span class="lineNum">     175</span>              : /// reference that their operand holds, so each affects exactly the types for which</span>
+<span id="L176"><span class="lineNum">     176</span>              : /// `holdsCountedReferences` is true.</span>
+<span id="L177"><span class="lineNum">     177</span>              : struct CountedReferenceOpPolicy : ElementwiseOpPolicy</span>
+<span id="L178"><span class="lineNum">     178</span>              : {</span>
+<span id="L179"><span class="lineNum">     179</span>              :     explicit CountedReferenceOpPolicy(ExplicitOwnershipContext&amp; context)</span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">          54 :         : m_context(context)</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">          54 :     {</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          54 :     }</span></span>
+<span id="L183"><span class="lineNum">     183</span>              : </span>
+<span id="L184"><span class="lineNum">     184</span>              :     bool isElementwiseOp(IROp op) const override;</span>
+<span id="L185"><span class="lineNum">     185</span>              :     bool doesOpAffectType(IROp op, IRType* type) const override;</span>
+<span id="L186"><span class="lineNum">     186</span>              : </span>
+<span id="L187"><span class="lineNum">     187</span>              : private:</span>
+<span id="L188"><span class="lineNum">     188</span>              :     ExplicitOwnershipContext&amp; m_context;</span>
+<span id="L189"><span class="lineNum">     189</span>              : };</span>
+<span id="L190"><span class="lineNum">     190</span>              : </span>
+<span id="L191"><span class="lineNum">     191</span>              : /// Return whether a value of `type` holds at least one reference to a COM interface, either</span>
+<span id="L192"><span class="lineNum">     192</span>              : /// because it is such a reference or because it is an aggregate with an element that holds one.</span>
+<span id="L193"><span class="lineNum">     193</span>              : ///</span>
+<span id="L194"><span class="lineNum">     194</span>              : /// `insertExplicitOwnership` does not count COM references. The C++ back end holds each of them</span>
+<span id="L195"><span class="lineNum">     195</span>              : /// in a `ComPtr`, which releases its reference when it is assigned another one, so overwriting a</span>
+<span id="L196"><span class="lineNum">     196</span>              : /// value of such a type can lower the count of an object without a `release` in the IR.</span>
+<span id="L197"><span class="lineNum">     197</span>              : bool holdsComReferences(ExplicitOwnershipContext&amp; context, IRType* type);</span>
+<span id="L198"><span class="lineNum">     198</span>              : </span>
+<span id="L199"><span class="lineNum">     199</span>              : /// Return whether releasing a value of `type` can run code of the program, which makes the</span>
+<span id="L200"><span class="lineNum">     200</span>              : /// point of the release observable.</span>
+<span id="L201"><span class="lineNum">     201</span>              : ///</span>
+<span id="L202"><span class="lineNum">     202</span>              : /// A release runs such code when it destroys an object of a class that declares `__deinit`, or</span>
+<span id="L203"><span class="lineNum">     203</span>              : /// an object that holds, directly or through other objects, a reference to an object of such a</span>
+<span id="L204"><span class="lineNum">     204</span>              : /// class or a COM reference.</span>
+<span id="L205"><span class="lineNum">     205</span>              : bool canReleaseRunUserCode(ExplicitOwnershipContext&amp; context, IRType* type);</span>
+<span id="L206"><span class="lineNum">     206</span>              : </span>
+<span id="L207"><span class="lineNum">     207</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
