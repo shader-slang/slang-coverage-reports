@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-13 05:51:04 UTC</td>
+      <td class="headerValue">2026-12-14 05:14:28 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -514,217 +514,218 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L241"><span class="lineNum">     241</span>              :         case kIROp_UIntPtrType:</span>
 <span id="L242"><span class="lineNum">     242</span>              :         case kIROp_RawPointerType:</span>
 <span id="L243"><span class="lineNum">     243</span>              :         case kIROp_PtrType:</span>
-<span id="L244"><span class="lineNum">     244</span>              :         case kIROp_FuncType:</span>
-<span id="L245"><span class="lineNum">     245</span>              :             {</span>
-<span id="L246"><span class="lineNum">     246</span>              :                 IRInst* object;</span>
-<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">           1 :                 auto ptrSize = getPointerSize(targetProgram-&gt;getTargetReq());</span></span>
-<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">           1 :                 object =</span></span>
-<span id="L249"><span class="lineNum">     249</span>              :                     extractValueAtOffset(builder, targetProgram, src, offset, uint32_t(ptrSize));</span>
-<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">           1 :                 object = builder.emitCast(</span></span>
-<span id="L251"><span class="lineNum">     251</span>              :                     ptrSize == sizeof(uint64_t) ? (IRType*)builder.getUInt64Type()</span>
-<span id="L252"><span class="lineNum">     252</span>              :                                                 : (IRType*)builder.getUIntType(),</span>
-<span id="L253"><span class="lineNum">     253</span>              :                     object);</span>
-<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">           1 :                 return builder.emitBitCast(type, object);</span></span>
-<span id="L255"><span class="lineNum">     255</span>              :             }</span>
-<span id="L256"><span class="lineNum">     256</span>              :             break;</span>
-<span id="L257"><span class="lineNum">     257</span>              :         case kIROp_UInt8Type:</span>
-<span id="L258"><span class="lineNum">     258</span>              :         case kIROp_Int8Type:</span>
-<span id="L259"><span class="lineNum">     259</span>              :         case kIROp_FloatE4M3Type:</span>
-<span id="L260"><span class="lineNum">     260</span>              :         case kIROp_FloatE5M2Type:</span>
-<span id="L261"><span class="lineNum">     261</span>              :             {</span>
-<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">           1 :                 auto object = extractValueAtOffset(builder, targetProgram, src, offset, 1);</span></span>
-<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">           1 :                 object = builder.emitCast(builder.getUInt8Type(), object);</span></span>
-<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           1 :                 return builder.emitBitCast(type, object);</span></span>
-<span id="L265"><span class="lineNum">     265</span>              :             }</span>
-<span id="L266"><span class="lineNum">     266</span>              :             break;</span>
-<span id="L267"><span class="lineNum">     267</span>              :         default:</span>
-<span id="L268"><span class="lineNum">     268</span>              :             {</span>
-<span id="L269"><span class="lineNum">     269</span> <span class="tlaUNC">           0 :                 SLANG_UNEXPECTED(&quot;Unable to generate bit_cast code for the given type&quot;);</span></span>
-<span id="L270"><span class="lineNum">     270</span>              :             }</span>
-<span id="L271"><span class="lineNum">     271</span>              :             break;</span>
-<span id="L272"><span class="lineNum">     272</span>              :         }</span>
-<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L274"><span class="lineNum">     274</span>              : </span>
-<span id="L275"><span class="lineNum">     275</span>              :     void processBitCast(IRInst* inst)</span>
-<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           1 :         auto operand = inst-&gt;getOperand(0);</span></span>
-<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">           1 :         auto fromType = operand-&gt;getDataType();</span></span>
-<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1 :         auto toType = inst-&gt;getDataType();</span></span>
-<span id="L280"><span class="lineNum">     280</span>              : </span>
-<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">           1 :         IRSizeAndAlignment toTypeSize;</span></span>
-<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           1 :         getNaturalSizeAndAlignment(targetProgram-&gt;getTargetReq(), toType, &amp;toTypeSize);</span></span>
-<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">           1 :         IRSizeAndAlignment fromTypeSize;</span></span>
-<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1 :         getNaturalSizeAndAlignment(targetProgram-&gt;getTargetReq(), fromType, &amp;fromTypeSize);</span></span>
-<span id="L285"><span class="lineNum">     285</span>              : </span>
-<span id="L286"><span class="lineNum">     286</span>              :         // Check if the target is directly emitted SPIRV and if the target is SPIRV 1.5 or later</span>
-<span id="L287"><span class="lineNum">     287</span> <span class="tlaUNC">           0 :         bool isDirectSpirv = false;</span></span>
-<span id="L288"><span class="lineNum">     288</span> <span class="tlaUNC">           0 :         bool isSpirv15OrLater = false;</span></span>
-<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">           1 :         if (auto targetReq = targetProgram-&gt;getTargetReq())</span></span>
-<span id="L290"><span class="lineNum">     290</span>              :         {</span>
-<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">           1 :             auto target = targetReq-&gt;getTarget();</span></span>
-<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">           1 :             isDirectSpirv =</span></span>
-<span id="L293"><span class="lineNum">     293</span>              :                 (target == CodeGenTarget::SPIRV || target == CodeGenTarget::SPIRVAssembly) &amp;&amp;</span>
-<span id="L294"><span class="lineNum">     294</span>              :                 targetProgram-&gt;shouldEmitSPIRVDirectly();</span>
-<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">           1 :             isSpirv15OrLater = targetReq-&gt;getTargetCaps().implies(CapabilityAtom::_spirv_1_5);</span></span>
-<span id="L296"><span class="lineNum">     296</span>              :         }</span>
-<span id="L297"><span class="lineNum">     297</span>              : </span>
-<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">           1 :         auto fromBasicType = as&lt;IRBasicType&gt;(fromType);</span></span>
-<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">           1 :         auto toBasicType = as&lt;IRBasicType&gt;(toType);</span></span>
-<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">           1 :         if (fromBasicType &amp;&amp; toBasicType)</span></span>
-<span id="L301"><span class="lineNum">     301</span>              :         {</span>
-<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">           1 :             if (fromTypeSize.size != toTypeSize.size)</span></span>
-<span id="L303"><span class="lineNum">     303</span>              :             {</span>
-<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">           1 :                 sink-&gt;diagnose(Diagnostics::NotEqualBitCastSize{</span></span>
-<span id="L305"><span class="lineNum">     305</span>              :                     .fromType = fromType,</span>
-<span id="L306"><span class="lineNum">     306</span>              :                     .fromSize = fromTypeSize.size,</span>
-<span id="L307"><span class="lineNum">     307</span>              :                     .toType = toType,</span>
-<span id="L308"><span class="lineNum">     308</span>              :                     .toSize = toTypeSize.size,</span>
-<span id="L309"><span class="lineNum">     309</span>              :                     .location = inst-&gt;sourceLoc,</span>
-<span id="L310"><span class="lineNum">     310</span>              :                 });</span>
-<span id="L311"><span class="lineNum">     311</span>              :             }</span>
-<span id="L312"><span class="lineNum">     312</span>              :             // Both fromType and toType are basic types, no processing needed.</span>
-<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">           1 :             return;</span></span>
-<span id="L314"><span class="lineNum">     314</span>              :         }</span>
-<span id="L315"><span class="lineNum">     315</span>              : </span>
-<span id="L316"><span class="lineNum">     316</span>              :         // Skip lowering bitcasts that can be directly handled by SPIR-V OpBitcast</span>
-<span id="L317"><span class="lineNum">     317</span>              :         // The SPIR-V spec requires that OpBitcast&#x27;s operand and result have the same size and</span>
-<span id="L318"><span class="lineNum">     318</span>              :         // different types</span>
-<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">           1 :         if (isDirectSpirv &amp;&amp; fromTypeSize.size == toTypeSize.size)</span></span>
-<span id="L320"><span class="lineNum">     320</span>              :         {</span>
-<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">           1 :             auto fromPtrType = as&lt;IRPtrTypeBase&gt;(fromType);</span></span>
-<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">           1 :             auto toPtrType = as&lt;IRPtrTypeBase&gt;(toType);</span></span>
-<span id="L323"><span class="lineNum">     323</span>              : </span>
-<span id="L324"><span class="lineNum">     324</span>              :             // OpBitcast can handle pointer &lt;-&gt; pointer bitcasts directly,</span>
-<span id="L325"><span class="lineNum">     325</span>              :             // but both pointers must have same storage class and different types.</span>
-<span id="L326"><span class="lineNum">     326</span>              :             if (fromPtrType &amp;&amp; toPtrType &amp;&amp;</span>
-<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           1 :                 fromPtrType-&gt;getAddressSpace() == toPtrType-&gt;getAddressSpace() &amp;&amp;</span></span>
-<span id="L328"><span class="lineNum">     328</span>              :                 !isTypeEqual(fromPtrType, toPtrType))</span>
-<span id="L329"><span class="lineNum">     329</span>              :             {</span>
-<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">           1 :                 auto fromValueType = fromPtrType-&gt;getValueType();</span></span>
-<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">           1 :                 auto toValueType = toPtrType-&gt;getValueType();</span></span>
-<span id="L332"><span class="lineNum">     332</span>              : </span>
-<span id="L333"><span class="lineNum">     333</span>              :                 // Unwrap atomic pointers, as they are emitted as the same type as non-atomic</span>
-<span id="L334"><span class="lineNum">     334</span>              :                 // pointers in SPIR-V, but have different types from non-atomic pointers in IR</span>
-<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">           1 :                 auto fromUnwrappedType = as&lt;IRAtomicType&gt;(fromValueType)</span></span>
-<span id="L336"><span class="lineNum">     336</span>              :                                              ? as&lt;IRAtomicType&gt;(fromValueType)-&gt;getElementType()</span>
-<span id="L337"><span class="lineNum">     337</span>              :                                              : fromValueType;</span>
-<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">           1 :                 auto toUnwrappedType = as&lt;IRAtomicType&gt;(toValueType)</span></span>
-<span id="L339"><span class="lineNum">     339</span>              :                                            ? as&lt;IRAtomicType&gt;(toValueType)-&gt;getElementType()</span>
-<span id="L340"><span class="lineNum">     340</span>              :                                            : toValueType;</span>
-<span id="L341"><span class="lineNum">     341</span>              : </span>
-<span id="L342"><span class="lineNum">     342</span>              :                 // If the unwrapped types are different, we can use OpBitcast directly</span>
-<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">           1 :                 if (!isTypeEqual(fromUnwrappedType, toUnwrappedType))</span></span>
-<span id="L344"><span class="lineNum">     344</span>              :                     return;</span>
-<span id="L345"><span class="lineNum">     345</span>              :             }</span>
-<span id="L346"><span class="lineNum">     346</span>              : </span>
-<span id="L347"><span class="lineNum">     347</span>              :             // OpBitcast can handle pointer -&gt; scalar integer bitcasts directly</span>
-<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">           1 :             if (fromPtrType &amp;&amp; toBasicType &amp;&amp; isIntegralType(toType))</span></span>
-<span id="L349"><span class="lineNum">     349</span>              :                 return;</span>
-<span id="L350"><span class="lineNum">     350</span>              : </span>
-<span id="L351"><span class="lineNum">     351</span>              :             // OpBitcast can handle scalar integer -&gt; pointer bitcasts directly</span>
-<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">           1 :             if (fromBasicType &amp;&amp; toPtrType &amp;&amp; isIntegralType(fromType))</span></span>
-<span id="L353"><span class="lineNum">     353</span>              :                 return;</span>
-<span id="L354"><span class="lineNum">     354</span>              : </span>
-<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">           1 :             auto fromVectorType = as&lt;IRVectorType&gt;(fromType);</span></span>
-<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">           1 :             auto toVectorType = as&lt;IRVectorType&gt;(toType);</span></span>
-<span id="L357"><span class="lineNum">     357</span>              : </span>
-<span id="L358"><span class="lineNum">     358</span>              :             // OpBitcast can handle pointer -&gt; integer vector bitcasts directly,</span>
-<span id="L359"><span class="lineNum">     359</span>              :             // but those integers need to be 32-bit and SPIR-V 1.5+ is required</span>
-<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">           1 :             if (fromPtrType &amp;&amp; toVectorType &amp;&amp; isSpirv15OrLater)</span></span>
-<span id="L361"><span class="lineNum">     361</span>              :             {</span>
-<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">           1 :                 auto elementType = toVectorType-&gt;getElementType();</span></span>
-<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">           1 :                 if (isIntegralType(elementType))</span></span>
-<span id="L364"><span class="lineNum">     364</span>              :                 {</span>
-<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">           1 :                     auto intInfo = getIntTypeInfo(targetProgram-&gt;getTargetReq(), elementType);</span></span>
-<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">           1 :                     if (intInfo.width == 32)</span></span>
-<span id="L367"><span class="lineNum">     367</span>              :                         return;</span>
-<span id="L368"><span class="lineNum">     368</span>              :                 }</span>
-<span id="L369"><span class="lineNum">     369</span>              :             }</span>
-<span id="L370"><span class="lineNum">     370</span>              : </span>
-<span id="L371"><span class="lineNum">     371</span>              :             // OpBitcast can handle integer vector -&gt; pointer bitcasts directly,</span>
-<span id="L372"><span class="lineNum">     372</span>              :             // but those integers need to be 32-bit and SPIR-V 1.5+ is required</span>
-<span id="L373"><span class="lineNum">     373</span> <span class="tlaUNC">           0 :             if (toPtrType &amp;&amp; fromVectorType &amp;&amp; isSpirv15OrLater)</span></span>
-<span id="L374"><span class="lineNum">     374</span>              :             {</span>
-<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">           1 :                 auto elementType = fromVectorType-&gt;getElementType();</span></span>
-<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">           1 :                 if (isIntegralType(elementType))</span></span>
-<span id="L377"><span class="lineNum">     377</span>              :                 {</span>
-<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">           1 :                     auto intInfo = getIntTypeInfo(targetProgram-&gt;getTargetReq(), elementType);</span></span>
-<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           1 :                     if (intInfo.width == 32)</span></span>
-<span id="L380"><span class="lineNum">     380</span>              :                         return;</span>
-<span id="L381"><span class="lineNum">     381</span>              :                 }</span>
-<span id="L382"><span class="lineNum">     382</span>              :             }</span>
-<span id="L383"><span class="lineNum">     383</span>              : </span>
-<span id="L384"><span class="lineNum">     384</span>              :             // OpBitcast can handle vector &lt;-&gt; scalar bitcasts directly</span>
-<span id="L385"><span class="lineNum">     385</span>              :             // OpBitcast can also handle vector &lt;-&gt; vector bitcasts directly,</span>
-<span id="L386"><span class="lineNum">     386</span>              :             // but only if the larger element count is an integer multiple of the smaller element</span>
-<span id="L387"><span class="lineNum">     387</span>              :             // count, and if the types are different (SPIR-V spec requires different operand/result</span>
-<span id="L388"><span class="lineNum">     388</span>              :             // types)</span>
-<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">           1 :             auto fromElementCount = getIRVectorElementSize(fromType);</span></span>
-<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">           1 :             auto toElementCount = getIRVectorElementSize(toType);</span></span>
-<span id="L391"><span class="lineNum">     391</span>              :             if ((fromVectorType || fromBasicType) &amp;&amp; (toVectorType || toBasicType) &amp;&amp;</span>
-<span id="L392"><span class="lineNum">     392</span>              :                 (fromElementCount % toElementCount == 0 ||</span>
-<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">           1 :                  toElementCount % fromElementCount == 0) &amp;&amp;</span></span>
-<span id="L394"><span class="lineNum">     394</span>              :                 !isTypeEqual(fromType, toType))</span>
-<span id="L395"><span class="lineNum">     395</span>              :                 return;</span>
-<span id="L396"><span class="lineNum">     396</span>              :         }</span>
-<span id="L397"><span class="lineNum">     397</span>              : </span>
-<span id="L398"><span class="lineNum">     398</span>              :         // WGSL&#x27;s `bitcast` converts directly between `vec2&lt;f16&gt;` and a 32-bit scalar, and</span>
-<span id="L399"><span class="lineNum">     399</span>              :         // between `vec4&lt;f16&gt;` and a two-element vector of 32-bit values. Keep those as they are:</span>
-<span id="L400"><span class="lineNum">     400</span>              :         // lowering them would go through 16-bit integers, which WGSL does not have.</span>
-<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">           1 :         if (isWGPUTarget(targetProgram-&gt;getTargetReq()) &amp;&amp;</span></span>
-<span id="L402"><span class="lineNum">     402</span>              :             (isWGSLHalfVectorBitCast(fromType, toType) ||</span>
-<span id="L403"><span class="lineNum">     403</span>              :              isWGSLHalfVectorBitCast(toType, fromType)))</span>
-<span id="L404"><span class="lineNum">     404</span>              :             return;</span>
-<span id="L405"><span class="lineNum">     405</span>              : </span>
-<span id="L406"><span class="lineNum">     406</span>              :         // Ignore cases we cannot handle yet.</span>
-<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">           1 :         if (as&lt;IRResourceTypeBase&gt;(fromType) || as&lt;IRResourceTypeBase&gt;(toType))</span></span>
-<span id="L408"><span class="lineNum">     408</span>              :         {</span>
-<span id="L409"><span class="lineNum">     409</span>              :             return;</span>
-<span id="L410"><span class="lineNum">     410</span>              :         }</span>
-<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">           1 :         if (as&lt;IRPointerLikeType&gt;(fromType) || as&lt;IRPointerLikeType&gt;(toType))</span></span>
-<span id="L412"><span class="lineNum">     412</span>              :         {</span>
-<span id="L413"><span class="lineNum">     413</span>              :             return;</span>
-<span id="L414"><span class="lineNum">     414</span>              :         }</span>
-<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">           1 :         if (as&lt;IRSamplerStateTypeBase&gt;(fromType) || as&lt;IRSamplerStateTypeBase&gt;(toType))</span></span>
-<span id="L416"><span class="lineNum">     416</span>              :         {</span>
-<span id="L417"><span class="lineNum">     417</span>              :             return;</span>
-<span id="L418"><span class="lineNum">     418</span>              :         }</span>
-<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">           1 :         if (as&lt;IRHLSLStructuredBufferTypeBase&gt;(fromType) ||</span></span>
-<span id="L420"><span class="lineNum">     420</span>              :             as&lt;IRHLSLStructuredBufferTypeBase&gt;(toType))</span>
-<span id="L421"><span class="lineNum">     421</span>              :         {</span>
-<span id="L422"><span class="lineNum">     422</span>              :             return;</span>
-<span id="L423"><span class="lineNum">     423</span>              :         }</span>
-<span id="L424"><span class="lineNum">     424</span>              : </span>
-<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">           1 :         if (fromTypeSize.size != toTypeSize.size)</span></span>
-<span id="L426"><span class="lineNum">     426</span>              :         {</span>
-<span id="L427"><span class="lineNum">     427</span> <span class="tlaUNC">           0 :             sink-&gt;diagnose(Diagnostics::NotEqualBitCastSize{</span></span>
-<span id="L428"><span class="lineNum">     428</span>              :                 .fromType = fromType,</span>
-<span id="L429"><span class="lineNum">     429</span>              :                 .fromSize = fromTypeSize.size,</span>
-<span id="L430"><span class="lineNum">     430</span>              :                 .toType = toType,</span>
-<span id="L431"><span class="lineNum">     431</span>              :                 .toSize = toTypeSize.size,</span>
-<span id="L432"><span class="lineNum">     432</span>              :                 .location = inst-&gt;sourceLoc,</span>
-<span id="L433"><span class="lineNum">     433</span>              :             });</span>
-<span id="L434"><span class="lineNum">     434</span>              :         }</span>
-<span id="L435"><span class="lineNum">     435</span>              : </span>
-<span id="L436"><span class="lineNum">     436</span>              :         // Enumerate all fields in to-type and obtain its value from operand object.</span>
-<span id="L437"><span class="lineNum">     437</span> <span class="tlaGNC">           1 :         IRBuilder builder(module);</span></span>
-<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(inst);</span></span>
-<span id="L439"><span class="lineNum">     439</span> <span class="tlaGNC">           1 :         auto finalObject = readObject(builder, operand, toType, 0);</span></span>
-<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">           1 :         inst-&gt;replaceUsesWith(finalObject);</span></span>
-<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">           1 :         inst-&gt;removeAndDeallocate();</span></span>
-<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L443"><span class="lineNum">     443</span>              : };</span>
-<span id="L444"><span class="lineNum">     444</span>              : </span>
-<span id="L445"><span class="lineNum">     445</span>              : void lowerBitCast(IRModule* module, TargetProgram* targetProgram, DiagnosticSink* sink)</span>
-<span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">           1 :     BitCastLoweringContext context;</span></span>
-<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">           1 :     context.module = module;</span></span>
-<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">           1 :     context.targetProgram = targetProgram;</span></span>
-<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">           1 :     context.sink = sink;</span></span>
-<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">           1 :     context.processModule();</span></span>
-<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L453"><span class="lineNum">     453</span>              : </span>
-<span id="L454"><span class="lineNum">     454</span>              : } // namespace Slang</span>
+<span id="L244"><span class="lineNum">     244</span>              :         case kIROp_NativePtrType:</span>
+<span id="L245"><span class="lineNum">     245</span>              :         case kIROp_FuncType:</span>
+<span id="L246"><span class="lineNum">     246</span>              :             {</span>
+<span id="L247"><span class="lineNum">     247</span>              :                 IRInst* object;</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">           1 :                 auto ptrSize = getPointerSize(targetProgram-&gt;getTargetReq());</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">           1 :                 object =</span></span>
+<span id="L250"><span class="lineNum">     250</span>              :                     extractValueAtOffset(builder, targetProgram, src, offset, uint32_t(ptrSize));</span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">           1 :                 object = builder.emitCast(</span></span>
+<span id="L252"><span class="lineNum">     252</span>              :                     ptrSize == sizeof(uint64_t) ? (IRType*)builder.getUInt64Type()</span>
+<span id="L253"><span class="lineNum">     253</span>              :                                                 : (IRType*)builder.getUIntType(),</span>
+<span id="L254"><span class="lineNum">     254</span>              :                     object);</span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">           1 :                 return builder.emitBitCast(type, object);</span></span>
+<span id="L256"><span class="lineNum">     256</span>              :             }</span>
+<span id="L257"><span class="lineNum">     257</span>              :             break;</span>
+<span id="L258"><span class="lineNum">     258</span>              :         case kIROp_UInt8Type:</span>
+<span id="L259"><span class="lineNum">     259</span>              :         case kIROp_Int8Type:</span>
+<span id="L260"><span class="lineNum">     260</span>              :         case kIROp_FloatE4M3Type:</span>
+<span id="L261"><span class="lineNum">     261</span>              :         case kIROp_FloatE5M2Type:</span>
+<span id="L262"><span class="lineNum">     262</span>              :             {</span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">           1 :                 auto object = extractValueAtOffset(builder, targetProgram, src, offset, 1);</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           1 :                 object = builder.emitCast(builder.getUInt8Type(), object);</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">           1 :                 return builder.emitBitCast(type, object);</span></span>
+<span id="L266"><span class="lineNum">     266</span>              :             }</span>
+<span id="L267"><span class="lineNum">     267</span>              :             break;</span>
+<span id="L268"><span class="lineNum">     268</span>              :         default:</span>
+<span id="L269"><span class="lineNum">     269</span>              :             {</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaUNC">           0 :                 SLANG_UNEXPECTED(&quot;Unable to generate bit_cast code for the given type&quot;);</span></span>
+<span id="L271"><span class="lineNum">     271</span>              :             }</span>
+<span id="L272"><span class="lineNum">     272</span>              :             break;</span>
+<span id="L273"><span class="lineNum">     273</span>              :         }</span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L275"><span class="lineNum">     275</span>              : </span>
+<span id="L276"><span class="lineNum">     276</span>              :     void processBitCast(IRInst* inst)</span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">           1 :         auto operand = inst-&gt;getOperand(0);</span></span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1 :         auto fromType = operand-&gt;getDataType();</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">           1 :         auto toType = inst-&gt;getDataType();</span></span>
+<span id="L281"><span class="lineNum">     281</span>              : </span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           1 :         IRSizeAndAlignment toTypeSize;</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">           1 :         getNaturalSizeAndAlignment(targetProgram-&gt;getTargetReq(), toType, &amp;toTypeSize);</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1 :         IRSizeAndAlignment fromTypeSize;</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">           1 :         getNaturalSizeAndAlignment(targetProgram-&gt;getTargetReq(), fromType, &amp;fromTypeSize);</span></span>
+<span id="L286"><span class="lineNum">     286</span>              : </span>
+<span id="L287"><span class="lineNum">     287</span>              :         // Check if the target is directly emitted SPIRV and if the target is SPIRV 1.5 or later</span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaUNC">           0 :         bool isDirectSpirv = false;</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaUNC">           0 :         bool isSpirv15OrLater = false;</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">           1 :         if (auto targetReq = targetProgram-&gt;getTargetReq())</span></span>
+<span id="L291"><span class="lineNum">     291</span>              :         {</span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">           1 :             auto target = targetReq-&gt;getTarget();</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">           1 :             isDirectSpirv =</span></span>
+<span id="L294"><span class="lineNum">     294</span>              :                 (target == CodeGenTarget::SPIRV || target == CodeGenTarget::SPIRVAssembly) &amp;&amp;</span>
+<span id="L295"><span class="lineNum">     295</span>              :                 targetProgram-&gt;shouldEmitSPIRVDirectly();</span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">           1 :             isSpirv15OrLater = targetReq-&gt;getTargetCaps().implies(CapabilityAtom::_spirv_1_5);</span></span>
+<span id="L297"><span class="lineNum">     297</span>              :         }</span>
+<span id="L298"><span class="lineNum">     298</span>              : </span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">           1 :         auto fromBasicType = as&lt;IRBasicType&gt;(fromType);</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">           1 :         auto toBasicType = as&lt;IRBasicType&gt;(toType);</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">           1 :         if (fromBasicType &amp;&amp; toBasicType)</span></span>
+<span id="L302"><span class="lineNum">     302</span>              :         {</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">           1 :             if (fromTypeSize.size != toTypeSize.size)</span></span>
+<span id="L304"><span class="lineNum">     304</span>              :             {</span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">           1 :                 sink-&gt;diagnose(Diagnostics::NotEqualBitCastSize{</span></span>
+<span id="L306"><span class="lineNum">     306</span>              :                     .fromType = fromType,</span>
+<span id="L307"><span class="lineNum">     307</span>              :                     .fromSize = fromTypeSize.size,</span>
+<span id="L308"><span class="lineNum">     308</span>              :                     .toType = toType,</span>
+<span id="L309"><span class="lineNum">     309</span>              :                     .toSize = toTypeSize.size,</span>
+<span id="L310"><span class="lineNum">     310</span>              :                     .location = inst-&gt;sourceLoc,</span>
+<span id="L311"><span class="lineNum">     311</span>              :                 });</span>
+<span id="L312"><span class="lineNum">     312</span>              :             }</span>
+<span id="L313"><span class="lineNum">     313</span>              :             // Both fromType and toType are basic types, no processing needed.</span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">           1 :             return;</span></span>
+<span id="L315"><span class="lineNum">     315</span>              :         }</span>
+<span id="L316"><span class="lineNum">     316</span>              : </span>
+<span id="L317"><span class="lineNum">     317</span>              :         // Skip lowering bitcasts that can be directly handled by SPIR-V OpBitcast</span>
+<span id="L318"><span class="lineNum">     318</span>              :         // The SPIR-V spec requires that OpBitcast&#x27;s operand and result have the same size and</span>
+<span id="L319"><span class="lineNum">     319</span>              :         // different types</span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">           1 :         if (isDirectSpirv &amp;&amp; fromTypeSize.size == toTypeSize.size)</span></span>
+<span id="L321"><span class="lineNum">     321</span>              :         {</span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">           1 :             auto fromPtrType = as&lt;IRPtrTypeBase&gt;(fromType);</span></span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">           1 :             auto toPtrType = as&lt;IRPtrTypeBase&gt;(toType);</span></span>
+<span id="L324"><span class="lineNum">     324</span>              : </span>
+<span id="L325"><span class="lineNum">     325</span>              :             // OpBitcast can handle pointer &lt;-&gt; pointer bitcasts directly,</span>
+<span id="L326"><span class="lineNum">     326</span>              :             // but both pointers must have same storage class and different types.</span>
+<span id="L327"><span class="lineNum">     327</span>              :             if (fromPtrType &amp;&amp; toPtrType &amp;&amp;</span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">           1 :                 fromPtrType-&gt;getAddressSpace() == toPtrType-&gt;getAddressSpace() &amp;&amp;</span></span>
+<span id="L329"><span class="lineNum">     329</span>              :                 !isTypeEqual(fromPtrType, toPtrType))</span>
+<span id="L330"><span class="lineNum">     330</span>              :             {</span>
+<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">           1 :                 auto fromValueType = fromPtrType-&gt;getValueType();</span></span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">           1 :                 auto toValueType = toPtrType-&gt;getValueType();</span></span>
+<span id="L333"><span class="lineNum">     333</span>              : </span>
+<span id="L334"><span class="lineNum">     334</span>              :                 // Unwrap atomic pointers, as they are emitted as the same type as non-atomic</span>
+<span id="L335"><span class="lineNum">     335</span>              :                 // pointers in SPIR-V, but have different types from non-atomic pointers in IR</span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">           1 :                 auto fromUnwrappedType = as&lt;IRAtomicType&gt;(fromValueType)</span></span>
+<span id="L337"><span class="lineNum">     337</span>              :                                              ? as&lt;IRAtomicType&gt;(fromValueType)-&gt;getElementType()</span>
+<span id="L338"><span class="lineNum">     338</span>              :                                              : fromValueType;</span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">           1 :                 auto toUnwrappedType = as&lt;IRAtomicType&gt;(toValueType)</span></span>
+<span id="L340"><span class="lineNum">     340</span>              :                                            ? as&lt;IRAtomicType&gt;(toValueType)-&gt;getElementType()</span>
+<span id="L341"><span class="lineNum">     341</span>              :                                            : toValueType;</span>
+<span id="L342"><span class="lineNum">     342</span>              : </span>
+<span id="L343"><span class="lineNum">     343</span>              :                 // If the unwrapped types are different, we can use OpBitcast directly</span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           1 :                 if (!isTypeEqual(fromUnwrappedType, toUnwrappedType))</span></span>
+<span id="L345"><span class="lineNum">     345</span>              :                     return;</span>
+<span id="L346"><span class="lineNum">     346</span>              :             }</span>
+<span id="L347"><span class="lineNum">     347</span>              : </span>
+<span id="L348"><span class="lineNum">     348</span>              :             // OpBitcast can handle pointer -&gt; scalar integer bitcasts directly</span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">           1 :             if (fromPtrType &amp;&amp; toBasicType &amp;&amp; isIntegralType(toType))</span></span>
+<span id="L350"><span class="lineNum">     350</span>              :                 return;</span>
+<span id="L351"><span class="lineNum">     351</span>              : </span>
+<span id="L352"><span class="lineNum">     352</span>              :             // OpBitcast can handle scalar integer -&gt; pointer bitcasts directly</span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">           1 :             if (fromBasicType &amp;&amp; toPtrType &amp;&amp; isIntegralType(fromType))</span></span>
+<span id="L354"><span class="lineNum">     354</span>              :                 return;</span>
+<span id="L355"><span class="lineNum">     355</span>              : </span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">           1 :             auto fromVectorType = as&lt;IRVectorType&gt;(fromType);</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">           1 :             auto toVectorType = as&lt;IRVectorType&gt;(toType);</span></span>
+<span id="L358"><span class="lineNum">     358</span>              : </span>
+<span id="L359"><span class="lineNum">     359</span>              :             // OpBitcast can handle pointer -&gt; integer vector bitcasts directly,</span>
+<span id="L360"><span class="lineNum">     360</span>              :             // but those integers need to be 32-bit and SPIR-V 1.5+ is required</span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">           1 :             if (fromPtrType &amp;&amp; toVectorType &amp;&amp; isSpirv15OrLater)</span></span>
+<span id="L362"><span class="lineNum">     362</span>              :             {</span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">           1 :                 auto elementType = toVectorType-&gt;getElementType();</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">           1 :                 if (isIntegralType(elementType))</span></span>
+<span id="L365"><span class="lineNum">     365</span>              :                 {</span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">           1 :                     auto intInfo = getIntTypeInfo(targetProgram-&gt;getTargetReq(), elementType);</span></span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">           1 :                     if (intInfo.width == 32)</span></span>
+<span id="L368"><span class="lineNum">     368</span>              :                         return;</span>
+<span id="L369"><span class="lineNum">     369</span>              :                 }</span>
+<span id="L370"><span class="lineNum">     370</span>              :             }</span>
+<span id="L371"><span class="lineNum">     371</span>              : </span>
+<span id="L372"><span class="lineNum">     372</span>              :             // OpBitcast can handle integer vector -&gt; pointer bitcasts directly,</span>
+<span id="L373"><span class="lineNum">     373</span>              :             // but those integers need to be 32-bit and SPIR-V 1.5+ is required</span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaUNC">           0 :             if (toPtrType &amp;&amp; fromVectorType &amp;&amp; isSpirv15OrLater)</span></span>
+<span id="L375"><span class="lineNum">     375</span>              :             {</span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">           1 :                 auto elementType = fromVectorType-&gt;getElementType();</span></span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">           1 :                 if (isIntegralType(elementType))</span></span>
+<span id="L378"><span class="lineNum">     378</span>              :                 {</span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           1 :                     auto intInfo = getIntTypeInfo(targetProgram-&gt;getTargetReq(), elementType);</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">           1 :                     if (intInfo.width == 32)</span></span>
+<span id="L381"><span class="lineNum">     381</span>              :                         return;</span>
+<span id="L382"><span class="lineNum">     382</span>              :                 }</span>
+<span id="L383"><span class="lineNum">     383</span>              :             }</span>
+<span id="L384"><span class="lineNum">     384</span>              : </span>
+<span id="L385"><span class="lineNum">     385</span>              :             // OpBitcast can handle vector &lt;-&gt; scalar bitcasts directly</span>
+<span id="L386"><span class="lineNum">     386</span>              :             // OpBitcast can also handle vector &lt;-&gt; vector bitcasts directly,</span>
+<span id="L387"><span class="lineNum">     387</span>              :             // but only if the larger element count is an integer multiple of the smaller element</span>
+<span id="L388"><span class="lineNum">     388</span>              :             // count, and if the types are different (SPIR-V spec requires different operand/result</span>
+<span id="L389"><span class="lineNum">     389</span>              :             // types)</span>
+<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">           1 :             auto fromElementCount = getIRVectorElementSize(fromType);</span></span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">           1 :             auto toElementCount = getIRVectorElementSize(toType);</span></span>
+<span id="L392"><span class="lineNum">     392</span>              :             if ((fromVectorType || fromBasicType) &amp;&amp; (toVectorType || toBasicType) &amp;&amp;</span>
+<span id="L393"><span class="lineNum">     393</span>              :                 (fromElementCount % toElementCount == 0 ||</span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">           1 :                  toElementCount % fromElementCount == 0) &amp;&amp;</span></span>
+<span id="L395"><span class="lineNum">     395</span>              :                 !isTypeEqual(fromType, toType))</span>
+<span id="L396"><span class="lineNum">     396</span>              :                 return;</span>
+<span id="L397"><span class="lineNum">     397</span>              :         }</span>
+<span id="L398"><span class="lineNum">     398</span>              : </span>
+<span id="L399"><span class="lineNum">     399</span>              :         // WGSL&#x27;s `bitcast` converts directly between `vec2&lt;f16&gt;` and a 32-bit scalar, and</span>
+<span id="L400"><span class="lineNum">     400</span>              :         // between `vec4&lt;f16&gt;` and a two-element vector of 32-bit values. Keep those as they are:</span>
+<span id="L401"><span class="lineNum">     401</span>              :         // lowering them would go through 16-bit integers, which WGSL does not have.</span>
+<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">           1 :         if (isWGPUTarget(targetProgram-&gt;getTargetReq()) &amp;&amp;</span></span>
+<span id="L403"><span class="lineNum">     403</span>              :             (isWGSLHalfVectorBitCast(fromType, toType) ||</span>
+<span id="L404"><span class="lineNum">     404</span>              :              isWGSLHalfVectorBitCast(toType, fromType)))</span>
+<span id="L405"><span class="lineNum">     405</span>              :             return;</span>
+<span id="L406"><span class="lineNum">     406</span>              : </span>
+<span id="L407"><span class="lineNum">     407</span>              :         // Ignore cases we cannot handle yet.</span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">           1 :         if (as&lt;IRResourceTypeBase&gt;(fromType) || as&lt;IRResourceTypeBase&gt;(toType))</span></span>
+<span id="L409"><span class="lineNum">     409</span>              :         {</span>
+<span id="L410"><span class="lineNum">     410</span>              :             return;</span>
+<span id="L411"><span class="lineNum">     411</span>              :         }</span>
+<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">           1 :         if (as&lt;IRPointerLikeType&gt;(fromType) || as&lt;IRPointerLikeType&gt;(toType))</span></span>
+<span id="L413"><span class="lineNum">     413</span>              :         {</span>
+<span id="L414"><span class="lineNum">     414</span>              :             return;</span>
+<span id="L415"><span class="lineNum">     415</span>              :         }</span>
+<span id="L416"><span class="lineNum">     416</span> <span class="tlaGNC">           1 :         if (as&lt;IRSamplerStateTypeBase&gt;(fromType) || as&lt;IRSamplerStateTypeBase&gt;(toType))</span></span>
+<span id="L417"><span class="lineNum">     417</span>              :         {</span>
+<span id="L418"><span class="lineNum">     418</span>              :             return;</span>
+<span id="L419"><span class="lineNum">     419</span>              :         }</span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">           1 :         if (as&lt;IRHLSLStructuredBufferTypeBase&gt;(fromType) ||</span></span>
+<span id="L421"><span class="lineNum">     421</span>              :             as&lt;IRHLSLStructuredBufferTypeBase&gt;(toType))</span>
+<span id="L422"><span class="lineNum">     422</span>              :         {</span>
+<span id="L423"><span class="lineNum">     423</span>              :             return;</span>
+<span id="L424"><span class="lineNum">     424</span>              :         }</span>
+<span id="L425"><span class="lineNum">     425</span>              : </span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">           1 :         if (fromTypeSize.size != toTypeSize.size)</span></span>
+<span id="L427"><span class="lineNum">     427</span>              :         {</span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaUNC">           0 :             sink-&gt;diagnose(Diagnostics::NotEqualBitCastSize{</span></span>
+<span id="L429"><span class="lineNum">     429</span>              :                 .fromType = fromType,</span>
+<span id="L430"><span class="lineNum">     430</span>              :                 .fromSize = fromTypeSize.size,</span>
+<span id="L431"><span class="lineNum">     431</span>              :                 .toType = toType,</span>
+<span id="L432"><span class="lineNum">     432</span>              :                 .toSize = toTypeSize.size,</span>
+<span id="L433"><span class="lineNum">     433</span>              :                 .location = inst-&gt;sourceLoc,</span>
+<span id="L434"><span class="lineNum">     434</span>              :             });</span>
+<span id="L435"><span class="lineNum">     435</span>              :         }</span>
+<span id="L436"><span class="lineNum">     436</span>              : </span>
+<span id="L437"><span class="lineNum">     437</span>              :         // Enumerate all fields in to-type and obtain its value from operand object.</span>
+<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC">           1 :         IRBuilder builder(module);</span></span>
+<span id="L439"><span class="lineNum">     439</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(inst);</span></span>
+<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">           1 :         auto finalObject = readObject(builder, operand, toType, 0);</span></span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">           1 :         inst-&gt;replaceUsesWith(finalObject);</span></span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">           1 :         inst-&gt;removeAndDeallocate();</span></span>
+<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L444"><span class="lineNum">     444</span>              : };</span>
+<span id="L445"><span class="lineNum">     445</span>              : </span>
+<span id="L446"><span class="lineNum">     446</span>              : void lowerBitCast(IRModule* module, TargetProgram* targetProgram, DiagnosticSink* sink)</span>
+<span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">           1 :     BitCastLoweringContext context;</span></span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">           1 :     context.module = module;</span></span>
+<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">           1 :     context.targetProgram = targetProgram;</span></span>
+<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">           1 :     context.sink = sink;</span></span>
+<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">           1 :     context.processModule();</span></span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L454"><span class="lineNum">     454</span>              : </span>
+<span id="L455"><span class="lineNum">     455</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
