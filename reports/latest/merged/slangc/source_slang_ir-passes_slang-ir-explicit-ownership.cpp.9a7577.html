@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-14 05:14:05 UTC</td>
+      <td class="headerValue">2026-12-15 05:12:14 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -403,9 +403,9 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L112"><span class="lineNum">     112</span>                         : struct NullReferencePolicy : DefaultConstructLeafPolicy</span>
 <span id="L113"><span class="lineNum">     113</span>                         : {</span>
 <span id="L114"><span class="lineNum">     114</span>                         :     explicit NullReferencePolicy(ExplicitOwnershipContext&amp; context)</span>
-<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">         177            :         : m_context(context)</span></span>
-<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">         177            :     {</span></span>
-<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">         177            :     }</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">         183            :         : m_context(context)</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">         183            :     {</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">         183            :     }</span></span>
 <span id="L118"><span class="lineNum">     118</span>                         : </span>
 <span id="L119"><span class="lineNum">     119</span>                         :     IRInst* emitLeafValue(IRBuilder&amp; builder, IRType* type) const override</span>
 <span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">         124            :     {</span></span>
@@ -426,58 +426,58 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L135"><span class="lineNum">     135</span>                         : /// Remove `keepAlive`, a `keepAliveUntilHere` marker, together with the `load` that reads a</span>
 <span id="L136"><span class="lineNum">     136</span>                         : /// variable only for the marker.</span>
 <span id="L137"><span class="lineNum">     137</span>                         : void removeKeepAliveMarker(IRInst* keepAlive)</span>
-<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">       26810            : {</span></span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">       26810            :     auto value = keepAlive-&gt;getOperand(0);</span></span>
-<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">       26810            :     keepAlive-&gt;removeAndDeallocate();</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">       26822            : {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">       26822            :     auto value = keepAlive-&gt;getOperand(0);</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">       26822            :     keepAlive-&gt;removeAndDeallocate();</span></span>
 <span id="L141"><span class="lineNum">     141</span>                         : </span>
 <span id="L142"><span class="lineNum">     142</span>                         :     // The marker of a variable that stays in memory reads the variable. The `load` is a use of</span>
 <span id="L143"><span class="lineNum">     143</span>                         :     // the variable like any other, so it goes away together with the marker.</span>
-<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">       26810 <span class="branchAll" title="br0: 3356; br1: 23454; br2: 2352; br3: 1004">(4/4)</span>      :     if (as&lt;IRLoad&gt;(value) &amp;&amp; !value-&gt;hasUses())</span></span>
-<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">        2352            :         value-&gt;removeAndDeallocate();</span></span>
-<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">       26810            : }</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">       26822 <span class="branchAll" title="br0: 3357; br1: 23465; br2: 2353; br3: 1004">(4/4)</span>      :     if (as&lt;IRLoad&gt;(value) &amp;&amp; !value-&gt;hasUses())</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">        2353            :         value-&gt;removeAndDeallocate();</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">       26822            : }</span></span>
 <span id="L147"><span class="lineNum">     147</span>                         : </span>
 <span id="L148"><span class="lineNum">     148</span>                         : /// Return the `keepAliveUntilHere` markers of `func`.</span>
 <span id="L149"><span class="lineNum">     149</span>                         : List&lt;IRInst*&gt; collectKeepAliveMarkers(IRGlobalValueWithCode* func)</span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">        3516            : {</span></span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">        3516            :     List&lt;IRInst*&gt; keepAlives;</span></span>
-<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">        3516 <span class="branchAll" title="br0: 6201; br1: 3516">(2/2)</span>      :     for (auto block : func-&gt;getBlocks())</span></span>
-<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">        6201            :     {</span></span>
-<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">        6201 <span class="branchAll" title="br0: 34112; br1: 6201">(2/2)</span>      :         for (auto inst : block-&gt;getChildren())</span></span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">       34112            :         {</span></span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">       34112 <span class="branchAll" title="br0: 1827; br1: 32285">(2/2)</span>      :             if (inst-&gt;getOp() == kIROp_KeepAliveUntilHere)</span></span>
-<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">        1827            :                 keepAlives.add(inst);</span></span>
-<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">       34112            :         }</span></span>
-<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">        6201            :     }</span></span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">        3516            :     return keepAlives;</span></span>
-<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">        3516            : }</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">        3550            : {</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">        3550            :     List&lt;IRInst*&gt; keepAlives;</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">        3550 <span class="branchAll" title="br0: 6260; br1: 3550">(2/2)</span>      :     for (auto block : func-&gt;getBlocks())</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">        6260            :     {</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">        6260 <span class="branchAll" title="br0: 34336; br1: 6260">(2/2)</span>      :         for (auto inst : block-&gt;getChildren())</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">       34336            :         {</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">       34336 <span class="branchAll" title="br0: 1828; br1: 32508">(2/2)</span>      :             if (inst-&gt;getOp() == kIROp_KeepAliveUntilHere)</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">        1828            :                 keepAlives.add(inst);</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">       34336            :         }</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">        6260            :     }</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">        3550            :     return keepAlives;</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">        3550            : }</span></span>
 <span id="L162"><span class="lineNum">     162</span>                         : </span>
 <span id="L163"><span class="lineNum">     163</span>                         : /// Remove the `keepAliveUntilHere` markers and the holds and ends of temp scopes among the</span>
 <span id="L164"><span class="lineNum">     164</span>                         : /// descendants of `parent`, and add the `beginTempScope` instructions there to `scopes`.</span>
 <span id="L165"><span class="lineNum">     165</span>                         : void removeLifetimeMarkersIn(IRInst* parent, List&lt;IRInst*&gt;&amp; scopes)</span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">    18488269            : {</span></span>
-<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">    18488269            :     IRInst* next = nullptr;</span></span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">    37069109 <span class="branchAll" title="br0: 18580840; br1: 18488269">(2/2)</span>      :     for (auto child = parent-&gt;getFirstChild(); child; child = next)</span></span>
-<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">    18580840            :     {</span></span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">    18580840            :         next = child-&gt;getNextInst();</span></span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">    18580840            :         switch (child-&gt;getOp())</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">    18580840            :         {</span></span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">       26453 <span class="branchAll" title="br0: 26453; br1: 18554387">(2/2)</span>      :         case kIROp_KeepAliveUntilHere:</span></span>
-<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">       26453            :             removeKeepAliveMarker(child);</span></span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">       26453            :             break;</span></span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">       43560 <span class="branchAll" title="br0: 43560; br1: 18537280">(2/2)</span>      :         case kIROp_HoldLifetimeInTempScope:</span></span>
-<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">       63493 <span class="branchAll" title="br0: 19933; br1: 18560907">(2/2)</span>      :         case kIROp_EndTempScope:</span></span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">       63493            :             child-&gt;removeAndDeallocate();</span></span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">       63493            :             break;</span></span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">       19933 <span class="branchAll" title="br0: 19933; br1: 18560907">(2/2)</span>      :         case kIROp_BeginTempScope:</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">    18495438            : {</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">    18495438            :     IRInst* next = nullptr;</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">    37083615 <span class="branchAll" title="br0: 18588162; br1: 18495453">(2/2)</span>      :     for (auto child = parent-&gt;getFirstChild(); child; child = next)</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">    18588162            :     {</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">    18588162            :         next = child-&gt;getNextInst();</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">    18588162            :         switch (child-&gt;getOp())</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">    18588162            :         {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">       26464 <span class="branchAll" title="br0: 26464; br1: 18561698">(2/2)</span>      :         case kIROp_KeepAliveUntilHere:</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">       26464            :             removeKeepAliveMarker(child);</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">       26464            :             break;</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">       43623 <span class="branchAll" title="br0: 43623; br1: 18544539">(2/2)</span>      :         case kIROp_HoldLifetimeInTempScope:</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">       63601 <span class="branchAll" title="br0: 19978; br1: 18568184">(2/2)</span>      :         case kIROp_EndTempScope:</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">       63601            :             child-&gt;removeAndDeallocate();</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">       63601            :             break;</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">       19978 <span class="branchAll" title="br0: 19978; br1: 18568184">(2/2)</span>      :         case kIROp_BeginTempScope:</span></span>
 <span id="L181"><span class="lineNum">     181</span>                         :             // The holds and the end of the scope use this instruction and come after it.</span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">       19933            :             scopes.add(child);</span></span>
-<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">       19933            :             break;</span></span>
-<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">    18470961 <span class="branchAll" title="br0: 18470961; br1: 109879">(2/2)</span>      :         default:</span></span>
-<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">    18470961            :             removeLifetimeMarkersIn(child, scopes);</span></span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">    18470961            :             break;</span></span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">    18580840            :         }</span></span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">    18580840            :     }</span></span>
-<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">    18488269            : }</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">       19978            :             scopes.add(child);</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">       19978            :             break;</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">    18478121 <span class="branchAll" title="br0: 18478121; br1: 110041">(2/2)</span>      :         default:</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">    18478121            :             removeLifetimeMarkersIn(child, scopes);</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">    18478121            :             break;</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">    18588162            :         }</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">    18588162            :     }</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">    18495438            : }</span></span>
 <span id="L190"><span class="lineNum">     190</span>                         : </span>
 <span id="L191"><span class="lineNum">     191</span>                         : /// The instructions of one temp scope of a function, each list in the order of the function.</span>
 <span id="L192"><span class="lineNum">     192</span>                         : struct TempScopeInsts</span>
@@ -493,9 +493,9 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L202"><span class="lineNum">     202</span>                         : struct ExplicitOwnershipPass</span>
 <span id="L203"><span class="lineNum">     203</span>                         : {</span>
 <span id="L204"><span class="lineNum">     204</span>                         :     ExplicitOwnershipPass(IRModule* module, ExplicitOwnershipContext&amp; context)</span>
-<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">         177            :         : m_module(module), m_context(context), m_nullReferencePolicy(context)</span></span>
-<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">         177            :     {</span></span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">         177            :     }</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">         183            :         : m_module(module), m_context(context), m_nullReferencePolicy(context)</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">         183            :     {</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">         183            :     }</span></span>
 <span id="L208"><span class="lineNum">     208</span>                         : </span>
 <span id="L209"><span class="lineNum">     209</span>                         :     // ## Destroy functions</span>
 <span id="L210"><span class="lineNum">     210</span>                         : </span>
@@ -559,7 +559,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L268"><span class="lineNum">     268</span>                         :     /// Remove the `keepAliveUntilHere` markers of `func` whose effect the program cannot observe:</span>
 <span id="L269"><span class="lineNum">     269</span>                         :     /// the ones that delay a release that runs no code of the program.</span>
 <span id="L270"><span class="lineNum">     270</span>                         :     void removeUnobservableKeepAliveMarkers(IRGlobalValueWithCode* func)</span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">        2401            :     {</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">        2435            :     {</span></span>
 <span id="L272"><span class="lineNum">     272</span>                         :         // Lowering marks where each local variable that holds a class reference goes out of</span>
 <span id="L273"><span class="lineNum">     273</span>                         :         // scope or is assigned, without knowing what the release of its value does. Consider:</span>
 <span id="L274"><span class="lineNum">     274</span>                         :         //</span>
@@ -575,13 +575,13 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L284"><span class="lineNum">     284</span>                         :         // function keeps the object alive until there. Releasing `node` only frees memory,</span>
 <span id="L285"><span class="lineNum">     285</span>                         :         // which the program cannot observe, so we remove its marker and the node is released</span>
 <span id="L286"><span class="lineNum">     286</span>                         :         // after its last use, as early as possible.</span>
-<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">        2401 <span class="branchAll" title="br0: 1337; br1: 2401">(2/2)</span>      :         for (auto keepAlive : collectKeepAliveMarkers(func))</span></span>
-<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">        1337            :         {</span></span>
-<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">        1337            :             auto value = keepAlive-&gt;getOperand(0);</span></span>
-<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">        1337 <span class="branchAll" title="br0: 357; br1: 980">(2/2)</span>      :             if (!canReleaseRunUserCode(m_context, value-&gt;getDataType()))</span></span>
-<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">         357            :                 removeKeepAliveMarker(keepAlive);</span></span>
-<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">        1337            :         }</span></span>
-<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">        2401            :     }</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">        2435 <span class="branchAll" title="br0: 1338; br1: 2435">(2/2)</span>      :         for (auto keepAlive : collectKeepAliveMarkers(func))</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">        1338            :         {</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">        1338            :             auto value = keepAlive-&gt;getOperand(0);</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">        1338 <span class="branchAll" title="br0: 358; br1: 980">(2/2)</span>      :             if (!canReleaseRunUserCode(m_context, value-&gt;getDataType()))</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">         358            :                 removeKeepAliveMarker(keepAlive);</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">        1338            :         }</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">        2435            :     }</span></span>
 <span id="L294"><span class="lineNum">     294</span>                         : </span>
 <span id="L295"><span class="lineNum">     295</span>                         :     // ## Lifetimes of temporaries</span>
 <span id="L296"><span class="lineNum">     296</span>                         : </span>
@@ -589,15 +589,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L298"><span class="lineNum">     298</span>                         :     /// the program can observe, in the order of the elements of `value`. The instructions that</span>
 <span id="L299"><span class="lineNum">     299</span>                         :     /// read them out of `value` are emitted with `builder`.</span>
 <span id="L300"><span class="lineNum">     300</span>                         :     void collectObservableReferences(IRBuilder&amp; builder, IRInst* value, List&lt;IRInst*&gt;&amp; references)</span>
-<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">         396            :     {</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">         401            :     {</span></span>
 <span id="L302"><span class="lineNum">     302</span>                         :         // Consider a temporary of type `struct Entry { Guard guard; Node node; int id; }`,</span>
 <span id="L303"><span class="lineNum">     303</span>                         :         // where the class `Guard` declares `__deinit` and the class `Node` does not. The</span>
 <span id="L304"><span class="lineNum">     304</span>                         :         // program can tell when the guard is destroyed, so the scope has to keep it alive.</span>
 <span id="L305"><span class="lineNum">     305</span>                         :         // Releasing the node only frees memory, so the node is released after its last use,</span>
 <span id="L306"><span class="lineNum">     306</span>                         :         // like a local variable of type `Node` (see `removeUnobservableKeepAliveMarkers`).</span>
-<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">         396            :         auto type = as&lt;IRType&gt;(unwrapAttributedType(value-&gt;getDataType()));</span></span>
-<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">         396 <span class="branchAll" title="br0: 171; br1: 225">(2/2)</span>      :         if (!canReleaseRunUserCode(m_context, type))</span></span>
-<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">         171            :             return;</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">         401            :         auto type = as&lt;IRType&gt;(unwrapAttributedType(value-&gt;getDataType()));</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">         401 <span class="branchAll" title="br0: 176; br1: 225">(2/2)</span>      :         if (!canReleaseRunUserCode(m_context, type))</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">         176            :             return;</span></span>
 <span id="L310"><span class="lineNum">     310</span>                         : </span>
 <span id="L311"><span class="lineNum">     311</span>                         :         // `Optional`, tuple and interface values are structs by now, so a value that holds a</span>
 <span id="L312"><span class="lineNum">     312</span>                         :         // reference is a reference, a struct or an array.</span>
@@ -635,7 +635,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L344"><span class="lineNum">     344</span>                         :     /// Replace the instructions of `scope` with variables that hold the references that the</span>
 <span id="L345"><span class="lineNum">     345</span>                         :     /// scope keeps alive.</span>
 <span id="L346"><span class="lineNum">     346</span>                         :     void materializeTempScope(TempScopeInsts const&amp; scope)</span>
-<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">         260            :     {</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">         264            :     {</span></span>
 <span id="L348"><span class="lineNum">     348</span>                         :         // Consider `useId(flag ? makeGuard().id : 0);`, where the class `Guard` declares</span>
 <span id="L349"><span class="lineNum">     349</span>                         :         // `__deinit`. Lowering emits:</span>
 <span id="L350"><span class="lineNum">     350</span>                         :         //</span>
@@ -681,19 +681,19 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L390"><span class="lineNum">     390</span>                         :         // null exactly when its hold has not run. Each hold gets variables of its own, so the</span>
 <span id="L391"><span class="lineNum">     391</span>                         :         // copies that specialization makes of a hold in the pattern of an `expand` keep one</span>
 <span id="L392"><span class="lineNum">     392</span>                         :         // object each.</span>
-<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">         260            :         IRBuilder builder(m_module);</span></span>
-<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">         260            :         IRBuilder slotBuilder(m_module);</span></span>
-<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">         260            :         slotBuilder.setInsertBefore(scope.begin);</span></span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">         264            :         IRBuilder builder(m_module);</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">         264            :         IRBuilder slotBuilder(m_module);</span></span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">         264            :         slotBuilder.setInsertBefore(scope.begin);</span></span>
 <span id="L396"><span class="lineNum">     396</span>                         : </span>
-<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">         260            :         List&lt;List&lt;IRVar*&gt;&gt; slotsOfHolds;</span></span>
-<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">         260 <span class="branchAll" title="br0: 383; br1: 260">(2/2)</span>      :         for (auto hold : scope.holds)</span></span>
-<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">         383            :         {</span></span>
-<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">         383            :             builder.setInsertBefore(hold);</span></span>
-<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">         383            :             List&lt;IRInst*&gt; references;</span></span>
-<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">         383            :             collectObservableReferences(builder, hold-&gt;getOperand(1), references);</span></span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">         264            :         List&lt;List&lt;IRVar*&gt;&gt; slotsOfHolds;</span></span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">         264 <span class="branchAll" title="br0: 388; br1: 264">(2/2)</span>      :         for (auto hold : scope.holds)</span></span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">         388            :         {</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">         388            :             builder.setInsertBefore(hold);</span></span>
+<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">         388            :             List&lt;IRInst*&gt; references;</span></span>
+<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">         388            :             collectObservableReferences(builder, hold-&gt;getOperand(1), references);</span></span>
 <span id="L403"><span class="lineNum">     403</span>                         : </span>
-<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">         383            :             List&lt;IRVar*&gt; slots;</span></span>
-<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">         383 <span class="branchAll" title="br0: 217; br1: 383">(2/2)</span>      :             for (auto reference : references)</span></span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">         388            :             List&lt;IRVar*&gt; slots;</span></span>
+<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">         388 <span class="branchAll" title="br0: 217; br1: 388">(2/2)</span>      :             for (auto reference : references)</span></span>
 <span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">         217            :             {</span></span>
 <span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">         217            :                 auto referenceType = reference-&gt;getDataType();</span></span>
 <span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">         217            :                 auto slot = slotBuilder.emitVar(referenceType);</span></span>
@@ -701,71 +701,71 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L410"><span class="lineNum">     410</span> <span class="tlaGNC">         217            :                 builder.emitStore(slot, reference);</span></span>
 <span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">         217            :                 slots.add(slot);</span></span>
 <span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">         217            :             }</span></span>
-<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">         383            :             slotsOfHolds.add(_Move(slots));</span></span>
-<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">         383            :             hold-&gt;removeAndDeallocate();</span></span>
-<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">         383            :         }</span></span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">         388            :             slotsOfHolds.add(_Move(slots));</span></span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">         388            :             hold-&gt;removeAndDeallocate();</span></span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">         388            :         }</span></span>
 <span id="L416"><span class="lineNum">     416</span>                         : </span>
 <span id="L417"><span class="lineNum">     417</span>                         :         // The temporaries are released in the reverse order of their creation, and the</span>
 <span id="L418"><span class="lineNum">     418</span>                         :         // references of one temporary in the order of its elements, as a `release` of the</span>
 <span id="L419"><span class="lineNum">     419</span>                         :         // whole value would release them.</span>
-<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">         260 <span class="branchAll" title="br0: 260; br1: 260">(2/2)</span>      :         for (auto end : scope.ends)</span></span>
-<span id="L421"><span class="lineNum">     421</span> <span class="tlaGNC">         260            :         {</span></span>
-<span id="L422"><span class="lineNum">     422</span> <span class="tlaGNC">         260            :             builder.setInsertBefore(end);</span></span>
-<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">         643 <span class="branchAll" title="br0: 383; br1: 260">(2/2)</span>      :             for (Index i = slotsOfHolds.getCount() - 1; i &gt;= 0; i--)</span></span>
-<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">         383            :             {</span></span>
-<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">         383 <span class="branchAll" title="br0: 217; br1: 383">(2/2)</span>      :                 for (auto slot : slotsOfHolds[i])</span></span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">         264 <span class="branchAll" title="br0: 264; br1: 264">(2/2)</span>      :         for (auto end : scope.ends)</span></span>
+<span id="L421"><span class="lineNum">     421</span> <span class="tlaGNC">         264            :         {</span></span>
+<span id="L422"><span class="lineNum">     422</span> <span class="tlaGNC">         264            :             builder.setInsertBefore(end);</span></span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">         652 <span class="branchAll" title="br0: 388; br1: 264">(2/2)</span>      :             for (Index i = slotsOfHolds.getCount() - 1; i &gt;= 0; i--)</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">         388            :             {</span></span>
+<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">         388 <span class="branchAll" title="br0: 217; br1: 388">(2/2)</span>      :                 for (auto slot : slotsOfHolds[i])</span></span>
 <span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">         217            :                     builder.emitKeepAliveUntilHere(builder.emitLoad(slot));</span></span>
-<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">         383            :             }</span></span>
-<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">         260            :             end-&gt;removeAndDeallocate();</span></span>
-<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">         260            :         }</span></span>
-<span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">         260            :         scope.begin-&gt;removeAndDeallocate();</span></span>
-<span id="L431"><span class="lineNum">     431</span> <span class="tlaGNC">         260            :     }</span></span>
+<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">         388            :             }</span></span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">         264            :             end-&gt;removeAndDeallocate();</span></span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">         264            :         }</span></span>
+<span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">         264            :         scope.begin-&gt;removeAndDeallocate();</span></span>
+<span id="L431"><span class="lineNum">     431</span> <span class="tlaGNC">         264            :     }</span></span>
 <span id="L432"><span class="lineNum">     432</span>                         : </span>
 <span id="L433"><span class="lineNum">     433</span>                         :     /// Replace the temp scopes of `func` with variables that hold the references that the</span>
 <span id="L434"><span class="lineNum">     434</span>                         :     /// scopes keep alive.</span>
 <span id="L435"><span class="lineNum">     435</span>                         :     void materializeTempScopes(IRGlobalValueWithCode* func)</span>
-<span id="L436"><span class="lineNum">     436</span> <span class="tlaGNC">        1286            :     {</span></span>
+<span id="L436"><span class="lineNum">     436</span> <span class="tlaGNC">        1320            :     {</span></span>
 <span id="L437"><span class="lineNum">     437</span>                         :         // The holds of a scope are collected in the order of the blocks of the function,</span>
 <span id="L438"><span class="lineNum">     438</span>                         :         // which is the order in which lowering, and later specialization and inlining,</span>
 <span id="L439"><span class="lineNum">     439</span>                         :         // emitted them.</span>
-<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">        1286            :         List&lt;TempScopeInsts&gt; scopes;</span></span>
-<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">        1286            :         Dictionary&lt;IRInst*, Index&gt; scopeIndices;</span></span>
-<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">        1286            :         auto getScope = [&amp;](IRInst* begin) -&gt; TempScopeInsts&amp;</span></span>
-<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">        1286            :         {</span></span>
-<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">         903 <span class="branchPart" title="br0: 0; br1: 1806">(1/2)</span>      :             SLANG_RELEASE_ASSERT(begin-&gt;getOp() == kIROp_BeginTempScope);</span></span>
-<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">         903            :             Index index = 0;</span></span>
-<span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC">         903 <span class="branchAll" title="br0: 260; br1: 643">(2/2)</span>      :             if (!scopeIndices.tryGetValue(begin, index))</span></span>
-<span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">         260            :             {</span></span>
-<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">         260            :                 index = scopes.getCount();</span></span>
-<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">         260            :                 scopes.add(TempScopeInsts{begin, {}, {}});</span></span>
-<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">         260            :                 scopeIndices[begin] = index;</span></span>
-<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">         260            :             }</span></span>
-<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">         903            :             return scopes[index];</span></span>
-<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">         903            :         };</span></span>
-<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">        1286 <span class="branchAll" title="br0: 2207; br1: 1286">(2/2)</span>      :         for (auto block : func-&gt;getBlocks())</span></span>
-<span id="L455"><span class="lineNum">     455</span> <span class="tlaGNC">        2207            :         {</span></span>
-<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">        2207 <span class="branchAll" title="br0: 12869; br1: 2207">(2/2)</span>      :             for (auto inst : block-&gt;getChildren())</span></span>
-<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">       12869            :             {</span></span>
-<span id="L458"><span class="lineNum">     458</span> <span class="tlaGNC">       12869            :                 switch (inst-&gt;getOp())</span></span>
-<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">       12869            :                 {</span></span>
-<span id="L460"><span class="lineNum">     460</span> <span class="tlaGNC">         260 <span class="branchAll" title="br0: 260; br1: 12609">(2/2)</span>      :                 case kIROp_BeginTempScope:</span></span>
-<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">         260            :                     getScope(inst);</span></span>
-<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">         260            :                     break;</span></span>
-<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">         383 <span class="branchAll" title="br0: 383; br1: 12486">(2/2)</span>      :                 case kIROp_HoldLifetimeInTempScope:</span></span>
-<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">         383            :                     getScope(inst-&gt;getOperand(0)).holds.add(inst);</span></span>
-<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">         383            :                     break;</span></span>
-<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">         260 <span class="branchAll" title="br0: 260; br1: 12609">(2/2)</span>      :                 case kIROp_EndTempScope:</span></span>
-<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         260            :                     getScope(inst-&gt;getOperand(0)).ends.add(inst);</span></span>
-<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         260            :                     break;</span></span>
-<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">       11966 <span class="branchAll" title="br0: 11966; br1: 903">(2/2)</span>      :                 default:</span></span>
-<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">       11966            :                     break;</span></span>
-<span id="L471"><span class="lineNum">     471</span> <span class="tlaGNC">       12869            :                 }</span></span>
-<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">       12869            :             }</span></span>
-<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC">        2207            :         }</span></span>
+<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">        1320            :         List&lt;TempScopeInsts&gt; scopes;</span></span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">        1320            :         Dictionary&lt;IRInst*, Index&gt; scopeIndices;</span></span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">        1320            :         auto getScope = [&amp;](IRInst* begin) -&gt; TempScopeInsts&amp;</span></span>
+<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">        1320            :         {</span></span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">         916 <span class="branchPart" title="br0: 0; br1: 1832">(1/2)</span>      :             SLANG_RELEASE_ASSERT(begin-&gt;getOp() == kIROp_BeginTempScope);</span></span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">         916            :             Index index = 0;</span></span>
+<span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC">         916 <span class="branchAll" title="br0: 264; br1: 652">(2/2)</span>      :             if (!scopeIndices.tryGetValue(begin, index))</span></span>
+<span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">         264            :             {</span></span>
+<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">         264            :                 index = scopes.getCount();</span></span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">         264            :                 scopes.add(TempScopeInsts{begin, {}, {}});</span></span>
+<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">         264            :                 scopeIndices[begin] = index;</span></span>
+<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">         264            :             }</span></span>
+<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">         916            :             return scopes[index];</span></span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">         916            :         };</span></span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">        1320 <span class="branchAll" title="br0: 2266; br1: 1320">(2/2)</span>      :         for (auto block : func-&gt;getBlocks())</span></span>
+<span id="L455"><span class="lineNum">     455</span> <span class="tlaGNC">        2266            :         {</span></span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">        2266 <span class="branchAll" title="br0: 13106; br1: 2266">(2/2)</span>      :             for (auto inst : block-&gt;getChildren())</span></span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">       13106            :             {</span></span>
+<span id="L458"><span class="lineNum">     458</span> <span class="tlaGNC">       13106            :                 switch (inst-&gt;getOp())</span></span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">       13106            :                 {</span></span>
+<span id="L460"><span class="lineNum">     460</span> <span class="tlaGNC">         264 <span class="branchAll" title="br0: 264; br1: 12842">(2/2)</span>      :                 case kIROp_BeginTempScope:</span></span>
+<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">         264            :                     getScope(inst);</span></span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">         264            :                     break;</span></span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">         388 <span class="branchAll" title="br0: 388; br1: 12718">(2/2)</span>      :                 case kIROp_HoldLifetimeInTempScope:</span></span>
+<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">         388            :                     getScope(inst-&gt;getOperand(0)).holds.add(inst);</span></span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">         388            :                     break;</span></span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">         264 <span class="branchAll" title="br0: 264; br1: 12842">(2/2)</span>      :                 case kIROp_EndTempScope:</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         264            :                     getScope(inst-&gt;getOperand(0)).ends.add(inst);</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         264            :                     break;</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">       12190 <span class="branchAll" title="br0: 12190; br1: 916">(2/2)</span>      :                 default:</span></span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">       12190            :                     break;</span></span>
+<span id="L471"><span class="lineNum">     471</span> <span class="tlaGNC">       13106            :                 }</span></span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">       13106            :             }</span></span>
+<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC">        2266            :         }</span></span>
 <span id="L474"><span class="lineNum">     474</span>                         : </span>
-<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">        1286 <span class="branchAll" title="br0: 260; br1: 1286">(2/2)</span>      :         for (auto&amp; scope : scopes)</span></span>
-<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">         260            :             materializeTempScope(scope);</span></span>
-<span id="L477"><span class="lineNum">     477</span> <span class="tlaGNC">        1286            :     }</span></span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">        1320 <span class="branchAll" title="br0: 264; br1: 1320">(2/2)</span>      :         for (auto&amp; scope : scopes)</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">         264            :             materializeTempScope(scope);</span></span>
+<span id="L477"><span class="lineNum">     477</span> <span class="tlaGNC">        1320            :     }</span></span>
 <span id="L478"><span class="lineNum">     478</span>                         : </span>
 <span id="L479"><span class="lineNum">     479</span>                         :     // ## References without a value</span>
 <span id="L480"><span class="lineNum">     480</span>                         : </span>
@@ -1669,36 +1669,36 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L1378"><span class="lineNum">    1378</span> <span class="tlaGNC">        1115            :     }</span></span>
 <span id="L1379"><span class="lineNum">    1379</span>                         : </span>
 <span id="L1380"><span class="lineNum">    1380</span>                         :     void processModule()</span>
-<span id="L1381"><span class="lineNum">    1381</span> <span class="tlaGNC">          59            :     {</span></span>
+<span id="L1381"><span class="lineNum">    1381</span> <span class="tlaGNC">          61            :     {</span></span>
 <span id="L1382"><span class="lineNum">    1382</span>                         :         // We collect the functions and global variables before changing anything, because the</span>
 <span id="L1383"><span class="lineNum">    1383</span>                         :         // pass adds functions to the module as it works: `IRBuilder::emitDefaultConstruct`</span>
 <span id="L1384"><span class="lineNum">    1384</span>                         :         // builds a long array in a function of its own. Such a function stores only null</span>
 <span id="L1385"><span class="lineNum">    1385</span>                         :         // references, so it needs no counting and is not processed.</span>
-<span id="L1386"><span class="lineNum">    1386</span> <span class="tlaGNC">          59            :         bool hasCountedReferenceType = false;</span></span>
-<span id="L1387"><span class="lineNum">    1387</span> <span class="tlaGNC">          59            :         List&lt;IRGlobalValueWithCode*&gt; funcs;</span></span>
-<span id="L1388"><span class="lineNum">    1388</span> <span class="tlaGNC">          59            :         List&lt;IRGlobalVar*&gt; globalVarsWithoutInitializer;</span></span>
-<span id="L1389"><span class="lineNum">    1389</span> <span class="tlaGNC">          59 <span class="branchAll" title="br0: 13791; br1: 59">(2/2)</span>      :         for (auto inst : m_module-&gt;getGlobalInsts())</span></span>
-<span id="L1390"><span class="lineNum">    1390</span> <span class="tlaGNC">       13791            :         {</span></span>
+<span id="L1386"><span class="lineNum">    1386</span> <span class="tlaGNC">          61            :         bool hasCountedReferenceType = false;</span></span>
+<span id="L1387"><span class="lineNum">    1387</span> <span class="tlaGNC">          61            :         List&lt;IRGlobalValueWithCode*&gt; funcs;</span></span>
+<span id="L1388"><span class="lineNum">    1388</span> <span class="tlaGNC">          61            :         List&lt;IRGlobalVar*&gt; globalVarsWithoutInitializer;</span></span>
+<span id="L1389"><span class="lineNum">    1389</span> <span class="tlaGNC">          61 <span class="branchAll" title="br0: 14076; br1: 61">(2/2)</span>      :         for (auto inst : m_module-&gt;getGlobalInsts())</span></span>
+<span id="L1390"><span class="lineNum">    1390</span> <span class="tlaGNC">       14076            :         {</span></span>
 <span id="L1391"><span class="lineNum">    1391</span>                         :             // A module can hold COM references without declaring a class, when the objects</span>
 <span id="L1392"><span class="lineNum">    1392</span>                         :             // behind them come from native code.</span>
-<span id="L1393"><span class="lineNum">    1393</span> <span class="tlaGNC">       13791 <span class="branchAll" title="br0: 107; br1: 13684; br2: 49; br3: 13635">(4/4)</span>      :             if (as&lt;IRClassDataType&gt;(inst) || as&lt;IRComPtrType&gt;(inst))</span></span>
+<span id="L1393"><span class="lineNum">    1393</span> <span class="tlaGNC">       14076 <span class="branchAll" title="br0: 107; br1: 13969; br2: 49; br3: 13920">(4/4)</span>      :             if (as&lt;IRClassDataType&gt;(inst) || as&lt;IRComPtrType&gt;(inst))</span></span>
 <span id="L1394"><span class="lineNum">    1394</span> <span class="tlaGNC">         156            :                 hasCountedReferenceType = true;</span></span>
-<span id="L1395"><span class="lineNum">    1395</span> <span class="tlaGNC">       13635 <span class="branchAll" title="br0: 1127; br1: 12508">(2/2)</span>      :             else if (auto func = as&lt;IRFunc&gt;(inst))</span></span>
-<span id="L1396"><span class="lineNum">    1396</span> <span class="tlaGNC">        1127            :             {</span></span>
-<span id="L1397"><span class="lineNum">    1397</span> <span class="tlaGNC">        1127 <span class="branchAll" title="br0: 1114; br1: 13">(2/2)</span>      :                 if (func-&gt;getFirstBlock())</span></span>
-<span id="L1398"><span class="lineNum">    1398</span> <span class="tlaGNC">        1114            :                     funcs.add(func);</span></span>
-<span id="L1399"><span class="lineNum">    1399</span> <span class="tlaGNC">        1127            :             }</span></span>
-<span id="L1400"><span class="lineNum">    1400</span> <span class="tlaGNC">       12508 <span class="branchAll" title="br0: 92; br1: 12416">(2/2)</span>      :             else if (auto globalVar = as&lt;IRGlobalVar&gt;(inst))</span></span>
-<span id="L1401"><span class="lineNum">    1401</span> <span class="tlaGNC">          92            :             {</span></span>
+<span id="L1395"><span class="lineNum">    1395</span> <span class="tlaGNC">       13920 <span class="branchAll" title="br0: 1153; br1: 12767">(2/2)</span>      :             else if (auto func = as&lt;IRFunc&gt;(inst))</span></span>
+<span id="L1396"><span class="lineNum">    1396</span> <span class="tlaGNC">        1153            :             {</span></span>
+<span id="L1397"><span class="lineNum">    1397</span> <span class="tlaGNC">        1153 <span class="branchAll" title="br0: 1140; br1: 13">(2/2)</span>      :                 if (func-&gt;getFirstBlock())</span></span>
+<span id="L1398"><span class="lineNum">    1398</span> <span class="tlaGNC">        1140            :                     funcs.add(func);</span></span>
+<span id="L1399"><span class="lineNum">    1399</span> <span class="tlaGNC">        1153            :             }</span></span>
+<span id="L1400"><span class="lineNum">    1400</span> <span class="tlaGNC">       12767 <span class="branchAll" title="br0: 99; br1: 12668">(2/2)</span>      :             else if (auto globalVar = as&lt;IRGlobalVar&gt;(inst))</span></span>
+<span id="L1401"><span class="lineNum">    1401</span> <span class="tlaGNC">          99            :             {</span></span>
 <span id="L1402"><span class="lineNum">    1402</span>                         :                 // The initializer of a global variable is processed like a function.</span>
-<span id="L1403"><span class="lineNum">    1403</span> <span class="tlaGNC">          92 <span class="branchAll" title="br0: 69; br1: 23">(2/2)</span>      :                 if (globalVar-&gt;getFirstBlock())</span></span>
-<span id="L1404"><span class="lineNum">    1404</span> <span class="tlaGNC">          69            :                     funcs.add(globalVar);</span></span>
+<span id="L1403"><span class="lineNum">    1403</span> <span class="tlaGNC">          99 <span class="branchAll" title="br0: 76; br1: 23">(2/2)</span>      :                 if (globalVar-&gt;getFirstBlock())</span></span>
+<span id="L1404"><span class="lineNum">    1404</span> <span class="tlaGNC">          76            :                     funcs.add(globalVar);</span></span>
 <span id="L1405"><span class="lineNum">    1405</span> <span class="tlaGNC">          23            :                 else</span></span>
 <span id="L1406"><span class="lineNum">    1406</span> <span class="tlaGNC">          23            :                     globalVarsWithoutInitializer.add(globalVar);</span></span>
-<span id="L1407"><span class="lineNum">    1407</span> <span class="tlaGNC">          92            :             }</span></span>
-<span id="L1408"><span class="lineNum">    1408</span> <span class="tlaGNC">       13791            :         }</span></span>
-<span id="L1409"><span class="lineNum">    1409</span> <span class="tlaGNC">          59 <span class="branchAll" title="br0: 14; br1: 45">(2/2)</span>      :         if (!hasCountedReferenceType)</span></span>
-<span id="L1410"><span class="lineNum">    1410</span> <span class="tlaGNC">          14            :             return;</span></span>
+<span id="L1407"><span class="lineNum">    1407</span> <span class="tlaGNC">          99            :             }</span></span>
+<span id="L1408"><span class="lineNum">    1408</span> <span class="tlaGNC">       14076            :         }</span></span>
+<span id="L1409"><span class="lineNum">    1409</span> <span class="tlaGNC">          61 <span class="branchAll" title="br0: 16; br1: 45">(2/2)</span>      :         if (!hasCountedReferenceType)</span></span>
+<span id="L1410"><span class="lineNum">    1410</span> <span class="tlaGNC">          16            :             return;</span></span>
 <span id="L1411"><span class="lineNum">    1411</span>                         : </span>
 <span id="L1412"><span class="lineNum">    1412</span> <span class="tlaGNC">          45 <span class="branchAll" title="br0: 23; br1: 45">(2/2)</span>      :         for (auto globalVar : globalVarsWithoutInitializer)</span></span>
 <span id="L1413"><span class="lineNum">    1413</span> <span class="tlaGNC">          23            :             initializeGlobalVar(globalVar);</span></span>
@@ -1729,36 +1729,36 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L1438"><span class="lineNum">    1438</span>                         :     Dictionary&lt;IRType*, bool&gt;&amp; cache,</span>
 <span id="L1439"><span class="lineNum">    1439</span>                         :     IRType* type,</span>
 <span id="L1440"><span class="lineNum">    1440</span>                         :     const ComputeAnswer&amp; computeAnswer)</span>
-<span id="L1441"><span class="lineNum">    1441</span> <span class="tlaGNC">       87384            : {</span></span>
-<span id="L1442"><span class="lineNum">    1442</span> <span class="tlaGNC">       87384 <span class="branchAll" title="br0: 73835; br1: 13549; br2: 1366; br3: 399">(4/4)</span>      :     if (auto cachedAnswer = cache.tryGetValue(type))</span></span>
-<span id="L1443"><span class="lineNum">    1443</span> <span class="tlaGNC">       73835            :         return *cachedAnswer;</span></span>
-<span id="L1444"><span class="lineNum">    1444</span> <span class="tlaGNC">       13549            :     bool answer = computeAnswer();</span></span>
-<span id="L1445"><span class="lineNum">    1445</span> <span class="tlaGNC">       13549            :     cache[type] = answer;</span></span>
-<span id="L1446"><span class="lineNum">    1446</span> <span class="tlaGNC">       13549            :     return answer;</span></span>
-<span id="L1447"><span class="lineNum">    1447</span> <span class="tlaGNC">       87384            : }</span></span>
+<span id="L1441"><span class="lineNum">    1441</span> <span class="tlaGNC">       87550            : {</span></span>
+<span id="L1442"><span class="lineNum">    1442</span> <span class="tlaGNC">       87550 <span class="branchAll" title="br0: 73976; br1: 13574; br2: 1367; br3: 404">(4/4)</span>      :     if (auto cachedAnswer = cache.tryGetValue(type))</span></span>
+<span id="L1443"><span class="lineNum">    1443</span> <span class="tlaGNC">       73976            :         return *cachedAnswer;</span></span>
+<span id="L1444"><span class="lineNum">    1444</span> <span class="tlaGNC">       13574            :     bool answer = computeAnswer();</span></span>
+<span id="L1445"><span class="lineNum">    1445</span> <span class="tlaGNC">       13574            :     cache[type] = answer;</span></span>
+<span id="L1446"><span class="lineNum">    1446</span> <span class="tlaGNC">       13574            :     return answer;</span></span>
+<span id="L1447"><span class="lineNum">    1447</span> <span class="tlaGNC">       87550            : }</span></span>
 <span id="L1448"><span class="lineNum">    1448</span>                         : </span>
 <span id="L1449"><span class="lineNum">    1449</span>                         : } // namespace</span>
 <span id="L1450"><span class="lineNum">    1450</span>                         : </span>
 <span id="L1451"><span class="lineNum">    1451</span>                         : bool holdsCountedReferences(ExplicitOwnershipContext&amp; context, IRType* type)</span>
-<span id="L1452"><span class="lineNum">    1452</span> <span class="tlaGNC">       85619            : {</span></span>
-<span id="L1453"><span class="lineNum">    1453</span> <span class="tlaGNC">       85619            :     return getOrComputeAnswer(</span></span>
-<span id="L1454"><span class="lineNum">    1454</span> <span class="tlaGNC">       85619            :         context.holdsCountedReferencesCache,</span></span>
-<span id="L1455"><span class="lineNum">    1455</span> <span class="tlaGNC">       85619            :         type,</span></span>
-<span id="L1456"><span class="lineNum">    1456</span> <span class="tlaGNC">       85619            :         [&amp;]()</span></span>
-<span id="L1457"><span class="lineNum">    1457</span> <span class="tlaGNC">       85619            :         {</span></span>
-<span id="L1458"><span class="lineNum">    1458</span> <span class="tlaGNC">       13150            :             return doesTypeOrAnyNestedComponentSatisfyPredicate(</span></span>
-<span id="L1459"><span class="lineNum">    1459</span> <span class="tlaGNC">       13150            :                 type,</span></span>
-<span id="L1460"><span class="lineNum">    1460</span> <span class="tlaGNC">       37152            :                 [](IRType* candidate) {</span></span>
-<span id="L1461"><span class="lineNum">    1461</span> <span class="tlaGNC">       37152 <span class="branchAll" title="br0: 343; br1: 36809">(2/2)</span>      :                     return candidate-&gt;getOp() == kIROp_ClassRefType ||</span></span>
-<span id="L1462"><span class="lineNum">    1462</span> <span class="tlaGNC">       37152 <span class="branchAll" title="br0: 39; br1: 36770">(2/2)</span>      :                            candidate-&gt;getOp() == kIROp_ComPtrType;</span></span>
-<span id="L1463"><span class="lineNum">    1463</span> <span class="tlaGNC">       37152            :                 });</span></span>
-<span id="L1464"><span class="lineNum">    1464</span> <span class="tlaGNC">       13150            :         });</span></span>
-<span id="L1465"><span class="lineNum">    1465</span> <span class="tlaGNC">       85619            : }</span></span>
+<span id="L1452"><span class="lineNum">    1452</span> <span class="tlaGNC">       85779            : {</span></span>
+<span id="L1453"><span class="lineNum">    1453</span> <span class="tlaGNC">       85779            :     return getOrComputeAnswer(</span></span>
+<span id="L1454"><span class="lineNum">    1454</span> <span class="tlaGNC">       85779            :         context.holdsCountedReferencesCache,</span></span>
+<span id="L1455"><span class="lineNum">    1455</span> <span class="tlaGNC">       85779            :         type,</span></span>
+<span id="L1456"><span class="lineNum">    1456</span> <span class="tlaGNC">       85779            :         [&amp;]()</span></span>
+<span id="L1457"><span class="lineNum">    1457</span> <span class="tlaGNC">       85779            :         {</span></span>
+<span id="L1458"><span class="lineNum">    1458</span> <span class="tlaGNC">       13170            :             return doesTypeOrAnyNestedComponentSatisfyPredicate(</span></span>
+<span id="L1459"><span class="lineNum">    1459</span> <span class="tlaGNC">       13170            :                 type,</span></span>
+<span id="L1460"><span class="lineNum">    1460</span> <span class="tlaGNC">       37244            :                 [](IRType* candidate) {</span></span>
+<span id="L1461"><span class="lineNum">    1461</span> <span class="tlaGNC">       37244 <span class="branchAll" title="br0: 343; br1: 36901">(2/2)</span>      :                     return candidate-&gt;getOp() == kIROp_ClassRefType ||</span></span>
+<span id="L1462"><span class="lineNum">    1462</span> <span class="tlaGNC">       37244 <span class="branchAll" title="br0: 39; br1: 36862">(2/2)</span>      :                            candidate-&gt;getOp() == kIROp_ComPtrType;</span></span>
+<span id="L1463"><span class="lineNum">    1463</span> <span class="tlaGNC">       37244            :                 });</span></span>
+<span id="L1464"><span class="lineNum">    1464</span> <span class="tlaGNC">       13170            :         });</span></span>
+<span id="L1465"><span class="lineNum">    1465</span> <span class="tlaGNC">       85779            : }</span></span>
 <span id="L1466"><span class="lineNum">    1466</span>                         : </span>
 <span id="L1467"><span class="lineNum">    1467</span>                         : bool CountedReferenceOpPolicy::isElementwiseOp(IROp op) const</span>
-<span id="L1468"><span class="lineNum">    1468</span> <span class="tlaGNC">       14643            : {</span></span>
-<span id="L1469"><span class="lineNum">    1469</span> <span class="tlaGNC">       14643 <span class="branchAll" title="br0: 897; br1: 13746; br2: 1971; br3: 11775">(4/4)</span>      :     return op == kIROp_Retain || op == kIROp_Release;</span></span>
-<span id="L1470"><span class="lineNum">    1470</span> <span class="tlaGNC">       14643            : }</span></span>
+<span id="L1468"><span class="lineNum">    1468</span> <span class="tlaGNC">       14927            : {</span></span>
+<span id="L1469"><span class="lineNum">    1469</span> <span class="tlaGNC">       14927 <span class="branchAll" title="br0: 897; br1: 14030; br2: 1971; br3: 12059">(4/4)</span>      :     return op == kIROp_Retain || op == kIROp_Release;</span></span>
+<span id="L1470"><span class="lineNum">    1470</span> <span class="tlaGNC">       14927            : }</span></span>
 <span id="L1471"><span class="lineNum">    1471</span>                         : </span>
 <span id="L1472"><span class="lineNum">    1472</span>                         : bool CountedReferenceOpPolicy::doesOpAffectType(IROp op, IRType* type) const</span>
 <span id="L1473"><span class="lineNum">    1473</span> <span class="tlaGNC">         726            : {</span></span>
@@ -1791,19 +1791,19 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L1500"><span class="lineNum">    1500</span>                         : /// Return whether releasing a value of `type` may run code of the program, given that the</span>
 <span id="L1501"><span class="lineNum">    1501</span>                         : /// classes in `visitedClasses` are already being examined.</span>
 <span id="L1502"><span class="lineNum">    1502</span>                         : static bool mayRunUserCodeOnRelease(IRType* type, HashSet&lt;IRClassDataType*&gt;&amp; visitedClasses)</span>
-<span id="L1503"><span class="lineNum">    1503</span> <span class="tlaGNC">         772            : {</span></span>
-<span id="L1504"><span class="lineNum">    1504</span> <span class="tlaGNC">         772            :     return doesTypeOrAnyNestedComponentSatisfyPredicate(</span></span>
-<span id="L1505"><span class="lineNum">    1505</span> <span class="tlaGNC">         772            :         type,</span></span>
-<span id="L1506"><span class="lineNum">    1506</span> <span class="tlaGNC">         772            :         [&amp;](IRType* candidate)</span></span>
-<span id="L1507"><span class="lineNum">    1507</span> <span class="tlaGNC">        1013            :         {</span></span>
+<span id="L1503"><span class="lineNum">    1503</span> <span class="tlaGNC">         777            : {</span></span>
+<span id="L1504"><span class="lineNum">    1504</span> <span class="tlaGNC">         777            :     return doesTypeOrAnyNestedComponentSatisfyPredicate(</span></span>
+<span id="L1505"><span class="lineNum">    1505</span> <span class="tlaGNC">         777            :         type,</span></span>
+<span id="L1506"><span class="lineNum">    1506</span> <span class="tlaGNC">         777            :         [&amp;](IRType* candidate)</span></span>
+<span id="L1507"><span class="lineNum">    1507</span> <span class="tlaGNC">        1022            :         {</span></span>
 <span id="L1508"><span class="lineNum">    1508</span>                         :             // The object behind a COM interface can come from native code, which can run any</span>
 <span id="L1509"><span class="lineNum">    1509</span>                         :             // code when the last reference to the object is released.</span>
-<span id="L1510"><span class="lineNum">    1510</span> <span class="tlaGNC">        1013 <span class="branchAll" title="br0: 82; br1: 931">(2/2)</span>      :             if (candidate-&gt;getOp() == kIROp_ComPtrType)</span></span>
+<span id="L1510"><span class="lineNum">    1510</span> <span class="tlaGNC">        1022 <span class="branchAll" title="br0: 82; br1: 940">(2/2)</span>      :             if (candidate-&gt;getOp() == kIROp_ComPtrType)</span></span>
 <span id="L1511"><span class="lineNum">    1511</span> <span class="tlaGNC">          82            :                 return true;</span></span>
 <span id="L1512"><span class="lineNum">    1512</span>                         : </span>
-<span id="L1513"><span class="lineNum">    1513</span> <span class="tlaGNC">         931            :             auto classType = getReferencedClassDataType(candidate);</span></span>
-<span id="L1514"><span class="lineNum">    1514</span> <span class="tlaGNC">         931 <span class="branchAll" title="br0: 473; br1: 458">(2/2)</span>      :             if (!classType)</span></span>
-<span id="L1515"><span class="lineNum">    1515</span> <span class="tlaGNC">         473            :                 return false;</span></span>
+<span id="L1513"><span class="lineNum">    1513</span> <span class="tlaGNC">         940            :             auto classType = getReferencedClassDataType(candidate);</span></span>
+<span id="L1514"><span class="lineNum">    1514</span> <span class="tlaGNC">         940 <span class="branchAll" title="br0: 482; br1: 458">(2/2)</span>      :             if (!classType)</span></span>
+<span id="L1515"><span class="lineNum">    1515</span> <span class="tlaGNC">         482            :                 return false;</span></span>
 <span id="L1516"><span class="lineNum">    1516</span>                         : </span>
 <span id="L1517"><span class="lineNum">    1517</span>                         :             // A class can refer to itself, as `class Node { Optional&lt;Node&gt; next; }` does. A class</span>
 <span id="L1518"><span class="lineNum">    1518</span>                         :             // that we are already examining adds nothing: the answer for it is the answer for</span>
@@ -1820,68 +1820,68 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L1529"><span class="lineNum">    1529</span> <span class="tlaGNC">         373            :             }</span></span>
 <span id="L1530"><span class="lineNum">    1530</span> <span class="tlaGNC">         210            :             return false;</span></span>
 <span id="L1531"><span class="lineNum">    1531</span> <span class="tlaGNC">         242            :         });</span></span>
-<span id="L1532"><span class="lineNum">    1532</span> <span class="tlaGNC">         772            : }</span></span>
+<span id="L1532"><span class="lineNum">    1532</span> <span class="tlaGNC">         777            : }</span></span>
 <span id="L1533"><span class="lineNum">    1533</span>                         : </span>
 <span id="L1534"><span class="lineNum">    1534</span>                         : bool canReleaseRunUserCode(ExplicitOwnershipContext&amp; context, IRType* type)</span>
-<span id="L1535"><span class="lineNum">    1535</span> <span class="tlaGNC">        1765            : {</span></span>
-<span id="L1536"><span class="lineNum">    1536</span> <span class="tlaGNC">        1765            :     return getOrComputeAnswer(</span></span>
-<span id="L1537"><span class="lineNum">    1537</span> <span class="tlaGNC">        1765            :         context.canReleaseRunUserCodeCache,</span></span>
-<span id="L1538"><span class="lineNum">    1538</span> <span class="tlaGNC">        1765            :         type,</span></span>
-<span id="L1539"><span class="lineNum">    1539</span> <span class="tlaGNC">        1765            :         [&amp;]()</span></span>
-<span id="L1540"><span class="lineNum">    1540</span> <span class="tlaGNC">        1765            :         {</span></span>
-<span id="L1541"><span class="lineNum">    1541</span> <span class="tlaGNC">         399            :             HashSet&lt;IRClassDataType*&gt; visitedClasses;</span></span>
-<span id="L1542"><span class="lineNum">    1542</span> <span class="tlaGNC">         399            :             return mayRunUserCodeOnRelease(type, visitedClasses);</span></span>
-<span id="L1543"><span class="lineNum">    1543</span> <span class="tlaGNC">         399            :         });</span></span>
-<span id="L1544"><span class="lineNum">    1544</span> <span class="tlaGNC">        1765            : }</span></span>
+<span id="L1535"><span class="lineNum">    1535</span> <span class="tlaGNC">        1771            : {</span></span>
+<span id="L1536"><span class="lineNum">    1536</span> <span class="tlaGNC">        1771            :     return getOrComputeAnswer(</span></span>
+<span id="L1537"><span class="lineNum">    1537</span> <span class="tlaGNC">        1771            :         context.canReleaseRunUserCodeCache,</span></span>
+<span id="L1538"><span class="lineNum">    1538</span> <span class="tlaGNC">        1771            :         type,</span></span>
+<span id="L1539"><span class="lineNum">    1539</span> <span class="tlaGNC">        1771            :         [&amp;]()</span></span>
+<span id="L1540"><span class="lineNum">    1540</span> <span class="tlaGNC">        1771            :         {</span></span>
+<span id="L1541"><span class="lineNum">    1541</span> <span class="tlaGNC">         404            :             HashSet&lt;IRClassDataType*&gt; visitedClasses;</span></span>
+<span id="L1542"><span class="lineNum">    1542</span> <span class="tlaGNC">         404            :             return mayRunUserCodeOnRelease(type, visitedClasses);</span></span>
+<span id="L1543"><span class="lineNum">    1543</span> <span class="tlaGNC">         404            :         });</span></span>
+<span id="L1544"><span class="lineNum">    1544</span> <span class="tlaGNC">        1771            : }</span></span>
 <span id="L1545"><span class="lineNum">    1545</span>                         : </span>
 <span id="L1546"><span class="lineNum">    1546</span>                         : void removeLifetimeMarkers(IRModule* module)</span>
-<span id="L1547"><span class="lineNum">    1547</span> <span class="tlaGNC">       17308            : {</span></span>
-<span id="L1548"><span class="lineNum">    1548</span> <span class="tlaGNC">       17308            :     List&lt;IRInst*&gt; scopes;</span></span>
-<span id="L1549"><span class="lineNum">    1549</span> <span class="tlaGNC">       17308            :     removeLifetimeMarkersIn(module-&gt;getModuleInst(), scopes);</span></span>
+<span id="L1547"><span class="lineNum">    1547</span> <span class="tlaGNC">       17319            : {</span></span>
+<span id="L1548"><span class="lineNum">    1548</span> <span class="tlaGNC">       17319            :     List&lt;IRInst*&gt; scopes;</span></span>
+<span id="L1549"><span class="lineNum">    1549</span> <span class="tlaGNC">       17319            :     removeLifetimeMarkersIn(module-&gt;getModuleInst(), scopes);</span></span>
 <span id="L1550"><span class="lineNum">    1550</span>                         : </span>
 <span id="L1551"><span class="lineNum">    1551</span>                         :     // Nothing uses a scope any more once its holds and its end are gone.</span>
-<span id="L1552"><span class="lineNum">    1552</span> <span class="tlaGNC">       17308 <span class="branchAll" title="br0: 19933; br1: 17308">(2/2)</span>      :     for (auto scope : scopes)</span></span>
-<span id="L1553"><span class="lineNum">    1553</span> <span class="tlaGNC">       19933            :     {</span></span>
-<span id="L1554"><span class="lineNum">    1554</span> <span class="tlaGNC">       19933            :         SLANG_ASSERT(!scope-&gt;hasUses());</span></span>
-<span id="L1555"><span class="lineNum">    1555</span> <span class="tlaGNC">       19933            :         scope-&gt;removeAndDeallocate();</span></span>
-<span id="L1556"><span class="lineNum">    1556</span> <span class="tlaGNC">       19933            :     }</span></span>
-<span id="L1557"><span class="lineNum">    1557</span> <span class="tlaGNC">       17308            : }</span></span>
+<span id="L1552"><span class="lineNum">    1552</span> <span class="tlaGNC">       17319 <span class="branchAll" title="br0: 19978; br1: 17319">(2/2)</span>      :     for (auto scope : scopes)</span></span>
+<span id="L1553"><span class="lineNum">    1553</span> <span class="tlaGNC">       19978            :     {</span></span>
+<span id="L1554"><span class="lineNum">    1554</span> <span class="tlaGNC">       19978            :         SLANG_ASSERT(!scope-&gt;hasUses());</span></span>
+<span id="L1555"><span class="lineNum">    1555</span> <span class="tlaGNC">       19978            :         scope-&gt;removeAndDeallocate();</span></span>
+<span id="L1556"><span class="lineNum">    1556</span> <span class="tlaGNC">       19978            :     }</span></span>
+<span id="L1557"><span class="lineNum">    1557</span> <span class="tlaGNC">       17319            : }</span></span>
 <span id="L1558"><span class="lineNum">    1558</span>                         : </span>
 <span id="L1559"><span class="lineNum">    1559</span>                         : void materializeTempScopes(IRModule* module)</span>
-<span id="L1560"><span class="lineNum">    1560</span> <span class="tlaGNC">          59            : {</span></span>
+<span id="L1560"><span class="lineNum">    1560</span> <span class="tlaGNC">          61            : {</span></span>
 <span id="L1561"><span class="lineNum">    1561</span>                         :     // Type legalization changes the types of the module between this pass and</span>
 <span id="L1562"><span class="lineNum">    1562</span>                         :     // `insertExplicitOwnership`, so the two do not share a context.</span>
-<span id="L1563"><span class="lineNum">    1563</span> <span class="tlaGNC">          59            :     ExplicitOwnershipContext context;</span></span>
-<span id="L1564"><span class="lineNum">    1564</span> <span class="tlaGNC">          59            :     ExplicitOwnershipPass pass(module, context);</span></span>
-<span id="L1565"><span class="lineNum">    1565</span> <span class="tlaGNC">          59 <span class="branchAll" title="br0: 13976; br1: 59">(2/2)</span>      :     for (auto inst : module-&gt;getGlobalInsts())</span></span>
-<span id="L1566"><span class="lineNum">    1566</span> <span class="tlaGNC">       13976            :     {</span></span>
+<span id="L1563"><span class="lineNum">    1563</span> <span class="tlaGNC">          61            :     ExplicitOwnershipContext context;</span></span>
+<span id="L1564"><span class="lineNum">    1564</span> <span class="tlaGNC">          61            :     ExplicitOwnershipPass pass(module, context);</span></span>
+<span id="L1565"><span class="lineNum">    1565</span> <span class="tlaGNC">          61 <span class="branchAll" title="br0: 14250; br1: 61">(2/2)</span>      :     for (auto inst : module-&gt;getGlobalInsts())</span></span>
+<span id="L1566"><span class="lineNum">    1566</span> <span class="tlaGNC">       14250            :     {</span></span>
 <span id="L1567"><span class="lineNum">    1567</span>                         :         // The initial value of a global variable is a full expression, so the initializer of</span>
 <span id="L1568"><span class="lineNum">    1568</span>                         :         // a global variable has temp scopes like the body of a function.</span>
-<span id="L1569"><span class="lineNum">    1569</span> <span class="tlaGNC">       13976 <span class="branchAll" title="br0: 1194; br1: 12782; br2: 92; br3: 12690">(4/4)</span>      :         if (as&lt;IRFunc&gt;(inst) || as&lt;IRGlobalVar&gt;(inst))</span></span>
-<span id="L1570"><span class="lineNum">    1570</span> <span class="tlaGNC">        1286            :             pass.materializeTempScopes(cast&lt;IRGlobalValueWithCode&gt;(inst));</span></span>
-<span id="L1571"><span class="lineNum">    1571</span> <span class="tlaGNC">       13976            :     }</span></span>
-<span id="L1572"><span class="lineNum">    1572</span> <span class="tlaGNC">          59            : }</span></span>
+<span id="L1569"><span class="lineNum">    1569</span> <span class="tlaGNC">       14250 <span class="branchAll" title="br0: 1221; br1: 13029; br2: 99; br3: 12930">(4/4)</span>      :         if (as&lt;IRFunc&gt;(inst) || as&lt;IRGlobalVar&gt;(inst))</span></span>
+<span id="L1570"><span class="lineNum">    1570</span> <span class="tlaGNC">        1320            :             pass.materializeTempScopes(cast&lt;IRGlobalValueWithCode&gt;(inst));</span></span>
+<span id="L1571"><span class="lineNum">    1571</span> <span class="tlaGNC">       14250            :     }</span></span>
+<span id="L1572"><span class="lineNum">    1572</span> <span class="tlaGNC">          61            : }</span></span>
 <span id="L1573"><span class="lineNum">    1573</span>                         : </span>
 <span id="L1574"><span class="lineNum">    1574</span>                         : void removeUnobservableKeepAliveMarkers(IRModule* module)</span>
-<span id="L1575"><span class="lineNum">    1575</span> <span class="tlaGNC">          59            : {</span></span>
+<span id="L1575"><span class="lineNum">    1575</span> <span class="tlaGNC">          61            : {</span></span>
 <span id="L1576"><span class="lineNum">    1576</span>                         :     // Type legalization changes the types of the module between this pass and</span>
 <span id="L1577"><span class="lineNum">    1577</span>                         :     // `insertExplicitOwnership`, so the two do not share a context.</span>
-<span id="L1578"><span class="lineNum">    1578</span> <span class="tlaGNC">          59            :     ExplicitOwnershipContext context;</span></span>
-<span id="L1579"><span class="lineNum">    1579</span> <span class="tlaGNC">          59            :     ExplicitOwnershipPass pass(module, context);</span></span>
-<span id="L1580"><span class="lineNum">    1580</span> <span class="tlaGNC">          59 <span class="branchAll" title="br0: 13999; br1: 59">(2/2)</span>      :     for (auto inst : module-&gt;getGlobalInsts())</span></span>
-<span id="L1581"><span class="lineNum">    1581</span> <span class="tlaGNC">       13999            :     {</span></span>
+<span id="L1578"><span class="lineNum">    1578</span> <span class="tlaGNC">          61            :     ExplicitOwnershipContext context;</span></span>
+<span id="L1579"><span class="lineNum">    1579</span> <span class="tlaGNC">          61            :     ExplicitOwnershipPass pass(module, context);</span></span>
+<span id="L1580"><span class="lineNum">    1580</span> <span class="tlaGNC">          61 <span class="branchAll" title="br0: 14273; br1: 61">(2/2)</span>      :     for (auto inst : module-&gt;getGlobalInsts())</span></span>
+<span id="L1581"><span class="lineNum">    1581</span> <span class="tlaGNC">       14273            :     {</span></span>
 <span id="L1582"><span class="lineNum">    1582</span>                         :         // The initializer of a global variable is code like the body of a function, so the</span>
 <span id="L1583"><span class="lineNum">    1583</span>                         :         // markers in it are handled in the same way.</span>
-<span id="L1584"><span class="lineNum">    1584</span> <span class="tlaGNC">       13999 <span class="branchAll" title="br0: 1194; br1: 12805; br2: 92; br3: 12713">(4/4)</span>      :         if (as&lt;IRFunc&gt;(inst) || as&lt;IRGlobalVar&gt;(inst))</span></span>
-<span id="L1585"><span class="lineNum">    1585</span> <span class="tlaGNC">        1286            :             pass.removeUnobservableKeepAliveMarkers(cast&lt;IRGlobalValueWithCode&gt;(inst));</span></span>
-<span id="L1586"><span class="lineNum">    1586</span> <span class="tlaGNC">       13999            :     }</span></span>
-<span id="L1587"><span class="lineNum">    1587</span> <span class="tlaGNC">          59            : }</span></span>
+<span id="L1584"><span class="lineNum">    1584</span> <span class="tlaGNC">       14273 <span class="branchAll" title="br0: 1221; br1: 13052; br2: 99; br3: 12953">(4/4)</span>      :         if (as&lt;IRFunc&gt;(inst) || as&lt;IRGlobalVar&gt;(inst))</span></span>
+<span id="L1585"><span class="lineNum">    1585</span> <span class="tlaGNC">        1320            :             pass.removeUnobservableKeepAliveMarkers(cast&lt;IRGlobalValueWithCode&gt;(inst));</span></span>
+<span id="L1586"><span class="lineNum">    1586</span> <span class="tlaGNC">       14273            :     }</span></span>
+<span id="L1587"><span class="lineNum">    1587</span> <span class="tlaGNC">          61            : }</span></span>
 <span id="L1588"><span class="lineNum">    1588</span>                         : </span>
 <span id="L1589"><span class="lineNum">    1589</span>                         : void insertExplicitOwnership(IRModule* module, ExplicitOwnershipContext&amp; context)</span>
-<span id="L1590"><span class="lineNum">    1590</span> <span class="tlaGNC">          59            : {</span></span>
-<span id="L1591"><span class="lineNum">    1591</span> <span class="tlaGNC">          59            :     ExplicitOwnershipPass pass(module, context);</span></span>
-<span id="L1592"><span class="lineNum">    1592</span> <span class="tlaGNC">          59            :     pass.processModule();</span></span>
-<span id="L1593"><span class="lineNum">    1593</span> <span class="tlaGNC">          59            : }</span></span>
+<span id="L1590"><span class="lineNum">    1590</span> <span class="tlaGNC">          61            : {</span></span>
+<span id="L1591"><span class="lineNum">    1591</span> <span class="tlaGNC">          61            :     ExplicitOwnershipPass pass(module, context);</span></span>
+<span id="L1592"><span class="lineNum">    1592</span> <span class="tlaGNC">          61            :     pass.processModule();</span></span>
+<span id="L1593"><span class="lineNum">    1593</span> <span class="tlaGNC">          61            : }</span></span>
 <span id="L1594"><span class="lineNum">    1594</span>                         : </span>
 <span id="L1595"><span class="lineNum">    1595</span>                         : } // namespace Slang</span>
 </pre>

@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-14 05:14:28 UTC</td>
+      <td class="headerValue">2026-12-15 05:12:49 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -262,7 +262,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <span class="metricLabel">Lines</span>
       <span class="metricValue">76.1&nbsp;%</span>
       <div class="metricBarMini"><div class="metricBarFill" style="width:76.1%;background-color:hsl(67, 70%, 50%)"></div></div>
-      <span class="metricCounts">837 / 1,100</span>
+      <span class="metricCounts">839 / 1,102</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -2720,230 +2720,241 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L2447"><span class="lineNum">    2447</span> <span class="tlaUNC">           0 :     m_writer-&gt;emit(&quot;};\n&quot;);</span></span>
 <span id="L2448"><span class="lineNum">    2448</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L2449"><span class="lineNum">    2449</span>              : </span>
-<span id="L2450"><span class="lineNum">    2450</span>              : void CPPSourceEmitter::_emitForwardDeclarations(const List&lt;EmitAction&gt;&amp; actions)</span>
-<span id="L2451"><span class="lineNum">    2451</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2452"><span class="lineNum">    2452</span>              :     // Emit forward declarations. Don&#x27;t emit variables that need to be grouped or function</span>
-<span id="L2453"><span class="lineNum">    2453</span>              :     // definitions (which will ref those types)</span>
-<span id="L2454"><span class="lineNum">    2454</span> <span class="tlaGNC">           1 :     for (auto action : actions)</span></span>
-<span id="L2455"><span class="lineNum">    2455</span>              :     {</span>
-<span id="L2456"><span class="lineNum">    2456</span> <span class="tlaGNC">           1 :         switch (action.level)</span></span>
-<span id="L2457"><span class="lineNum">    2457</span>              :         {</span>
-<span id="L2458"><span class="lineNum">    2458</span>              :         case EmitAction::Level::ForwardDeclaration:</span>
-<span id="L2459"><span class="lineNum">    2459</span>              :             {</span>
-<span id="L2460"><span class="lineNum">    2460</span> <span class="tlaGNC">           1 :                 switch (action.inst-&gt;getOp())</span></span>
-<span id="L2461"><span class="lineNum">    2461</span>              :                 {</span>
-<span id="L2462"><span class="lineNum">    2462</span>              :                 case kIROp_Func:</span>
-<span id="L2463"><span class="lineNum">    2463</span>              :                 case kIROp_StructType:</span>
-<span id="L2464"><span class="lineNum">    2464</span>              :                 case kIROp_ClassDataType:</span>
-<span id="L2465"><span class="lineNum">    2465</span>              :                 case kIROp_InterfaceType:</span>
-<span id="L2466"><span class="lineNum">    2466</span> <span class="tlaGNC">           1 :                     emitForwardDeclaration(action.inst);</span></span>
+<span id="L2450"><span class="lineNum">    2450</span>              : void CPPSourceEmitter::_emitForwardDeclarations(</span>
+<span id="L2451"><span class="lineNum">    2451</span>              :     const List&lt;EmitAction&gt;&amp; actions,</span>
+<span id="L2452"><span class="lineNum">    2452</span>              :     HashSet&lt;IRInst*&gt;&amp; ioDeclaredFuncs)</span>
+<span id="L2453"><span class="lineNum">    2453</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2454"><span class="lineNum">    2454</span>              :     // Emit forward declarations. Don&#x27;t emit variables that need to be grouped or function</span>
+<span id="L2455"><span class="lineNum">    2455</span>              :     // definitions (which will ref those types)</span>
+<span id="L2456"><span class="lineNum">    2456</span> <span class="tlaGNC">           1 :     for (auto action : actions)</span></span>
+<span id="L2457"><span class="lineNum">    2457</span>              :     {</span>
+<span id="L2458"><span class="lineNum">    2458</span> <span class="tlaGNC">           1 :         switch (action.level)</span></span>
+<span id="L2459"><span class="lineNum">    2459</span>              :         {</span>
+<span id="L2460"><span class="lineNum">    2460</span>              :         case EmitAction::Level::ForwardDeclaration:</span>
+<span id="L2461"><span class="lineNum">    2461</span>              :             {</span>
+<span id="L2462"><span class="lineNum">    2462</span> <span class="tlaGNC">           1 :                 switch (action.inst-&gt;getOp())</span></span>
+<span id="L2463"><span class="lineNum">    2463</span>              :                 {</span>
+<span id="L2464"><span class="lineNum">    2464</span>              :                 case kIROp_Func:</span>
+<span id="L2465"><span class="lineNum">    2465</span> <span class="tlaGNC">           1 :                     if (ioDeclaredFuncs.add(action.inst))</span></span>
+<span id="L2466"><span class="lineNum">    2466</span>              :                         emitForwardDeclaration(action.inst);</span>
 <span id="L2467"><span class="lineNum">    2467</span>              :                     break;</span>
-<span id="L2468"><span class="lineNum">    2468</span>              :                 default:</span>
-<span id="L2469"><span class="lineNum">    2469</span>              :                     break;</span>
-<span id="L2470"><span class="lineNum">    2470</span>              :                 }</span>
-<span id="L2471"><span class="lineNum">    2471</span>              :             }</span>
-<span id="L2472"><span class="lineNum">    2472</span>              :             break;</span>
-<span id="L2473"><span class="lineNum">    2473</span>              : </span>
-<span id="L2474"><span class="lineNum">    2474</span>              :         case EmitAction::Level::Definition:</span>
-<span id="L2475"><span class="lineNum">    2475</span> <span class="tlaGNC">           1 :             if (_isVariable(action.inst-&gt;getOp()) || _isFunction(action.inst-&gt;getOp()))</span></span>
-<span id="L2476"><span class="lineNum">    2476</span>              :             {</span>
-<span id="L2477"><span class="lineNum">    2477</span>              :                 // Don&#x27;t emit functions or variables that have to be grouped into structures yet</span>
-<span id="L2478"><span class="lineNum">    2478</span>              :             }</span>
-<span id="L2479"><span class="lineNum">    2479</span>              :             else</span>
-<span id="L2480"><span class="lineNum">    2480</span>              :             {</span>
-<span id="L2481"><span class="lineNum">    2481</span> <span class="tlaGNC">           1 :                 emitGlobalInst(action.inst);</span></span>
-<span id="L2482"><span class="lineNum">    2482</span>              :             }</span>
-<span id="L2483"><span class="lineNum">    2483</span>              :             break;</span>
-<span id="L2484"><span class="lineNum">    2484</span>              :         }</span>
-<span id="L2485"><span class="lineNum">    2485</span>              :     }</span>
-<span id="L2486"><span class="lineNum">    2486</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2487"><span class="lineNum">    2487</span>              : </span>
-<span id="L2488"><span class="lineNum">    2488</span>              : void CPPSourceEmitter::_emitForwardDeclarationsOfGlobalVarInitializerCallees(</span>
-<span id="L2489"><span class="lineNum">    2489</span>              :     const List&lt;EmitAction&gt;&amp; actions)</span>
-<span id="L2490"><span class="lineNum">    2490</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2491"><span class="lineNum">    2491</span>              :     // `emitModuleImpl` emits every global variable before every function definition, so a</span>
-<span id="L2492"><span class="lineNum">    2492</span>              :     // function that the initializer of a global variable calls is declared up front. Consider</span>
-<span id="L2493"><span class="lineNum">    2493</span>              :     // `static S g = makeS(4);`: the initializer of `g` calls `makeS`, whose definition follows</span>
-<span id="L2494"><span class="lineNum">    2494</span>              :     // the definition of `g`.</span>
-<span id="L2495"><span class="lineNum">    2495</span> <span class="tlaGNC">           1 :     HashSet&lt;IRInst*&gt; declaredFuncs;</span></span>
-<span id="L2496"><span class="lineNum">    2496</span> <span class="tlaGNC">           1 :     for (auto action : actions)</span></span>
-<span id="L2497"><span class="lineNum">    2497</span>              :     {</span>
-<span id="L2498"><span class="lineNum">    2498</span> <span class="tlaGNC">           1 :         if (action.level == EmitAction::Level::ForwardDeclaration &amp;&amp;</span></span>
-<span id="L2499"><span class="lineNum">    2499</span>              :             action.inst-&gt;getOp() == kIROp_Func)</span>
-<span id="L2500"><span class="lineNum">    2500</span> <span class="tlaGNC">           1 :             declaredFuncs.add(action.inst);</span></span>
-<span id="L2501"><span class="lineNum">    2501</span>              :     }</span>
-<span id="L2502"><span class="lineNum">    2502</span>              : </span>
-<span id="L2503"><span class="lineNum">    2503</span> <span class="tlaGNC">           1 :     for (auto action : actions)</span></span>
-<span id="L2504"><span class="lineNum">    2504</span>              :     {</span>
-<span id="L2505"><span class="lineNum">    2505</span> <span class="tlaGNC">           1 :         auto globalVar = as&lt;IRGlobalVar&gt;(action.inst);</span></span>
-<span id="L2506"><span class="lineNum">    2506</span> <span class="tlaGNC">           1 :         if (!globalVar || action.level != EmitAction::Level::Definition)</span></span>
-<span id="L2507"><span class="lineNum">    2507</span>              :             continue;</span>
-<span id="L2508"><span class="lineNum">    2508</span> <span class="tlaGNC">           1 :         for (auto block : globalVar-&gt;getBlocks())</span></span>
-<span id="L2509"><span class="lineNum">    2509</span>              :         {</span>
-<span id="L2510"><span class="lineNum">    2510</span> <span class="tlaGNC">           1 :             for (auto inst : block-&gt;getChildren())</span></span>
-<span id="L2511"><span class="lineNum">    2511</span>              :             {</span>
-<span id="L2512"><span class="lineNum">    2512</span> <span class="tlaGNC">           1 :                 auto call = as&lt;IRCall&gt;(inst);</span></span>
-<span id="L2513"><span class="lineNum">    2513</span> <span class="tlaGNC">           1 :                 if (!call)</span></span>
-<span id="L2514"><span class="lineNum">    2514</span>              :                     continue;</span>
-<span id="L2515"><span class="lineNum">    2515</span> <span class="tlaGNC">           1 :                 auto callee = as&lt;IRFunc&gt;(call-&gt;getCallee());</span></span>
-<span id="L2516"><span class="lineNum">    2516</span> <span class="tlaGNC">           1 :                 if (!callee || isTargetIntrinsic(callee) || !declaredFuncs.add(callee))</span></span>
-<span id="L2517"><span class="lineNum">    2517</span>              :                     continue;</span>
-<span id="L2518"><span class="lineNum">    2518</span>              : </span>
-<span id="L2519"><span class="lineNum">    2519</span>              :                 // `emitFunctionPreambleImpl` gives the declaration the storage class of the</span>
-<span id="L2520"><span class="lineNum">    2520</span>              :                 // definition, because C++ rejects a function that is first declared with</span>
-<span id="L2521"><span class="lineNum">    2521</span>              :                 // external linkage and then defined `static`.</span>
-<span id="L2522"><span class="lineNum">    2522</span> <span class="tlaGNC">           1 :                 const bool isExternC = shouldWrapInExternCBlock(callee);</span></span>
-<span id="L2523"><span class="lineNum">    2523</span> <span class="tlaGNC">           1 :                 if (isExternC)</span></span>
-<span id="L2524"><span class="lineNum">    2524</span> <span class="tlaUNC">           0 :                     m_writer-&gt;emit(&quot;extern \&quot;C\&quot; {\n&quot;);</span></span>
-<span id="L2525"><span class="lineNum">    2525</span> <span class="tlaGNC">           1 :                 emitForwardDeclaration(callee);</span></span>
-<span id="L2526"><span class="lineNum">    2526</span>              :                 if (isExternC)</span>
-<span id="L2527"><span class="lineNum">    2527</span> <span class="tlaUNC">           0 :                     m_writer-&gt;emit(&quot;}\n&quot;);</span></span>
-<span id="L2528"><span class="lineNum">    2528</span>              :             }</span>
-<span id="L2529"><span class="lineNum">    2529</span>              :         }</span>
-<span id="L2530"><span class="lineNum">    2530</span>              :     }</span>
-<span id="L2531"><span class="lineNum">    2531</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L2532"><span class="lineNum">    2532</span>              : </span>
-<span id="L2533"><span class="lineNum">    2533</span>              : void CPPSourceEmitter::emitModuleImpl(IRModule* module, DiagnosticSink* sink)</span>
-<span id="L2534"><span class="lineNum">    2534</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L2535"><span class="lineNum">    2535</span>              :     SLANG_UNUSED(sink);</span>
-<span id="L2536"><span class="lineNum">    2536</span>              : </span>
-<span id="L2537"><span class="lineNum">    2537</span> <span class="tlaGNC">           1 :     List&lt;EmitAction&gt; actions;</span></span>
-<span id="L2538"><span class="lineNum">    2538</span> <span class="tlaGNC">           1 :     computeEmitActions(module, actions);</span></span>
-<span id="L2539"><span class="lineNum">    2539</span>              : </span>
-<span id="L2540"><span class="lineNum">    2540</span> <span class="tlaGNC">           1 :     _emitForwardDeclarations(actions);</span></span>
-<span id="L2541"><span class="lineNum">    2541</span> <span class="tlaGNC">           1 :     _emitForwardDeclarationsOfGlobalVarInitializerCallees(actions);</span></span>
-<span id="L2542"><span class="lineNum">    2542</span>              : </span>
-<span id="L2543"><span class="lineNum">    2543</span>              :     {</span>
-<span id="L2544"><span class="lineNum">    2544</span>              :         // Output all the thread locals</span>
-<span id="L2545"><span class="lineNum">    2545</span> <span class="tlaGNC">           1 :         for (auto action : actions)</span></span>
-<span id="L2546"><span class="lineNum">    2546</span>              :         {</span>
-<span id="L2547"><span class="lineNum">    2547</span> <span class="tlaGNC">           1 :             if (action.level == EmitAction::Level::Definition &amp;&amp;</span></span>
-<span id="L2548"><span class="lineNum">    2548</span>              :                 action.inst-&gt;getOp() == kIROp_GlobalVar)</span>
-<span id="L2549"><span class="lineNum">    2549</span>              :             {</span>
-<span id="L2550"><span class="lineNum">    2550</span> <span class="tlaGNC">           1 :                 emitGlobalInst(action.inst);</span></span>
-<span id="L2551"><span class="lineNum">    2551</span>              :             }</span>
-<span id="L2552"><span class="lineNum">    2552</span>              :         }</span>
+<span id="L2468"><span class="lineNum">    2468</span>              :                 case kIROp_StructType:</span>
+<span id="L2469"><span class="lineNum">    2469</span>              :                 case kIROp_ClassDataType:</span>
+<span id="L2470"><span class="lineNum">    2470</span>              :                 case kIROp_InterfaceType:</span>
+<span id="L2471"><span class="lineNum">    2471</span> <span class="tlaGNC">           1 :                     emitForwardDeclaration(action.inst);</span></span>
+<span id="L2472"><span class="lineNum">    2472</span>              :                     break;</span>
+<span id="L2473"><span class="lineNum">    2473</span>              :                 default:</span>
+<span id="L2474"><span class="lineNum">    2474</span>              :                     break;</span>
+<span id="L2475"><span class="lineNum">    2475</span>              :                 }</span>
+<span id="L2476"><span class="lineNum">    2476</span>              :             }</span>
+<span id="L2477"><span class="lineNum">    2477</span>              :             break;</span>
+<span id="L2478"><span class="lineNum">    2478</span>              : </span>
+<span id="L2479"><span class="lineNum">    2479</span>              :         case EmitAction::Level::Definition:</span>
+<span id="L2480"><span class="lineNum">    2480</span> <span class="tlaGNC">           1 :             if (_isVariable(action.inst-&gt;getOp()) || _isFunction(action.inst-&gt;getOp()))</span></span>
+<span id="L2481"><span class="lineNum">    2481</span>              :             {</span>
+<span id="L2482"><span class="lineNum">    2482</span>              :                 // Don&#x27;t emit functions or variables that have to be grouped into structures yet</span>
+<span id="L2483"><span class="lineNum">    2483</span>              :             }</span>
+<span id="L2484"><span class="lineNum">    2484</span>              :             else</span>
+<span id="L2485"><span class="lineNum">    2485</span>              :             {</span>
+<span id="L2486"><span class="lineNum">    2486</span>              :                 // A call at module scope computes the value of a constant, and the constant is</span>
+<span id="L2487"><span class="lineNum">    2487</span>              :                 // emitted here, ahead of every function definition. Consider</span>
+<span id="L2488"><span class="lineNum">    2488</span>              :                 // `static const int k = makeValue(14);`: `k` is a global of the C++ program whose</span>
+<span id="L2489"><span class="lineNum">    2489</span>              :                 // initializer calls `makeValue`, so `makeValue` is declared first.</span>
+<span id="L2490"><span class="lineNum">    2490</span> <span class="tlaGNC">           1 :                 if (auto call = as&lt;IRCall&gt;(action.inst))</span></span>
+<span id="L2491"><span class="lineNum">    2491</span> <span class="tlaGNC">           1 :                     _emitForwardDeclarationOfCallee(call, ioDeclaredFuncs);</span></span>
+<span id="L2492"><span class="lineNum">    2492</span> <span class="tlaGNC">           1 :                 emitGlobalInst(action.inst);</span></span>
+<span id="L2493"><span class="lineNum">    2493</span>              :             }</span>
+<span id="L2494"><span class="lineNum">    2494</span>              :             break;</span>
+<span id="L2495"><span class="lineNum">    2495</span>              :         }</span>
+<span id="L2496"><span class="lineNum">    2496</span>              :     }</span>
+<span id="L2497"><span class="lineNum">    2497</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2498"><span class="lineNum">    2498</span>              : </span>
+<span id="L2499"><span class="lineNum">    2499</span>              : void CPPSourceEmitter::_emitForwardDeclarationOfCallee(</span>
+<span id="L2500"><span class="lineNum">    2500</span>              :     IRCall* call,</span>
+<span id="L2501"><span class="lineNum">    2501</span>              :     HashSet&lt;IRInst*&gt;&amp; ioDeclaredFuncs)</span>
+<span id="L2502"><span class="lineNum">    2502</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2503"><span class="lineNum">    2503</span> <span class="tlaGNC">           1 :     auto callee = as&lt;IRFunc&gt;(call-&gt;getCallee());</span></span>
+<span id="L2504"><span class="lineNum">    2504</span> <span class="tlaGNC">           1 :     if (!callee || isTargetIntrinsic(callee) || !ioDeclaredFuncs.add(callee))</span></span>
+<span id="L2505"><span class="lineNum">    2505</span>              :         return;</span>
+<span id="L2506"><span class="lineNum">    2506</span>              : </span>
+<span id="L2507"><span class="lineNum">    2507</span>              :     // `emitFunctionPreambleImpl` gives the declaration the storage class of the definition,</span>
+<span id="L2508"><span class="lineNum">    2508</span>              :     // because C++ rejects a function that is first declared with external linkage and then</span>
+<span id="L2509"><span class="lineNum">    2509</span>              :     // defined `static`.</span>
+<span id="L2510"><span class="lineNum">    2510</span> <span class="tlaGNC">           1 :     const bool isExternC = shouldWrapInExternCBlock(callee);</span></span>
+<span id="L2511"><span class="lineNum">    2511</span> <span class="tlaGNC">           1 :     if (isExternC)</span></span>
+<span id="L2512"><span class="lineNum">    2512</span> <span class="tlaUNC">           0 :         m_writer-&gt;emit(&quot;extern \&quot;C\&quot; {\n&quot;);</span></span>
+<span id="L2513"><span class="lineNum">    2513</span> <span class="tlaGNC">           1 :     emitForwardDeclaration(callee);</span></span>
+<span id="L2514"><span class="lineNum">    2514</span>              :     if (isExternC)</span>
+<span id="L2515"><span class="lineNum">    2515</span> <span class="tlaUNC">           0 :         m_writer-&gt;emit(&quot;}\n&quot;);</span></span>
+<span id="L2516"><span class="lineNum">    2516</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2517"><span class="lineNum">    2517</span>              : </span>
+<span id="L2518"><span class="lineNum">    2518</span>              : void CPPSourceEmitter::_emitForwardDeclarationsOfGlobalVarInitializerCallees(</span>
+<span id="L2519"><span class="lineNum">    2519</span>              :     const List&lt;EmitAction&gt;&amp; actions,</span>
+<span id="L2520"><span class="lineNum">    2520</span>              :     HashSet&lt;IRInst*&gt;&amp; ioDeclaredFuncs)</span>
+<span id="L2521"><span class="lineNum">    2521</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2522"><span class="lineNum">    2522</span>              :     // `emitModuleImpl` emits every global variable before every function definition, so a</span>
+<span id="L2523"><span class="lineNum">    2523</span>              :     // function that the initializer of a global variable calls is declared up front. Consider</span>
+<span id="L2524"><span class="lineNum">    2524</span>              :     // `static S g = makeS(4);`: the initializer of `g` calls `makeS`, whose definition follows</span>
+<span id="L2525"><span class="lineNum">    2525</span>              :     // the definition of `g`.</span>
+<span id="L2526"><span class="lineNum">    2526</span> <span class="tlaGNC">           1 :     for (auto action : actions)</span></span>
+<span id="L2527"><span class="lineNum">    2527</span>              :     {</span>
+<span id="L2528"><span class="lineNum">    2528</span> <span class="tlaGNC">           1 :         auto globalVar = as&lt;IRGlobalVar&gt;(action.inst);</span></span>
+<span id="L2529"><span class="lineNum">    2529</span> <span class="tlaGNC">           1 :         if (!globalVar || action.level != EmitAction::Level::Definition)</span></span>
+<span id="L2530"><span class="lineNum">    2530</span>              :             continue;</span>
+<span id="L2531"><span class="lineNum">    2531</span> <span class="tlaGNC">           1 :         for (auto block : globalVar-&gt;getBlocks())</span></span>
+<span id="L2532"><span class="lineNum">    2532</span>              :         {</span>
+<span id="L2533"><span class="lineNum">    2533</span> <span class="tlaGNC">           1 :             for (auto inst : block-&gt;getChildren())</span></span>
+<span id="L2534"><span class="lineNum">    2534</span>              :             {</span>
+<span id="L2535"><span class="lineNum">    2535</span> <span class="tlaGNC">           1 :                 if (auto call = as&lt;IRCall&gt;(inst))</span></span>
+<span id="L2536"><span class="lineNum">    2536</span> <span class="tlaGNC">           1 :                     _emitForwardDeclarationOfCallee(call, ioDeclaredFuncs);</span></span>
+<span id="L2537"><span class="lineNum">    2537</span>              :             }</span>
+<span id="L2538"><span class="lineNum">    2538</span>              :         }</span>
+<span id="L2539"><span class="lineNum">    2539</span>              :     }</span>
+<span id="L2540"><span class="lineNum">    2540</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2541"><span class="lineNum">    2541</span>              : </span>
+<span id="L2542"><span class="lineNum">    2542</span>              : void CPPSourceEmitter::emitModuleImpl(IRModule* module, DiagnosticSink* sink)</span>
+<span id="L2543"><span class="lineNum">    2543</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L2544"><span class="lineNum">    2544</span>              :     SLANG_UNUSED(sink);</span>
+<span id="L2545"><span class="lineNum">    2545</span>              : </span>
+<span id="L2546"><span class="lineNum">    2546</span> <span class="tlaGNC">           1 :     List&lt;EmitAction&gt; actions;</span></span>
+<span id="L2547"><span class="lineNum">    2547</span> <span class="tlaGNC">           1 :     computeEmitActions(module, actions);</span></span>
+<span id="L2548"><span class="lineNum">    2548</span>              : </span>
+<span id="L2549"><span class="lineNum">    2549</span>              :     // The functions that have a forward declaration so far.</span>
+<span id="L2550"><span class="lineNum">    2550</span> <span class="tlaGNC">           1 :     HashSet&lt;IRInst*&gt; declaredFuncs;</span></span>
+<span id="L2551"><span class="lineNum">    2551</span> <span class="tlaGNC">           1 :     _emitForwardDeclarations(actions, declaredFuncs);</span></span>
+<span id="L2552"><span class="lineNum">    2552</span> <span class="tlaGNC">           1 :     _emitForwardDeclarationsOfGlobalVarInitializerCallees(actions, declaredFuncs);</span></span>
 <span id="L2553"><span class="lineNum">    2553</span>              : </span>
-<span id="L2554"><span class="lineNum">    2554</span>              :         // Finally output the functions as methods on the context</span>
-<span id="L2555"><span class="lineNum">    2555</span> <span class="tlaGNC">           1 :         for (auto action : actions)</span></span>
-<span id="L2556"><span class="lineNum">    2556</span>              :         {</span>
-<span id="L2557"><span class="lineNum">    2557</span> <span class="tlaGNC">           1 :             if (action.level == EmitAction::Level::Definition &amp;&amp; _isFunction(action.inst-&gt;getOp()))</span></span>
-<span id="L2558"><span class="lineNum">    2558</span>              :             {</span>
-<span id="L2559"><span class="lineNum">    2559</span> <span class="tlaGNC">           1 :                 emitGlobalInst(action.inst);</span></span>
-<span id="L2560"><span class="lineNum">    2560</span>              :             }</span>
-<span id="L2561"><span class="lineNum">    2561</span>              :         }</span>
-<span id="L2562"><span class="lineNum">    2562</span>              :     }</span>
-<span id="L2563"><span class="lineNum">    2563</span>              : </span>
-<span id="L2564"><span class="lineNum">    2564</span>              :     // Emit all witness table definitions.</span>
-<span id="L2565"><span class="lineNum">    2565</span> <span class="tlaGNC">           1 :     _emitWitnessTableDefinitions();</span></span>
-<span id="L2566"><span class="lineNum">    2566</span>              : </span>
-<span id="L2567"><span class="lineNum">    2567</span>              :     // TODO(JS):</span>
-<span id="L2568"><span class="lineNum">    2568</span>              :     // Previously output code was placed in an anonymous namespace</span>
-<span id="L2569"><span class="lineNum">    2569</span>              :     // Now that we can have any function available externally (not just entry points)</span>
-<span id="L2570"><span class="lineNum">    2570</span>              :     // this doesn&#x27;t work.</span>
-<span id="L2571"><span class="lineNum">    2571</span>              : </span>
-<span id="L2572"><span class="lineNum">    2572</span>              :     // if (m_target == CodeGenTarget::CPPSource || m_target == CodeGenTarget::CPPHeader)</span>
-<span id="L2573"><span class="lineNum">    2573</span>              :     //{</span>
-<span id="L2574"><span class="lineNum">    2574</span>              :     //  Need to close the anonymous namespace when outputting for C++ kernel.</span>
-<span id="L2575"><span class="lineNum">    2575</span>              :     // m_writer-&gt;emit(&quot;} // anonymous\n\n&quot;);</span>
-<span id="L2576"><span class="lineNum">    2576</span>              :     //}</span>
+<span id="L2554"><span class="lineNum">    2554</span>              :     {</span>
+<span id="L2555"><span class="lineNum">    2555</span>              :         // Output all the thread locals</span>
+<span id="L2556"><span class="lineNum">    2556</span> <span class="tlaGNC">           1 :         for (auto action : actions)</span></span>
+<span id="L2557"><span class="lineNum">    2557</span>              :         {</span>
+<span id="L2558"><span class="lineNum">    2558</span> <span class="tlaGNC">           1 :             if (action.level == EmitAction::Level::Definition &amp;&amp;</span></span>
+<span id="L2559"><span class="lineNum">    2559</span>              :                 action.inst-&gt;getOp() == kIROp_GlobalVar)</span>
+<span id="L2560"><span class="lineNum">    2560</span>              :             {</span>
+<span id="L2561"><span class="lineNum">    2561</span> <span class="tlaGNC">           1 :                 emitGlobalInst(action.inst);</span></span>
+<span id="L2562"><span class="lineNum">    2562</span>              :             }</span>
+<span id="L2563"><span class="lineNum">    2563</span>              :         }</span>
+<span id="L2564"><span class="lineNum">    2564</span>              : </span>
+<span id="L2565"><span class="lineNum">    2565</span>              :         // Finally output the functions as methods on the context</span>
+<span id="L2566"><span class="lineNum">    2566</span> <span class="tlaGNC">           1 :         for (auto action : actions)</span></span>
+<span id="L2567"><span class="lineNum">    2567</span>              :         {</span>
+<span id="L2568"><span class="lineNum">    2568</span> <span class="tlaGNC">           1 :             if (action.level == EmitAction::Level::Definition &amp;&amp; _isFunction(action.inst-&gt;getOp()))</span></span>
+<span id="L2569"><span class="lineNum">    2569</span>              :             {</span>
+<span id="L2570"><span class="lineNum">    2570</span> <span class="tlaGNC">           1 :                 emitGlobalInst(action.inst);</span></span>
+<span id="L2571"><span class="lineNum">    2571</span>              :             }</span>
+<span id="L2572"><span class="lineNum">    2572</span>              :         }</span>
+<span id="L2573"><span class="lineNum">    2573</span>              :     }</span>
+<span id="L2574"><span class="lineNum">    2574</span>              : </span>
+<span id="L2575"><span class="lineNum">    2575</span>              :     // Emit all witness table definitions.</span>
+<span id="L2576"><span class="lineNum">    2576</span> <span class="tlaGNC">           1 :     _emitWitnessTableDefinitions();</span></span>
 <span id="L2577"><span class="lineNum">    2577</span>              : </span>
-<span id="L2578"><span class="lineNum">    2578</span>              :     // Finally we need to output dll entry points</span>
-<span id="L2579"><span class="lineNum">    2579</span>              : </span>
-<span id="L2580"><span class="lineNum">    2580</span> <span class="tlaGNC">           1 :     for (auto action : actions)</span></span>
-<span id="L2581"><span class="lineNum">    2581</span>              :     {</span>
-<span id="L2582"><span class="lineNum">    2582</span> <span class="tlaGNC">           1 :         if (action.level == EmitAction::Level::Definition &amp;&amp; _isFunction(action.inst-&gt;getOp()))</span></span>
-<span id="L2583"><span class="lineNum">    2583</span>              :         {</span>
-<span id="L2584"><span class="lineNum">    2584</span> <span class="tlaGNC">           1 :             IRFunc* func = as&lt;IRFunc&gt;(action.inst);</span></span>
-<span id="L2585"><span class="lineNum">    2585</span>              : </span>
-<span id="L2586"><span class="lineNum">    2586</span> <span class="tlaGNC">           1 :             IREntryPointDecoration* entryPointDecor =</span></span>
-<span id="L2587"><span class="lineNum">    2587</span>              :                 func-&gt;findDecoration&lt;IREntryPointDecoration&gt;();</span>
+<span id="L2578"><span class="lineNum">    2578</span>              :     // TODO(JS):</span>
+<span id="L2579"><span class="lineNum">    2579</span>              :     // Previously output code was placed in an anonymous namespace</span>
+<span id="L2580"><span class="lineNum">    2580</span>              :     // Now that we can have any function available externally (not just entry points)</span>
+<span id="L2581"><span class="lineNum">    2581</span>              :     // this doesn&#x27;t work.</span>
+<span id="L2582"><span class="lineNum">    2582</span>              : </span>
+<span id="L2583"><span class="lineNum">    2583</span>              :     // if (m_target == CodeGenTarget::CPPSource || m_target == CodeGenTarget::CPPHeader)</span>
+<span id="L2584"><span class="lineNum">    2584</span>              :     //{</span>
+<span id="L2585"><span class="lineNum">    2585</span>              :     //  Need to close the anonymous namespace when outputting for C++ kernel.</span>
+<span id="L2586"><span class="lineNum">    2586</span>              :     // m_writer-&gt;emit(&quot;} // anonymous\n\n&quot;);</span>
+<span id="L2587"><span class="lineNum">    2587</span>              :     //}</span>
 <span id="L2588"><span class="lineNum">    2588</span>              : </span>
-<span id="L2589"><span class="lineNum">    2589</span> <span class="tlaGNC">           1 :             if (entryPointDecor &amp;&amp; entryPointDecor-&gt;getProfile().getStage() == Stage::Compute)</span></span>
-<span id="L2590"><span class="lineNum">    2590</span>              :             {</span>
-<span id="L2591"><span class="lineNum">    2591</span>              :                 Int groupThreadSize[kThreadGroupAxisCount];</span>
-<span id="L2592"><span class="lineNum">    2592</span> <span class="tlaGNC">           1 :                 getComputeThreadGroupSize(func, groupThreadSize);</span></span>
-<span id="L2593"><span class="lineNum">    2593</span>              : </span>
-<span id="L2594"><span class="lineNum">    2594</span> <span class="tlaGNC">           1 :                 String funcName = getName(func);</span></span>
-<span id="L2595"><span class="lineNum">    2595</span>              : </span>
-<span id="L2596"><span class="lineNum">    2596</span>              :                 // In header mode the wrappers must be declarations, not definitions (see #9403).</span>
-<span id="L2597"><span class="lineNum">    2597</span>              :                 // The bodies call the `_`-prefixed workhorse, which is not emitted in a header, so</span>
-<span id="L2598"><span class="lineNum">    2598</span>              :                 // emitting them would produce a header that fails to compile; and function bodies</span>
-<span id="L2599"><span class="lineNum">    2599</span>              :                 // in a header would violate the one-definition rule across translation units.</span>
-<span id="L2600"><span class="lineNum">    2600</span> <span class="tlaGNC">           1 :                 if (shouldEmitOnlyHeader())</span></span>
-<span id="L2601"><span class="lineNum">    2601</span>              :                 {</span>
-<span id="L2602"><span class="lineNum">    2602</span> <span class="tlaGNC">           1 :                     _emitEntryPointPrototype(</span></span>
-<span id="L2603"><span class="lineNum">    2603</span>              :                         func,</span>
-<span id="L2604"><span class="lineNum">    2604</span>              :                         funcName + &quot;_Thread&quot;,</span>
-<span id="L2605"><span class="lineNum">    2605</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeThreadVaryingInput&quot;));</span>
-<span id="L2606"><span class="lineNum">    2606</span> <span class="tlaGNC">           1 :                     _emitEntryPointPrototype(</span></span>
-<span id="L2607"><span class="lineNum">    2607</span>              :                         func,</span>
-<span id="L2608"><span class="lineNum">    2608</span>              :                         funcName + &quot;_Group&quot;,</span>
-<span id="L2609"><span class="lineNum">    2609</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeVaryingInput&quot;));</span>
-<span id="L2610"><span class="lineNum">    2610</span> <span class="tlaGNC">           1 :                     _emitEntryPointPrototype(</span></span>
-<span id="L2611"><span class="lineNum">    2611</span>              :                         func,</span>
-<span id="L2612"><span class="lineNum">    2612</span>              :                         funcName,</span>
-<span id="L2613"><span class="lineNum">    2613</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeVaryingInput&quot;));</span>
-<span id="L2614"><span class="lineNum">    2614</span> <span class="tlaGNC">           1 :                     continue;</span></span>
-<span id="L2615"><span class="lineNum">    2615</span>              :                 }</span>
-<span id="L2616"><span class="lineNum">    2616</span>              : </span>
-<span id="L2617"><span class="lineNum">    2617</span>              :                 {</span>
-<span id="L2618"><span class="lineNum">    2618</span> <span class="tlaGNC">           1 :                     StringBuilder builder;</span></span>
-<span id="L2619"><span class="lineNum">    2619</span> <span class="tlaGNC">           1 :                     builder &lt;&lt; funcName &lt;&lt; &quot;_Thread&quot;;</span></span>
-<span id="L2620"><span class="lineNum">    2620</span>              : </span>
-<span id="L2621"><span class="lineNum">    2621</span> <span class="tlaGNC">           1 :                     String threadFuncName = builder;</span></span>
-<span id="L2622"><span class="lineNum">    2622</span>              : </span>
-<span id="L2623"><span class="lineNum">    2623</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionStart(</span></span>
-<span id="L2624"><span class="lineNum">    2624</span>              :                         func,</span>
-<span id="L2625"><span class="lineNum">    2625</span>              :                         threadFuncName,</span>
-<span id="L2626"><span class="lineNum">    2626</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeThreadVaryingInput&quot;));</span>
+<span id="L2589"><span class="lineNum">    2589</span>              :     // Finally we need to output dll entry points</span>
+<span id="L2590"><span class="lineNum">    2590</span>              : </span>
+<span id="L2591"><span class="lineNum">    2591</span> <span class="tlaGNC">           1 :     for (auto action : actions)</span></span>
+<span id="L2592"><span class="lineNum">    2592</span>              :     {</span>
+<span id="L2593"><span class="lineNum">    2593</span> <span class="tlaGNC">           1 :         if (action.level == EmitAction::Level::Definition &amp;&amp; _isFunction(action.inst-&gt;getOp()))</span></span>
+<span id="L2594"><span class="lineNum">    2594</span>              :         {</span>
+<span id="L2595"><span class="lineNum">    2595</span> <span class="tlaGNC">           1 :             IRFunc* func = as&lt;IRFunc&gt;(action.inst);</span></span>
+<span id="L2596"><span class="lineNum">    2596</span>              : </span>
+<span id="L2597"><span class="lineNum">    2597</span> <span class="tlaGNC">           1 :             IREntryPointDecoration* entryPointDecor =</span></span>
+<span id="L2598"><span class="lineNum">    2598</span>              :                 func-&gt;findDecoration&lt;IREntryPointDecoration&gt;();</span>
+<span id="L2599"><span class="lineNum">    2599</span>              : </span>
+<span id="L2600"><span class="lineNum">    2600</span> <span class="tlaGNC">           1 :             if (entryPointDecor &amp;&amp; entryPointDecor-&gt;getProfile().getStage() == Stage::Compute)</span></span>
+<span id="L2601"><span class="lineNum">    2601</span>              :             {</span>
+<span id="L2602"><span class="lineNum">    2602</span>              :                 Int groupThreadSize[kThreadGroupAxisCount];</span>
+<span id="L2603"><span class="lineNum">    2603</span> <span class="tlaGNC">           1 :                 getComputeThreadGroupSize(func, groupThreadSize);</span></span>
+<span id="L2604"><span class="lineNum">    2604</span>              : </span>
+<span id="L2605"><span class="lineNum">    2605</span> <span class="tlaGNC">           1 :                 String funcName = getName(func);</span></span>
+<span id="L2606"><span class="lineNum">    2606</span>              : </span>
+<span id="L2607"><span class="lineNum">    2607</span>              :                 // In header mode the wrappers must be declarations, not definitions (see #9403).</span>
+<span id="L2608"><span class="lineNum">    2608</span>              :                 // The bodies call the `_`-prefixed workhorse, which is not emitted in a header, so</span>
+<span id="L2609"><span class="lineNum">    2609</span>              :                 // emitting them would produce a header that fails to compile; and function bodies</span>
+<span id="L2610"><span class="lineNum">    2610</span>              :                 // in a header would violate the one-definition rule across translation units.</span>
+<span id="L2611"><span class="lineNum">    2611</span> <span class="tlaGNC">           1 :                 if (shouldEmitOnlyHeader())</span></span>
+<span id="L2612"><span class="lineNum">    2612</span>              :                 {</span>
+<span id="L2613"><span class="lineNum">    2613</span> <span class="tlaGNC">           1 :                     _emitEntryPointPrototype(</span></span>
+<span id="L2614"><span class="lineNum">    2614</span>              :                         func,</span>
+<span id="L2615"><span class="lineNum">    2615</span>              :                         funcName + &quot;_Thread&quot;,</span>
+<span id="L2616"><span class="lineNum">    2616</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeThreadVaryingInput&quot;));</span>
+<span id="L2617"><span class="lineNum">    2617</span> <span class="tlaGNC">           1 :                     _emitEntryPointPrototype(</span></span>
+<span id="L2618"><span class="lineNum">    2618</span>              :                         func,</span>
+<span id="L2619"><span class="lineNum">    2619</span>              :                         funcName + &quot;_Group&quot;,</span>
+<span id="L2620"><span class="lineNum">    2620</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeVaryingInput&quot;));</span>
+<span id="L2621"><span class="lineNum">    2621</span> <span class="tlaGNC">           1 :                     _emitEntryPointPrototype(</span></span>
+<span id="L2622"><span class="lineNum">    2622</span>              :                         func,</span>
+<span id="L2623"><span class="lineNum">    2623</span>              :                         funcName,</span>
+<span id="L2624"><span class="lineNum">    2624</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeVaryingInput&quot;));</span>
+<span id="L2625"><span class="lineNum">    2625</span> <span class="tlaGNC">           1 :                     continue;</span></span>
+<span id="L2626"><span class="lineNum">    2626</span>              :                 }</span>
 <span id="L2627"><span class="lineNum">    2627</span>              : </span>
-<span id="L2628"><span class="lineNum">    2628</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;_&quot;);</span></span>
-<span id="L2629"><span class="lineNum">    2629</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(funcName);</span></span>
-<span id="L2630"><span class="lineNum">    2630</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;(varyingInput, entryPointParams, globalParams);\n&quot;);</span></span>
+<span id="L2628"><span class="lineNum">    2628</span>              :                 {</span>
+<span id="L2629"><span class="lineNum">    2629</span> <span class="tlaGNC">           1 :                     StringBuilder builder;</span></span>
+<span id="L2630"><span class="lineNum">    2630</span> <span class="tlaGNC">           1 :                     builder &lt;&lt; funcName &lt;&lt; &quot;_Thread&quot;;</span></span>
 <span id="L2631"><span class="lineNum">    2631</span>              : </span>
-<span id="L2632"><span class="lineNum">    2632</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionEnd(func);</span></span>
-<span id="L2633"><span class="lineNum">    2633</span> <span class="tlaGNC">           1 :                 }</span></span>
-<span id="L2634"><span class="lineNum">    2634</span>              : </span>
-<span id="L2635"><span class="lineNum">    2635</span>              :                 // Emit the group version which runs for all elements in *single* thread group</span>
-<span id="L2636"><span class="lineNum">    2636</span>              :                 {</span>
-<span id="L2637"><span class="lineNum">    2637</span> <span class="tlaGNC">           1 :                     StringBuilder builder;</span></span>
-<span id="L2638"><span class="lineNum">    2638</span> <span class="tlaGNC">           1 :                     builder &lt;&lt; getName(func);</span></span>
-<span id="L2639"><span class="lineNum">    2639</span> <span class="tlaGNC">           1 :                     builder &lt;&lt; &quot;_Group&quot;;</span></span>
-<span id="L2640"><span class="lineNum">    2640</span>              : </span>
-<span id="L2641"><span class="lineNum">    2641</span> <span class="tlaGNC">           1 :                     String groupFuncName = builder;</span></span>
+<span id="L2632"><span class="lineNum">    2632</span> <span class="tlaGNC">           1 :                     String threadFuncName = builder;</span></span>
+<span id="L2633"><span class="lineNum">    2633</span>              : </span>
+<span id="L2634"><span class="lineNum">    2634</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionStart(</span></span>
+<span id="L2635"><span class="lineNum">    2635</span>              :                         func,</span>
+<span id="L2636"><span class="lineNum">    2636</span>              :                         threadFuncName,</span>
+<span id="L2637"><span class="lineNum">    2637</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeThreadVaryingInput&quot;));</span>
+<span id="L2638"><span class="lineNum">    2638</span>              : </span>
+<span id="L2639"><span class="lineNum">    2639</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;_&quot;);</span></span>
+<span id="L2640"><span class="lineNum">    2640</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(funcName);</span></span>
+<span id="L2641"><span class="lineNum">    2641</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;(varyingInput, entryPointParams, globalParams);\n&quot;);</span></span>
 <span id="L2642"><span class="lineNum">    2642</span>              : </span>
-<span id="L2643"><span class="lineNum">    2643</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionStart(</span></span>
-<span id="L2644"><span class="lineNum">    2644</span>              :                         func,</span>
-<span id="L2645"><span class="lineNum">    2645</span>              :                         groupFuncName,</span>
-<span id="L2646"><span class="lineNum">    2646</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeVaryingInput&quot;));</span>
-<span id="L2647"><span class="lineNum">    2647</span>              : </span>
-<span id="L2648"><span class="lineNum">    2648</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;ComputeThreadVaryingInput threadInput = {};\n&quot;);</span></span>
-<span id="L2649"><span class="lineNum">    2649</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;threadInput.groupID = varyingInput-&gt;startGroupID;\n&quot;);</span></span>
-<span id="L2650"><span class="lineNum">    2650</span>              : </span>
-<span id="L2651"><span class="lineNum">    2651</span> <span class="tlaGNC">           1 :                     _emitEntryPointGroup(groupThreadSize, funcName);</span></span>
-<span id="L2652"><span class="lineNum">    2652</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionEnd(func);</span></span>
-<span id="L2653"><span class="lineNum">    2653</span> <span class="tlaGNC">           1 :                 }</span></span>
-<span id="L2654"><span class="lineNum">    2654</span>              : </span>
-<span id="L2655"><span class="lineNum">    2655</span>              :                 // Emit the main version - which takes a dispatch size</span>
-<span id="L2656"><span class="lineNum">    2656</span>              :                 {</span>
-<span id="L2657"><span class="lineNum">    2657</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionStart(</span></span>
-<span id="L2658"><span class="lineNum">    2658</span>              :                         func,</span>
-<span id="L2659"><span class="lineNum">    2659</span>              :                         funcName,</span>
-<span id="L2660"><span class="lineNum">    2660</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeVaryingInput&quot;));</span>
+<span id="L2643"><span class="lineNum">    2643</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionEnd(func);</span></span>
+<span id="L2644"><span class="lineNum">    2644</span> <span class="tlaGNC">           1 :                 }</span></span>
+<span id="L2645"><span class="lineNum">    2645</span>              : </span>
+<span id="L2646"><span class="lineNum">    2646</span>              :                 // Emit the group version which runs for all elements in *single* thread group</span>
+<span id="L2647"><span class="lineNum">    2647</span>              :                 {</span>
+<span id="L2648"><span class="lineNum">    2648</span> <span class="tlaGNC">           1 :                     StringBuilder builder;</span></span>
+<span id="L2649"><span class="lineNum">    2649</span> <span class="tlaGNC">           1 :                     builder &lt;&lt; getName(func);</span></span>
+<span id="L2650"><span class="lineNum">    2650</span> <span class="tlaGNC">           1 :                     builder &lt;&lt; &quot;_Group&quot;;</span></span>
+<span id="L2651"><span class="lineNum">    2651</span>              : </span>
+<span id="L2652"><span class="lineNum">    2652</span> <span class="tlaGNC">           1 :                     String groupFuncName = builder;</span></span>
+<span id="L2653"><span class="lineNum">    2653</span>              : </span>
+<span id="L2654"><span class="lineNum">    2654</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionStart(</span></span>
+<span id="L2655"><span class="lineNum">    2655</span>              :                         func,</span>
+<span id="L2656"><span class="lineNum">    2656</span>              :                         groupFuncName,</span>
+<span id="L2657"><span class="lineNum">    2657</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeVaryingInput&quot;));</span>
+<span id="L2658"><span class="lineNum">    2658</span>              : </span>
+<span id="L2659"><span class="lineNum">    2659</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;ComputeThreadVaryingInput threadInput = {};\n&quot;);</span></span>
+<span id="L2660"><span class="lineNum">    2660</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;threadInput.groupID = varyingInput-&gt;startGroupID;\n&quot;);</span></span>
 <span id="L2661"><span class="lineNum">    2661</span>              : </span>
-<span id="L2662"><span class="lineNum">    2662</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;ComputeVaryingInput vi = *varyingInput;\n&quot;);</span></span>
-<span id="L2663"><span class="lineNum">    2663</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;ComputeVaryingInput groupVaryingInput = {};\n&quot;);</span></span>
-<span id="L2664"><span class="lineNum">    2664</span>              : </span>
-<span id="L2665"><span class="lineNum">    2665</span> <span class="tlaGNC">           1 :                     _emitEntryPointGroupRange(groupThreadSize, funcName);</span></span>
-<span id="L2666"><span class="lineNum">    2666</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionEnd(func);</span></span>
-<span id="L2667"><span class="lineNum">    2667</span>              :                 }</span>
-<span id="L2668"><span class="lineNum">    2668</span>              :             }</span>
-<span id="L2669"><span class="lineNum">    2669</span>              :         }</span>
-<span id="L2670"><span class="lineNum">    2670</span>              :     }</span>
-<span id="L2671"><span class="lineNum">    2671</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2662"><span class="lineNum">    2662</span> <span class="tlaGNC">           1 :                     _emitEntryPointGroup(groupThreadSize, funcName);</span></span>
+<span id="L2663"><span class="lineNum">    2663</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionEnd(func);</span></span>
+<span id="L2664"><span class="lineNum">    2664</span> <span class="tlaGNC">           1 :                 }</span></span>
+<span id="L2665"><span class="lineNum">    2665</span>              : </span>
+<span id="L2666"><span class="lineNum">    2666</span>              :                 // Emit the main version - which takes a dispatch size</span>
+<span id="L2667"><span class="lineNum">    2667</span>              :                 {</span>
+<span id="L2668"><span class="lineNum">    2668</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionStart(</span></span>
+<span id="L2669"><span class="lineNum">    2669</span>              :                         func,</span>
+<span id="L2670"><span class="lineNum">    2670</span>              :                         funcName,</span>
+<span id="L2671"><span class="lineNum">    2671</span>              :                         UnownedStringSlice::fromLiteral(&quot;ComputeVaryingInput&quot;));</span>
 <span id="L2672"><span class="lineNum">    2672</span>              : </span>
-<span id="L2673"><span class="lineNum">    2673</span>              : } // namespace Slang</span>
+<span id="L2673"><span class="lineNum">    2673</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;ComputeVaryingInput vi = *varyingInput;\n&quot;);</span></span>
+<span id="L2674"><span class="lineNum">    2674</span> <span class="tlaGNC">           1 :                     m_writer-&gt;emit(&quot;ComputeVaryingInput groupVaryingInput = {};\n&quot;);</span></span>
+<span id="L2675"><span class="lineNum">    2675</span>              : </span>
+<span id="L2676"><span class="lineNum">    2676</span> <span class="tlaGNC">           1 :                     _emitEntryPointGroupRange(groupThreadSize, funcName);</span></span>
+<span id="L2677"><span class="lineNum">    2677</span> <span class="tlaGNC">           1 :                     _emitEntryPointDefinitionEnd(func);</span></span>
+<span id="L2678"><span class="lineNum">    2678</span>              :                 }</span>
+<span id="L2679"><span class="lineNum">    2679</span>              :             }</span>
+<span id="L2680"><span class="lineNum">    2680</span>              :         }</span>
+<span id="L2681"><span class="lineNum">    2681</span>              :     }</span>
+<span id="L2682"><span class="lineNum">    2682</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L2683"><span class="lineNum">    2683</span>              : </span>
+<span id="L2684"><span class="lineNum">    2684</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

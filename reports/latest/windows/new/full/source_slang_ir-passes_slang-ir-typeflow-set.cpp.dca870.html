@@ -254,15 +254,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-14 05:14:28 UTC</td>
+      <td class="headerValue">2026-12-15 05:12:49 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
     <div class="metricCard">
       <span class="metricLabel">Lines</span>
-      <span class="metricValue">90.6&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:90.6%;background-color:hsl(106, 70%, 50%)"></div></div>
-      <span class="metricCounts">96 / 106</span>
+      <span class="metricValue">98.2&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:98.2%;background-color:hsl(117, 70%, 50%)"></div></div>
+      <span class="metricCounts">108 / 110</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -483,18 +483,18 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L210"><span class="lineNum">     210</span>              : </span>
 <span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">           1 :         if (argElementType != destElementType)</span></span>
 <span id="L212"><span class="lineNum">     212</span>              :         {</span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaUNC">           0 :             auto arraySize = getIntVal(argArrayType-&gt;getElementCount());</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">           1 :             auto arraySize = getIntVal(argArrayType-&gt;getElementCount());</span></span>
 <span id="L214"><span class="lineNum">     214</span>              : </span>
-<span id="L215"><span class="lineNum">     215</span> <span class="tlaUNC">           0 :             List&lt;IRInst*&gt; upcastedElements;</span></span>
-<span id="L216"><span class="lineNum">     216</span> <span class="tlaUNC">           0 :             upcastedElements.setCount((Index)arraySize);</span></span>
-<span id="L217"><span class="lineNum">     217</span> <span class="tlaUNC">           0 :             for (IRIntegerValue i = 0; i &lt; arraySize; i++)</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">           1 :             List&lt;IRInst*&gt; upcastedElements;</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">           1 :             upcastedElements.setCount((Index)arraySize);</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">           1 :             for (IRIntegerValue i = 0; i &lt; arraySize; i++)</span></span>
 <span id="L218"><span class="lineNum">     218</span>              :             {</span>
-<span id="L219"><span class="lineNum">     219</span> <span class="tlaUNC">           0 :                 auto argElement = builder-&gt;emitGetElement(argElementType, arg, i);</span></span>
-<span id="L220"><span class="lineNum">     220</span> <span class="tlaUNC">           0 :                 auto upcastedElement = upcastSet(builder, argElement, destElementType);</span></span>
-<span id="L221"><span class="lineNum">     221</span> <span class="tlaUNC">           0 :                 upcastedElements[(Index)i] = upcastedElement;</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">           1 :                 auto argElement = builder-&gt;emitGetElement(argElementType, arg, i);</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">           1 :                 auto upcastedElement = upcastSet(builder, argElement, destElementType);</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">           1 :                 upcastedElements[(Index)i] = upcastedElement;</span></span>
 <span id="L222"><span class="lineNum">     222</span>              :             }</span>
 <span id="L223"><span class="lineNum">     223</span>              : </span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaUNC">           0 :             return builder-&gt;emitMakeArray(</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">           1 :             return builder-&gt;emitMakeArray(</span></span>
 <span id="L225"><span class="lineNum">     225</span>              :                 destArrayType,</span>
 <span id="L226"><span class="lineNum">     226</span>              :                 upcastedElements.getCount(),</span>
 <span id="L227"><span class="lineNum">     227</span>              :                 upcastedElements.getBuffer());</span>
@@ -552,17 +552,29 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1 :                 { return (IRInst*)upcastSet(b, extractedValue, destValueType); });</span></span>
 <span id="L280"><span class="lineNum">     280</span>              :         }</span>
 <span id="L281"><span class="lineNum">     281</span>              :     }</span>
-<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           1 :     else if (as&lt;IROptionalNoneType&gt;(argInfo) &amp;&amp; as&lt;IROptionalType&gt;(destInfo))</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           1 :     else if (as&lt;IRTaggedUnionType&gt;(argInfo) &amp;&amp; as&lt;IRInterfaceType&gt;(destInfo))</span></span>
 <span id="L283"><span class="lineNum">     283</span>              :     {</span>
-<span id="L284"><span class="lineNum">     284</span>              :         // Special case: upcasting from `none_t` to `optional&lt;T&gt;` means</span>
-<span id="L285"><span class="lineNum">     285</span>              :         // creating a `none` value.</span>
-<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">           1 :         return builder-&gt;emitMakeOptionalNone((IRType*)destInfo);</span></span>
-<span id="L287"><span class="lineNum">     287</span>              :     }</span>
-<span id="L288"><span class="lineNum">     288</span>              : </span>
-<span id="L289"><span class="lineNum">     289</span>              :     return arg; // Can use as-is.</span>
-<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L291"><span class="lineNum">     291</span>              : </span>
-<span id="L292"><span class="lineNum">     292</span>              : } // namespace Slang</span>
+<span id="L284"><span class="lineNum">     284</span>              :         // If the arg is a tagged union, but the dest is an interface type, then the dest is</span>
+<span id="L285"><span class="lineNum">     285</span>              :         // storage whose contents the typeflow pass does not track, such as a global variable,</span>
+<span id="L286"><span class="lineNum">     286</span>              :         // and that keeps its interface type. We convert the tagged union to a value of that</span>
+<span id="L287"><span class="lineNum">     287</span>              :         // interface type.</span>
+<span id="L288"><span class="lineNum">     288</span>              :         //</span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">           1 :         auto argTUType = as&lt;IRTaggedUnionType&gt;(argInfo);</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">           1 :         IRInst* castArgs[] = {arg, argTUType-&gt;getWitnessTableSet()};</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">           1 :         return builder</span></span>
+<span id="L292"><span class="lineNum">     292</span>              :             -&gt;emitIntrinsicInst((IRType*)destInfo, kIROp_CastTaggedUnionToInterface, 2, castArgs);</span>
+<span id="L293"><span class="lineNum">     293</span>              :     }</span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">           1 :     else if (as&lt;IROptionalNoneType&gt;(argInfo) &amp;&amp; as&lt;IROptionalType&gt;(destInfo))</span></span>
+<span id="L295"><span class="lineNum">     295</span>              :     {</span>
+<span id="L296"><span class="lineNum">     296</span>              :         // Special case: upcasting from `none_t` to `optional&lt;T&gt;` means</span>
+<span id="L297"><span class="lineNum">     297</span>              :         // creating a `none` value.</span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">           1 :         return builder-&gt;emitMakeOptionalNone((IRType*)destInfo);</span></span>
+<span id="L299"><span class="lineNum">     299</span>              :     }</span>
+<span id="L300"><span class="lineNum">     300</span>              : </span>
+<span id="L301"><span class="lineNum">     301</span>              :     return arg; // Can use as-is.</span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L303"><span class="lineNum">     303</span>              : </span>
+<span id="L304"><span class="lineNum">     304</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
