@@ -254,15 +254,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-15 05:12:49 UTC</td>
+      <td class="headerValue">2026-12-15 16:36:17 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
     <div class="metricCard">
       <span class="metricLabel">Lines</span>
-      <span class="metricValue">61.0&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:61.0%;background-color:hsl(26, 70%, 50%)"></div></div>
-      <span class="metricCounts">97 / 159</span>
+      <span class="metricValue">61.5&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:61.5%;background-color:hsl(26, 70%, 50%)"></div></div>
+      <span class="metricCounts">99 / 161</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -441,221 +441,224 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L168"><span class="lineNum">     168</span>              :             return;</span>
 <span id="L169"><span class="lineNum">     169</span>              :         }</span>
 <span id="L170"><span class="lineNum">     170</span>              : </span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">           1 :         SlangInt fromTypeSize = getAnyValueSize(fromType, targetProgram-&gt;getTargetReq());</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">           1 :         SlangInt toTypeSize = getAnyValueSize(toType, targetProgram-&gt;getTargetReq());</span></span>
-<span id="L173"><span class="lineNum">     173</span>              : </span>
-<span id="L174"><span class="lineNum">     174</span>              :         // Unused witness-table code that survives linking can still contain</span>
-<span id="L175"><span class="lineNum">     175</span>              :         // unresolved generic types such as `vector&lt;double, N&gt;`, where `N` is a</span>
-<span id="L176"><span class="lineNum">     176</span>              :         // generic value parameter. Those reinterprets should be left for DCE</span>
-<span id="L177"><span class="lineNum">     177</span>              :         // instead of producing a user-facing diagnostic. Concrete unsizable</span>
-<span id="L178"><span class="lineNum">     178</span>              :         // types are different: this is the only pass that lowers Reinterpret,</span>
-<span id="L179"><span class="lineNum">     179</span>              :         // so keep reporting them instead of leaving live invalid IR behind.</span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">           1 :         if (fromTypeSize &lt; 0 || toTypeSize &lt; 0)</span></span>
-<span id="L181"><span class="lineNum">     181</span>              :         {</span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">           1 :             if (containsUnresolvedGenericValue(fromType) || containsUnresolvedGenericValue(toType))</span></span>
-<span id="L183"><span class="lineNum">     183</span>              :                 return;</span>
-<span id="L184"><span class="lineNum">     184</span>              : </span>
-<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">           1 :             if (fromTypeSize &lt; 0)</span></span>
-<span id="L186"><span class="lineNum">     186</span>              :             {</span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">           1 :                 sink-&gt;diagnose(Diagnostics::TypeCannotBePackedIntoAnyValue{</span></span>
-<span id="L188"><span class="lineNum">     188</span>              :                     .type = fromType,</span>
-<span id="L189"><span class="lineNum">     189</span>              :                     .location = inst-&gt;sourceLoc,</span>
-<span id="L190"><span class="lineNum">     190</span>              :                 });</span>
-<span id="L191"><span class="lineNum">     191</span>              :             }</span>
-<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">           1 :             if (toTypeSize &lt; 0)</span></span>
-<span id="L193"><span class="lineNum">     193</span>              :             {</span>
-<span id="L194"><span class="lineNum">     194</span> <span class="tlaUNC">           0 :                 sink-&gt;diagnose(Diagnostics::TypeCannotBePackedIntoAnyValue{</span></span>
-<span id="L195"><span class="lineNum">     195</span>              :                     .type = toType,</span>
-<span id="L196"><span class="lineNum">     196</span>              :                     .location = inst-&gt;sourceLoc,</span>
-<span id="L197"><span class="lineNum">     197</span>              :                 });</span>
-<span id="L198"><span class="lineNum">     198</span>              :             }</span>
-<span id="L199"><span class="lineNum">     199</span>              :             return;</span>
-<span id="L200"><span class="lineNum">     200</span>              :         }</span>
-<span id="L201"><span class="lineNum">     201</span>              : </span>
-<span id="L202"><span class="lineNum">     202</span>              :         SlangInt anyValueSize = Math::Max(fromTypeSize, toTypeSize);</span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">           1 :         auto targetReq = targetProgram-&gt;getTargetReq();</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">           1 :         bool canPackFromType = canTypeBePackedIntoAnyValue(fromType, targetReq);</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">           1 :         bool canPackToType = canTypeBePackedIntoAnyValue(toType, targetReq);</span></span>
+<span id="L174"><span class="lineNum">     174</span>              : </span>
+<span id="L175"><span class="lineNum">     175</span>              :         // Unused witness-table code that survives linking can still contain</span>
+<span id="L176"><span class="lineNum">     176</span>              :         // unresolved generic types such as `vector&lt;double, N&gt;`, where `N` is a</span>
+<span id="L177"><span class="lineNum">     177</span>              :         // generic value parameter. Those reinterprets should be left for DCE</span>
+<span id="L178"><span class="lineNum">     178</span>              :         // instead of producing a user-facing diagnostic. Concrete types that</span>
+<span id="L179"><span class="lineNum">     179</span>              :         // cannot be packed are different: this is the only pass that lowers</span>
+<span id="L180"><span class="lineNum">     180</span>              :         // Reinterpret, so keep reporting them instead of leaving live invalid</span>
+<span id="L181"><span class="lineNum">     181</span>              :         // IR behind.</span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">           1 :         if (!canPackFromType || !canPackToType)</span></span>
+<span id="L183"><span class="lineNum">     183</span>              :         {</span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">           1 :             if (containsUnresolvedGenericValue(fromType) || containsUnresolvedGenericValue(toType))</span></span>
+<span id="L185"><span class="lineNum">     185</span>              :                 return;</span>
+<span id="L186"><span class="lineNum">     186</span>              : </span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">           1 :             if (!canPackFromType)</span></span>
+<span id="L188"><span class="lineNum">     188</span>              :             {</span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">           1 :                 sink-&gt;diagnose(Diagnostics::TypeCannotBePackedIntoAnyValue{</span></span>
+<span id="L190"><span class="lineNum">     190</span>              :                     .type = fromType,</span>
+<span id="L191"><span class="lineNum">     191</span>              :                     .location = inst-&gt;sourceLoc,</span>
+<span id="L192"><span class="lineNum">     192</span>              :                 });</span>
+<span id="L193"><span class="lineNum">     193</span>              :             }</span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">           1 :             if (!canPackToType)</span></span>
+<span id="L195"><span class="lineNum">     195</span>              :             {</span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaUNC">           0 :                 sink-&gt;diagnose(Diagnostics::TypeCannotBePackedIntoAnyValue{</span></span>
+<span id="L197"><span class="lineNum">     197</span>              :                     .type = toType,</span>
+<span id="L198"><span class="lineNum">     198</span>              :                     .location = inst-&gt;sourceLoc,</span>
+<span id="L199"><span class="lineNum">     199</span>              :                 });</span>
+<span id="L200"><span class="lineNum">     200</span>              :             }</span>
+<span id="L201"><span class="lineNum">     201</span>              :             return;</span>
+<span id="L202"><span class="lineNum">     202</span>              :         }</span>
 <span id="L203"><span class="lineNum">     203</span>              : </span>
-<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">           1 :         IRBuilder builder(module);</span></span>
-<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(inst);</span></span>
-<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">           1 :         auto anyValueType =</span></span>
-<span id="L207"><span class="lineNum">     207</span>              :             builder.getAnyValueType(builder.getIntValue(builder.getUIntType(), anyValueSize));</span>
-<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">           1 :         auto packInst = builder.emitPackAnyValue(anyValueType, operand);</span></span>
-<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">           1 :         auto unpackInst = builder.emitUnpackAnyValue(toType, packInst);</span></span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">           1 :         inst-&gt;replaceUsesWith(unpackInst);</span></span>
-<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">           1 :         inst-&gt;removeAndDeallocate();</span></span>
-<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L213"><span class="lineNum">     213</span>              : };</span>
-<span id="L214"><span class="lineNum">     214</span>              : </span>
-<span id="L215"><span class="lineNum">     215</span>              : </span>
-<span id="L216"><span class="lineNum">     216</span>              : struct ReinterpretOptionalLoweringContext</span>
-<span id="L217"><span class="lineNum">     217</span>              : {</span>
-<span id="L218"><span class="lineNum">     218</span>              :     TargetProgram* targetProgram;</span>
-<span id="L219"><span class="lineNum">     219</span>              :     DiagnosticSink* sink;</span>
-<span id="L220"><span class="lineNum">     220</span>              :     IRModule* module;</span>
-<span id="L221"><span class="lineNum">     221</span>              :     OrderedHashSet&lt;IRInst*&gt; workList;</span>
-<span id="L222"><span class="lineNum">     222</span>              : </span>
-<span id="L223"><span class="lineNum">     223</span>              :     // Cache for ReinterpretOptional helper functions, keyed by (srcType, destType) pair</span>
-<span id="L224"><span class="lineNum">     224</span>              :     Dictionary&lt;ReinterpretOptionalKey, IRFunc*&gt; reinterpretOptionalFuncCache;</span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">           1 :         SlangInt anyValueSize =</span></span>
+<span id="L205"><span class="lineNum">     205</span>              :             Math::Max(getAnyValueSize(fromType, targetReq), getAnyValueSize(toType, targetReq));</span>
+<span id="L206"><span class="lineNum">     206</span>              : </span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">           1 :         IRBuilder builder(module);</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">           1 :         builder.setInsertBefore(inst);</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">           1 :         auto anyValueType =</span></span>
+<span id="L210"><span class="lineNum">     210</span>              :             builder.getAnyValueType(builder.getIntValue(builder.getUIntType(), anyValueSize));</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">           1 :         auto packInst = builder.emitPackAnyValue(anyValueType, operand);</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">           1 :         auto unpackInst = builder.emitUnpackAnyValue(toType, packInst);</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">           1 :         inst-&gt;replaceUsesWith(unpackInst);</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">           1 :         inst-&gt;removeAndDeallocate();</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L216"><span class="lineNum">     216</span>              : };</span>
+<span id="L217"><span class="lineNum">     217</span>              : </span>
+<span id="L218"><span class="lineNum">     218</span>              : </span>
+<span id="L219"><span class="lineNum">     219</span>              : struct ReinterpretOptionalLoweringContext</span>
+<span id="L220"><span class="lineNum">     220</span>              : {</span>
+<span id="L221"><span class="lineNum">     221</span>              :     TargetProgram* targetProgram;</span>
+<span id="L222"><span class="lineNum">     222</span>              :     DiagnosticSink* sink;</span>
+<span id="L223"><span class="lineNum">     223</span>              :     IRModule* module;</span>
+<span id="L224"><span class="lineNum">     224</span>              :     OrderedHashSet&lt;IRInst*&gt; workList;</span>
 <span id="L225"><span class="lineNum">     225</span>              : </span>
-<span id="L226"><span class="lineNum">     226</span>              :     void addToWorkList(IRInst* inst)</span>
-<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           1 :         if (workList.contains(inst))</span></span>
-<span id="L229"><span class="lineNum">     229</span>              :             return;</span>
-<span id="L230"><span class="lineNum">     230</span>              : </span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           1 :         workList.add(inst);</span></span>
-<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L226"><span class="lineNum">     226</span>              :     // Cache for ReinterpretOptional helper functions, keyed by (srcType, destType) pair</span>
+<span id="L227"><span class="lineNum">     227</span>              :     Dictionary&lt;ReinterpretOptionalKey, IRFunc*&gt; reinterpretOptionalFuncCache;</span>
+<span id="L228"><span class="lineNum">     228</span>              : </span>
+<span id="L229"><span class="lineNum">     229</span>              :     void addToWorkList(IRInst* inst)</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           1 :         if (workList.contains(inst))</span></span>
+<span id="L232"><span class="lineNum">     232</span>              :             return;</span>
 <span id="L233"><span class="lineNum">     233</span>              : </span>
-<span id="L234"><span class="lineNum">     234</span>              :     void processInst(IRInst* inst, IROp targetOp)</span>
-<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">           1 :         if (inst-&gt;getOp() == targetOp)</span></span>
-<span id="L237"><span class="lineNum">     237</span>              :         {</span>
-<span id="L238"><span class="lineNum">     238</span> <span class="tlaUNC">           0 :             switch (targetOp)</span></span>
-<span id="L239"><span class="lineNum">     239</span>              :             {</span>
-<span id="L240"><span class="lineNum">     240</span>              :             case kIROp_ReinterpretOptional:</span>
-<span id="L241"><span class="lineNum">     241</span> <span class="tlaUNC">           0 :                 processReinterpretOptional(inst);</span></span>
-<span id="L242"><span class="lineNum">     242</span>              :                 break;</span>
-<span id="L243"><span class="lineNum">     243</span>              :             default:</span>
-<span id="L244"><span class="lineNum">     244</span>              :                 break;</span>
-<span id="L245"><span class="lineNum">     245</span>              :             }</span>
-<span id="L246"><span class="lineNum">     246</span>              :         }</span>
-<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L248"><span class="lineNum">     248</span>              : </span>
-<span id="L249"><span class="lineNum">     249</span>              :     void processModuleForOp(IROp targetOp)</span>
-<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">           1 :         workList.clear();</span></span>
-<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">           1 :         addToWorkList(module-&gt;getModuleInst());</span></span>
-<span id="L253"><span class="lineNum">     253</span>              : </span>
-<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">           1 :         while (workList.getCount() != 0)</span></span>
-<span id="L255"><span class="lineNum">     255</span>              :         {</span>
-<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">           1 :             IRInst* inst = workList.getLast();</span></span>
-<span id="L257"><span class="lineNum">     257</span>              : </span>
-<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">           1 :             workList.removeLast();</span></span>
-<span id="L259"><span class="lineNum">     259</span>              : </span>
-<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">           1 :             processInst(inst, targetOp);</span></span>
-<span id="L261"><span class="lineNum">     261</span>              : </span>
-<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">           1 :             for (auto child = inst-&gt;getLastChild(); child; child = child-&gt;getPrevInst())</span></span>
-<span id="L263"><span class="lineNum">     263</span>              :             {</span>
-<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           1 :                 addToWorkList(child);</span></span>
-<span id="L265"><span class="lineNum">     265</span>              :             }</span>
-<span id="L266"><span class="lineNum">     266</span>              :         }</span>
-<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L268"><span class="lineNum">     268</span>              : </span>
-<span id="L269"><span class="lineNum">     269</span>              :     void processModule()</span>
-<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">           1 :     {</span></span>
-<span id="L271"><span class="lineNum">     271</span>              :         // Process ReinterpretOptional first since it may generate Reinterpret instructions</span>
-<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">           1 :         processModuleForOp(kIROp_ReinterpretOptional);</span></span>
-<span id="L273"><span class="lineNum">     273</span>              :     }</span>
-<span id="L274"><span class="lineNum">     274</span>              : </span>
-<span id="L275"><span class="lineNum">     275</span>              :     void processReinterpretOptional(IRInst* inst)</span>
-<span id="L276"><span class="lineNum">     276</span> <span class="tlaUNC">           0 :     {</span></span>
-<span id="L277"><span class="lineNum">     277</span>              :         // ReinterpretOptional reinterprets an optional&lt;T&gt; to optional&lt;U&gt; by:</span>
-<span id="L278"><span class="lineNum">     278</span>              :         // 1. Checking if the source optional has a value</span>
-<span id="L279"><span class="lineNum">     279</span>              :         // 2. If yes: extract the value, reinterpret it, and wrap it back</span>
-<span id="L280"><span class="lineNum">     280</span>              :         // 3. If no: create a none of the destination type</span>
-<span id="L281"><span class="lineNum">     281</span>              :         //</span>
-<span id="L282"><span class="lineNum">     282</span>              :         // We create a helper function with proper if-else control flow,</span>
-<span id="L283"><span class="lineNum">     283</span>              :         // because Select doesn&#x27;t work on structured types.</span>
-<span id="L284"><span class="lineNum">     284</span>              : </span>
-<span id="L285"><span class="lineNum">     285</span> <span class="tlaUNC">           0 :         auto operand = inst-&gt;getOperand(0);</span></span>
-<span id="L286"><span class="lineNum">     286</span> <span class="tlaUNC">           0 :         auto srcOptionalType = as&lt;IROptionalType&gt;(operand-&gt;getDataType());</span></span>
-<span id="L287"><span class="lineNum">     287</span> <span class="tlaUNC">           0 :         auto destOptionalType = as&lt;IROptionalType&gt;(inst-&gt;getDataType());</span></span>
-<span id="L288"><span class="lineNum">     288</span>              : </span>
-<span id="L289"><span class="lineNum">     289</span> <span class="tlaUNC">           0 :         if (!srcOptionalType || !destOptionalType)</span></span>
-<span id="L290"><span class="lineNum">     290</span>              :         {</span>
-<span id="L291"><span class="lineNum">     291</span> <span class="tlaUNC">           0 :             SLANG_UNEXPECTED(&quot;ReinterpretOptional called on non-optional types&quot;);</span></span>
-<span id="L292"><span class="lineNum">     292</span>              :             return;</span>
-<span id="L293"><span class="lineNum">     293</span>              :         }</span>
-<span id="L294"><span class="lineNum">     294</span>              : </span>
-<span id="L295"><span class="lineNum">     295</span>              :         // Check if we already have a cached function for this type pair</span>
-<span id="L296"><span class="lineNum">     296</span> <span class="tlaUNC">           0 :         ReinterpretOptionalKey cacheKey{srcOptionalType, destOptionalType};</span></span>
-<span id="L297"><span class="lineNum">     297</span>              :         IRFunc* func = nullptr;</span>
-<span id="L298"><span class="lineNum">     298</span> <span class="tlaUNC">           0 :         if (reinterpretOptionalFuncCache.tryGetValue(cacheKey, func))</span></span>
-<span id="L299"><span class="lineNum">     299</span>              :         {</span>
-<span id="L300"><span class="lineNum">     300</span>              :             // Reuse cached function</span>
-<span id="L301"><span class="lineNum">     301</span> <span class="tlaUNC">           0 :             IRBuilder builder(module);</span></span>
-<span id="L302"><span class="lineNum">     302</span> <span class="tlaUNC">           0 :             builder.setInsertBefore(inst);</span></span>
-<span id="L303"><span class="lineNum">     303</span> <span class="tlaUNC">           0 :             auto callResult = builder.emitCallInst(destOptionalType, func, 1, &amp;operand);</span></span>
-<span id="L304"><span class="lineNum">     304</span> <span class="tlaUNC">           0 :             inst-&gt;replaceUsesWith(callResult);</span></span>
-<span id="L305"><span class="lineNum">     305</span> <span class="tlaUNC">           0 :             inst-&gt;removeAndDeallocate();</span></span>
-<span id="L306"><span class="lineNum">     306</span>              :             return;</span>
-<span id="L307"><span class="lineNum">     307</span>              :         }</span>
-<span id="L308"><span class="lineNum">     308</span>              : </span>
-<span id="L309"><span class="lineNum">     309</span> <span class="tlaUNC">           0 :         auto destValueType = destOptionalType-&gt;getValueType();</span></span>
-<span id="L310"><span class="lineNum">     310</span>              : </span>
-<span id="L311"><span class="lineNum">     311</span>              :         // Create a helper function that performs the reinterpretation</span>
-<span id="L312"><span class="lineNum">     312</span> <span class="tlaUNC">           0 :         IRBuilder builder(module);</span></span>
-<span id="L313"><span class="lineNum">     313</span> <span class="tlaUNC">           0 :         builder.setInsertBefore(inst);</span></span>
-<span id="L314"><span class="lineNum">     314</span>              : </span>
-<span id="L315"><span class="lineNum">     315</span> <span class="tlaUNC">           0 :         func = builder.createFunc();</span></span>
-<span id="L316"><span class="lineNum">     316</span> <span class="tlaUNC">           0 :         builder.addNameHintDecoration(func, UnownedStringSlice(&quot;reinterpretOptional&quot;));</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           1 :         workList.add(inst);</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L236"><span class="lineNum">     236</span>              : </span>
+<span id="L237"><span class="lineNum">     237</span>              :     void processInst(IRInst* inst, IROp targetOp)</span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">           1 :         if (inst-&gt;getOp() == targetOp)</span></span>
+<span id="L240"><span class="lineNum">     240</span>              :         {</span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaUNC">           0 :             switch (targetOp)</span></span>
+<span id="L242"><span class="lineNum">     242</span>              :             {</span>
+<span id="L243"><span class="lineNum">     243</span>              :             case kIROp_ReinterpretOptional:</span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaUNC">           0 :                 processReinterpretOptional(inst);</span></span>
+<span id="L245"><span class="lineNum">     245</span>              :                 break;</span>
+<span id="L246"><span class="lineNum">     246</span>              :             default:</span>
+<span id="L247"><span class="lineNum">     247</span>              :                 break;</span>
+<span id="L248"><span class="lineNum">     248</span>              :             }</span>
+<span id="L249"><span class="lineNum">     249</span>              :         }</span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L251"><span class="lineNum">     251</span>              : </span>
+<span id="L252"><span class="lineNum">     252</span>              :     void processModuleForOp(IROp targetOp)</span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">           1 :         workList.clear();</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">           1 :         addToWorkList(module-&gt;getModuleInst());</span></span>
+<span id="L256"><span class="lineNum">     256</span>              : </span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">           1 :         while (workList.getCount() != 0)</span></span>
+<span id="L258"><span class="lineNum">     258</span>              :         {</span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">           1 :             IRInst* inst = workList.getLast();</span></span>
+<span id="L260"><span class="lineNum">     260</span>              : </span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">           1 :             workList.removeLast();</span></span>
+<span id="L262"><span class="lineNum">     262</span>              : </span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">           1 :             processInst(inst, targetOp);</span></span>
+<span id="L264"><span class="lineNum">     264</span>              : </span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">           1 :             for (auto child = inst-&gt;getLastChild(); child; child = child-&gt;getPrevInst())</span></span>
+<span id="L266"><span class="lineNum">     266</span>              :             {</span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">           1 :                 addToWorkList(child);</span></span>
+<span id="L268"><span class="lineNum">     268</span>              :             }</span>
+<span id="L269"><span class="lineNum">     269</span>              :         }</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L271"><span class="lineNum">     271</span>              : </span>
+<span id="L272"><span class="lineNum">     272</span>              :     void processModule()</span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">           1 :     {</span></span>
+<span id="L274"><span class="lineNum">     274</span>              :         // Process ReinterpretOptional first since it may generate Reinterpret instructions</span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">           1 :         processModuleForOp(kIROp_ReinterpretOptional);</span></span>
+<span id="L276"><span class="lineNum">     276</span>              :     }</span>
+<span id="L277"><span class="lineNum">     277</span>              : </span>
+<span id="L278"><span class="lineNum">     278</span>              :     void processReinterpretOptional(IRInst* inst)</span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaUNC">           0 :     {</span></span>
+<span id="L280"><span class="lineNum">     280</span>              :         // ReinterpretOptional reinterprets an optional&lt;T&gt; to optional&lt;U&gt; by:</span>
+<span id="L281"><span class="lineNum">     281</span>              :         // 1. Checking if the source optional has a value</span>
+<span id="L282"><span class="lineNum">     282</span>              :         // 2. If yes: extract the value, reinterpret it, and wrap it back</span>
+<span id="L283"><span class="lineNum">     283</span>              :         // 3. If no: create a none of the destination type</span>
+<span id="L284"><span class="lineNum">     284</span>              :         //</span>
+<span id="L285"><span class="lineNum">     285</span>              :         // We create a helper function with proper if-else control flow,</span>
+<span id="L286"><span class="lineNum">     286</span>              :         // because Select doesn&#x27;t work on structured types.</span>
+<span id="L287"><span class="lineNum">     287</span>              : </span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaUNC">           0 :         auto operand = inst-&gt;getOperand(0);</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaUNC">           0 :         auto srcOptionalType = as&lt;IROptionalType&gt;(operand-&gt;getDataType());</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaUNC">           0 :         auto destOptionalType = as&lt;IROptionalType&gt;(inst-&gt;getDataType());</span></span>
+<span id="L291"><span class="lineNum">     291</span>              : </span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaUNC">           0 :         if (!srcOptionalType || !destOptionalType)</span></span>
+<span id="L293"><span class="lineNum">     293</span>              :         {</span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaUNC">           0 :             SLANG_UNEXPECTED(&quot;ReinterpretOptional called on non-optional types&quot;);</span></span>
+<span id="L295"><span class="lineNum">     295</span>              :             return;</span>
+<span id="L296"><span class="lineNum">     296</span>              :         }</span>
+<span id="L297"><span class="lineNum">     297</span>              : </span>
+<span id="L298"><span class="lineNum">     298</span>              :         // Check if we already have a cached function for this type pair</span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaUNC">           0 :         ReinterpretOptionalKey cacheKey{srcOptionalType, destOptionalType};</span></span>
+<span id="L300"><span class="lineNum">     300</span>              :         IRFunc* func = nullptr;</span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaUNC">           0 :         if (reinterpretOptionalFuncCache.tryGetValue(cacheKey, func))</span></span>
+<span id="L302"><span class="lineNum">     302</span>              :         {</span>
+<span id="L303"><span class="lineNum">     303</span>              :             // Reuse cached function</span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaUNC">           0 :             IRBuilder builder(module);</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaUNC">           0 :             builder.setInsertBefore(inst);</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaUNC">           0 :             auto callResult = builder.emitCallInst(destOptionalType, func, 1, &amp;operand);</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaUNC">           0 :             inst-&gt;replaceUsesWith(callResult);</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaUNC">           0 :             inst-&gt;removeAndDeallocate();</span></span>
+<span id="L309"><span class="lineNum">     309</span>              :             return;</span>
+<span id="L310"><span class="lineNum">     310</span>              :         }</span>
+<span id="L311"><span class="lineNum">     311</span>              : </span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaUNC">           0 :         auto destValueType = destOptionalType-&gt;getValueType();</span></span>
+<span id="L313"><span class="lineNum">     313</span>              : </span>
+<span id="L314"><span class="lineNum">     314</span>              :         // Create a helper function that performs the reinterpretation</span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaUNC">           0 :         IRBuilder builder(module);</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaUNC">           0 :         builder.setInsertBefore(inst);</span></span>
 <span id="L317"><span class="lineNum">     317</span>              : </span>
-<span id="L318"><span class="lineNum">     318</span> <span class="tlaUNC">           0 :         IRType* funcParamTypes[] = {srcOptionalType};</span></span>
-<span id="L319"><span class="lineNum">     319</span> <span class="tlaUNC">           0 :         auto funcType = builder.getFuncType(1, funcParamTypes, destOptionalType);</span></span>
-<span id="L320"><span class="lineNum">     320</span> <span class="tlaUNC">           0 :         func-&gt;setFullType(funcType);</span></span>
-<span id="L321"><span class="lineNum">     321</span>              : </span>
-<span id="L322"><span class="lineNum">     322</span> <span class="tlaUNC">           0 :         builder.setInsertInto(func);</span></span>
-<span id="L323"><span class="lineNum">     323</span>              : </span>
-<span id="L324"><span class="lineNum">     324</span>              :         // Entry block</span>
-<span id="L325"><span class="lineNum">     325</span> <span class="tlaUNC">           0 :         auto entryBlock = builder.emitBlock();</span></span>
-<span id="L326"><span class="lineNum">     326</span> <span class="tlaUNC">           0 :         auto param = builder.emitParam(srcOptionalType);</span></span>
-<span id="L327"><span class="lineNum">     327</span>              : </span>
-<span id="L328"><span class="lineNum">     328</span>              :         // Check if the source optional has a value</span>
-<span id="L329"><span class="lineNum">     329</span> <span class="tlaUNC">           0 :         auto hasValue = builder.emitOptionalHasValue(param);</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaUNC">           0 :         func = builder.createFunc();</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaUNC">           0 :         builder.addNameHintDecoration(func, UnownedStringSlice(&quot;reinterpretOptional&quot;));</span></span>
+<span id="L320"><span class="lineNum">     320</span>              : </span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaUNC">           0 :         IRType* funcParamTypes[] = {srcOptionalType};</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaUNC">           0 :         auto funcType = builder.getFuncType(1, funcParamTypes, destOptionalType);</span></span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaUNC">           0 :         func-&gt;setFullType(funcType);</span></span>
+<span id="L324"><span class="lineNum">     324</span>              : </span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaUNC">           0 :         builder.setInsertInto(func);</span></span>
+<span id="L326"><span class="lineNum">     326</span>              : </span>
+<span id="L327"><span class="lineNum">     327</span>              :         // Entry block</span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaUNC">           0 :         auto entryBlock = builder.emitBlock();</span></span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaUNC">           0 :         auto param = builder.emitParam(srcOptionalType);</span></span>
 <span id="L330"><span class="lineNum">     330</span>              : </span>
-<span id="L331"><span class="lineNum">     331</span>              :         // Create the if-else control flow blocks</span>
-<span id="L332"><span class="lineNum">     332</span> <span class="tlaUNC">           0 :         auto trueBlock = builder.emitBlock();</span></span>
-<span id="L333"><span class="lineNum">     333</span> <span class="tlaUNC">           0 :         auto falseBlock = builder.emitBlock();</span></span>
-<span id="L334"><span class="lineNum">     334</span> <span class="tlaUNC">           0 :         auto unreachableBlock = builder.emitBlock();</span></span>
-<span id="L335"><span class="lineNum">     335</span>              : </span>
-<span id="L336"><span class="lineNum">     336</span>              :         // Go back to entry block to emit the branch</span>
-<span id="L337"><span class="lineNum">     337</span> <span class="tlaUNC">           0 :         builder.setInsertInto(entryBlock);</span></span>
-<span id="L338"><span class="lineNum">     338</span> <span class="tlaUNC">           0 :         builder.emitIfElse(hasValue, trueBlock, falseBlock, unreachableBlock);</span></span>
-<span id="L339"><span class="lineNum">     339</span>              : </span>
-<span id="L340"><span class="lineNum">     340</span>              :         // True branch: extract, reinterpret, and wrap</span>
-<span id="L341"><span class="lineNum">     341</span> <span class="tlaUNC">           0 :         builder.setInsertInto(trueBlock);</span></span>
-<span id="L342"><span class="lineNum">     342</span> <span class="tlaUNC">           0 :         auto extractedValue = builder.emitGetOptionalValue(param);</span></span>
-<span id="L343"><span class="lineNum">     343</span> <span class="tlaUNC">           0 :         auto reinterpretedValue = builder.emitReinterpret(destValueType, extractedValue);</span></span>
-<span id="L344"><span class="lineNum">     344</span> <span class="tlaUNC">           0 :         auto wrappedValue = builder.emitMakeOptionalValue(destOptionalType, reinterpretedValue);</span></span>
-<span id="L345"><span class="lineNum">     345</span> <span class="tlaUNC">           0 :         builder.emitReturn(wrappedValue);</span></span>
-<span id="L346"><span class="lineNum">     346</span>              : </span>
-<span id="L347"><span class="lineNum">     347</span>              :         // False branch: create none and return</span>
-<span id="L348"><span class="lineNum">     348</span> <span class="tlaUNC">           0 :         builder.setInsertInto(falseBlock);</span></span>
-<span id="L349"><span class="lineNum">     349</span> <span class="tlaUNC">           0 :         auto noneValue = builder.emitMakeOptionalNone(destOptionalType);</span></span>
-<span id="L350"><span class="lineNum">     350</span> <span class="tlaUNC">           0 :         builder.emitReturn(noneValue);</span></span>
-<span id="L351"><span class="lineNum">     351</span>              : </span>
-<span id="L352"><span class="lineNum">     352</span>              :         // Unreachable block (both branches return, so this is never reached)</span>
-<span id="L353"><span class="lineNum">     353</span> <span class="tlaUNC">           0 :         builder.setInsertInto(unreachableBlock);</span></span>
-<span id="L354"><span class="lineNum">     354</span> <span class="tlaUNC">           0 :         builder.emitUnreachable();</span></span>
-<span id="L355"><span class="lineNum">     355</span>              : </span>
-<span id="L356"><span class="lineNum">     356</span>              :         // Cache the function for future use</span>
-<span id="L357"><span class="lineNum">     357</span> <span class="tlaUNC">           0 :         reinterpretOptionalFuncCache[cacheKey] = func;</span></span>
+<span id="L331"><span class="lineNum">     331</span>              :         // Check if the source optional has a value</span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaUNC">           0 :         auto hasValue = builder.emitOptionalHasValue(param);</span></span>
+<span id="L333"><span class="lineNum">     333</span>              : </span>
+<span id="L334"><span class="lineNum">     334</span>              :         // Create the if-else control flow blocks</span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaUNC">           0 :         auto trueBlock = builder.emitBlock();</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaUNC">           0 :         auto falseBlock = builder.emitBlock();</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaUNC">           0 :         auto unreachableBlock = builder.emitBlock();</span></span>
+<span id="L338"><span class="lineNum">     338</span>              : </span>
+<span id="L339"><span class="lineNum">     339</span>              :         // Go back to entry block to emit the branch</span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaUNC">           0 :         builder.setInsertInto(entryBlock);</span></span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaUNC">           0 :         builder.emitIfElse(hasValue, trueBlock, falseBlock, unreachableBlock);</span></span>
+<span id="L342"><span class="lineNum">     342</span>              : </span>
+<span id="L343"><span class="lineNum">     343</span>              :         // True branch: extract, reinterpret, and wrap</span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaUNC">           0 :         builder.setInsertInto(trueBlock);</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaUNC">           0 :         auto extractedValue = builder.emitGetOptionalValue(param);</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaUNC">           0 :         auto reinterpretedValue = builder.emitReinterpret(destValueType, extractedValue);</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaUNC">           0 :         auto wrappedValue = builder.emitMakeOptionalValue(destOptionalType, reinterpretedValue);</span></span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaUNC">           0 :         builder.emitReturn(wrappedValue);</span></span>
+<span id="L349"><span class="lineNum">     349</span>              : </span>
+<span id="L350"><span class="lineNum">     350</span>              :         // False branch: create none and return</span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaUNC">           0 :         builder.setInsertInto(falseBlock);</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaUNC">           0 :         auto noneValue = builder.emitMakeOptionalNone(destOptionalType);</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaUNC">           0 :         builder.emitReturn(noneValue);</span></span>
+<span id="L354"><span class="lineNum">     354</span>              : </span>
+<span id="L355"><span class="lineNum">     355</span>              :         // Unreachable block (both branches return, so this is never reached)</span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaUNC">           0 :         builder.setInsertInto(unreachableBlock);</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaUNC">           0 :         builder.emitUnreachable();</span></span>
 <span id="L358"><span class="lineNum">     358</span>              : </span>
-<span id="L359"><span class="lineNum">     359</span>              :         // Replace the ReinterpretOptional instruction with a call to the helper function</span>
-<span id="L360"><span class="lineNum">     360</span> <span class="tlaUNC">           0 :         builder.setInsertBefore(inst);</span></span>
-<span id="L361"><span class="lineNum">     361</span> <span class="tlaUNC">           0 :         auto callResult = builder.emitCallInst(destOptionalType, func, 1, &amp;operand);</span></span>
-<span id="L362"><span class="lineNum">     362</span> <span class="tlaUNC">           0 :         inst-&gt;replaceUsesWith(callResult);</span></span>
-<span id="L363"><span class="lineNum">     363</span> <span class="tlaUNC">           0 :         inst-&gt;removeAndDeallocate();</span></span>
-<span id="L364"><span class="lineNum">     364</span> <span class="tlaUNC">           0 :     }</span></span>
-<span id="L365"><span class="lineNum">     365</span>              : };</span>
-<span id="L366"><span class="lineNum">     366</span>              : </span>
-<span id="L367"><span class="lineNum">     367</span>              : void lowerReinterpretOptional(IRModule* module, TargetProgram* target, DiagnosticSink* sink)</span>
-<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">           1 :     ReinterpretOptionalLoweringContext context;</span></span>
-<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">           1 :     context.module = module;</span></span>
-<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">           1 :     context.targetProgram = target;</span></span>
-<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">           1 :     context.sink = sink;</span></span>
-<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">           1 :     context.processModule();</span></span>
-<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L375"><span class="lineNum">     375</span>              : </span>
-<span id="L376"><span class="lineNum">     376</span>              : void lowerReinterpret(IRModule* module, TargetProgram* target, DiagnosticSink* sink)</span>
-<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">           1 :     ReinterpretLoweringContext context;</span></span>
-<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           1 :     context.module = module;</span></span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">           1 :     context.targetProgram = target;</span></span>
-<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">           1 :     context.sink = sink;</span></span>
-<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">           1 :     context.processModule();</span></span>
-<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L384"><span class="lineNum">     384</span>              : </span>
-<span id="L385"><span class="lineNum">     385</span>              : } // namespace Slang</span>
+<span id="L359"><span class="lineNum">     359</span>              :         // Cache the function for future use</span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaUNC">           0 :         reinterpretOptionalFuncCache[cacheKey] = func;</span></span>
+<span id="L361"><span class="lineNum">     361</span>              : </span>
+<span id="L362"><span class="lineNum">     362</span>              :         // Replace the ReinterpretOptional instruction with a call to the helper function</span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaUNC">           0 :         builder.setInsertBefore(inst);</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaUNC">           0 :         auto callResult = builder.emitCallInst(destOptionalType, func, 1, &amp;operand);</span></span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaUNC">           0 :         inst-&gt;replaceUsesWith(callResult);</span></span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaUNC">           0 :         inst-&gt;removeAndDeallocate();</span></span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaUNC">           0 :     }</span></span>
+<span id="L368"><span class="lineNum">     368</span>              : };</span>
+<span id="L369"><span class="lineNum">     369</span>              : </span>
+<span id="L370"><span class="lineNum">     370</span>              : void lowerReinterpretOptional(IRModule* module, TargetProgram* target, DiagnosticSink* sink)</span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">           1 :     ReinterpretOptionalLoweringContext context;</span></span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">           1 :     context.module = module;</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           1 :     context.targetProgram = target;</span></span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">           1 :     context.sink = sink;</span></span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">           1 :     context.processModule();</span></span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L378"><span class="lineNum">     378</span>              : </span>
+<span id="L379"><span class="lineNum">     379</span>              : void lowerReinterpret(IRModule* module, TargetProgram* target, DiagnosticSink* sink)</span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">           1 :     ReinterpretLoweringContext context;</span></span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">           1 :     context.module = module;</span></span>
+<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">           1 :     context.targetProgram = target;</span></span>
+<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">           1 :     context.sink = sink;</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">           1 :     context.processModule();</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L387"><span class="lineNum">     387</span>              : </span>
+<span id="L388"><span class="lineNum">     388</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

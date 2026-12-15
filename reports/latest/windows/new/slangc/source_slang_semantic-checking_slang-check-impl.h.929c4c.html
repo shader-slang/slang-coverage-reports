@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-15 05:12:51 UTC</td>
+      <td class="headerValue">2026-12-15 16:36:18 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -5105,139 +5105,143 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L4832"><span class="lineNum">    4832</span>              : </span>
 <span id="L4833"><span class="lineNum">    4833</span>              : bool isInterfaceType(Type* type);</span>
 <span id="L4834"><span class="lineNum">    4834</span>              : </span>
-<span id="L4835"><span class="lineNum">    4835</span>              : bool isImmutableBufferType(Type* type);</span>
-<span id="L4836"><span class="lineNum">    4836</span>              : </span>
-<span id="L4837"><span class="lineNum">    4837</span>              : // Check if `type` is nullable. An `Optional&lt;T&gt;` will occupy the same space as `T`, if `T`</span>
-<span id="L4838"><span class="lineNum">    4838</span>              : // is nullable.</span>
-<span id="L4839"><span class="lineNum">    4839</span>              : bool doesTypeHaveAnUnusedBitPatternThatCanBeUsedForOptionalRepresentation(Type* type);</span>
+<span id="L4835"><span class="lineNum">    4835</span>              : /// Return an `ExtractExistentialType` that `type` refers to, or null if `type` refers to none.</span>
+<span id="L4836"><span class="lineNum">    4836</span>              : /// Such a type stands for the concrete type inside a value of an interface type.</span>
+<span id="L4837"><span class="lineNum">    4837</span>              : ExtractExistentialType* findOpenedExistentialType(Type* type);</span>
+<span id="L4838"><span class="lineNum">    4838</span>              : </span>
+<span id="L4839"><span class="lineNum">    4839</span>              : bool isImmutableBufferType(Type* type);</span>
 <span id="L4840"><span class="lineNum">    4840</span>              : </span>
-<span id="L4841"><span class="lineNum">    4841</span>              : EnumDecl* isEnumType(Type* type);</span>
-<span id="L4842"><span class="lineNum">    4842</span>              : </span>
-<span id="L4843"><span class="lineNum">    4843</span>              : DeclVisibility getDeclVisibility(Decl* decl);</span>
+<span id="L4841"><span class="lineNum">    4841</span>              : // Check if `type` is nullable. An `Optional&lt;T&gt;` will occupy the same space as `T`, if `T`</span>
+<span id="L4842"><span class="lineNum">    4842</span>              : // is nullable.</span>
+<span id="L4843"><span class="lineNum">    4843</span>              : bool doesTypeHaveAnUnusedBitPatternThatCanBeUsedForOptionalRepresentation(Type* type);</span>
 <span id="L4844"><span class="lineNum">    4844</span>              : </span>
-<span id="L4845"><span class="lineNum">    4845</span>              : // If `type` is unsized, return the trailing unsized array field that makes it so.</span>
-<span id="L4846"><span class="lineNum">    4846</span>              : VarDeclBase* getTrailingUnsizedArrayElement(</span>
-<span id="L4847"><span class="lineNum">    4847</span>              :     Type* type,</span>
-<span id="L4848"><span class="lineNum">    4848</span>              :     VarDeclBase* rootObject,</span>
-<span id="L4849"><span class="lineNum">    4849</span>              :     ArrayExpressionType*&amp; outArrayType);</span>
-<span id="L4850"><span class="lineNum">    4850</span>              : </span>
-<span id="L4851"><span class="lineNum">    4851</span>              : // Test if `type` can be an opaque handle on certain targets, this includes</span>
-<span id="L4852"><span class="lineNum">    4852</span>              : // texture, buffer, sampler, acceleration structure, etc.</span>
-<span id="L4853"><span class="lineNum">    4853</span>              : bool isOpaqueHandleType(Type* type);</span>
+<span id="L4845"><span class="lineNum">    4845</span>              : EnumDecl* isEnumType(Type* type);</span>
+<span id="L4846"><span class="lineNum">    4846</span>              : </span>
+<span id="L4847"><span class="lineNum">    4847</span>              : DeclVisibility getDeclVisibility(Decl* decl);</span>
+<span id="L4848"><span class="lineNum">    4848</span>              : </span>
+<span id="L4849"><span class="lineNum">    4849</span>              : // If `type` is unsized, return the trailing unsized array field that makes it so.</span>
+<span id="L4850"><span class="lineNum">    4850</span>              : VarDeclBase* getTrailingUnsizedArrayElement(</span>
+<span id="L4851"><span class="lineNum">    4851</span>              :     Type* type,</span>
+<span id="L4852"><span class="lineNum">    4852</span>              :     VarDeclBase* rootObject,</span>
+<span id="L4853"><span class="lineNum">    4853</span>              :     ArrayExpressionType*&amp; outArrayType);</span>
 <span id="L4854"><span class="lineNum">    4854</span>              : </span>
-<span id="L4855"><span class="lineNum">    4855</span>              : // Returns true if `type` itself is an opaque handle type, or if it is a struct</span>
-<span id="L4856"><span class="lineNum">    4856</span>              : // (or array thereof) that transitively contains an opaque handle field.</span>
-<span id="L4857"><span class="lineNum">    4857</span>              : bool typeTransitivelyContainsOpaqueHandle(SemanticsVisitor* visitor, Type* type);</span>
+<span id="L4855"><span class="lineNum">    4855</span>              : // Test if `type` can be an opaque handle on certain targets, this includes</span>
+<span id="L4856"><span class="lineNum">    4856</span>              : // texture, buffer, sampler, acceleration structure, etc.</span>
+<span id="L4857"><span class="lineNum">    4857</span>              : bool isOpaqueHandleType(Type* type);</span>
 <span id="L4858"><span class="lineNum">    4858</span>              : </span>
-<span id="L4859"><span class="lineNum">    4859</span>              : void diagnoseMissingCapabilityProvenance(</span>
-<span id="L4860"><span class="lineNum">    4860</span>              :     CompilerOptionSet&amp; optionSet,</span>
-<span id="L4861"><span class="lineNum">    4861</span>              :     DiagnosticSink* sink,</span>
-<span id="L4862"><span class="lineNum">    4862</span>              :     Decl* decl,</span>
-<span id="L4863"><span class="lineNum">    4863</span>              :     CapabilitySet const&amp; setToFind);</span>
-<span id="L4864"><span class="lineNum">    4864</span>              : void diagnoseCapabilityProvenance(</span>
-<span id="L4865"><span class="lineNum">    4865</span>              :     CompilerOptionSet&amp; optionSet,</span>
-<span id="L4866"><span class="lineNum">    4866</span>              :     DiagnosticSink* sink,</span>
-<span id="L4867"><span class="lineNum">    4867</span>              :     Decl* decl,</span>
-<span id="L4868"><span class="lineNum">    4868</span>              :     CapabilityAtom atomToFind,</span>
-<span id="L4869"><span class="lineNum">    4869</span>              :     HashSet&lt;Decl*&gt;&amp; printedDecls);</span>
-<span id="L4870"><span class="lineNum">    4870</span>              : </span>
-<span id="L4871"><span class="lineNum">    4871</span>              : void _ensureAllDeclsRec(SemanticsDeclVisitorBase* visitor, Decl* decl, DeclCheckState state);</span>
-<span id="L4872"><span class="lineNum">    4872</span>              : </span>
-<span id="L4873"><span class="lineNum">    4873</span>              : RefPtr&lt;EntryPoint&gt; findAndValidateEntryPoint(FrontEndEntryPointRequest* entryPointReq);</span>
+<span id="L4859"><span class="lineNum">    4859</span>              : // Returns true if `type` itself is an opaque handle type, or if it is a struct</span>
+<span id="L4860"><span class="lineNum">    4860</span>              : // (or array thereof) that transitively contains an opaque handle field.</span>
+<span id="L4861"><span class="lineNum">    4861</span>              : bool typeTransitivelyContainsOpaqueHandle(SemanticsVisitor* visitor, Type* type);</span>
+<span id="L4862"><span class="lineNum">    4862</span>              : </span>
+<span id="L4863"><span class="lineNum">    4863</span>              : void diagnoseMissingCapabilityProvenance(</span>
+<span id="L4864"><span class="lineNum">    4864</span>              :     CompilerOptionSet&amp; optionSet,</span>
+<span id="L4865"><span class="lineNum">    4865</span>              :     DiagnosticSink* sink,</span>
+<span id="L4866"><span class="lineNum">    4866</span>              :     Decl* decl,</span>
+<span id="L4867"><span class="lineNum">    4867</span>              :     CapabilitySet const&amp; setToFind);</span>
+<span id="L4868"><span class="lineNum">    4868</span>              : void diagnoseCapabilityProvenance(</span>
+<span id="L4869"><span class="lineNum">    4869</span>              :     CompilerOptionSet&amp; optionSet,</span>
+<span id="L4870"><span class="lineNum">    4870</span>              :     DiagnosticSink* sink,</span>
+<span id="L4871"><span class="lineNum">    4871</span>              :     Decl* decl,</span>
+<span id="L4872"><span class="lineNum">    4872</span>              :     CapabilityAtom atomToFind,</span>
+<span id="L4873"><span class="lineNum">    4873</span>              :     HashSet&lt;Decl*&gt;&amp; printedDecls);</span>
 <span id="L4874"><span class="lineNum">    4874</span>              : </span>
-<span id="L4875"><span class="lineNum">    4875</span>              : bool resolveStageOfProfileWithEntryPoint(</span>
-<span id="L4876"><span class="lineNum">    4876</span>              :     Profile&amp; entryPointProfile,</span>
-<span id="L4877"><span class="lineNum">    4877</span>              :     CompilerOptionSet&amp; optionSet,</span>
-<span id="L4878"><span class="lineNum">    4878</span>              :     const List&lt;RefPtr&lt;TargetRequest&gt;&gt;&amp; targets,</span>
-<span id="L4879"><span class="lineNum">    4879</span>              :     FuncDecl* entryPointFuncDecl,</span>
-<span id="L4880"><span class="lineNum">    4880</span>              :     DiagnosticSink* sink);</span>
-<span id="L4881"><span class="lineNum">    4881</span>              : </span>
-<span id="L4882"><span class="lineNum">    4882</span>              : // For an extensions decl, collect a list of decls on which the extension might be applying to.</span>
-<span id="L4883"><span class="lineNum">    4883</span>              : // For example, if we see a `extension Foo`, return a `Decl*` that represents `struct Foo`.</span>
-<span id="L4884"><span class="lineNum">    4884</span>              : // In the case of free-form generic extensions i.e. `extension&lt;T:IFoo&gt; T : IBar`, return `IFoo`.</span>
-<span id="L4885"><span class="lineNum">    4885</span>              : // These are the decls that we need to register the extension with in</span>
-<span id="L4886"><span class="lineNum">    4886</span>              : // `mapTypeToCandidateExtensions`.</span>
-<span id="L4887"><span class="lineNum">    4887</span>              : // Returns true when any base decls are found.</span>
-<span id="L4888"><span class="lineNum">    4888</span>              : bool getExtensionTargetDeclList(</span>
-<span id="L4889"><span class="lineNum">    4889</span>              :     ASTBuilder* astBuilder,</span>
-<span id="L4890"><span class="lineNum">    4890</span>              :     DeclRefType* targetDeclRefType,</span>
-<span id="L4891"><span class="lineNum">    4891</span>              :     ExtensionDecl* extDeclRef,</span>
-<span id="L4892"><span class="lineNum">    4892</span>              :     ShortList&lt;AggTypeDecl*&gt;&amp; targetDecls);</span>
-<span id="L4893"><span class="lineNum">    4893</span>              : </span>
-<span id="L4894"><span class="lineNum">    4894</span>              : void validateEntryPoint(EntryPoint* entryPoint, DiagnosticSink* sink);</span>
-<span id="L4895"><span class="lineNum">    4895</span>              : </span>
-<span id="L4896"><span class="lineNum">    4896</span>              : // Collect the requirements of a checked declaration reference, including its generic arguments.</span>
-<span id="L4897"><span class="lineNum">    4897</span>              : // Append contributing declarations to `outReferencedDecls` for use-site diagnostics without</span>
-<span id="L4898"><span class="lineNum">    4898</span>              : // changing the shared declaration&#x27;s requirements or provenance.</span>
-<span id="L4899"><span class="lineNum">    4899</span>              : CapabilitySet getDeclRefCapabilityRequirements(</span>
-<span id="L4900"><span class="lineNum">    4900</span>              :     SemanticsVisitor* visitor,</span>
-<span id="L4901"><span class="lineNum">    4901</span>              :     DeclRef&lt;Decl&gt; declRef,</span>
-<span id="L4902"><span class="lineNum">    4902</span>              :     List&lt;Decl*&gt;&amp; outReferencedDecls);</span>
-<span id="L4903"><span class="lineNum">    4903</span>              : </span>
-<span id="L4904"><span class="lineNum">    4904</span>              : RefPtr&lt;ComponentType&gt; createUnspecializedGlobalComponentType(</span>
-<span id="L4905"><span class="lineNum">    4905</span>              :     FrontEndCompileRequest* compileRequest);</span>
-<span id="L4906"><span class="lineNum">    4906</span>              : </span>
-<span id="L4907"><span class="lineNum">    4907</span>              : RefPtr&lt;ComponentType&gt; createUnspecializedGlobalAndEntryPointsComponentType(</span>
-<span id="L4908"><span class="lineNum">    4908</span>              :     FrontEndCompileRequest* compileRequest,</span>
-<span id="L4909"><span class="lineNum">    4909</span>              :     List&lt;RefPtr&lt;ComponentType&gt;&gt;&amp; outUnspecializedEntryPoints);</span>
+<span id="L4875"><span class="lineNum">    4875</span>              : void _ensureAllDeclsRec(SemanticsDeclVisitorBase* visitor, Decl* decl, DeclCheckState state);</span>
+<span id="L4876"><span class="lineNum">    4876</span>              : </span>
+<span id="L4877"><span class="lineNum">    4877</span>              : RefPtr&lt;EntryPoint&gt; findAndValidateEntryPoint(FrontEndEntryPointRequest* entryPointReq);</span>
+<span id="L4878"><span class="lineNum">    4878</span>              : </span>
+<span id="L4879"><span class="lineNum">    4879</span>              : bool resolveStageOfProfileWithEntryPoint(</span>
+<span id="L4880"><span class="lineNum">    4880</span>              :     Profile&amp; entryPointProfile,</span>
+<span id="L4881"><span class="lineNum">    4881</span>              :     CompilerOptionSet&amp; optionSet,</span>
+<span id="L4882"><span class="lineNum">    4882</span>              :     const List&lt;RefPtr&lt;TargetRequest&gt;&gt;&amp; targets,</span>
+<span id="L4883"><span class="lineNum">    4883</span>              :     FuncDecl* entryPointFuncDecl,</span>
+<span id="L4884"><span class="lineNum">    4884</span>              :     DiagnosticSink* sink);</span>
+<span id="L4885"><span class="lineNum">    4885</span>              : </span>
+<span id="L4886"><span class="lineNum">    4886</span>              : // For an extensions decl, collect a list of decls on which the extension might be applying to.</span>
+<span id="L4887"><span class="lineNum">    4887</span>              : // For example, if we see a `extension Foo`, return a `Decl*` that represents `struct Foo`.</span>
+<span id="L4888"><span class="lineNum">    4888</span>              : // In the case of free-form generic extensions i.e. `extension&lt;T:IFoo&gt; T : IBar`, return `IFoo`.</span>
+<span id="L4889"><span class="lineNum">    4889</span>              : // These are the decls that we need to register the extension with in</span>
+<span id="L4890"><span class="lineNum">    4890</span>              : // `mapTypeToCandidateExtensions`.</span>
+<span id="L4891"><span class="lineNum">    4891</span>              : // Returns true when any base decls are found.</span>
+<span id="L4892"><span class="lineNum">    4892</span>              : bool getExtensionTargetDeclList(</span>
+<span id="L4893"><span class="lineNum">    4893</span>              :     ASTBuilder* astBuilder,</span>
+<span id="L4894"><span class="lineNum">    4894</span>              :     DeclRefType* targetDeclRefType,</span>
+<span id="L4895"><span class="lineNum">    4895</span>              :     ExtensionDecl* extDeclRef,</span>
+<span id="L4896"><span class="lineNum">    4896</span>              :     ShortList&lt;AggTypeDecl*&gt;&amp; targetDecls);</span>
+<span id="L4897"><span class="lineNum">    4897</span>              : </span>
+<span id="L4898"><span class="lineNum">    4898</span>              : void validateEntryPoint(EntryPoint* entryPoint, DiagnosticSink* sink);</span>
+<span id="L4899"><span class="lineNum">    4899</span>              : </span>
+<span id="L4900"><span class="lineNum">    4900</span>              : // Collect the requirements of a checked declaration reference, including its generic arguments.</span>
+<span id="L4901"><span class="lineNum">    4901</span>              : // Append contributing declarations to `outReferencedDecls` for use-site diagnostics without</span>
+<span id="L4902"><span class="lineNum">    4902</span>              : // changing the shared declaration&#x27;s requirements or provenance.</span>
+<span id="L4903"><span class="lineNum">    4903</span>              : CapabilitySet getDeclRefCapabilityRequirements(</span>
+<span id="L4904"><span class="lineNum">    4904</span>              :     SemanticsVisitor* visitor,</span>
+<span id="L4905"><span class="lineNum">    4905</span>              :     DeclRef&lt;Decl&gt; declRef,</span>
+<span id="L4906"><span class="lineNum">    4906</span>              :     List&lt;Decl*&gt;&amp; outReferencedDecls);</span>
+<span id="L4907"><span class="lineNum">    4907</span>              : </span>
+<span id="L4908"><span class="lineNum">    4908</span>              : RefPtr&lt;ComponentType&gt; createUnspecializedGlobalComponentType(</span>
+<span id="L4909"><span class="lineNum">    4909</span>              :     FrontEndCompileRequest* compileRequest);</span>
 <span id="L4910"><span class="lineNum">    4910</span>              : </span>
-<span id="L4911"><span class="lineNum">    4911</span>              : RefPtr&lt;ComponentType&gt; createSpecializedGlobalComponentType(EndToEndCompileRequest* endToEndReq);</span>
-<span id="L4912"><span class="lineNum">    4912</span>              : </span>
-<span id="L4913"><span class="lineNum">    4913</span>              : RefPtr&lt;ComponentType&gt; createSpecializedGlobalAndEntryPointsComponentType(</span>
-<span id="L4914"><span class="lineNum">    4914</span>              :     EndToEndCompileRequest* endToEndReq,</span>
-<span id="L4915"><span class="lineNum">    4915</span>              :     List&lt;RefPtr&lt;ComponentType&gt;&gt;&amp; outSpecializedEntryPoints);</span>
+<span id="L4911"><span class="lineNum">    4911</span>              : RefPtr&lt;ComponentType&gt; createUnspecializedGlobalAndEntryPointsComponentType(</span>
+<span id="L4912"><span class="lineNum">    4912</span>              :     FrontEndCompileRequest* compileRequest,</span>
+<span id="L4913"><span class="lineNum">    4913</span>              :     List&lt;RefPtr&lt;ComponentType&gt;&gt;&amp; outUnspecializedEntryPoints);</span>
+<span id="L4914"><span class="lineNum">    4914</span>              : </span>
+<span id="L4915"><span class="lineNum">    4915</span>              : RefPtr&lt;ComponentType&gt; createSpecializedGlobalComponentType(EndToEndCompileRequest* endToEndReq);</span>
 <span id="L4916"><span class="lineNum">    4916</span>              : </span>
-<span id="L4917"><span class="lineNum">    4917</span>              : // Return the witness that proves a type-coercion constraint under `args`, or</span>
-<span id="L4918"><span class="lineNum">    4918</span>              : // `nullptr` if the substituted source and destination types cannot be coerced.</span>
-<span id="L4919"><span class="lineNum">    4919</span>              : // `maybeContext` is required when `shouldEmitError` is true so diagnostics can</span>
-<span id="L4920"><span class="lineNum">    4920</span>              : // point at the operation that requested the constraint.</span>
-<span id="L4921"><span class="lineNum">    4921</span>              : TypeCoercionWitness* findTypeCoercionWitnessForConstraint(</span>
-<span id="L4922"><span class="lineNum">    4922</span>              :     ASTBuilder* astBuilder,</span>
-<span id="L4923"><span class="lineNum">    4923</span>              :     SemanticsVisitor* visitor,</span>
-<span id="L4924"><span class="lineNum">    4924</span>              :     TypeCoercionConstraintDecl* constraintDecl,</span>
-<span id="L4925"><span class="lineNum">    4925</span>              :     DeclRef&lt;GenericDecl&gt; genericDeclRef,</span>
-<span id="L4926"><span class="lineNum">    4926</span>              :     SemanticsVisitor::OverloadResolveContext* maybeContext,</span>
-<span id="L4927"><span class="lineNum">    4927</span>              :     ArrayView&lt;Val*&gt; args,</span>
-<span id="L4928"><span class="lineNum">    4928</span>              :     bool shouldEmitError);</span>
-<span id="L4929"><span class="lineNum">    4929</span>              : </span>
-<span id="L4930"><span class="lineNum">    4930</span>              : // Return the witness that proves differentiability metadata is available for</span>
-<span id="L4931"><span class="lineNum">    4931</span>              : // the substituted constraint type, or `nullptr` if the metadata cannot be</span>
-<span id="L4932"><span class="lineNum">    4932</span>              : // proved. `maybeContext` is required when `shouldEmitError` is true so</span>
-<span id="L4933"><span class="lineNum">    4933</span>              : // diagnostics can point at the operation that requested the constraint.</span>
-<span id="L4934"><span class="lineNum">    4934</span>              : Witness* findDiffTypeInfoWitnessForConstraint(</span>
-<span id="L4935"><span class="lineNum">    4935</span>              :     ASTBuilder* astBuilder,</span>
-<span id="L4936"><span class="lineNum">    4936</span>              :     SemanticsVisitor* visitor,</span>
-<span id="L4937"><span class="lineNum">    4937</span>              :     HasDiffTypeInfoConstraintDecl* constraintDecl,</span>
-<span id="L4938"><span class="lineNum">    4938</span>              :     DeclRef&lt;GenericDecl&gt; genericDeclRef,</span>
-<span id="L4939"><span class="lineNum">    4939</span>              :     SemanticsVisitor::OverloadResolveContext* maybeContext,</span>
-<span id="L4940"><span class="lineNum">    4940</span>              :     ArrayView&lt;Val*&gt; args,</span>
-<span id="L4941"><span class="lineNum">    4941</span>              :     bool shouldEmitError);</span>
-<span id="L4942"><span class="lineNum">    4942</span>              : </span>
-<span id="L4943"><span class="lineNum">    4943</span>              : // Return the witness that proves `constrainedArg` is a non-empty pack, or</span>
-<span id="L4944"><span class="lineNum">    4944</span>              : // `nullptr` if the pack is empty or not known to be non-empty. `maybeContext` is</span>
-<span id="L4945"><span class="lineNum">    4945</span>              : // required when `shouldEmitError` is true so diagnostics can point at the</span>
-<span id="L4946"><span class="lineNum">    4946</span>              : // operation that requested the constraint.</span>
-<span id="L4947"><span class="lineNum">    4947</span>              : Witness* findNonEmptyPackWitnessForConstraint(</span>
-<span id="L4948"><span class="lineNum">    4948</span>              :     ASTBuilder* astBuilder,</span>
-<span id="L4949"><span class="lineNum">    4949</span>              :     SemanticsVisitor* visitor,</span>
-<span id="L4950"><span class="lineNum">    4950</span>              :     Val* constrainedArg,</span>
-<span id="L4951"><span class="lineNum">    4951</span>              :     SemanticsVisitor::OverloadResolveContext* maybeContext,</span>
-<span id="L4952"><span class="lineNum">    4952</span>              :     bool shouldEmitError);</span>
-<span id="L4953"><span class="lineNum">    4953</span>              : </span>
-<span id="L4954"><span class="lineNum">    4954</span>              : // Return the witness that proves `actualCount == expectedCount`, or `nullptr`</span>
-<span id="L4955"><span class="lineNum">    4955</span>              : // if the concrete count or an in-scope declared constraint cannot prove that</span>
-<span id="L4956"><span class="lineNum">    4956</span>              : // equality.</span>
-<span id="L4957"><span class="lineNum">    4957</span>              : Witness* findVariadicPackCountWitnessForConstraint(</span>
-<span id="L4958"><span class="lineNum">    4958</span>              :     ASTBuilder* astBuilder,</span>
-<span id="L4959"><span class="lineNum">    4959</span>              :     SemanticsVisitor* visitor,</span>
-<span id="L4960"><span class="lineNum">    4960</span>              :     IntVal* actualCount,</span>
-<span id="L4961"><span class="lineNum">    4961</span>              :     IntVal* expectedCount,</span>
-<span id="L4962"><span class="lineNum">    4962</span>              :     SemanticsVisitor::OverloadResolveContext* maybeContext,</span>
-<span id="L4963"><span class="lineNum">    4963</span>              :     bool shouldEmitError);</span>
-<span id="L4964"><span class="lineNum">    4964</span>              : </span>
-<span id="L4965"><span class="lineNum">    4965</span>              : SourceLoc _getTypeNestingDiagnosticPosForDecl(Decl* decl);</span>
-<span id="L4966"><span class="lineNum">    4966</span>              : </span>
-<span id="L4967"><span class="lineNum">    4967</span>              : } // namespace Slang</span>
+<span id="L4917"><span class="lineNum">    4917</span>              : RefPtr&lt;ComponentType&gt; createSpecializedGlobalAndEntryPointsComponentType(</span>
+<span id="L4918"><span class="lineNum">    4918</span>              :     EndToEndCompileRequest* endToEndReq,</span>
+<span id="L4919"><span class="lineNum">    4919</span>              :     List&lt;RefPtr&lt;ComponentType&gt;&gt;&amp; outSpecializedEntryPoints);</span>
+<span id="L4920"><span class="lineNum">    4920</span>              : </span>
+<span id="L4921"><span class="lineNum">    4921</span>              : // Return the witness that proves a type-coercion constraint under `args`, or</span>
+<span id="L4922"><span class="lineNum">    4922</span>              : // `nullptr` if the substituted source and destination types cannot be coerced.</span>
+<span id="L4923"><span class="lineNum">    4923</span>              : // `maybeContext` is required when `shouldEmitError` is true so diagnostics can</span>
+<span id="L4924"><span class="lineNum">    4924</span>              : // point at the operation that requested the constraint.</span>
+<span id="L4925"><span class="lineNum">    4925</span>              : TypeCoercionWitness* findTypeCoercionWitnessForConstraint(</span>
+<span id="L4926"><span class="lineNum">    4926</span>              :     ASTBuilder* astBuilder,</span>
+<span id="L4927"><span class="lineNum">    4927</span>              :     SemanticsVisitor* visitor,</span>
+<span id="L4928"><span class="lineNum">    4928</span>              :     TypeCoercionConstraintDecl* constraintDecl,</span>
+<span id="L4929"><span class="lineNum">    4929</span>              :     DeclRef&lt;GenericDecl&gt; genericDeclRef,</span>
+<span id="L4930"><span class="lineNum">    4930</span>              :     SemanticsVisitor::OverloadResolveContext* maybeContext,</span>
+<span id="L4931"><span class="lineNum">    4931</span>              :     ArrayView&lt;Val*&gt; args,</span>
+<span id="L4932"><span class="lineNum">    4932</span>              :     bool shouldEmitError);</span>
+<span id="L4933"><span class="lineNum">    4933</span>              : </span>
+<span id="L4934"><span class="lineNum">    4934</span>              : // Return the witness that proves differentiability metadata is available for</span>
+<span id="L4935"><span class="lineNum">    4935</span>              : // the substituted constraint type, or `nullptr` if the metadata cannot be</span>
+<span id="L4936"><span class="lineNum">    4936</span>              : // proved. `maybeContext` is required when `shouldEmitError` is true so</span>
+<span id="L4937"><span class="lineNum">    4937</span>              : // diagnostics can point at the operation that requested the constraint.</span>
+<span id="L4938"><span class="lineNum">    4938</span>              : Witness* findDiffTypeInfoWitnessForConstraint(</span>
+<span id="L4939"><span class="lineNum">    4939</span>              :     ASTBuilder* astBuilder,</span>
+<span id="L4940"><span class="lineNum">    4940</span>              :     SemanticsVisitor* visitor,</span>
+<span id="L4941"><span class="lineNum">    4941</span>              :     HasDiffTypeInfoConstraintDecl* constraintDecl,</span>
+<span id="L4942"><span class="lineNum">    4942</span>              :     DeclRef&lt;GenericDecl&gt; genericDeclRef,</span>
+<span id="L4943"><span class="lineNum">    4943</span>              :     SemanticsVisitor::OverloadResolveContext* maybeContext,</span>
+<span id="L4944"><span class="lineNum">    4944</span>              :     ArrayView&lt;Val*&gt; args,</span>
+<span id="L4945"><span class="lineNum">    4945</span>              :     bool shouldEmitError);</span>
+<span id="L4946"><span class="lineNum">    4946</span>              : </span>
+<span id="L4947"><span class="lineNum">    4947</span>              : // Return the witness that proves `constrainedArg` is a non-empty pack, or</span>
+<span id="L4948"><span class="lineNum">    4948</span>              : // `nullptr` if the pack is empty or not known to be non-empty. `maybeContext` is</span>
+<span id="L4949"><span class="lineNum">    4949</span>              : // required when `shouldEmitError` is true so diagnostics can point at the</span>
+<span id="L4950"><span class="lineNum">    4950</span>              : // operation that requested the constraint.</span>
+<span id="L4951"><span class="lineNum">    4951</span>              : Witness* findNonEmptyPackWitnessForConstraint(</span>
+<span id="L4952"><span class="lineNum">    4952</span>              :     ASTBuilder* astBuilder,</span>
+<span id="L4953"><span class="lineNum">    4953</span>              :     SemanticsVisitor* visitor,</span>
+<span id="L4954"><span class="lineNum">    4954</span>              :     Val* constrainedArg,</span>
+<span id="L4955"><span class="lineNum">    4955</span>              :     SemanticsVisitor::OverloadResolveContext* maybeContext,</span>
+<span id="L4956"><span class="lineNum">    4956</span>              :     bool shouldEmitError);</span>
+<span id="L4957"><span class="lineNum">    4957</span>              : </span>
+<span id="L4958"><span class="lineNum">    4958</span>              : // Return the witness that proves `actualCount == expectedCount`, or `nullptr`</span>
+<span id="L4959"><span class="lineNum">    4959</span>              : // if the concrete count or an in-scope declared constraint cannot prove that</span>
+<span id="L4960"><span class="lineNum">    4960</span>              : // equality.</span>
+<span id="L4961"><span class="lineNum">    4961</span>              : Witness* findVariadicPackCountWitnessForConstraint(</span>
+<span id="L4962"><span class="lineNum">    4962</span>              :     ASTBuilder* astBuilder,</span>
+<span id="L4963"><span class="lineNum">    4963</span>              :     SemanticsVisitor* visitor,</span>
+<span id="L4964"><span class="lineNum">    4964</span>              :     IntVal* actualCount,</span>
+<span id="L4965"><span class="lineNum">    4965</span>              :     IntVal* expectedCount,</span>
+<span id="L4966"><span class="lineNum">    4966</span>              :     SemanticsVisitor::OverloadResolveContext* maybeContext,</span>
+<span id="L4967"><span class="lineNum">    4967</span>              :     bool shouldEmitError);</span>
+<span id="L4968"><span class="lineNum">    4968</span>              : </span>
+<span id="L4969"><span class="lineNum">    4969</span>              : SourceLoc _getTypeNestingDiagnosticPosForDecl(Decl* decl);</span>
+<span id="L4970"><span class="lineNum">    4970</span>              : </span>
+<span id="L4971"><span class="lineNum">    4971</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

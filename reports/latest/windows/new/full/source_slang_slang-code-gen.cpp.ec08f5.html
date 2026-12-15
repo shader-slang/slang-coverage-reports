@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-15 05:12:49 UTC</td>
+      <td class="headerValue">2026-12-15 16:36:17 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -1668,245 +1668,244 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L1395"><span class="lineNum">    1395</span>              :     case CodeGenTarget::ShaderLLVMIR:</span>
 <span id="L1396"><span class="lineNum">    1396</span>              :         {</span>
 <span id="L1397"><span class="lineNum">    1397</span>              :             // Most of these targets come out of a downstream compiler already, so emitting them</span>
-<span id="L1398"><span class="lineNum">    1398</span>              :             // validates them. Slang itself produces the VM and LLVM IR targets, and with the LLVM</span>
-<span id="L1399"><span class="lineNum">    1399</span>              :             // backend it produces the CPU binary targets too, so no downstream tool checks them.</span>
-<span id="L1400"><span class="lineNum">    1400</span> <span class="tlaGNC">           1 :             if (shouldValidateWithDownstreamCompiler() &amp;&amp;</span></span>
-<span id="L1401"><span class="lineNum">    1401</span>              :                 (target == CodeGenTarget::HostVM || target == CodeGenTarget::HostLLVMIR ||</span>
-<span id="L1402"><span class="lineNum">    1402</span>              :                  target == CodeGenTarget::ShaderLLVMIR || isCPUTargetViaLLVM(getTargetReq())))</span>
-<span id="L1403"><span class="lineNum">    1403</span>              :             {</span>
-<span id="L1404"><span class="lineNum">    1404</span> <span class="tlaUNC">           0 :                 getSink()-&gt;diagnose(Diagnostics::ValidateWithDownstreamCompilerUnsupportedTarget{</span></span>
-<span id="L1405"><span class="lineNum">    1405</span>              :                     .target = TypeTextUtil::getCompileTargetName(SlangCompileTarget(target))});</span>
-<span id="L1406"><span class="lineNum">    1406</span> <span class="tlaUNC">           0 :                 return SLANG_FAIL;</span></span>
-<span id="L1407"><span class="lineNum">    1407</span>              :             }</span>
-<span id="L1408"><span class="lineNum">    1408</span>              : </span>
-<span id="L1409"><span class="lineNum">    1409</span> <span class="tlaGNC">           1 :             SLANG_RETURN_ON_FAIL(_emitEntryPoints(outArtifact));</span></span>
-<span id="L1410"><span class="lineNum">    1410</span>              : </span>
-<span id="L1411"><span class="lineNum">    1411</span> <span class="tlaGNC">           1 :             maybeDumpIntermediate(outArtifact);</span></span>
-<span id="L1412"><span class="lineNum">    1412</span>              :             return SLANG_OK;</span>
-<span id="L1413"><span class="lineNum">    1413</span>              :         }</span>
-<span id="L1414"><span class="lineNum">    1414</span>              :         break;</span>
-<span id="L1415"><span class="lineNum">    1415</span>              :     case CodeGenTarget::GLSL:</span>
-<span id="L1416"><span class="lineNum">    1416</span>              :     case CodeGenTarget::HLSL:</span>
-<span id="L1417"><span class="lineNum">    1417</span>              :     case CodeGenTarget::CUDASource:</span>
-<span id="L1418"><span class="lineNum">    1418</span>              :     case CodeGenTarget::CUDAHeader:</span>
-<span id="L1419"><span class="lineNum">    1419</span>              :     case CodeGenTarget::CPPSource:</span>
-<span id="L1420"><span class="lineNum">    1420</span>              :     case CodeGenTarget::CPPHeader:</span>
-<span id="L1421"><span class="lineNum">    1421</span>              :     case CodeGenTarget::HostCPPSource:</span>
-<span id="L1422"><span class="lineNum">    1422</span>              :     case CodeGenTarget::PyTorchCppBinding:</span>
-<span id="L1423"><span class="lineNum">    1423</span>              :     case CodeGenTarget::CSource:</span>
-<span id="L1424"><span class="lineNum">    1424</span>              :     case CodeGenTarget::Metal:</span>
-<span id="L1425"><span class="lineNum">    1425</span>              :     case CodeGenTarget::WGSL:</span>
-<span id="L1426"><span class="lineNum">    1426</span>              :         {</span>
-<span id="L1427"><span class="lineNum">    1427</span> <span class="tlaGNC">           1 :             RefPtr&lt;ExtensionTracker&gt; extensionTracker = _newExtensionTracker(target);</span></span>
-<span id="L1428"><span class="lineNum">    1428</span>              : </span>
-<span id="L1429"><span class="lineNum">    1429</span> <span class="tlaGNC">           1 :             CodeGenContext subContext(this, target, extensionTracker);</span></span>
-<span id="L1430"><span class="lineNum">    1430</span>              : </span>
-<span id="L1431"><span class="lineNum">    1431</span> <span class="tlaGNC">           1 :             ComPtr&lt;IArtifact&gt; sourceArtifact;</span></span>
-<span id="L1432"><span class="lineNum">    1432</span>              : </span>
-<span id="L1433"><span class="lineNum">    1433</span> <span class="tlaGNC">           1 :             SLANG_RETURN_ON_FAIL(subContext.emitEntryPointsSource(sourceArtifact));</span></span>
-<span id="L1434"><span class="lineNum">    1434</span>              : </span>
-<span id="L1435"><span class="lineNum">    1435</span> <span class="tlaGNC">           1 :             subContext.maybeDumpIntermediate(sourceArtifact);</span></span>
-<span id="L1436"><span class="lineNum">    1436</span>              : </span>
-<span id="L1437"><span class="lineNum">    1437</span> <span class="tlaGNC">           1 :             if (shouldValidateWithDownstreamCompiler())</span></span>
-<span id="L1438"><span class="lineNum">    1438</span> <span class="tlaGNC">           1 :                 SLANG_RETURN_ON_FAIL(</span></span>
-<span id="L1439"><span class="lineNum">    1439</span>              :                     validateEmittedSourceWithDownstream(target, sourceArtifact, extensionTracker));</span>
-<span id="L1440"><span class="lineNum">    1440</span>              : </span>
-<span id="L1441"><span class="lineNum">    1441</span> <span class="tlaGNC">           1 :             outArtifact = sourceArtifact;</span></span>
-<span id="L1442"><span class="lineNum">    1442</span> <span class="tlaGNC">           1 :             return SLANG_OK;</span></span>
-<span id="L1443"><span class="lineNum">    1443</span>              :         }</span>
-<span id="L1444"><span class="lineNum">    1444</span>              :         break;</span>
-<span id="L1445"><span class="lineNum">    1445</span>              : </span>
-<span id="L1446"><span class="lineNum">    1446</span>              :     case CodeGenTarget::None:</span>
-<span id="L1447"><span class="lineNum">    1447</span>              :         // The user requested no output</span>
-<span id="L1448"><span class="lineNum">    1448</span>              :         return SLANG_OK;</span>
-<span id="L1449"><span class="lineNum">    1449</span>              : </span>
-<span id="L1450"><span class="lineNum">    1450</span>              :         // Note(tfoley): We currently hit this case when compiling the core module</span>
-<span id="L1451"><span class="lineNum">    1451</span>              :     case CodeGenTarget::Unknown:</span>
-<span id="L1452"><span class="lineNum">    1452</span>              :         return SLANG_OK;</span>
-<span id="L1453"><span class="lineNum">    1453</span>              : </span>
-<span id="L1454"><span class="lineNum">    1454</span>              :     default:</span>
-<span id="L1455"><span class="lineNum">    1455</span> <span class="tlaUNC">           0 :         SLANG_UNEXPECTED(&quot;unhandled code generation target&quot;);</span></span>
-<span id="L1456"><span class="lineNum">    1456</span>              :         break;</span>
-<span id="L1457"><span class="lineNum">    1457</span>              :     }</span>
-<span id="L1458"><span class="lineNum">    1458</span>              :     return SLANG_FAIL;</span>
-<span id="L1459"><span class="lineNum">    1459</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1460"><span class="lineNum">    1460</span>              : </span>
-<span id="L1461"><span class="lineNum">    1461</span>              : void CodeGenContext::_dumpIntermediateMaybeWithAssembly(IArtifact* artifact)</span>
-<span id="L1462"><span class="lineNum">    1462</span> <span class="tlaUNC">           0 : {</span></span>
-<span id="L1463"><span class="lineNum">    1463</span> <span class="tlaUNC">           0 :     _dumpIntermediate(artifact);</span></span>
-<span id="L1464"><span class="lineNum">    1464</span>              : </span>
-<span id="L1465"><span class="lineNum">    1465</span> <span class="tlaUNC">           0 :     ComPtr&lt;IArtifact&gt; assembly;</span></span>
-<span id="L1466"><span class="lineNum">    1466</span> <span class="tlaUNC">           0 :     ArtifactOutputUtil::maybeDisassemble(getSession(), artifact, nullptr, assembly);</span></span>
-<span id="L1467"><span class="lineNum">    1467</span>              : </span>
-<span id="L1468"><span class="lineNum">    1468</span> <span class="tlaUNC">           0 :     if (assembly)</span></span>
-<span id="L1469"><span class="lineNum">    1469</span>              :     {</span>
-<span id="L1470"><span class="lineNum">    1470</span> <span class="tlaUNC">           0 :         _dumpIntermediate(assembly);</span></span>
-<span id="L1471"><span class="lineNum">    1471</span>              :     }</span>
-<span id="L1472"><span class="lineNum">    1472</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1473"><span class="lineNum">    1473</span>              : </span>
-<span id="L1474"><span class="lineNum">    1474</span>              : void CodeGenContext::_dumpIntermediate(IArtifact* artifact)</span>
-<span id="L1475"><span class="lineNum">    1475</span> <span class="tlaUNC">           0 : {</span></span>
-<span id="L1476"><span class="lineNum">    1476</span> <span class="tlaUNC">           0 :     ComPtr&lt;ISlangBlob&gt; blob;</span></span>
-<span id="L1477"><span class="lineNum">    1477</span> <span class="tlaUNC">           0 :     if (SLANG_FAILED(artifact-&gt;loadBlob(ArtifactKeep::No, blob.writeRef())))</span></span>
-<span id="L1478"><span class="lineNum">    1478</span>              :     {</span>
-<span id="L1479"><span class="lineNum">    1479</span>              :         return;</span>
-<span id="L1480"><span class="lineNum">    1480</span>              :     }</span>
-<span id="L1481"><span class="lineNum">    1481</span> <span class="tlaUNC">           0 :     _dumpIntermediate(artifact-&gt;getDesc(), blob-&gt;getBufferPointer(), blob-&gt;getBufferSize());</span></span>
-<span id="L1482"><span class="lineNum">    1482</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1483"><span class="lineNum">    1483</span>              : </span>
-<span id="L1484"><span class="lineNum">    1484</span>              : void CodeGenContext::_dumpIntermediate(const ArtifactDesc&amp; desc, void const* data, size_t size)</span>
-<span id="L1485"><span class="lineNum">    1485</span> <span class="tlaUNC">           0 : {</span></span>
-<span id="L1486"><span class="lineNum">    1486</span>              :     // Try to generate a unique ID for the file to dump,</span>
-<span id="L1487"><span class="lineNum">    1487</span>              :     // even in cases where there might be multiple threads</span>
-<span id="L1488"><span class="lineNum">    1488</span>              :     // doing compilation.</span>
-<span id="L1489"><span class="lineNum">    1489</span>              :     //</span>
-<span id="L1490"><span class="lineNum">    1490</span>              :     // This is primarily a debugging aid, so we don&#x27;t</span>
-<span id="L1491"><span class="lineNum">    1491</span>              :     // really need/want to do anything too elaborate</span>
-<span id="L1492"><span class="lineNum">    1492</span>              : </span>
-<span id="L1493"><span class="lineNum">    1493</span>              :     static std::atomic&lt;uint32_t&gt; counter(0);</span>
-<span id="L1494"><span class="lineNum">    1494</span>              : </span>
-<span id="L1495"><span class="lineNum">    1495</span> <span class="tlaUNC">           0 :     const uint32_t id = ++counter;</span></span>
-<span id="L1496"><span class="lineNum">    1496</span>              : </span>
-<span id="L1497"><span class="lineNum">    1497</span>              :     // Just use the counter for the &#x27;base name&#x27;</span>
-<span id="L1498"><span class="lineNum">    1498</span> <span class="tlaUNC">           0 :     StringBuilder basename;</span></span>
-<span id="L1499"><span class="lineNum">    1499</span>              : </span>
-<span id="L1500"><span class="lineNum">    1500</span>              :     // Add the prefix</span>
-<span id="L1501"><span class="lineNum">    1501</span> <span class="tlaUNC">           0 :     basename &lt;&lt; getIntermediateDumpPrefix();</span></span>
-<span id="L1502"><span class="lineNum">    1502</span>              : </span>
-<span id="L1503"><span class="lineNum">    1503</span>              :     // Add the id</span>
-<span id="L1504"><span class="lineNum">    1504</span> <span class="tlaUNC">           0 :     basename &lt;&lt; int(id);</span></span>
-<span id="L1505"><span class="lineNum">    1505</span>              : </span>
-<span id="L1506"><span class="lineNum">    1506</span>              :     // Work out the filename based on the desc and the basename</span>
-<span id="L1507"><span class="lineNum">    1507</span> <span class="tlaUNC">           0 :     StringBuilder filename;</span></span>
-<span id="L1508"><span class="lineNum">    1508</span> <span class="tlaUNC">           0 :     ArtifactDescUtil::calcNameForDesc(desc, basename.getUnownedSlice(), filename);</span></span>
-<span id="L1509"><span class="lineNum">    1509</span>              : </span>
-<span id="L1510"><span class="lineNum">    1510</span>              :     // If didn&#x27;t produce a filename, use basename with .unknown extension</span>
-<span id="L1511"><span class="lineNum">    1511</span> <span class="tlaUNC">           0 :     if (filename.getLength() == 0)</span></span>
-<span id="L1512"><span class="lineNum">    1512</span>              :     {</span>
-<span id="L1513"><span class="lineNum">    1513</span> <span class="tlaUNC">           0 :         filename = basename;</span></span>
-<span id="L1514"><span class="lineNum">    1514</span> <span class="tlaUNC">           0 :         filename &lt;&lt; &quot;.unknown&quot;;</span></span>
-<span id="L1515"><span class="lineNum">    1515</span>              :     }</span>
-<span id="L1516"><span class="lineNum">    1516</span>              : </span>
-<span id="L1517"><span class="lineNum">    1517</span>              :     // Write to a file</span>
-<span id="L1518"><span class="lineNum">    1518</span> <span class="tlaUNC">           0 :     ArtifactOutputUtil::writeToFile(desc, data, size, filename);</span></span>
-<span id="L1519"><span class="lineNum">    1519</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1520"><span class="lineNum">    1520</span>              : </span>
-<span id="L1521"><span class="lineNum">    1521</span>              : void CodeGenContext::maybeDumpIntermediate(IArtifact* artifact)</span>
-<span id="L1522"><span class="lineNum">    1522</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1523"><span class="lineNum">    1523</span> <span class="tlaGNC">           1 :     if (!shouldDumpIntermediates())</span></span>
-<span id="L1524"><span class="lineNum">    1524</span>              :         return;</span>
+<span id="L1398"><span class="lineNum">    1398</span>              :             // validates them. The LLVM backend runs the LLVM verifier on its module, so it</span>
+<span id="L1399"><span class="lineNum">    1399</span>              :             // validates the LLVM targets and the CPU binary targets that it produces. Slang itself</span>
+<span id="L1400"><span class="lineNum">    1400</span>              :             // produces the VM target, and no downstream tool checks it.</span>
+<span id="L1401"><span class="lineNum">    1401</span> <span class="tlaGNC">           1 :             if (shouldValidateWithDownstreamCompiler() &amp;&amp; target == CodeGenTarget::HostVM)</span></span>
+<span id="L1402"><span class="lineNum">    1402</span>              :             {</span>
+<span id="L1403"><span class="lineNum">    1403</span> <span class="tlaUNC">           0 :                 getSink()-&gt;diagnose(Diagnostics::ValidateWithDownstreamCompilerUnsupportedTarget{</span></span>
+<span id="L1404"><span class="lineNum">    1404</span>              :                     .target = TypeTextUtil::getCompileTargetName(SlangCompileTarget(target))});</span>
+<span id="L1405"><span class="lineNum">    1405</span> <span class="tlaUNC">           0 :                 return SLANG_FAIL;</span></span>
+<span id="L1406"><span class="lineNum">    1406</span>              :             }</span>
+<span id="L1407"><span class="lineNum">    1407</span>              : </span>
+<span id="L1408"><span class="lineNum">    1408</span> <span class="tlaGNC">           1 :             SLANG_RETURN_ON_FAIL(_emitEntryPoints(outArtifact));</span></span>
+<span id="L1409"><span class="lineNum">    1409</span>              : </span>
+<span id="L1410"><span class="lineNum">    1410</span> <span class="tlaGNC">           1 :             maybeDumpIntermediate(outArtifact);</span></span>
+<span id="L1411"><span class="lineNum">    1411</span>              :             return SLANG_OK;</span>
+<span id="L1412"><span class="lineNum">    1412</span>              :         }</span>
+<span id="L1413"><span class="lineNum">    1413</span>              :         break;</span>
+<span id="L1414"><span class="lineNum">    1414</span>              :     case CodeGenTarget::GLSL:</span>
+<span id="L1415"><span class="lineNum">    1415</span>              :     case CodeGenTarget::HLSL:</span>
+<span id="L1416"><span class="lineNum">    1416</span>              :     case CodeGenTarget::CUDASource:</span>
+<span id="L1417"><span class="lineNum">    1417</span>              :     case CodeGenTarget::CUDAHeader:</span>
+<span id="L1418"><span class="lineNum">    1418</span>              :     case CodeGenTarget::CPPSource:</span>
+<span id="L1419"><span class="lineNum">    1419</span>              :     case CodeGenTarget::CPPHeader:</span>
+<span id="L1420"><span class="lineNum">    1420</span>              :     case CodeGenTarget::HostCPPSource:</span>
+<span id="L1421"><span class="lineNum">    1421</span>              :     case CodeGenTarget::PyTorchCppBinding:</span>
+<span id="L1422"><span class="lineNum">    1422</span>              :     case CodeGenTarget::CSource:</span>
+<span id="L1423"><span class="lineNum">    1423</span>              :     case CodeGenTarget::Metal:</span>
+<span id="L1424"><span class="lineNum">    1424</span>              :     case CodeGenTarget::WGSL:</span>
+<span id="L1425"><span class="lineNum">    1425</span>              :         {</span>
+<span id="L1426"><span class="lineNum">    1426</span> <span class="tlaGNC">           1 :             RefPtr&lt;ExtensionTracker&gt; extensionTracker = _newExtensionTracker(target);</span></span>
+<span id="L1427"><span class="lineNum">    1427</span>              : </span>
+<span id="L1428"><span class="lineNum">    1428</span> <span class="tlaGNC">           1 :             CodeGenContext subContext(this, target, extensionTracker);</span></span>
+<span id="L1429"><span class="lineNum">    1429</span>              : </span>
+<span id="L1430"><span class="lineNum">    1430</span> <span class="tlaGNC">           1 :             ComPtr&lt;IArtifact&gt; sourceArtifact;</span></span>
+<span id="L1431"><span class="lineNum">    1431</span>              : </span>
+<span id="L1432"><span class="lineNum">    1432</span> <span class="tlaGNC">           1 :             SLANG_RETURN_ON_FAIL(subContext.emitEntryPointsSource(sourceArtifact));</span></span>
+<span id="L1433"><span class="lineNum">    1433</span>              : </span>
+<span id="L1434"><span class="lineNum">    1434</span> <span class="tlaGNC">           1 :             subContext.maybeDumpIntermediate(sourceArtifact);</span></span>
+<span id="L1435"><span class="lineNum">    1435</span>              : </span>
+<span id="L1436"><span class="lineNum">    1436</span> <span class="tlaGNC">           1 :             if (shouldValidateWithDownstreamCompiler())</span></span>
+<span id="L1437"><span class="lineNum">    1437</span> <span class="tlaGNC">           1 :                 SLANG_RETURN_ON_FAIL(</span></span>
+<span id="L1438"><span class="lineNum">    1438</span>              :                     validateEmittedSourceWithDownstream(target, sourceArtifact, extensionTracker));</span>
+<span id="L1439"><span class="lineNum">    1439</span>              : </span>
+<span id="L1440"><span class="lineNum">    1440</span> <span class="tlaGNC">           1 :             outArtifact = sourceArtifact;</span></span>
+<span id="L1441"><span class="lineNum">    1441</span> <span class="tlaGNC">           1 :             return SLANG_OK;</span></span>
+<span id="L1442"><span class="lineNum">    1442</span>              :         }</span>
+<span id="L1443"><span class="lineNum">    1443</span>              :         break;</span>
+<span id="L1444"><span class="lineNum">    1444</span>              : </span>
+<span id="L1445"><span class="lineNum">    1445</span>              :     case CodeGenTarget::None:</span>
+<span id="L1446"><span class="lineNum">    1446</span>              :         // The user requested no output</span>
+<span id="L1447"><span class="lineNum">    1447</span>              :         return SLANG_OK;</span>
+<span id="L1448"><span class="lineNum">    1448</span>              : </span>
+<span id="L1449"><span class="lineNum">    1449</span>              :         // Note(tfoley): We currently hit this case when compiling the core module</span>
+<span id="L1450"><span class="lineNum">    1450</span>              :     case CodeGenTarget::Unknown:</span>
+<span id="L1451"><span class="lineNum">    1451</span>              :         return SLANG_OK;</span>
+<span id="L1452"><span class="lineNum">    1452</span>              : </span>
+<span id="L1453"><span class="lineNum">    1453</span>              :     default:</span>
+<span id="L1454"><span class="lineNum">    1454</span> <span class="tlaUNC">           0 :         SLANG_UNEXPECTED(&quot;unhandled code generation target&quot;);</span></span>
+<span id="L1455"><span class="lineNum">    1455</span>              :         break;</span>
+<span id="L1456"><span class="lineNum">    1456</span>              :     }</span>
+<span id="L1457"><span class="lineNum">    1457</span>              :     return SLANG_FAIL;</span>
+<span id="L1458"><span class="lineNum">    1458</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1459"><span class="lineNum">    1459</span>              : </span>
+<span id="L1460"><span class="lineNum">    1460</span>              : void CodeGenContext::_dumpIntermediateMaybeWithAssembly(IArtifact* artifact)</span>
+<span id="L1461"><span class="lineNum">    1461</span> <span class="tlaUNC">           0 : {</span></span>
+<span id="L1462"><span class="lineNum">    1462</span> <span class="tlaUNC">           0 :     _dumpIntermediate(artifact);</span></span>
+<span id="L1463"><span class="lineNum">    1463</span>              : </span>
+<span id="L1464"><span class="lineNum">    1464</span> <span class="tlaUNC">           0 :     ComPtr&lt;IArtifact&gt; assembly;</span></span>
+<span id="L1465"><span class="lineNum">    1465</span> <span class="tlaUNC">           0 :     ArtifactOutputUtil::maybeDisassemble(getSession(), artifact, nullptr, assembly);</span></span>
+<span id="L1466"><span class="lineNum">    1466</span>              : </span>
+<span id="L1467"><span class="lineNum">    1467</span> <span class="tlaUNC">           0 :     if (assembly)</span></span>
+<span id="L1468"><span class="lineNum">    1468</span>              :     {</span>
+<span id="L1469"><span class="lineNum">    1469</span> <span class="tlaUNC">           0 :         _dumpIntermediate(assembly);</span></span>
+<span id="L1470"><span class="lineNum">    1470</span>              :     }</span>
+<span id="L1471"><span class="lineNum">    1471</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1472"><span class="lineNum">    1472</span>              : </span>
+<span id="L1473"><span class="lineNum">    1473</span>              : void CodeGenContext::_dumpIntermediate(IArtifact* artifact)</span>
+<span id="L1474"><span class="lineNum">    1474</span> <span class="tlaUNC">           0 : {</span></span>
+<span id="L1475"><span class="lineNum">    1475</span> <span class="tlaUNC">           0 :     ComPtr&lt;ISlangBlob&gt; blob;</span></span>
+<span id="L1476"><span class="lineNum">    1476</span> <span class="tlaUNC">           0 :     if (SLANG_FAILED(artifact-&gt;loadBlob(ArtifactKeep::No, blob.writeRef())))</span></span>
+<span id="L1477"><span class="lineNum">    1477</span>              :     {</span>
+<span id="L1478"><span class="lineNum">    1478</span>              :         return;</span>
+<span id="L1479"><span class="lineNum">    1479</span>              :     }</span>
+<span id="L1480"><span class="lineNum">    1480</span> <span class="tlaUNC">           0 :     _dumpIntermediate(artifact-&gt;getDesc(), blob-&gt;getBufferPointer(), blob-&gt;getBufferSize());</span></span>
+<span id="L1481"><span class="lineNum">    1481</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1482"><span class="lineNum">    1482</span>              : </span>
+<span id="L1483"><span class="lineNum">    1483</span>              : void CodeGenContext::_dumpIntermediate(const ArtifactDesc&amp; desc, void const* data, size_t size)</span>
+<span id="L1484"><span class="lineNum">    1484</span> <span class="tlaUNC">           0 : {</span></span>
+<span id="L1485"><span class="lineNum">    1485</span>              :     // Try to generate a unique ID for the file to dump,</span>
+<span id="L1486"><span class="lineNum">    1486</span>              :     // even in cases where there might be multiple threads</span>
+<span id="L1487"><span class="lineNum">    1487</span>              :     // doing compilation.</span>
+<span id="L1488"><span class="lineNum">    1488</span>              :     //</span>
+<span id="L1489"><span class="lineNum">    1489</span>              :     // This is primarily a debugging aid, so we don&#x27;t</span>
+<span id="L1490"><span class="lineNum">    1490</span>              :     // really need/want to do anything too elaborate</span>
+<span id="L1491"><span class="lineNum">    1491</span>              : </span>
+<span id="L1492"><span class="lineNum">    1492</span>              :     static std::atomic&lt;uint32_t&gt; counter(0);</span>
+<span id="L1493"><span class="lineNum">    1493</span>              : </span>
+<span id="L1494"><span class="lineNum">    1494</span> <span class="tlaUNC">           0 :     const uint32_t id = ++counter;</span></span>
+<span id="L1495"><span class="lineNum">    1495</span>              : </span>
+<span id="L1496"><span class="lineNum">    1496</span>              :     // Just use the counter for the &#x27;base name&#x27;</span>
+<span id="L1497"><span class="lineNum">    1497</span> <span class="tlaUNC">           0 :     StringBuilder basename;</span></span>
+<span id="L1498"><span class="lineNum">    1498</span>              : </span>
+<span id="L1499"><span class="lineNum">    1499</span>              :     // Add the prefix</span>
+<span id="L1500"><span class="lineNum">    1500</span> <span class="tlaUNC">           0 :     basename &lt;&lt; getIntermediateDumpPrefix();</span></span>
+<span id="L1501"><span class="lineNum">    1501</span>              : </span>
+<span id="L1502"><span class="lineNum">    1502</span>              :     // Add the id</span>
+<span id="L1503"><span class="lineNum">    1503</span> <span class="tlaUNC">           0 :     basename &lt;&lt; int(id);</span></span>
+<span id="L1504"><span class="lineNum">    1504</span>              : </span>
+<span id="L1505"><span class="lineNum">    1505</span>              :     // Work out the filename based on the desc and the basename</span>
+<span id="L1506"><span class="lineNum">    1506</span> <span class="tlaUNC">           0 :     StringBuilder filename;</span></span>
+<span id="L1507"><span class="lineNum">    1507</span> <span class="tlaUNC">           0 :     ArtifactDescUtil::calcNameForDesc(desc, basename.getUnownedSlice(), filename);</span></span>
+<span id="L1508"><span class="lineNum">    1508</span>              : </span>
+<span id="L1509"><span class="lineNum">    1509</span>              :     // If didn&#x27;t produce a filename, use basename with .unknown extension</span>
+<span id="L1510"><span class="lineNum">    1510</span> <span class="tlaUNC">           0 :     if (filename.getLength() == 0)</span></span>
+<span id="L1511"><span class="lineNum">    1511</span>              :     {</span>
+<span id="L1512"><span class="lineNum">    1512</span> <span class="tlaUNC">           0 :         filename = basename;</span></span>
+<span id="L1513"><span class="lineNum">    1513</span> <span class="tlaUNC">           0 :         filename &lt;&lt; &quot;.unknown&quot;;</span></span>
+<span id="L1514"><span class="lineNum">    1514</span>              :     }</span>
+<span id="L1515"><span class="lineNum">    1515</span>              : </span>
+<span id="L1516"><span class="lineNum">    1516</span>              :     // Write to a file</span>
+<span id="L1517"><span class="lineNum">    1517</span> <span class="tlaUNC">           0 :     ArtifactOutputUtil::writeToFile(desc, data, size, filename);</span></span>
+<span id="L1518"><span class="lineNum">    1518</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1519"><span class="lineNum">    1519</span>              : </span>
+<span id="L1520"><span class="lineNum">    1520</span>              : void CodeGenContext::maybeDumpIntermediate(IArtifact* artifact)</span>
+<span id="L1521"><span class="lineNum">    1521</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1522"><span class="lineNum">    1522</span> <span class="tlaGNC">           1 :     if (!shouldDumpIntermediates())</span></span>
+<span id="L1523"><span class="lineNum">    1523</span>              :         return;</span>
+<span id="L1524"><span class="lineNum">    1524</span>              : </span>
 <span id="L1525"><span class="lineNum">    1525</span>              : </span>
-<span id="L1526"><span class="lineNum">    1526</span>              : </span>
-<span id="L1527"><span class="lineNum">    1527</span> <span class="tlaUNC">           0 :     _dumpIntermediateMaybeWithAssembly(artifact);</span></span>
-<span id="L1528"><span class="lineNum">    1528</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1529"><span class="lineNum">    1529</span>              : </span>
-<span id="L1530"><span class="lineNum">    1530</span>              : IRDumpOptions CodeGenContext::getIRDumpOptions()</span>
-<span id="L1531"><span class="lineNum">    1531</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1532"><span class="lineNum">    1532</span> <span class="tlaGNC">           1 :     if (auto endToEndReq = isEndToEndCompile())</span></span>
-<span id="L1533"><span class="lineNum">    1533</span>              :     {</span>
-<span id="L1534"><span class="lineNum">    1534</span> <span class="tlaGNC">           1 :         return endToEndReq-&gt;getFrontEndReq()-&gt;m_irDumpOptions;</span></span>
-<span id="L1535"><span class="lineNum">    1535</span>              :     }</span>
-<span id="L1536"><span class="lineNum">    1536</span> <span class="tlaGNC">           1 :     return IRDumpOptions();</span></span>
-<span id="L1537"><span class="lineNum">    1537</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1538"><span class="lineNum">    1538</span>              : </span>
-<span id="L1539"><span class="lineNum">    1539</span>              : bool CodeGenContext::shouldValidateIR()</span>
-<span id="L1540"><span class="lineNum">    1540</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1541"><span class="lineNum">    1541</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(CompilerOptionName::ValidateIr);</span></span>
-<span id="L1542"><span class="lineNum">    1542</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1543"><span class="lineNum">    1543</span>              : </span>
-<span id="L1544"><span class="lineNum">    1544</span>              : bool CodeGenContext::shouldSkipSPIRVValidation()</span>
-<span id="L1545"><span class="lineNum">    1545</span> <span class="tlaUNC">           0 : {</span></span>
-<span id="L1546"><span class="lineNum">    1546</span> <span class="tlaUNC">           0 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
-<span id="L1547"><span class="lineNum">    1547</span>              :         CompilerOptionName::SkipSPIRVValidation);</span>
-<span id="L1548"><span class="lineNum">    1548</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1549"><span class="lineNum">    1549</span>              : </span>
-<span id="L1550"><span class="lineNum">    1550</span>              : bool CodeGenContext::shouldValidateWithDownstreamCompiler()</span>
-<span id="L1551"><span class="lineNum">    1551</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1552"><span class="lineNum">    1552</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
-<span id="L1553"><span class="lineNum">    1553</span>              :         CompilerOptionName::ValidateWithDownstreamCompiler);</span>
-<span id="L1554"><span class="lineNum">    1554</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1555"><span class="lineNum">    1555</span>              : </span>
-<span id="L1556"><span class="lineNum">    1556</span>              : bool CodeGenContext::shouldDumpIR()</span>
-<span id="L1557"><span class="lineNum">    1557</span> <span class="tlaUNC">           0 : {</span></span>
-<span id="L1558"><span class="lineNum">    1558</span> <span class="tlaUNC">           0 :     return getTargetProgram()-&gt;getOptionSet().shouldDumpIR();</span></span>
-<span id="L1559"><span class="lineNum">    1559</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1560"><span class="lineNum">    1560</span>              : </span>
-<span id="L1561"><span class="lineNum">    1561</span>              : bool CodeGenContext::shouldSkipDownstreamLinking()</span>
-<span id="L1562"><span class="lineNum">    1562</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1563"><span class="lineNum">    1563</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
-<span id="L1564"><span class="lineNum">    1564</span>              :         CompilerOptionName::SkipDownstreamLinking);</span>
-<span id="L1565"><span class="lineNum">    1565</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1566"><span class="lineNum">    1566</span>              : </span>
-<span id="L1567"><span class="lineNum">    1567</span>              : bool CodeGenContext::shouldReportCheckpointIntermediates()</span>
-<span id="L1568"><span class="lineNum">    1568</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1569"><span class="lineNum">    1569</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
-<span id="L1570"><span class="lineNum">    1570</span>              :         CompilerOptionName::ReportCheckpointIntermediates);</span>
-<span id="L1571"><span class="lineNum">    1571</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1572"><span class="lineNum">    1572</span>              : </span>
-<span id="L1573"><span class="lineNum">    1573</span>              : bool CodeGenContext::shouldReportDynamicDispatchSites()</span>
-<span id="L1574"><span class="lineNum">    1574</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1575"><span class="lineNum">    1575</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
-<span id="L1576"><span class="lineNum">    1576</span>              :         CompilerOptionName::ReportDynamicDispatchSites);</span>
-<span id="L1577"><span class="lineNum">    1577</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1578"><span class="lineNum">    1578</span>              : </span>
-<span id="L1579"><span class="lineNum">    1579</span>              : bool CodeGenContext::shouldTraceCoverage()</span>
-<span id="L1580"><span class="lineNum">    1580</span> <span class="tlaUNC">           0 : {</span></span>
-<span id="L1581"><span class="lineNum">    1581</span> <span class="tlaUNC">           0 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(CompilerOptionName::TraceCoverage);</span></span>
-<span id="L1582"><span class="lineNum">    1582</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1583"><span class="lineNum">    1583</span>              : </span>
-<span id="L1584"><span class="lineNum">    1584</span>              : bool CodeGenContext::shouldTraceAnyCoverage()</span>
-<span id="L1585"><span class="lineNum">    1585</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1586"><span class="lineNum">    1586</span> <span class="tlaGNC">           1 :     auto&amp; optionSet = getTargetProgram()-&gt;getOptionSet();</span></span>
-<span id="L1587"><span class="lineNum">    1587</span> <span class="tlaGNC">           1 :     return optionSet.getBoolOption(CompilerOptionName::TraceCoverage) ||</span></span>
-<span id="L1588"><span class="lineNum">    1588</span>              :            optionSet.getBoolOption(CompilerOptionName::TraceFunctionCoverage) ||</span>
-<span id="L1589"><span class="lineNum">    1589</span>              :            optionSet.getBoolOption(CompilerOptionName::TraceBranchCoverage);</span>
-<span id="L1590"><span class="lineNum">    1590</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1591"><span class="lineNum">    1591</span>              : </span>
-<span id="L1592"><span class="lineNum">    1592</span>              : bool CodeGenContext::shouldDumpIntermediates()</span>
-<span id="L1593"><span class="lineNum">    1593</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1594"><span class="lineNum">    1594</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().shouldDumpIntermediates();</span></span>
-<span id="L1595"><span class="lineNum">    1595</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1596"><span class="lineNum">    1596</span>              : </span>
-<span id="L1597"><span class="lineNum">    1597</span>              : bool CodeGenContext::shouldTrackLiveness()</span>
-<span id="L1598"><span class="lineNum">    1598</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1599"><span class="lineNum">    1599</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(CompilerOptionName::TrackLiveness);</span></span>
-<span id="L1600"><span class="lineNum">    1600</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1601"><span class="lineNum">    1601</span>              : </span>
-<span id="L1602"><span class="lineNum">    1602</span>              : String CodeGenContext::getIntermediateDumpPrefix()</span>
-<span id="L1603"><span class="lineNum">    1603</span> <span class="tlaUNC">           0 : {</span></span>
-<span id="L1604"><span class="lineNum">    1604</span> <span class="tlaUNC">           0 :     return getTargetProgram()-&gt;getOptionSet().getStringOption(</span></span>
-<span id="L1605"><span class="lineNum">    1605</span>              :         CompilerOptionName::DumpIntermediatePrefix);</span>
-<span id="L1606"><span class="lineNum">    1606</span> <span class="tlaUNC">           0 : }</span></span>
-<span id="L1607"><span class="lineNum">    1607</span>              : </span>
-<span id="L1608"><span class="lineNum">    1608</span>              : bool CodeGenContext::getUseUnknownImageFormatAsDefault()</span>
-<span id="L1609"><span class="lineNum">    1609</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1610"><span class="lineNum">    1610</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
-<span id="L1611"><span class="lineNum">    1611</span>              :         CompilerOptionName::DefaultImageFormatUnknown);</span>
-<span id="L1612"><span class="lineNum">    1612</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1613"><span class="lineNum">    1613</span>              : </span>
-<span id="L1614"><span class="lineNum">    1614</span>              : bool CodeGenContext::isSpecializationDisabled()</span>
-<span id="L1615"><span class="lineNum">    1615</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1616"><span class="lineNum">    1616</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
-<span id="L1617"><span class="lineNum">    1617</span>              :         CompilerOptionName::DisableSpecialization);</span>
-<span id="L1618"><span class="lineNum">    1618</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1619"><span class="lineNum">    1619</span>              : </span>
-<span id="L1620"><span class="lineNum">    1620</span>              : SlangResult CodeGenContext::requireTranslationUnitSourceFiles()</span>
-<span id="L1621"><span class="lineNum">    1621</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L1622"><span class="lineNum">    1622</span> <span class="tlaGNC">           1 :     if (auto endToEndReq = isPassThroughEnabled())</span></span>
-<span id="L1623"><span class="lineNum">    1623</span>              :     {</span>
-<span id="L1624"><span class="lineNum">    1624</span> <span class="tlaGNC">           1 :         for (auto entryPointIndex : getEntryPointIndices())</span></span>
-<span id="L1625"><span class="lineNum">    1625</span>              :         {</span>
-<span id="L1626"><span class="lineNum">    1626</span> <span class="tlaGNC">           1 :             auto translationUnit = getPassThroughTranslationUnit(endToEndReq, entryPointIndex);</span></span>
-<span id="L1627"><span class="lineNum">    1627</span>              :             SLANG_ASSERT(translationUnit);</span>
-<span id="L1628"><span class="lineNum">    1628</span>              :             /// Make sure we have the source files</span>
-<span id="L1629"><span class="lineNum">    1629</span> <span class="tlaGNC">           1 :             SLANG_RETURN_ON_FAIL(translationUnit-&gt;requireSourceFiles());</span></span>
-<span id="L1630"><span class="lineNum">    1630</span>              :         }</span>
-<span id="L1631"><span class="lineNum">    1631</span>              :     }</span>
-<span id="L1632"><span class="lineNum">    1632</span>              : </span>
-<span id="L1633"><span class="lineNum">    1633</span> <span class="tlaGNC">           1 :     return SLANG_OK;</span></span>
-<span id="L1634"><span class="lineNum">    1634</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L1635"><span class="lineNum">    1635</span>              : </span>
-<span id="L1636"><span class="lineNum">    1636</span>              : } // namespace Slang</span>
+<span id="L1526"><span class="lineNum">    1526</span> <span class="tlaUNC">           0 :     _dumpIntermediateMaybeWithAssembly(artifact);</span></span>
+<span id="L1527"><span class="lineNum">    1527</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1528"><span class="lineNum">    1528</span>              : </span>
+<span id="L1529"><span class="lineNum">    1529</span>              : IRDumpOptions CodeGenContext::getIRDumpOptions()</span>
+<span id="L1530"><span class="lineNum">    1530</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1531"><span class="lineNum">    1531</span> <span class="tlaGNC">           1 :     if (auto endToEndReq = isEndToEndCompile())</span></span>
+<span id="L1532"><span class="lineNum">    1532</span>              :     {</span>
+<span id="L1533"><span class="lineNum">    1533</span> <span class="tlaGNC">           1 :         return endToEndReq-&gt;getFrontEndReq()-&gt;m_irDumpOptions;</span></span>
+<span id="L1534"><span class="lineNum">    1534</span>              :     }</span>
+<span id="L1535"><span class="lineNum">    1535</span> <span class="tlaGNC">           1 :     return IRDumpOptions();</span></span>
+<span id="L1536"><span class="lineNum">    1536</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1537"><span class="lineNum">    1537</span>              : </span>
+<span id="L1538"><span class="lineNum">    1538</span>              : bool CodeGenContext::shouldValidateIR()</span>
+<span id="L1539"><span class="lineNum">    1539</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1540"><span class="lineNum">    1540</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(CompilerOptionName::ValidateIr);</span></span>
+<span id="L1541"><span class="lineNum">    1541</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1542"><span class="lineNum">    1542</span>              : </span>
+<span id="L1543"><span class="lineNum">    1543</span>              : bool CodeGenContext::shouldSkipSPIRVValidation()</span>
+<span id="L1544"><span class="lineNum">    1544</span> <span class="tlaUNC">           0 : {</span></span>
+<span id="L1545"><span class="lineNum">    1545</span> <span class="tlaUNC">           0 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
+<span id="L1546"><span class="lineNum">    1546</span>              :         CompilerOptionName::SkipSPIRVValidation);</span>
+<span id="L1547"><span class="lineNum">    1547</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1548"><span class="lineNum">    1548</span>              : </span>
+<span id="L1549"><span class="lineNum">    1549</span>              : bool CodeGenContext::shouldValidateWithDownstreamCompiler()</span>
+<span id="L1550"><span class="lineNum">    1550</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1551"><span class="lineNum">    1551</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
+<span id="L1552"><span class="lineNum">    1552</span>              :         CompilerOptionName::ValidateWithDownstreamCompiler);</span>
+<span id="L1553"><span class="lineNum">    1553</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1554"><span class="lineNum">    1554</span>              : </span>
+<span id="L1555"><span class="lineNum">    1555</span>              : bool CodeGenContext::shouldDumpIR()</span>
+<span id="L1556"><span class="lineNum">    1556</span> <span class="tlaUNC">           0 : {</span></span>
+<span id="L1557"><span class="lineNum">    1557</span> <span class="tlaUNC">           0 :     return getTargetProgram()-&gt;getOptionSet().shouldDumpIR();</span></span>
+<span id="L1558"><span class="lineNum">    1558</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1559"><span class="lineNum">    1559</span>              : </span>
+<span id="L1560"><span class="lineNum">    1560</span>              : bool CodeGenContext::shouldSkipDownstreamLinking()</span>
+<span id="L1561"><span class="lineNum">    1561</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1562"><span class="lineNum">    1562</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
+<span id="L1563"><span class="lineNum">    1563</span>              :         CompilerOptionName::SkipDownstreamLinking);</span>
+<span id="L1564"><span class="lineNum">    1564</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1565"><span class="lineNum">    1565</span>              : </span>
+<span id="L1566"><span class="lineNum">    1566</span>              : bool CodeGenContext::shouldReportCheckpointIntermediates()</span>
+<span id="L1567"><span class="lineNum">    1567</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1568"><span class="lineNum">    1568</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
+<span id="L1569"><span class="lineNum">    1569</span>              :         CompilerOptionName::ReportCheckpointIntermediates);</span>
+<span id="L1570"><span class="lineNum">    1570</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1571"><span class="lineNum">    1571</span>              : </span>
+<span id="L1572"><span class="lineNum">    1572</span>              : bool CodeGenContext::shouldReportDynamicDispatchSites()</span>
+<span id="L1573"><span class="lineNum">    1573</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1574"><span class="lineNum">    1574</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
+<span id="L1575"><span class="lineNum">    1575</span>              :         CompilerOptionName::ReportDynamicDispatchSites);</span>
+<span id="L1576"><span class="lineNum">    1576</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1577"><span class="lineNum">    1577</span>              : </span>
+<span id="L1578"><span class="lineNum">    1578</span>              : bool CodeGenContext::shouldTraceCoverage()</span>
+<span id="L1579"><span class="lineNum">    1579</span> <span class="tlaUNC">           0 : {</span></span>
+<span id="L1580"><span class="lineNum">    1580</span> <span class="tlaUNC">           0 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(CompilerOptionName::TraceCoverage);</span></span>
+<span id="L1581"><span class="lineNum">    1581</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1582"><span class="lineNum">    1582</span>              : </span>
+<span id="L1583"><span class="lineNum">    1583</span>              : bool CodeGenContext::shouldTraceAnyCoverage()</span>
+<span id="L1584"><span class="lineNum">    1584</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1585"><span class="lineNum">    1585</span> <span class="tlaGNC">           1 :     auto&amp; optionSet = getTargetProgram()-&gt;getOptionSet();</span></span>
+<span id="L1586"><span class="lineNum">    1586</span> <span class="tlaGNC">           1 :     return optionSet.getBoolOption(CompilerOptionName::TraceCoverage) ||</span></span>
+<span id="L1587"><span class="lineNum">    1587</span>              :            optionSet.getBoolOption(CompilerOptionName::TraceFunctionCoverage) ||</span>
+<span id="L1588"><span class="lineNum">    1588</span>              :            optionSet.getBoolOption(CompilerOptionName::TraceBranchCoverage);</span>
+<span id="L1589"><span class="lineNum">    1589</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1590"><span class="lineNum">    1590</span>              : </span>
+<span id="L1591"><span class="lineNum">    1591</span>              : bool CodeGenContext::shouldDumpIntermediates()</span>
+<span id="L1592"><span class="lineNum">    1592</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1593"><span class="lineNum">    1593</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().shouldDumpIntermediates();</span></span>
+<span id="L1594"><span class="lineNum">    1594</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1595"><span class="lineNum">    1595</span>              : </span>
+<span id="L1596"><span class="lineNum">    1596</span>              : bool CodeGenContext::shouldTrackLiveness()</span>
+<span id="L1597"><span class="lineNum">    1597</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1598"><span class="lineNum">    1598</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(CompilerOptionName::TrackLiveness);</span></span>
+<span id="L1599"><span class="lineNum">    1599</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1600"><span class="lineNum">    1600</span>              : </span>
+<span id="L1601"><span class="lineNum">    1601</span>              : String CodeGenContext::getIntermediateDumpPrefix()</span>
+<span id="L1602"><span class="lineNum">    1602</span> <span class="tlaUNC">           0 : {</span></span>
+<span id="L1603"><span class="lineNum">    1603</span> <span class="tlaUNC">           0 :     return getTargetProgram()-&gt;getOptionSet().getStringOption(</span></span>
+<span id="L1604"><span class="lineNum">    1604</span>              :         CompilerOptionName::DumpIntermediatePrefix);</span>
+<span id="L1605"><span class="lineNum">    1605</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L1606"><span class="lineNum">    1606</span>              : </span>
+<span id="L1607"><span class="lineNum">    1607</span>              : bool CodeGenContext::getUseUnknownImageFormatAsDefault()</span>
+<span id="L1608"><span class="lineNum">    1608</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1609"><span class="lineNum">    1609</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
+<span id="L1610"><span class="lineNum">    1610</span>              :         CompilerOptionName::DefaultImageFormatUnknown);</span>
+<span id="L1611"><span class="lineNum">    1611</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1612"><span class="lineNum">    1612</span>              : </span>
+<span id="L1613"><span class="lineNum">    1613</span>              : bool CodeGenContext::isSpecializationDisabled()</span>
+<span id="L1614"><span class="lineNum">    1614</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1615"><span class="lineNum">    1615</span> <span class="tlaGNC">           1 :     return getTargetProgram()-&gt;getOptionSet().getBoolOption(</span></span>
+<span id="L1616"><span class="lineNum">    1616</span>              :         CompilerOptionName::DisableSpecialization);</span>
+<span id="L1617"><span class="lineNum">    1617</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1618"><span class="lineNum">    1618</span>              : </span>
+<span id="L1619"><span class="lineNum">    1619</span>              : SlangResult CodeGenContext::requireTranslationUnitSourceFiles()</span>
+<span id="L1620"><span class="lineNum">    1620</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L1621"><span class="lineNum">    1621</span> <span class="tlaGNC">           1 :     if (auto endToEndReq = isPassThroughEnabled())</span></span>
+<span id="L1622"><span class="lineNum">    1622</span>              :     {</span>
+<span id="L1623"><span class="lineNum">    1623</span> <span class="tlaGNC">           1 :         for (auto entryPointIndex : getEntryPointIndices())</span></span>
+<span id="L1624"><span class="lineNum">    1624</span>              :         {</span>
+<span id="L1625"><span class="lineNum">    1625</span> <span class="tlaGNC">           1 :             auto translationUnit = getPassThroughTranslationUnit(endToEndReq, entryPointIndex);</span></span>
+<span id="L1626"><span class="lineNum">    1626</span>              :             SLANG_ASSERT(translationUnit);</span>
+<span id="L1627"><span class="lineNum">    1627</span>              :             /// Make sure we have the source files</span>
+<span id="L1628"><span class="lineNum">    1628</span> <span class="tlaGNC">           1 :             SLANG_RETURN_ON_FAIL(translationUnit-&gt;requireSourceFiles());</span></span>
+<span id="L1629"><span class="lineNum">    1629</span>              :         }</span>
+<span id="L1630"><span class="lineNum">    1630</span>              :     }</span>
+<span id="L1631"><span class="lineNum">    1631</span>              : </span>
+<span id="L1632"><span class="lineNum">    1632</span> <span class="tlaGNC">           1 :     return SLANG_OK;</span></span>
+<span id="L1633"><span class="lineNum">    1633</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L1634"><span class="lineNum">    1634</span>              : </span>
+<span id="L1635"><span class="lineNum">    1635</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
