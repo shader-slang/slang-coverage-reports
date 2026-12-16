@@ -254,15 +254,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-15 16:36:17 UTC</td>
+      <td class="headerValue">2026-12-16 07:10:27 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
     <div class="metricCard">
       <span class="metricLabel">Lines</span>
-      <span class="metricValue">93.9&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:93.9%;background-color:hsl(111, 70%, 50%)"></div></div>
-      <span class="metricCounts">77 / 82</span>
+      <span class="metricValue">94.3&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:94.3%;background-color:hsl(111, 70%, 50%)"></div></div>
+      <span class="metricCounts">83 / 88</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -496,185 +496,205 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">           1 :                 orderedFields.add(field);</span></span>
 <span id="L224"><span class="lineNum">     224</span>              :         }</span>
 <span id="L225"><span class="lineNum">     225</span>              : </span>
-<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">           1 :         for (auto fieldLayoutAttr : orderedFields)</span></span>
-<span id="L227"><span class="lineNum">     227</span>              :         {</span>
-<span id="L228"><span class="lineNum">     228</span>              :             // We expect the IR layout pass to have encoded field per-field</span>
-<span id="L229"><span class="lineNum">     229</span>              :             // layout so that the &quot;key&quot; for the field is the corresponding</span>
-<span id="L230"><span class="lineNum">     230</span>              :             // global shader parameter.</span>
-<span id="L231"><span class="lineNum">     231</span>              : </span>
-<span id="L232"><span class="lineNum">     232</span>              :             // Save the original global param before replacement.</span>
-<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           1 :             auto globalParam = _getGlobalParamFromLayoutFieldKey(fieldLayoutAttr-&gt;getFieldKey());</span></span>
-<span id="L234"><span class="lineNum">     234</span>              : </span>
-<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           1 :             auto globalParamLayout = fieldLayoutAttr-&gt;getLayout();</span></span>
+<span id="L226"><span class="lineNum">     226</span>              :         // A specialization constant that the target represents as an ordinary uniform takes its</span>
+<span id="L227"><span class="lineNum">     227</span>              :         // value from the buffer, so its default value has no use from here on. We remove the</span>
+<span id="L228"><span class="lineNum">     228</span>              :         // default values before we replace the uses of any parameter, because the default value</span>
+<span id="L229"><span class="lineNum">     229</span>              :         // of one constant can use another, as in `const int b = a ? 5 : 6;`, and the field that</span>
+<span id="L230"><span class="lineNum">     230</span>              :         // stands in for `b` cannot refer to a value loaded from the field that stands in for `a`.</span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           1 :         for (auto fieldLayoutAttr : orderedFields)</span></span>
+<span id="L232"><span class="lineNum">     232</span>              :         {</span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           1 :             auto typeLayout = fieldLayoutAttr-&gt;getLayout()-&gt;getTypeLayout();</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           1 :             if (!typeLayout-&gt;findSizeAttr(LayoutResourceKind::Uniform))</span></span>
+<span id="L235"><span class="lineNum">     235</span>              :                 continue;</span>
 <span id="L236"><span class="lineNum">     236</span>              : </span>
-<span id="L237"><span class="lineNum">     237</span>              :             // Set insert position to a valid instruction under the global parent scope so we can</span>
-<span id="L238"><span class="lineNum">     238</span>              :             // create struct keys.</span>
-<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">           1 :             builder-&gt;setInsertAfter(fieldLayoutAttr-&gt;getFieldKey());</span></span>
-<span id="L240"><span class="lineNum">     240</span>              : </span>
-<span id="L241"><span class="lineNum">     241</span>              :             // This global parameter needs to be turned into a field of the global</span>
-<span id="L242"><span class="lineNum">     242</span>              :             // parameter structure type, and that field will need a key.</span>
-<span id="L243"><span class="lineNum">     243</span>              :             //</span>
-<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">           1 :             auto fieldKey = builder-&gt;createStructKey();</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">           1 :             auto globalParam = _getGlobalParamFromLayoutFieldKey(fieldLayoutAttr-&gt;getFieldKey());</span></span>
+<span id="L238"><span class="lineNum">     238</span>              :             SLANG_ASSERT(globalParam);</span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">           1 :             if (auto defaultValueDecoration =</span></span>
+<span id="L240"><span class="lineNum">     240</span>              :                     globalParam-&gt;findDecoration&lt;IRDefaultValueDecoration&gt;())</span>
+<span id="L241"><span class="lineNum">     241</span>              :             {</span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">           1 :                 defaultValueDecoration-&gt;removeAndDeallocate();</span></span>
+<span id="L243"><span class="lineNum">     243</span>              :             }</span>
+<span id="L244"><span class="lineNum">     244</span>              :         }</span>
 <span id="L245"><span class="lineNum">     245</span>              : </span>
-<span id="L246"><span class="lineNum">     246</span>              :             // In order to make sure that the existing IR layout information for</span>
-<span id="L247"><span class="lineNum">     247</span>              :             // the global scope remains valid, we will swap out the key in the</span>
-<span id="L248"><span class="lineNum">     248</span>              :             // per-field layout information to reference the key we created</span>
-<span id="L249"><span class="lineNum">     249</span>              :             // instead of the existing parameter (which we will be removing).</span>
-<span id="L250"><span class="lineNum">     250</span>              :             //</span>
-<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">           1 :             fieldLayoutAttr = as&lt;IRStructFieldLayoutAttr&gt;(</span></span>
-<span id="L252"><span class="lineNum">     252</span>              :                 builder-&gt;replaceOperand(fieldLayoutAttr-&gt;getOperands(), fieldKey));</span>
-<span id="L253"><span class="lineNum">     253</span>              : </span>
-<span id="L254"><span class="lineNum">     254</span>              :             // If the given parameter doesn&#x27;t contribute to uniform/ordinary usage, then</span>
-<span id="L255"><span class="lineNum">     255</span>              :             // we can safely leave it at the global scope and potentially avoid a lot</span>
-<span id="L256"><span class="lineNum">     256</span>              :             // of complications that might otherwise arise (that is, we don&#x27;t need to worry</span>
-<span id="L257"><span class="lineNum">     257</span>              :             // about downstream passes that might have worked for a simple global parameter,</span>
-<span id="L258"><span class="lineNum">     258</span>              :             // but that would not work for one nested inside a structure.</span>
-<span id="L259"><span class="lineNum">     259</span>              :             //</span>
-<span id="L260"><span class="lineNum">     260</span>              :             // TODO: It would be more consistent and robust to *always* wrap up</span>
-<span id="L261"><span class="lineNum">     261</span>              :             // these global parameters appropriately, and ensure that all the downstream</span>
-<span id="L262"><span class="lineNum">     262</span>              :             // passes can handle that case, since they would need to do so in general.</span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">           1 :         for (auto fieldLayoutAttr : orderedFields)</span></span>
+<span id="L247"><span class="lineNum">     247</span>              :         {</span>
+<span id="L248"><span class="lineNum">     248</span>              :             // We expect the IR layout pass to have encoded field per-field</span>
+<span id="L249"><span class="lineNum">     249</span>              :             // layout so that the &quot;key&quot; for the field is the corresponding</span>
+<span id="L250"><span class="lineNum">     250</span>              :             // global shader parameter.</span>
+<span id="L251"><span class="lineNum">     251</span>              : </span>
+<span id="L252"><span class="lineNum">     252</span>              :             // Save the original global param before replacement.</span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">           1 :             auto globalParam = _getGlobalParamFromLayoutFieldKey(fieldLayoutAttr-&gt;getFieldKey());</span></span>
+<span id="L254"><span class="lineNum">     254</span>              : </span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">           1 :             auto globalParamLayout = fieldLayoutAttr-&gt;getLayout();</span></span>
+<span id="L256"><span class="lineNum">     256</span>              : </span>
+<span id="L257"><span class="lineNum">     257</span>              :             // Set insert position to a valid instruction under the global parent scope so we can</span>
+<span id="L258"><span class="lineNum">     258</span>              :             // create struct keys.</span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">           1 :             builder-&gt;setInsertAfter(fieldLayoutAttr-&gt;getFieldKey());</span></span>
+<span id="L260"><span class="lineNum">     260</span>              : </span>
+<span id="L261"><span class="lineNum">     261</span>              :             // This global parameter needs to be turned into a field of the global</span>
+<span id="L262"><span class="lineNum">     262</span>              :             // parameter structure type, and that field will need a key.</span>
 <span id="L263"><span class="lineNum">     263</span>              :             //</span>
-<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           1 :             if (!globalParamLayout-&gt;getTypeLayout()-&gt;findSizeAttr(LayoutResourceKind::Uniform))</span></span>
-<span id="L265"><span class="lineNum">     265</span>              :                 continue;</span>
-<span id="L266"><span class="lineNum">     266</span>              : </span>
-<span id="L267"><span class="lineNum">     267</span>              :             SLANG_ASSERT(globalParam);</span>
-<span id="L268"><span class="lineNum">     268</span>              : </span>
-<span id="L269"><span class="lineNum">     269</span>              :             // The new structure field will need to have whatever decorations</span>
-<span id="L270"><span class="lineNum">     270</span>              :             // had been put on the global parameter (notably including any name hint)</span>
-<span id="L271"><span class="lineNum">     271</span>              :             //</span>
-<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">           1 :             globalParam-&gt;transferDecorationsTo(fieldKey);</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           1 :             auto fieldKey = builder-&gt;createStructKey();</span></span>
+<span id="L265"><span class="lineNum">     265</span>              : </span>
+<span id="L266"><span class="lineNum">     266</span>              :             // In order to make sure that the existing IR layout information for</span>
+<span id="L267"><span class="lineNum">     267</span>              :             // the global scope remains valid, we will swap out the key in the</span>
+<span id="L268"><span class="lineNum">     268</span>              :             // per-field layout information to reference the key we created</span>
+<span id="L269"><span class="lineNum">     269</span>              :             // instead of the existing parameter (which we will be removing).</span>
+<span id="L270"><span class="lineNum">     270</span>              :             //</span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">           1 :             fieldLayoutAttr = as&lt;IRStructFieldLayoutAttr&gt;(</span></span>
+<span id="L272"><span class="lineNum">     272</span>              :                 builder-&gt;replaceOperand(fieldLayoutAttr-&gt;getOperands(), fieldKey));</span>
 <span id="L273"><span class="lineNum">     273</span>              : </span>
-<span id="L274"><span class="lineNum">     274</span>              :             // Now we can add a field to the `GlobalParams` type that</span>
-<span id="L275"><span class="lineNum">     275</span>              :             // will stand in for the parameter: it will have the key we</span>
-<span id="L276"><span class="lineNum">     276</span>              :             // just generated, and the type of the original parameter.</span>
-<span id="L277"><span class="lineNum">     277</span>              :             //</span>
-<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">           1 :             auto globalParamType = globalParam-&gt;getFullType();</span></span>
-<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1 :             builder-&gt;createStructField(wrapperStructType, fieldKey, globalParamType);</span></span>
-<span id="L280"><span class="lineNum">     280</span>              : </span>
-<span id="L281"><span class="lineNum">     281</span>              :             // Next we need to replace the uses of the parameter will</span>
-<span id="L282"><span class="lineNum">     282</span>              :             // logic to extract the appropriate field from the aggregated</span>
-<span id="L283"><span class="lineNum">     283</span>              :             // parameter.</span>
-<span id="L284"><span class="lineNum">     284</span>              :             //</span>
-<span id="L285"><span class="lineNum">     285</span>              :             // Unlike trivial cases that can work with `replaceAllUsesWith`,</span>
-<span id="L286"><span class="lineNum">     286</span>              :             // we are going to need to different code for each use, and that</span>
-<span id="L287"><span class="lineNum">     287</span>              :             // potentially puts us in the bad case of modifying the use-def</span>
-<span id="L288"><span class="lineNum">     288</span>              :             // information while also iterating it.</span>
-<span id="L289"><span class="lineNum">     289</span>              :             //</span>
-<span id="L290"><span class="lineNum">     290</span>              :             // To worka around the problem, we will make a copy of the list of</span>
-<span id="L291"><span class="lineNum">     291</span>              :             // uses and work with that instead.</span>
-<span id="L292"><span class="lineNum">     292</span>              :             //</span>
-<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">           1 :             List&lt;IRUse*&gt; uses;</span></span>
-<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">           1 :             for (auto use = globalParam-&gt;firstUse; use; use = use-&gt;nextUse)</span></span>
-<span id="L295"><span class="lineNum">     295</span>              :             {</span>
-<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">           1 :                 uses.add(use);</span></span>
-<span id="L297"><span class="lineNum">     297</span>              :             }</span>
-<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">           1 :             for (auto use : uses)</span></span>
-<span id="L299"><span class="lineNum">     299</span>              :             {</span>
-<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">           1 :                 auto user = use-&gt;user;</span></span>
-<span id="L301"><span class="lineNum">     301</span>              : </span>
-<span id="L302"><span class="lineNum">     302</span>              :                 // There is an annoying gotcha here, in that we are using</span>
-<span id="L303"><span class="lineNum">     303</span>              :                 // global shader parameters themselves (the `IRGlobalParam`s)</span>
-<span id="L304"><span class="lineNum">     304</span>              :                 // to represent their &quot;keys&quot; in the layout objects that</span>
-<span id="L305"><span class="lineNum">     305</span>              :                 // represent the layout of the global scope.</span>
-<span id="L306"><span class="lineNum">     306</span>              :                 //</span>
-<span id="L307"><span class="lineNum">     307</span>              :                 // We don&#x27;t want to replace the reference to the global</span>
-<span id="L308"><span class="lineNum">     308</span>              :                 // parameter in one of these layouts with a reference</span>
-<span id="L309"><span class="lineNum">     309</span>              :                 // to a field of our new collected parameter, and instead</span>
-<span id="L310"><span class="lineNum">     310</span>              :                 // want to replace such a reference with the key for that</span>
-<span id="L311"><span class="lineNum">     311</span>              :                 // field.</span>
-<span id="L312"><span class="lineNum">     312</span>              :                 //</span>
-<span id="L313"><span class="lineNum">     313</span>              :                 // TODO: We should probably be assigning keys to global</span>
-<span id="L314"><span class="lineNum">     314</span>              :                 // parameters, and using those keys in the layout instructions</span>
-<span id="L315"><span class="lineNum">     315</span>              :                 // instead of directly using the parameters. The parameters</span>
-<span id="L316"><span class="lineNum">     316</span>              :                 // could then have a decoration to assocaite them with their</span>
-<span id="L317"><span class="lineNum">     317</span>              :                 // key.</span>
-<span id="L318"><span class="lineNum">     318</span>              :                 //</span>
-<span id="L319"><span class="lineNum">     319</span>              :                 // TODO: Alternatively, we could considering doing this</span>
-<span id="L320"><span class="lineNum">     320</span>              :                 // kind of collection work earlier, on a per-module basis,</span>
-<span id="L321"><span class="lineNum">     321</span>              :                 // so that we don&#x27;t need to perform collection as a back-end step.</span>
-<span id="L322"><span class="lineNum">     322</span>              :                 // (Note that the main sticking point there is explicit layout</span>
-<span id="L323"><span class="lineNum">     323</span>              :                 // markers on global parameters, that stop the entire parameter</span>
-<span id="L324"><span class="lineNum">     324</span>              :                 // range for a module from being contiguous).</span>
-<span id="L325"><span class="lineNum">     325</span>              :                 //</span>
-<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">           1 :                 if (auto layoutAttr = as&lt;IRStructFieldLayoutAttr&gt;(user))</span></span>
-<span id="L327"><span class="lineNum">     327</span>              :                 {</span>
-<span id="L328"><span class="lineNum">     328</span> <span class="tlaUNC">           0 :                     builder-&gt;replaceOperand(layoutAttr-&gt;getOperands(), fieldKey);</span></span>
-<span id="L329"><span class="lineNum">     329</span> <span class="tlaUNC">           0 :                     continue;</span></span>
-<span id="L330"><span class="lineNum">     330</span>              :                 }</span>
-<span id="L331"><span class="lineNum">     331</span>              : </span>
-<span id="L332"><span class="lineNum">     332</span>              :                 // NumThreadsDecoration may sometimes be the user for a global</span>
-<span id="L333"><span class="lineNum">     333</span>              :                 // parameter. This occurs when the parameter was supposed to be</span>
-<span id="L334"><span class="lineNum">     334</span>              :                 // a specialization constant, but isn&#x27;t due to that not being</span>
-<span id="L335"><span class="lineNum">     335</span>              :                 // supported for the target. These can be skipped here and</span>
-<span id="L336"><span class="lineNum">     336</span>              :                 // diagnosed later.</span>
-<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">           1 :                 if (as&lt;IRNumThreadsDecoration&gt;(user))</span></span>
-<span id="L338"><span class="lineNum">     338</span>              :                 {</span>
-<span id="L339"><span class="lineNum">     339</span>              :                     continue;</span>
-<span id="L340"><span class="lineNum">     340</span>              :                 }</span>
-<span id="L341"><span class="lineNum">     341</span>              : </span>
-<span id="L342"><span class="lineNum">     342</span>              :                 // For each use site for the global parameter, we will</span>
-<span id="L343"><span class="lineNum">     343</span>              :                 // insert new code right before the instruction that uses</span>
-<span id="L344"><span class="lineNum">     344</span>              :                 // the parameter.</span>
+<span id="L274"><span class="lineNum">     274</span>              :             // If the given parameter doesn&#x27;t contribute to uniform/ordinary usage, then</span>
+<span id="L275"><span class="lineNum">     275</span>              :             // we can safely leave it at the global scope and potentially avoid a lot</span>
+<span id="L276"><span class="lineNum">     276</span>              :             // of complications that might otherwise arise (that is, we don&#x27;t need to worry</span>
+<span id="L277"><span class="lineNum">     277</span>              :             // about downstream passes that might have worked for a simple global parameter,</span>
+<span id="L278"><span class="lineNum">     278</span>              :             // but that would not work for one nested inside a structure.</span>
+<span id="L279"><span class="lineNum">     279</span>              :             //</span>
+<span id="L280"><span class="lineNum">     280</span>              :             // TODO: It would be more consistent and robust to *always* wrap up</span>
+<span id="L281"><span class="lineNum">     281</span>              :             // these global parameters appropriately, and ensure that all the downstream</span>
+<span id="L282"><span class="lineNum">     282</span>              :             // passes can handle that case, since they would need to do so in general.</span>
+<span id="L283"><span class="lineNum">     283</span>              :             //</span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1 :             if (!globalParamLayout-&gt;getTypeLayout()-&gt;findSizeAttr(LayoutResourceKind::Uniform))</span></span>
+<span id="L285"><span class="lineNum">     285</span>              :                 continue;</span>
+<span id="L286"><span class="lineNum">     286</span>              : </span>
+<span id="L287"><span class="lineNum">     287</span>              :             SLANG_ASSERT(globalParam);</span>
+<span id="L288"><span class="lineNum">     288</span>              : </span>
+<span id="L289"><span class="lineNum">     289</span>              :             // The new structure field will need to have whatever decorations</span>
+<span id="L290"><span class="lineNum">     290</span>              :             // had been put on the global parameter (notably including any name hint)</span>
+<span id="L291"><span class="lineNum">     291</span>              :             //</span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">           1 :             globalParam-&gt;transferDecorationsTo(fieldKey);</span></span>
+<span id="L293"><span class="lineNum">     293</span>              : </span>
+<span id="L294"><span class="lineNum">     294</span>              :             // Now we can add a field to the `GlobalParams` type that</span>
+<span id="L295"><span class="lineNum">     295</span>              :             // will stand in for the parameter: it will have the key we</span>
+<span id="L296"><span class="lineNum">     296</span>              :             // just generated, and the type of the original parameter.</span>
+<span id="L297"><span class="lineNum">     297</span>              :             //</span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">           1 :             auto globalParamType = globalParam-&gt;getFullType();</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">           1 :             builder-&gt;createStructField(wrapperStructType, fieldKey, globalParamType);</span></span>
+<span id="L300"><span class="lineNum">     300</span>              : </span>
+<span id="L301"><span class="lineNum">     301</span>              :             // Next we need to replace the uses of the parameter will</span>
+<span id="L302"><span class="lineNum">     302</span>              :             // logic to extract the appropriate field from the aggregated</span>
+<span id="L303"><span class="lineNum">     303</span>              :             // parameter.</span>
+<span id="L304"><span class="lineNum">     304</span>              :             //</span>
+<span id="L305"><span class="lineNum">     305</span>              :             // Unlike trivial cases that can work with `replaceAllUsesWith`,</span>
+<span id="L306"><span class="lineNum">     306</span>              :             // we are going to need to different code for each use, and that</span>
+<span id="L307"><span class="lineNum">     307</span>              :             // potentially puts us in the bad case of modifying the use-def</span>
+<span id="L308"><span class="lineNum">     308</span>              :             // information while also iterating it.</span>
+<span id="L309"><span class="lineNum">     309</span>              :             //</span>
+<span id="L310"><span class="lineNum">     310</span>              :             // To worka around the problem, we will make a copy of the list of</span>
+<span id="L311"><span class="lineNum">     311</span>              :             // uses and work with that instead.</span>
+<span id="L312"><span class="lineNum">     312</span>              :             //</span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">           1 :             List&lt;IRUse*&gt; uses;</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">           1 :             for (auto use = globalParam-&gt;firstUse; use; use = use-&gt;nextUse)</span></span>
+<span id="L315"><span class="lineNum">     315</span>              :             {</span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">           1 :                 uses.add(use);</span></span>
+<span id="L317"><span class="lineNum">     317</span>              :             }</span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">           1 :             for (auto use : uses)</span></span>
+<span id="L319"><span class="lineNum">     319</span>              :             {</span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">           1 :                 auto user = use-&gt;user;</span></span>
+<span id="L321"><span class="lineNum">     321</span>              : </span>
+<span id="L322"><span class="lineNum">     322</span>              :                 // There is an annoying gotcha here, in that we are using</span>
+<span id="L323"><span class="lineNum">     323</span>              :                 // global shader parameters themselves (the `IRGlobalParam`s)</span>
+<span id="L324"><span class="lineNum">     324</span>              :                 // to represent their &quot;keys&quot; in the layout objects that</span>
+<span id="L325"><span class="lineNum">     325</span>              :                 // represent the layout of the global scope.</span>
+<span id="L326"><span class="lineNum">     326</span>              :                 //</span>
+<span id="L327"><span class="lineNum">     327</span>              :                 // We don&#x27;t want to replace the reference to the global</span>
+<span id="L328"><span class="lineNum">     328</span>              :                 // parameter in one of these layouts with a reference</span>
+<span id="L329"><span class="lineNum">     329</span>              :                 // to a field of our new collected parameter, and instead</span>
+<span id="L330"><span class="lineNum">     330</span>              :                 // want to replace such a reference with the key for that</span>
+<span id="L331"><span class="lineNum">     331</span>              :                 // field.</span>
+<span id="L332"><span class="lineNum">     332</span>              :                 //</span>
+<span id="L333"><span class="lineNum">     333</span>              :                 // TODO: We should probably be assigning keys to global</span>
+<span id="L334"><span class="lineNum">     334</span>              :                 // parameters, and using those keys in the layout instructions</span>
+<span id="L335"><span class="lineNum">     335</span>              :                 // instead of directly using the parameters. The parameters</span>
+<span id="L336"><span class="lineNum">     336</span>              :                 // could then have a decoration to assocaite them with their</span>
+<span id="L337"><span class="lineNum">     337</span>              :                 // key.</span>
+<span id="L338"><span class="lineNum">     338</span>              :                 //</span>
+<span id="L339"><span class="lineNum">     339</span>              :                 // TODO: Alternatively, we could considering doing this</span>
+<span id="L340"><span class="lineNum">     340</span>              :                 // kind of collection work earlier, on a per-module basis,</span>
+<span id="L341"><span class="lineNum">     341</span>              :                 // so that we don&#x27;t need to perform collection as a back-end step.</span>
+<span id="L342"><span class="lineNum">     342</span>              :                 // (Note that the main sticking point there is explicit layout</span>
+<span id="L343"><span class="lineNum">     343</span>              :                 // markers on global parameters, that stop the entire parameter</span>
+<span id="L344"><span class="lineNum">     344</span>              :                 // range for a module from being contiguous).</span>
 <span id="L345"><span class="lineNum">     345</span>              :                 //</span>
-<span id="L346"><span class="lineNum">     346</span>              :                 // TODO: In some cases we might want to emit a single load of</span>
-<span id="L347"><span class="lineNum">     347</span>              :                 // a global parameter at the start of a function, rather</span>
-<span id="L348"><span class="lineNum">     348</span>              :                 // than individual loads at multiple points in the body</span>
-<span id="L349"><span class="lineNum">     349</span>              :                 // of a function. Ideally we can/should annotate the</span>
-<span id="L350"><span class="lineNum">     350</span>              :                 // `globalParams` parameter with the equivalent of `__restrict__`</span>
-<span id="L351"><span class="lineNum">     351</span>              :                 // so that these loads can be merged/moved without concern</span>
-<span id="L352"><span class="lineNum">     352</span>              :                 // for aliasing.</span>
-<span id="L353"><span class="lineNum">     353</span>              :                 //</span>
-<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">           1 :                 builder-&gt;setInsertBefore(user);</span></span>
-<span id="L355"><span class="lineNum">     355</span>              : </span>
-<span id="L356"><span class="lineNum">     356</span>              :                 IRInst* value = nullptr;</span>
-<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">           1 :                 if (globalParameterGroupTypeLayout)</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">           1 :                 if (auto layoutAttr = as&lt;IRStructFieldLayoutAttr&gt;(user))</span></span>
+<span id="L347"><span class="lineNum">     347</span>              :                 {</span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaUNC">           0 :                     builder-&gt;replaceOperand(layoutAttr-&gt;getOperands(), fieldKey);</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaUNC">           0 :                     continue;</span></span>
+<span id="L350"><span class="lineNum">     350</span>              :                 }</span>
+<span id="L351"><span class="lineNum">     351</span>              : </span>
+<span id="L352"><span class="lineNum">     352</span>              :                 // NumThreadsDecoration may sometimes be the user for a global</span>
+<span id="L353"><span class="lineNum">     353</span>              :                 // parameter. This occurs when the parameter was supposed to be</span>
+<span id="L354"><span class="lineNum">     354</span>              :                 // a specialization constant, but isn&#x27;t due to that not being</span>
+<span id="L355"><span class="lineNum">     355</span>              :                 // supported for the target. These can be skipped here and</span>
+<span id="L356"><span class="lineNum">     356</span>              :                 // diagnosed later.</span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">           1 :                 if (as&lt;IRNumThreadsDecoration&gt;(user))</span></span>
 <span id="L358"><span class="lineNum">     358</span>              :                 {</span>
-<span id="L359"><span class="lineNum">     359</span>              :                     // If the global parameters are being placed in a</span>
-<span id="L360"><span class="lineNum">     360</span>              :                     // `ConstantBuffer&lt;GlobalParams&gt;`, then we need to</span>
-<span id="L361"><span class="lineNum">     361</span>              :                     // emit an instruction to compute a pointer to the</span>
-<span id="L362"><span class="lineNum">     362</span>              :                     // desired field, and then load from it.</span>
-<span id="L363"><span class="lineNum">     363</span>              :                     //</span>
-<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">           1 :                     auto ptrType = builder-&gt;getPtrType(globalParamType);</span></span>
-<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">           1 :                     auto fieldAddr = builder-&gt;emitFieldAddress(ptrType, wrapperParam, fieldKey);</span></span>
-<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">           1 :                     value = builder-&gt;emitLoad(globalParamType, fieldAddr);</span></span>
-<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">           1 :                 }</span></span>
-<span id="L368"><span class="lineNum">     368</span>              :                 else</span>
-<span id="L369"><span class="lineNum">     369</span>              :                 {</span>
-<span id="L370"><span class="lineNum">     370</span>              :                     // If the global parameters are being bundled in a</span>
-<span id="L371"><span class="lineNum">     371</span>              :                     // plain old `struct`, then we simple want to emit</span>
-<span id="L372"><span class="lineNum">     372</span>              :                     // an instruction to extract the desired field.</span>
-<span id="L373"><span class="lineNum">     373</span>              :                     //</span>
-<span id="L374"><span class="lineNum">     374</span> <span class="tlaUNC">           0 :                     value = builder-&gt;emitFieldExtract(globalParamType, wrapperParam, fieldKey);</span></span>
-<span id="L375"><span class="lineNum">     375</span>              :                 }</span>
-<span id="L376"><span class="lineNum">     376</span>              : </span>
-<span id="L377"><span class="lineNum">     377</span>              :                 // Whatever replacement value we computed, we need</span>
-<span id="L378"><span class="lineNum">     378</span>              :                 // to install it as the value to be used at the use site.</span>
-<span id="L379"><span class="lineNum">     379</span>              :                 //</span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">           1 :                 builder-&gt;replaceOperand(use, value);</span></span>
-<span id="L381"><span class="lineNum">     381</span>              :             }</span>
-<span id="L382"><span class="lineNum">     382</span>              : </span>
-<span id="L383"><span class="lineNum">     383</span>              :             // Once we&#x27;ve replaced all uses of the global parameter,</span>
-<span id="L384"><span class="lineNum">     384</span>              :             // we can remove it from the IR module completely.</span>
-<span id="L385"><span class="lineNum">     385</span>              :             //</span>
-<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">           1 :             globalParam-&gt;removeAndDeallocate();</span></span>
-<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">           1 :         }</span></span>
-<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L389"><span class="lineNum">     389</span>              : };</span>
-<span id="L390"><span class="lineNum">     390</span>              : </span>
-<span id="L391"><span class="lineNum">     391</span>              : void collectGlobalUniformParameters(</span>
-<span id="L392"><span class="lineNum">     392</span>              :     IRModule* module,</span>
-<span id="L393"><span class="lineNum">     393</span>              :     IRVarLayout* globalScopeVarLayout,</span>
-<span id="L394"><span class="lineNum">     394</span>              :     CodeGenTarget target)</span>
-<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">           1 :     CollectGlobalUniformParametersContext context;</span></span>
-<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">           1 :     context.module = module;</span></span>
-<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">           1 :     context.globalScopeVarLayout = globalScopeVarLayout;</span></span>
-<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">           1 :     context.target = target;</span></span>
-<span id="L400"><span class="lineNum">     400</span>              : </span>
-<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">           1 :     context.processModule();</span></span>
-<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L403"><span class="lineNum">     403</span>              : </span>
-<span id="L404"><span class="lineNum">     404</span>              : } // namespace Slang</span>
+<span id="L359"><span class="lineNum">     359</span>              :                     continue;</span>
+<span id="L360"><span class="lineNum">     360</span>              :                 }</span>
+<span id="L361"><span class="lineNum">     361</span>              : </span>
+<span id="L362"><span class="lineNum">     362</span>              :                 // For each use site for the global parameter, we will</span>
+<span id="L363"><span class="lineNum">     363</span>              :                 // insert new code right before the instruction that uses</span>
+<span id="L364"><span class="lineNum">     364</span>              :                 // the parameter.</span>
+<span id="L365"><span class="lineNum">     365</span>              :                 //</span>
+<span id="L366"><span class="lineNum">     366</span>              :                 // TODO: In some cases we might want to emit a single load of</span>
+<span id="L367"><span class="lineNum">     367</span>              :                 // a global parameter at the start of a function, rather</span>
+<span id="L368"><span class="lineNum">     368</span>              :                 // than individual loads at multiple points in the body</span>
+<span id="L369"><span class="lineNum">     369</span>              :                 // of a function. Ideally we can/should annotate the</span>
+<span id="L370"><span class="lineNum">     370</span>              :                 // `globalParams` parameter with the equivalent of `__restrict__`</span>
+<span id="L371"><span class="lineNum">     371</span>              :                 // so that these loads can be merged/moved without concern</span>
+<span id="L372"><span class="lineNum">     372</span>              :                 // for aliasing.</span>
+<span id="L373"><span class="lineNum">     373</span>              :                 //</span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           1 :                 builder-&gt;setInsertBefore(user);</span></span>
+<span id="L375"><span class="lineNum">     375</span>              : </span>
+<span id="L376"><span class="lineNum">     376</span>              :                 IRInst* value = nullptr;</span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">           1 :                 if (globalParameterGroupTypeLayout)</span></span>
+<span id="L378"><span class="lineNum">     378</span>              :                 {</span>
+<span id="L379"><span class="lineNum">     379</span>              :                     // If the global parameters are being placed in a</span>
+<span id="L380"><span class="lineNum">     380</span>              :                     // `ConstantBuffer&lt;GlobalParams&gt;`, then we need to</span>
+<span id="L381"><span class="lineNum">     381</span>              :                     // emit an instruction to compute a pointer to the</span>
+<span id="L382"><span class="lineNum">     382</span>              :                     // desired field, and then load from it.</span>
+<span id="L383"><span class="lineNum">     383</span>              :                     //</span>
+<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">           1 :                     auto ptrType = builder-&gt;getPtrType(globalParamType);</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">           1 :                     auto fieldAddr = builder-&gt;emitFieldAddress(ptrType, wrapperParam, fieldKey);</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">           1 :                     value = builder-&gt;emitLoad(globalParamType, fieldAddr);</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">           1 :                 }</span></span>
+<span id="L388"><span class="lineNum">     388</span>              :                 else</span>
+<span id="L389"><span class="lineNum">     389</span>              :                 {</span>
+<span id="L390"><span class="lineNum">     390</span>              :                     // If the global parameters are being bundled in a</span>
+<span id="L391"><span class="lineNum">     391</span>              :                     // plain old `struct`, then we simple want to emit</span>
+<span id="L392"><span class="lineNum">     392</span>              :                     // an instruction to extract the desired field.</span>
+<span id="L393"><span class="lineNum">     393</span>              :                     //</span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaUNC">           0 :                     value = builder-&gt;emitFieldExtract(globalParamType, wrapperParam, fieldKey);</span></span>
+<span id="L395"><span class="lineNum">     395</span>              :                 }</span>
+<span id="L396"><span class="lineNum">     396</span>              : </span>
+<span id="L397"><span class="lineNum">     397</span>              :                 // Whatever replacement value we computed, we need</span>
+<span id="L398"><span class="lineNum">     398</span>              :                 // to install it as the value to be used at the use site.</span>
+<span id="L399"><span class="lineNum">     399</span>              :                 //</span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">           1 :                 builder-&gt;replaceOperand(use, value);</span></span>
+<span id="L401"><span class="lineNum">     401</span>              :             }</span>
+<span id="L402"><span class="lineNum">     402</span>              : </span>
+<span id="L403"><span class="lineNum">     403</span>              :             // Once we&#x27;ve replaced all uses of the global parameter,</span>
+<span id="L404"><span class="lineNum">     404</span>              :             // we can remove it from the IR module completely.</span>
+<span id="L405"><span class="lineNum">     405</span>              :             //</span>
+<span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">           1 :             globalParam-&gt;removeAndDeallocate();</span></span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">           1 :         }</span></span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L409"><span class="lineNum">     409</span>              : };</span>
+<span id="L410"><span class="lineNum">     410</span>              : </span>
+<span id="L411"><span class="lineNum">     411</span>              : void collectGlobalUniformParameters(</span>
+<span id="L412"><span class="lineNum">     412</span>              :     IRModule* module,</span>
+<span id="L413"><span class="lineNum">     413</span>              :     IRVarLayout* globalScopeVarLayout,</span>
+<span id="L414"><span class="lineNum">     414</span>              :     CodeGenTarget target)</span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L416"><span class="lineNum">     416</span> <span class="tlaGNC">           1 :     CollectGlobalUniformParametersContext context;</span></span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">           1 :     context.module = module;</span></span>
+<span id="L418"><span class="lineNum">     418</span> <span class="tlaGNC">           1 :     context.globalScopeVarLayout = globalScopeVarLayout;</span></span>
+<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">           1 :     context.target = target;</span></span>
+<span id="L420"><span class="lineNum">     420</span>              : </span>
+<span id="L421"><span class="lineNum">     421</span> <span class="tlaGNC">           1 :     context.processModule();</span></span>
+<span id="L422"><span class="lineNum">     422</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L423"><span class="lineNum">     423</span>              : </span>
+<span id="L424"><span class="lineNum">     424</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
