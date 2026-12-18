@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-17 10:17:42 UTC</td>
+      <td class="headerValue">2026-12-18 09:48:07 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -1124,44 +1124,47 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L851"><span class="lineNum">     851</span> <span class="tlaGNC">           1 :     IRModuleInfo info;</span></span>
 <span id="L852"><span class="lineNum">     852</span> <span class="tlaGNC">           1 :     auto sharedDecodingContext = RefPtr(new IRSerialReadContext(session, sourceLocReader));</span></span>
 <span id="L853"><span class="lineNum">     853</span>              :     {</span>
-<span id="L854"><span class="lineNum">     854</span> <span class="tlaGNC">           1 :         Fossil::ReadContext readContext;</span></span>
-<span id="L855"><span class="lineNum">     855</span> <span class="tlaGNC">           1 :         Fossil::SerialReader reader(</span></span>
-<span id="L856"><span class="lineNum">     856</span>              :             readContext,</span>
-<span id="L857"><span class="lineNum">     857</span>              :             rootValPtr,</span>
-<span id="L858"><span class="lineNum">     858</span>              :             Fossil::SerialReader::InitialStateType::Root);</span>
-<span id="L859"><span class="lineNum">     859</span>              : </span>
-<span id="L860"><span class="lineNum">     860</span> <span class="tlaGNC">           1 :         IRReadSerializer serializer(&amp;reader, sharedDecodingContext);</span></span>
-<span id="L861"><span class="lineNum">     861</span> <span class="tlaGNC">           1 :         serialize(serializer, info);</span></span>
-<span id="L862"><span class="lineNum">     862</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L863"><span class="lineNum">     863</span> <span class="tlaGNC">           1 :     if (!info.module)</span></span>
-<span id="L864"><span class="lineNum">     864</span>              :         return SLANG_FAIL;</span>
-<span id="L865"><span class="lineNum">     865</span> <span class="tlaGNC">           1 :     outIRModule = info.module;</span></span>
-<span id="L866"><span class="lineNum">     866</span> <span class="tlaGNC">           1 :     if (sharedDecodingContext-&gt;_foundUnrecognizedInstructions)</span></span>
-<span id="L867"><span class="lineNum">     867</span> <span class="tlaUNC">           0 :         return SLANG_FAIL;</span></span>
-<span id="L868"><span class="lineNum">     868</span> <span class="tlaGNC">           1 :     return SLANG_OK;</span></span>
-<span id="L869"><span class="lineNum">     869</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L870"><span class="lineNum">     870</span>              : </span>
-<span id="L871"><span class="lineNum">     871</span>              : Result readSerializedModuleIR(</span>
-<span id="L872"><span class="lineNum">     872</span>              :     RIFF::Chunk const* chunk,</span>
-<span id="L873"><span class="lineNum">     873</span>              :     Session* session,</span>
-<span id="L874"><span class="lineNum">     874</span>              :     SerialSourceLocReader* sourceLocReader,</span>
-<span id="L875"><span class="lineNum">     875</span>              :     RefPtr&lt;IRModule&gt;&amp; outIRModule)</span>
-<span id="L876"><span class="lineNum">     876</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L877"><span class="lineNum">     877</span> <span class="tlaGNC">           1 :     SLANG_PROFILE;</span></span>
-<span id="L878"><span class="lineNum">     878</span>              : </span>
-<span id="L879"><span class="lineNum">     879</span> <span class="tlaGNC">           1 :     SLANG_RETURN_ON_FAIL(readSerializedModuleIR_(chunk, session, sourceLocReader, outIRModule));</span></span>
-<span id="L880"><span class="lineNum">     880</span>              : </span>
-<span id="L881"><span class="lineNum">     881</span>              :     //</span>
-<span id="L882"><span class="lineNum">     882</span>              :     // Module is finally valid (or at least as much as it was going it) and</span>
-<span id="L883"><span class="lineNum">     883</span>              :     // ready to be used</span>
+<span id="L854"><span class="lineNum">     854</span>              :         // `operandIndices` holds one index for each instruction&#x27;s result type</span>
+<span id="L855"><span class="lineNum">     855</span>              :         // and one for each operand. We pass the chunk bounds so the reader can</span>
+<span id="L856"><span class="lineNum">     856</span>              :         // reserve space for the whole list up front and avoid copying it as it grows.</span>
+<span id="L857"><span class="lineNum">     857</span> <span class="tlaGNC">           1 :         Fossil::ReadContext readContext(dataChunk-&gt;getPayload(), dataChunk-&gt;getPayloadSize());</span></span>
+<span id="L858"><span class="lineNum">     858</span> <span class="tlaGNC">           1 :         Fossil::SerialReader reader(</span></span>
+<span id="L859"><span class="lineNum">     859</span>              :             readContext,</span>
+<span id="L860"><span class="lineNum">     860</span>              :             rootValPtr,</span>
+<span id="L861"><span class="lineNum">     861</span>              :             Fossil::SerialReader::InitialStateType::Root);</span>
+<span id="L862"><span class="lineNum">     862</span>              : </span>
+<span id="L863"><span class="lineNum">     863</span> <span class="tlaGNC">           1 :         IRReadSerializer serializer(&amp;reader, sharedDecodingContext);</span></span>
+<span id="L864"><span class="lineNum">     864</span> <span class="tlaGNC">           1 :         serialize(serializer, info);</span></span>
+<span id="L865"><span class="lineNum">     865</span> <span class="tlaGNC">           1 :     }</span></span>
+<span id="L866"><span class="lineNum">     866</span> <span class="tlaGNC">           1 :     if (!info.module)</span></span>
+<span id="L867"><span class="lineNum">     867</span>              :         return SLANG_FAIL;</span>
+<span id="L868"><span class="lineNum">     868</span> <span class="tlaGNC">           1 :     outIRModule = info.module;</span></span>
+<span id="L869"><span class="lineNum">     869</span> <span class="tlaGNC">           1 :     if (sharedDecodingContext-&gt;_foundUnrecognizedInstructions)</span></span>
+<span id="L870"><span class="lineNum">     870</span> <span class="tlaUNC">           0 :         return SLANG_FAIL;</span></span>
+<span id="L871"><span class="lineNum">     871</span> <span class="tlaGNC">           1 :     return SLANG_OK;</span></span>
+<span id="L872"><span class="lineNum">     872</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L873"><span class="lineNum">     873</span>              : </span>
+<span id="L874"><span class="lineNum">     874</span>              : Result readSerializedModuleIR(</span>
+<span id="L875"><span class="lineNum">     875</span>              :     RIFF::Chunk const* chunk,</span>
+<span id="L876"><span class="lineNum">     876</span>              :     Session* session,</span>
+<span id="L877"><span class="lineNum">     877</span>              :     SerialSourceLocReader* sourceLocReader,</span>
+<span id="L878"><span class="lineNum">     878</span>              :     RefPtr&lt;IRModule&gt;&amp; outIRModule)</span>
+<span id="L879"><span class="lineNum">     879</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L880"><span class="lineNum">     880</span> <span class="tlaGNC">           1 :     SLANG_PROFILE;</span></span>
+<span id="L881"><span class="lineNum">     881</span>              : </span>
+<span id="L882"><span class="lineNum">     882</span> <span class="tlaGNC">           1 :     SLANG_RETURN_ON_FAIL(readSerializedModuleIR_(chunk, session, sourceLocReader, outIRModule));</span></span>
+<span id="L883"><span class="lineNum">     883</span>              : </span>
 <span id="L884"><span class="lineNum">     884</span>              :     //</span>
-<span id="L885"><span class="lineNum">     885</span> <span class="tlaGNC">           1 :     outIRModule-&gt;buildMangledNameToGlobalInstMap();</span></span>
-<span id="L886"><span class="lineNum">     886</span>              : </span>
-<span id="L887"><span class="lineNum">     887</span> <span class="tlaGNC">           1 :     return SLANG_OK;</span></span>
-<span id="L888"><span class="lineNum">     888</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L885"><span class="lineNum">     885</span>              :     // Module is finally valid (or at least as much as it was going it) and</span>
+<span id="L886"><span class="lineNum">     886</span>              :     // ready to be used</span>
+<span id="L887"><span class="lineNum">     887</span>              :     //</span>
+<span id="L888"><span class="lineNum">     888</span> <span class="tlaGNC">           1 :     outIRModule-&gt;buildMangledNameToGlobalInstMap();</span></span>
 <span id="L889"><span class="lineNum">     889</span>              : </span>
-<span id="L890"><span class="lineNum">     890</span>              : </span>
-<span id="L891"><span class="lineNum">     891</span>              : } // namespace Slang</span>
+<span id="L890"><span class="lineNum">     890</span> <span class="tlaGNC">           1 :     return SLANG_OK;</span></span>
+<span id="L891"><span class="lineNum">     891</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L892"><span class="lineNum">     892</span>              : </span>
+<span id="L893"><span class="lineNum">     893</span>              : </span>
+<span id="L894"><span class="lineNum">     894</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
