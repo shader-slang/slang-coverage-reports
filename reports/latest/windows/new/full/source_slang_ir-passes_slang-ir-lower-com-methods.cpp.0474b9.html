@@ -254,15 +254,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-18 09:48:06 UTC</td>
+      <td class="headerValue">2026-12-19 10:11:13 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
     <div class="metricCard">
       <span class="metricLabel">Lines</span>
-      <span class="metricValue">94.2&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:94.2%;background-color:hsl(111, 70%, 50%)"></div></div>
-      <span class="metricCounts">81 / 86</span>
+      <span class="metricValue">94.3&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:94.3%;background-color:hsl(111, 70%, 50%)"></div></div>
+      <span class="metricCounts">83 / 88</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -399,7 +399,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">           1 :         auto interfaceReqDict = buildInterfaceRequirementDict(interfaceType);</span></span>
 <span id="L127"><span class="lineNum">     127</span>              : </span>
 <span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">           1 :         IRBuilder builder(module);</span></span>
-<span id="L129"><span class="lineNum">     129</span>              :         NativeCallMarshallingContext marshalContext;</span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">           1 :         NativeCallMarshallingContext marshalContext;</span></span>
 <span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">           1 :         marshalContext.diagnosticSink = diagnosticSink;</span></span>
 <span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">           1 :         for (auto entry : witnessTable-&gt;getEntries())</span></span>
 <span id="L132"><span class="lineNum">     132</span>              :         {</span>
@@ -459,15 +459,18 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">           1 :     }</span></span>
 <span id="L187"><span class="lineNum">     187</span>              : };</span>
 <span id="L188"><span class="lineNum">     188</span>              : </span>
-<span id="L189"><span class="lineNum">     189</span>              : void lowerComMethods(IRModule* module, DiagnosticSink* sink)</span>
+<span id="L189"><span class="lineNum">     189</span>              : void lowerComMethods(IRModule* module, ArtifactStyle artifactStyle, DiagnosticSink* sink)</span>
 <span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           1 : {</span></span>
 <span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">           1 :     ComMethodLoweringContext context(module);</span></span>
 <span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">           1 :     context.diagnosticSink = sink;</span></span>
 <span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">           1 :     context.marshal.diagnosticSink = sink;</span></span>
-<span id="L194"><span class="lineNum">     194</span>              : </span>
-<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">           1 :     return context.processModule();</span></span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L197"><span class="lineNum">     197</span>              : } // namespace Slang</span>
+<span id="L194"><span class="lineNum">     194</span>              :     // Only a host target counts references (see `lowerComInterfaces`), and a `String` that a</span>
+<span id="L195"><span class="lineNum">     195</span>              :     // call passes to native code is a counted array of bytes there.</span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">           1 :     context.marshal.pinsStringArguments = (artifactStyle == ArtifactStyle::Host);</span></span>
+<span id="L197"><span class="lineNum">     197</span>              : </span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">           1 :     return context.processModule();</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L200"><span class="lineNum">     200</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
