@@ -59,6 +59,48 @@ class StagePagesTests(unittest.TestCase):
         after = {p.relative_to(self.source): p.read_bytes() for p in self.source.rglob('*') if p.is_file()}
         self.assertEqual(before, after)
 
+    def test_shared_source_preserves_indexes_and_line_links(self):
+        root = 'reports/latest/linux/new'
+        name = 'test file.html'
+        source = '<pre id="L42">' + 'code' * 1000 + '</pre>'
+        for view, label, time in [('full', 'linux', '12:00:00'),
+                                  ('slangc', 'linux slangc', '12:00:05')]:
+            self.put(f'{root}/{view}/index.html', '<a href="test%20file.html#L42">Function</a>')
+            self.put(f'{root}/{view}/{name}',
+                     f'<title>Slang {label} coverage (new renderer)</title>'
+                     f'<td class="title">Slang {label} coverage (new renderer)</td>'
+                     '<a href="index.html" title="Click to go to top-level">top level</a>'
+                     f'<td class="headerValue">2026-12-28 {time} UTC</td>'
+                     '<div class="metricCards">100%</div>' + source)
+
+        stage_pages.stage(self.source, self.output, SHA)
+        shared = (self.output / root / 'full' / name).read_text()
+        redirect = (self.output / root / 'slangc' / name).read_text()
+        self.assertIn(source, shared)
+        self.assertIn('href="index.html"', shared)
+        self.assertIn('href="../slangc/index.html"', shared)
+        self.assertIn('href="../full/test%20file.html"', redirect)
+        self.assertIn('location.hash', redirect)
+        self.assertLess(len(redirect), len(source))
+        self.assertIn(source, (self.source / root / 'slangc' / name).read_text())
+        for view in ('full', 'slangc'):
+            self.assertIn('#L42', (self.output / root / view / 'index.html').read_text())
+
+    def test_different_coverage_stays_separate(self):
+        root = 'reports/latest/merged'
+        original = ('<a href="index.html" title="Click to go to top-level">top level</a>'
+                    '<div class="metricCards">50%</div><pre>line 1 hit</pre>')
+        variants = {'metrics.html': original.replace('50%', '75%'),
+                    'source.html': original.replace('line 1', 'line 2'),
+                    'header.html': 'other test' + original}
+        for name, variant in variants.items():
+            self.put(f'{root}/full/{name}', original)
+            self.put(f'{root}/slangc/{name}', variant)
+        stage_pages.stage(self.source, self.output, SHA)
+        for name, variant in variants.items():
+            self.assertEqual((self.output / root / 'full' / name).read_text(), original)
+            self.assertEqual((self.output / root / 'slangc' / name).read_text(), variant)
+
     def test_warning_summary_and_publication_marker(self):
         summary = Path(self.temp.name) / "summary.md"
         output = io.StringIO()

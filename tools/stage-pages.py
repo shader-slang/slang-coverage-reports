@@ -50,6 +50,45 @@ def regular_files(root):
                 yield path
 
 
+def comparable_header(header):
+    """Ignore the view label and render time in the LCOV renderer's page header."""
+    header = re.sub(rb'(<title>|<td class="title">)(Slang \w+) slangc coverage ',
+                    rb'\1\2 coverage ', header)
+    return re.sub(rb'<td class="headerValue">\d{4}-\d\d-\d\d \d\d:\d\d:\d\d UTC</td>',
+                  b'<td class="headerValue"></td>', header)
+
+
+def share_source_pages(full, slangc):
+    """Share matching source pages within one platform or the merged report.
+
+    Both indexes link to source lines, e.g. file.html#L42. Keep the original
+    URLs working and offer both indexes from the shared page. Compare all
+    metrics and source annotations byte for byte before replacing a copy.
+    """
+    top = b'<a href="index.html" title="Click to go to top-level">top level</a>'
+    indexes = b'<a href="index.html">full</a> | <a href="../slangc/index.html">slangc</a>'
+    for path in slangc.glob('*.html'):
+        shared = full / path.name
+        if path.name == 'index.html' or not shared.is_file():
+            continue
+        header, marker, body = shared.read_bytes().partition(b'<div class="metricCards">')
+        if not marker or top not in header:
+            continue
+        other_header, other_marker, other_body = path.read_bytes().partition(marker)
+        if not other_marker or body != other_body:
+            continue
+        if comparable_header(header) != comparable_header(other_header):
+            continue
+
+        shared.write_bytes(header.replace(top, indexes, 1) + marker + body)
+        # A meta refresh alone loses the line fragment on function links.
+        target = '../full/' + quote(path.name)
+        write(path, page('Source coverage',
+              '<p>' + link(target, 'Open shared source coverage') + '</p>'
+              '<script>location.replace(document.links[0].href + location.hash)</script>'
+              f'<noscript><meta http-equiv="refresh" content="0;url={target}"></noscript>'))
+
+
 def stage(source, output, revision, max_bytes=MAX_CONTENT_BYTES):
     source, output = source.resolve(), output.resolve()
     if output == source or source in output.parents or output in source.parents:
@@ -83,6 +122,11 @@ def stage(source, output, revision, max_bytes=MAX_CONTENT_BYTES):
         for path in regular_files(latest / view):
             if path.name not in OMIT:
                 copy(path)
+    for view in views:
+        if view.endswith('/slangc'):
+            directory = output / 'reports/latest' / view
+            share_source_pages(directory.with_name('full'), directory)
+
     # Keep exports and trend data independently of detailed HTML retention.
     metadata = ["index.html", "reports/coverage-data.csv", "reports/coverage-data.json",
                 "reports/slangc-coverage-history.json", "reports/slangc-coverage-trend.html"]

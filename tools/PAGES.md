@@ -15,6 +15,15 @@ The published site contains:
 - Historical report entry pages that explain how to retrieve the original report
   from a pinned Git revision. Historical summary JSON remains published.
 
+The full and slangc indexes keep their own totals, file lists, and function
+links. Within each platform and the merged report, staging compares the two
+copies of each annotated source page. If they differ only in the report label
+and render time, Pages serves one copy under `full/` with links back to both
+indexes. The corresponding `slangc/` URL redirects to it, carrying the line
+fragment (for example, `#L42`) through JavaScript. Without JavaScript the
+page still links to the shared file. Different metrics or annotations keep
+both copies. No source pages are shared across platforms.
+
 The site excludes duplicate native-renderer HTML, historical source HTML, stale
 legacy files under `latest`, and raw LCOV/text inputs. Those remain in Git, subject
 to the repository's existing cleanup policy. This staging change does not change
