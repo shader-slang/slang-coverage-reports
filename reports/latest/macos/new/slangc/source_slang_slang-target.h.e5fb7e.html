@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2026-12-31 10:13:39 UTC</td>
+      <td class="headerValue">2027-01-01 09:53:53 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -449,29 +449,35 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L164"><span class="lineNum">     164</span>              : </span>
 <span id="L165"><span class="lineNum">     165</span> <span class="tlaUNC">           0 :     Dictionary&lt;TypeLayoutKey, RefPtr&lt;TypeLayout&gt;&gt;&amp; getTypeLayouts() { return typeLayouts; }</span></span>
 <span id="L166"><span class="lineNum">     166</span>              : </span>
-<span id="L167"><span class="lineNum">     167</span>              :     TypeLayout* getTypeLayout(Type* type, slang::LayoutRules rules);</span>
-<span id="L168"><span class="lineNum">     168</span>              : </span>
-<span id="L169"><span class="lineNum">     169</span> <span class="tlaUNC">           0 :     CompilerOptionSet&amp; getOptionSet() { return optionSet; }</span></span>
-<span id="L170"><span class="lineNum">     170</span>              : </span>
-<span id="L171"><span class="lineNum">     171</span>              :     CapabilitySet getTargetCaps();</span>
+<span id="L167"><span class="lineNum">     167</span>              :     /// The layouts that the pointer type layouts in `typeLayouts` point to.</span>
+<span id="L168"><span class="lineNum">     168</span>              :     ///</span>
+<span id="L169"><span class="lineNum">     169</span>              :     /// A `PointerTypeLayout` does not own the layout of its value type, so this list is what</span>
+<span id="L170"><span class="lineNum">     170</span>              :     /// keeps those layouts alive for as long as the layouts in `typeLayouts`.</span>
+<span id="L171"><span class="lineNum">     171</span>              :     List&lt;RefPtr&lt;TypeLayout&gt;&gt; pointerValueTypeLayouts;</span>
 <span id="L172"><span class="lineNum">     172</span>              : </span>
-<span id="L173"><span class="lineNum">     173</span>              :     void setTargetCaps(CapabilitySet capSet);</span>
+<span id="L173"><span class="lineNum">     173</span>              :     TypeLayout* getTypeLayout(Type* type, slang::LayoutRules rules);</span>
 <span id="L174"><span class="lineNum">     174</span>              : </span>
-<span id="L175"><span class="lineNum">     175</span>              :     HLSLToVulkanLayoutOptions* getHLSLToVulkanLayoutOptions();</span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaUNC">           0 :     CompilerOptionSet&amp; getOptionSet() { return optionSet; }</span></span>
 <span id="L176"><span class="lineNum">     176</span>              : </span>
-<span id="L177"><span class="lineNum">     177</span>              : private:</span>
-<span id="L178"><span class="lineNum">     178</span>              :     Linkage* linkage = nullptr;</span>
-<span id="L179"><span class="lineNum">     179</span>              :     CompilerOptionSet optionSet;</span>
-<span id="L180"><span class="lineNum">     180</span>              :     CapabilitySet cookedCapabilities;</span>
-<span id="L181"><span class="lineNum">     181</span>              :     RefPtr&lt;HLSLToVulkanLayoutOptions&gt; hlslToVulkanOptions;</span>
-<span id="L182"><span class="lineNum">     182</span>              :     // Layout/codegen threads share one TargetRequest and lazily initialize this derived state.</span>
-<span id="L183"><span class="lineNum">     183</span>              :     std::mutex m_mutex;</span>
-<span id="L184"><span class="lineNum">     184</span>              : };</span>
-<span id="L185"><span class="lineNum">     185</span>              : </span>
-<span id="L186"><span class="lineNum">     186</span>              : /// Are resource types &quot;bindless&quot; (implemented as ordinary data) on the given `target`?</span>
-<span id="L187"><span class="lineNum">     187</span>              : bool areResourceTypesBindlessOnTarget(TargetRequest* target);</span>
-<span id="L188"><span class="lineNum">     188</span>              : </span>
-<span id="L189"><span class="lineNum">     189</span>              : } // namespace Slang</span>
+<span id="L177"><span class="lineNum">     177</span>              :     CapabilitySet getTargetCaps();</span>
+<span id="L178"><span class="lineNum">     178</span>              : </span>
+<span id="L179"><span class="lineNum">     179</span>              :     void setTargetCaps(CapabilitySet capSet);</span>
+<span id="L180"><span class="lineNum">     180</span>              : </span>
+<span id="L181"><span class="lineNum">     181</span>              :     HLSLToVulkanLayoutOptions* getHLSLToVulkanLayoutOptions();</span>
+<span id="L182"><span class="lineNum">     182</span>              : </span>
+<span id="L183"><span class="lineNum">     183</span>              : private:</span>
+<span id="L184"><span class="lineNum">     184</span>              :     Linkage* linkage = nullptr;</span>
+<span id="L185"><span class="lineNum">     185</span>              :     CompilerOptionSet optionSet;</span>
+<span id="L186"><span class="lineNum">     186</span>              :     CapabilitySet cookedCapabilities;</span>
+<span id="L187"><span class="lineNum">     187</span>              :     RefPtr&lt;HLSLToVulkanLayoutOptions&gt; hlslToVulkanOptions;</span>
+<span id="L188"><span class="lineNum">     188</span>              :     // Layout/codegen threads share one TargetRequest and lazily initialize this derived state.</span>
+<span id="L189"><span class="lineNum">     189</span>              :     std::mutex m_mutex;</span>
+<span id="L190"><span class="lineNum">     190</span>              : };</span>
+<span id="L191"><span class="lineNum">     191</span>              : </span>
+<span id="L192"><span class="lineNum">     192</span>              : /// Are resource types &quot;bindless&quot; (implemented as ordinary data) on the given `target`?</span>
+<span id="L193"><span class="lineNum">     193</span>              : bool areResourceTypesBindlessOnTarget(TargetRequest* target);</span>
+<span id="L194"><span class="lineNum">     194</span>              : </span>
+<span id="L195"><span class="lineNum">     195</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
