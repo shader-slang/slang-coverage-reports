@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2027-01-01 09:53:13 UTC</td>
+      <td class="headerValue">2027-01-02 10:16:26 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -449,7 +449,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L158"><span class="lineNum">     158</span>                         : // Give a `[ForceUnroll]` decoration to each loop of `func` that has independent iterations and</span>
 <span id="L159"><span class="lineNum">     159</span>                         : // runs a small constant number of them, so that the rest of the pass unrolls it.</span>
 <span id="L160"><span class="lineNum">     160</span>                         : static void _markSmallIndependentLoopsForUnroll(IRModule* module, IRGlobalValueWithCode* func)</span>
-<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">      466288            : {</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">      467736            : {</span></span>
 <span id="L162"><span class="lineNum">     162</span>                         :     // Consider `Array&lt;int, 4&gt;.generate(f)`. The loop that builds the result is marked</span>
 <span id="L163"><span class="lineNum">     163</span>                         :     // `loopIndependentIterations`, and once `Array&lt;T, N&gt;.generate` has been specialized its exit</span>
 <span id="L164"><span class="lineNum">     164</span>                         :     // test is `index &lt; 4`. We unroll it into four calls of `f`, each followed by a store into its</span>
@@ -457,20 +457,20 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L166"><span class="lineNum">     166</span>                         :     // faster than the loop. A loop that runs more iterations, or a number of iterations that is</span>
 <span id="L167"><span class="lineNum">     167</span>                         :     // not known here, stays a loop. A loop that runs no iteration needs no unrolling: constant</span>
 <span id="L168"><span class="lineNum">     168</span>                         :     // propagation folds its exit test, which leaves a loop without a body.</span>
-<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">      466288            :     IRBuilder builder(module);</span></span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">      466288 <span class="branchAll" title="br0: 1661685; br1: 466288">(2/2)</span>      :     for (auto block : func-&gt;getBlocks())</span></span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">     1661685            :     {</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">     1661685            :         auto loop = as&lt;IRLoop&gt;(block-&gt;getTerminator());</span></span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">     1661685 <span class="branchAll" title="br0: 1474135; br1: 187550; br2: 187349; br3: 201">(4/4)</span>      :         if (!loop || !loop-&gt;findDecoration&lt;IRLoopIndependentIterationsDecoration&gt;() ||</span></span>
-<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">     1661685 <span class="branchPart" title="br0: 0; br1: 201">(1/2)</span>      :             loop-&gt;findDecoration&lt;IRForceUnrollDecoration&gt;())</span></span>
-<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">     1661484            :             continue;</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">      467736            :     IRBuilder builder(module);</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">      467736 <span class="branchAll" title="br0: 1664391; br1: 467736">(2/2)</span>      :     for (auto block : func-&gt;getBlocks())</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">     1664391            :     {</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">     1664391            :         auto loop = as&lt;IRLoop&gt;(block-&gt;getTerminator());</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">     1664391 <span class="branchAll" title="br0: 1476752; br1: 187639; br2: 187438; br3: 201">(4/4)</span>      :         if (!loop || !loop-&gt;findDecoration&lt;IRLoopIndependentIterationsDecoration&gt;() ||</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">     1664391 <span class="branchPart" title="br0: 0; br1: 201">(1/2)</span>      :             loop-&gt;findDecoration&lt;IRForceUnrollDecoration&gt;())</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">     1664190            :             continue;</span></span>
 <span id="L176"><span class="lineNum">     176</span>                         : </span>
 <span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">         201            :         auto tripCount = _tryGetConstantTripCount(loop);</span></span>
 <span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">         201 <span class="branchPart" title="br0: 0; br1: 201; br2: 90; br3: 111">(3/4)</span>      :         if (tripCount &lt; 1 || tripCount &gt; kMaxIndependentIterationsToUnroll)</span></span>
 <span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">          90            :             continue;</span></span>
 <span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">         111            :         builder.addLoopForceUnrollDecoration(loop, tripCount);</span></span>
 <span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">         111            :     }</span></span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">      466288            : }</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">      467736            : }</span></span>
 <span id="L183"><span class="lineNum">     183</span>                         : </span>
 <span id="L184"><span class="lineNum">     184</span>                         : static void _foldAndSimplifyLoopIteration(</span>
 <span id="L185"><span class="lineNum">     185</span>                         :     TargetProgram* targetProgram,</span>
@@ -1080,24 +1080,24 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L789"><span class="lineNum">     789</span>                         : // Visits all loop insts in a func, inner loop first.</span>
 <span id="L790"><span class="lineNum">     790</span>                         : template&lt;typename TFunc&gt;</span>
 <span id="L791"><span class="lineNum">     791</span>                         : List&lt;IRLoop*&gt; collectLoopsInFunc(IRGlobalValueWithCode* func, const TFunc&amp; filter)</span>
-<span id="L792"><span class="lineNum">     792</span> <span class="tlaGNC">      490978            : {</span></span>
-<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC">      490978            :     List&lt;IRLoop*&gt; loops;</span></span>
+<span id="L792"><span class="lineNum">     792</span> <span class="tlaGNC">      492428            : {</span></span>
+<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC">      492428            :     List&lt;IRLoop*&gt; loops;</span></span>
 <span id="L794"><span class="lineNum">     794</span>                         : </span>
 <span id="L795"><span class="lineNum">     795</span>                         :     // Post order processing allows us to process inner loops first.</span>
-<span id="L796"><span class="lineNum">     796</span> <span class="tlaGNC">      490978            :     auto postOrder = getPostorder(func);</span></span>
+<span id="L796"><span class="lineNum">     796</span> <span class="tlaGNC">      492428            :     auto postOrder = getPostorder(func);</span></span>
 <span id="L797"><span class="lineNum">     797</span>                         : </span>
-<span id="L798"><span class="lineNum">     798</span> <span class="tlaGNC">      490978 <span class="branchAll" title="br0: 1772060; br1: 490978; br2: 110372; br3: 24690">(4/4)</span>      :     for (auto block : postOrder)</span></span>
-<span id="L799"><span class="lineNum">     799</span> <span class="tlaGNC">     1772060            :     {</span></span>
-<span id="L800"><span class="lineNum">     800</span> <span class="tlaGNC">     1772060 <span class="branchAll" title="br0: 195102; br1: 1576958; br2: 7552; br3: 102820">(4/4)</span>      :         if (auto loop = as&lt;IRLoop&gt;(block-&gt;getTerminator()))</span></span>
-<span id="L801"><span class="lineNum">     801</span> <span class="tlaGNC">      195102            :         {</span></span>
-<span id="L802"><span class="lineNum">     802</span> <span class="tlaGNC">      195102 <span class="branchAll" title="br0: 13195; br1: 181907; br2: 10427; br3: 177091">(4/4)</span>      :             if (filter(loop))</span></span>
+<span id="L798"><span class="lineNum">     798</span> <span class="tlaGNC">      492428 <span class="branchAll" title="br0: 1774773; br1: 492428; br2: 110381; br3: 24688">(4/4)</span>      :     for (auto block : postOrder)</span></span>
+<span id="L799"><span class="lineNum">     799</span> <span class="tlaGNC">     1774773            :     {</span></span>
+<span id="L800"><span class="lineNum">     800</span> <span class="tlaGNC">     1774773 <span class="branchAll" title="br0: 195191; br1: 1579582; br2: 7552; br3: 102829">(4/4)</span>      :         if (auto loop = as&lt;IRLoop&gt;(block-&gt;getTerminator()))</span></span>
+<span id="L801"><span class="lineNum">     801</span> <span class="tlaGNC">      195191            :         {</span></span>
+<span id="L802"><span class="lineNum">     802</span> <span class="tlaGNC">      195191 <span class="branchAll" title="br0: 13195; br1: 181996; br2: 10427; br3: 177180">(4/4)</span>      :             if (filter(loop))</span></span>
 <span id="L803"><span class="lineNum">     803</span> <span class="tlaGNC">       13195            :             {</span></span>
 <span id="L804"><span class="lineNum">     804</span> <span class="tlaGNC">       13195            :                 loops.add(loop);</span></span>
 <span id="L805"><span class="lineNum">     805</span> <span class="tlaGNC">       13195            :             }</span></span>
-<span id="L806"><span class="lineNum">     806</span> <span class="tlaGNC">      195102            :         }</span></span>
-<span id="L807"><span class="lineNum">     807</span> <span class="tlaGNC">     1772060            :     }</span></span>
-<span id="L808"><span class="lineNum">     808</span> <span class="tlaGNC">      490978            :     return loops;</span></span>
-<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">      490978            : }</span></span>
+<span id="L806"><span class="lineNum">     806</span> <span class="tlaGNC">      195191            :         }</span></span>
+<span id="L807"><span class="lineNum">     807</span> <span class="tlaGNC">     1774773            :     }</span></span>
+<span id="L808"><span class="lineNum">     808</span> <span class="tlaGNC">      492428            :     return loops;</span></span>
+<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">      492428            : }</span></span>
 <span id="L810"><span class="lineNum">     810</span>                         : </span>
 <span id="L811"><span class="lineNum">     811</span>                         : // Collect every `[ForceUnroll]` loop in `func`, outermost first — the reverse of the</span>
 <span id="L812"><span class="lineNum">     812</span>                         : // inner-first order `collectLoopsInFunc` produces. Reverse-postorder visits an enclosing</span>
@@ -1149,20 +1149,20 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L858"><span class="lineNum">     858</span>                         :     IRGlobalValueWithCode* func,</span>
 <span id="L859"><span class="lineNum">     859</span>                         :     DiagnosticSink* sink,</span>
 <span id="L860"><span class="lineNum">     860</span>                         :     bool* outChanged)</span>
-<span id="L861"><span class="lineNum">     861</span> <span class="tlaGNC">      466288            : {</span></span>
+<span id="L861"><span class="lineNum">     861</span> <span class="tlaGNC">      467736            : {</span></span>
 <span id="L862"><span class="lineNum">     862</span>                         :     // A small loop with independent iterations is unrolled as well; from here on it is a</span>
 <span id="L863"><span class="lineNum">     863</span>                         :     // `[ForceUnroll]` loop.</span>
-<span id="L864"><span class="lineNum">     864</span> <span class="tlaGNC">      466288            :     _markSmallIndependentLoopsForUnroll(module, func);</span></span>
+<span id="L864"><span class="lineNum">     864</span> <span class="tlaGNC">      467736            :     _markSmallIndependentLoopsForUnroll(module, func);</span></span>
 <span id="L865"><span class="lineNum">     865</span>                         : </span>
 <span id="L866"><span class="lineNum">     866</span>                         :     // Nothing to do if this function has no `[ForceUnroll]` loops. Unrolling only ever clones</span>
 <span id="L867"><span class="lineNum">     867</span>                         :     // existing `[ForceUnroll]` loops (it never introduces the first one), so both passes are</span>
 <span id="L868"><span class="lineNum">     868</span>                         :     // no-ops here. Returning early also avoids running `sortBlocksInFunc` on a function we did not</span>
 <span id="L869"><span class="lineNum">     869</span>                         :     // touch, which would needlessly reorder its blocks and perturb otherwise-unrelated emit.</span>
-<span id="L870"><span class="lineNum">     870</span> <span class="tlaGNC">      466288            :     auto pass1Loops = collectLoopsInFunc(</span></span>
-<span id="L871"><span class="lineNum">     871</span> <span class="tlaGNC">      466288            :         func,</span></span>
-<span id="L872"><span class="lineNum">     872</span> <span class="tlaGNC">      466288            :         [](IRLoop* l) { return l-&gt;findDecoration&lt;IRForceUnrollDecoration&gt;() != nullptr; });</span></span>
-<span id="L873"><span class="lineNum">     873</span> <span class="tlaGNC">      466288 <span class="branchAll" title="br0: 458589; br1: 7699">(2/2)</span>      :     if (pass1Loops.getCount() == 0)</span></span>
-<span id="L874"><span class="lineNum">     874</span> <span class="tlaGNC">      458589            :         return true;</span></span>
+<span id="L870"><span class="lineNum">     870</span> <span class="tlaGNC">      467736            :     auto pass1Loops = collectLoopsInFunc(</span></span>
+<span id="L871"><span class="lineNum">     871</span> <span class="tlaGNC">      467736            :         func,</span></span>
+<span id="L872"><span class="lineNum">     872</span> <span class="tlaGNC">      467736            :         [](IRLoop* l) { return l-&gt;findDecoration&lt;IRForceUnrollDecoration&gt;() != nullptr; });</span></span>
+<span id="L873"><span class="lineNum">     873</span> <span class="tlaGNC">      467736 <span class="branchAll" title="br0: 460037; br1: 7699">(2/2)</span>      :     if (pass1Loops.getCount() == 0)</span></span>
+<span id="L874"><span class="lineNum">     874</span> <span class="tlaGNC">      460037            :         return true;</span></span>
 <span id="L875"><span class="lineNum">     875</span>                         : </span>
 <span id="L876"><span class="lineNum">     876</span>                         :     // Rewrite each loop&#x27;s `[ForceUnroll]` operand from the user&#x27;s iteration count into a</span>
 <span id="L877"><span class="lineNum">     877</span>                         :     // peel-attempt budget so both passes can treat it uniformly as &quot;attempts remaining&quot; and spend</span>
@@ -1243,23 +1243,23 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L952"><span class="lineNum">     952</span>                         :     TargetProgram* target,</span>
 <span id="L953"><span class="lineNum">     953</span>                         :     DiagnosticSink* sink,</span>
 <span id="L954"><span class="lineNum">     954</span>                         :     bool* outChanged)</span>
-<span id="L955"><span class="lineNum">     955</span> <span class="tlaGNC">       36059            : {</span></span>
-<span id="L956"><span class="lineNum">     956</span> <span class="tlaGNC">       36059            :     SLANG_PROFILE;</span></span>
+<span id="L955"><span class="lineNum">     955</span> <span class="tlaGNC">       36128            : {</span></span>
+<span id="L956"><span class="lineNum">     956</span> <span class="tlaGNC">       36128            :     SLANG_PROFILE;</span></span>
 <span id="L957"><span class="lineNum">     957</span>                         : </span>
-<span id="L958"><span class="lineNum">     958</span> <span class="tlaGNC">       36059 <span class="branchAll" title="br0: 16330681; br1: 36050">(2/2)</span>      :     for (auto inst : module-&gt;getGlobalInsts())</span></span>
-<span id="L959"><span class="lineNum">     959</span> <span class="tlaGNC">    16330681            :     {</span></span>
-<span id="L960"><span class="lineNum">     960</span> <span class="tlaGNC">    16330681 <span class="branchAll" title="br0: 367369; br1: 15963312">(2/2)</span>      :         if (as&lt;IRGeneric&gt;(inst))</span></span>
-<span id="L961"><span class="lineNum">     961</span> <span class="tlaGNC">      367369            :             continue;</span></span>
+<span id="L958"><span class="lineNum">     958</span> <span class="tlaGNC">       36128 <span class="branchAll" title="br0: 16482795; br1: 36119">(2/2)</span>      :     for (auto inst : module-&gt;getGlobalInsts())</span></span>
+<span id="L959"><span class="lineNum">     959</span> <span class="tlaGNC">    16482795            :     {</span></span>
+<span id="L960"><span class="lineNum">     960</span> <span class="tlaGNC">    16482795 <span class="branchAll" title="br0: 367547; br1: 16115248">(2/2)</span>      :         if (as&lt;IRGeneric&gt;(inst))</span></span>
+<span id="L961"><span class="lineNum">     961</span> <span class="tlaGNC">      367547            :             continue;</span></span>
 <span id="L962"><span class="lineNum">     962</span>                         : </span>
-<span id="L963"><span class="lineNum">     963</span> <span class="tlaGNC">    15963312 <span class="branchAll" title="br0: 460158; br1: 15503154">(2/2)</span>      :         if (auto func = as&lt;IRGlobalValueWithCode&gt;(inst))</span></span>
-<span id="L964"><span class="lineNum">     964</span> <span class="tlaGNC">      460158            :         {</span></span>
-<span id="L965"><span class="lineNum">     965</span> <span class="tlaGNC">      460158            :             bool result = unrollLoopsInFunc(target, module, func, sink, outChanged);</span></span>
-<span id="L966"><span class="lineNum">     966</span> <span class="tlaGNC">      460158 <span class="branchAll" title="br0: 9; br1: 460149">(2/2)</span>      :             if (!result)</span></span>
+<span id="L963"><span class="lineNum">     963</span> <span class="tlaGNC">    16115248 <span class="branchAll" title="br0: 461606; br1: 15653642">(2/2)</span>      :         if (auto func = as&lt;IRGlobalValueWithCode&gt;(inst))</span></span>
+<span id="L964"><span class="lineNum">     964</span> <span class="tlaGNC">      461606            :         {</span></span>
+<span id="L965"><span class="lineNum">     965</span> <span class="tlaGNC">      461606            :             bool result = unrollLoopsInFunc(target, module, func, sink, outChanged);</span></span>
+<span id="L966"><span class="lineNum">     966</span> <span class="tlaGNC">      461606 <span class="branchAll" title="br0: 9; br1: 461597">(2/2)</span>      :             if (!result)</span></span>
 <span id="L967"><span class="lineNum">     967</span> <span class="tlaGNC">           9            :                 return false;</span></span>
-<span id="L968"><span class="lineNum">     968</span> <span class="tlaGNC">      460158            :         }</span></span>
-<span id="L969"><span class="lineNum">     969</span> <span class="tlaGNC">    15963312            :     }</span></span>
-<span id="L970"><span class="lineNum">     970</span> <span class="tlaGNC">       36050            :     return true;</span></span>
-<span id="L971"><span class="lineNum">     971</span> <span class="tlaGNC">       36059            : }</span></span>
+<span id="L968"><span class="lineNum">     968</span> <span class="tlaGNC">      461606            :         }</span></span>
+<span id="L969"><span class="lineNum">     969</span> <span class="tlaGNC">    16115248            :     }</span></span>
+<span id="L970"><span class="lineNum">     970</span> <span class="tlaGNC">       36119            :     return true;</span></span>
+<span id="L971"><span class="lineNum">     971</span> <span class="tlaGNC">       36128            : }</span></span>
 <span id="L972"><span class="lineNum">     972</span>                         : </span>
 <span id="L973"><span class="lineNum">     973</span>                         : void eliminateContinueBlocks(IRModule* module, IRLoop* loopInst)</span>
 <span id="L974"><span class="lineNum">     974</span> <span class="tlaGNC">       13233            : {</span></span>
@@ -1339,19 +1339,19 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L1048"><span class="lineNum">    1048</span> <span class="tlaGNC">       13084            : }</span></span>
 <span id="L1049"><span class="lineNum">    1049</span>                         : </span>
 <span id="L1050"><span class="lineNum">    1050</span>                         : void eliminateContinueBlocksInFunc(IRModule* module, IRGlobalValueWithCode* func)</span>
-<span id="L1051"><span class="lineNum">    1051</span> <span class="tlaGNC">       24690            : {</span></span>
-<span id="L1052"><span class="lineNum">    1052</span> <span class="tlaGNC">       24690            :     List&lt;IRLoop*&gt; loops = collectLoopsInFunc(</span></span>
-<span id="L1053"><span class="lineNum">    1053</span> <span class="tlaGNC">       24690            :         func,</span></span>
-<span id="L1054"><span class="lineNum">    1054</span> <span class="tlaGNC">       24690            :         [](IRLoop* l) { return l-&gt;getContinueBlock() != l-&gt;getTargetBlock(); });</span></span>
+<span id="L1051"><span class="lineNum">    1051</span> <span class="tlaGNC">       24693            : {</span></span>
+<span id="L1052"><span class="lineNum">    1052</span> <span class="tlaGNC">       24693            :     List&lt;IRLoop*&gt; loops = collectLoopsInFunc(</span></span>
+<span id="L1053"><span class="lineNum">    1053</span> <span class="tlaGNC">       24693            :         func,</span></span>
+<span id="L1054"><span class="lineNum">    1054</span> <span class="tlaGNC">       24693            :         [](IRLoop* l) { return l-&gt;getContinueBlock() != l-&gt;getTargetBlock(); });</span></span>
 <span id="L1055"><span class="lineNum">    1055</span>                         : </span>
-<span id="L1056"><span class="lineNum">    1056</span> <span class="tlaGNC">       24690 <span class="branchAll" title="br0: 23175; br1: 1519">(2/2)</span>      :     if (loops.getCount() == 0)</span></span>
-<span id="L1057"><span class="lineNum">    1057</span> <span class="tlaGNC">       23175            :         return;</span></span>
+<span id="L1056"><span class="lineNum">    1056</span> <span class="tlaGNC">       24693 <span class="branchAll" title="br0: 23178; br1: 1515">(2/2)</span>      :     if (loops.getCount() == 0)</span></span>
+<span id="L1057"><span class="lineNum">    1057</span> <span class="tlaGNC">       23178            :         return;</span></span>
 <span id="L1058"><span class="lineNum">    1058</span>                         : </span>
-<span id="L1059"><span class="lineNum">    1059</span> <span class="tlaGNC">        1519 <span class="branchAll" title="br0: 2762; br1: 1519">(2/2)</span>      :     for (auto loop : loops)</span></span>
+<span id="L1059"><span class="lineNum">    1059</span> <span class="tlaGNC">        1515 <span class="branchAll" title="br0: 2762; br1: 1515">(2/2)</span>      :     for (auto loop : loops)</span></span>
 <span id="L1060"><span class="lineNum">    1060</span> <span class="tlaGNC">        2762            :     {</span></span>
 <span id="L1061"><span class="lineNum">    1061</span> <span class="tlaGNC">        2762            :         eliminateContinueBlocks(module, loop);</span></span>
 <span id="L1062"><span class="lineNum">    1062</span> <span class="tlaGNC">        2762            :     }</span></span>
-<span id="L1063"><span class="lineNum">    1063</span> <span class="tlaGNC">        1519            : }</span></span>
+<span id="L1063"><span class="lineNum">    1063</span> <span class="tlaGNC">        1515            : }</span></span>
 <span id="L1064"><span class="lineNum">    1064</span>                         : </span>
 <span id="L1065"><span class="lineNum">    1065</span>                         : } // namespace Slang</span>
 </pre>

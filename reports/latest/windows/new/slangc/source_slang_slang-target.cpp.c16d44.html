@@ -254,15 +254,15 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2027-01-01 09:53:58 UTC</td>
+      <td class="headerValue">2027-01-02 10:17:11 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
     <div class="metricCard">
       <span class="metricLabel">Lines</span>
-      <span class="metricValue">94.8&nbsp;%</span>
-      <div class="metricBarMini"><div class="metricBarFill" style="width:94.8%;background-color:hsl(112, 70%, 50%)"></div></div>
-      <span class="metricCounts">109 / 115</span>
+      <span class="metricValue">95.7&nbsp;%</span>
+      <div class="metricBarMini"><div class="metricBarFill" style="width:95.7%;background-color:hsl(113, 70%, 50%)"></div></div>
+      <span class="metricCounts">110 / 115</span>
     </div>
   </div>
   <table class="chrome" cellpadding="0" cellspacing="0">
@@ -310,12 +310,12 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">           1 :     switch (targetReq-&gt;getTarget())</span></span>
 <span id="L38"><span class="lineNum">      38</span>              :     {</span>
 <span id="L39"><span class="lineNum">      39</span>              :     case CodeGenTarget::HostCPPSource:</span>
-<span id="L40"><span class="lineNum">      40</span>              :     case CodeGenTarget::HostExecutable:</span>
-<span id="L41"><span class="lineNum">      41</span>              :     case CodeGenTarget::HostSharedLibrary:</span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">           1 :         return true;</span></span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">           1 :         return true;</span></span>
+<span id="L41"><span class="lineNum">      41</span>              :     case CodeGenTarget::HostExecutable:</span>
+<span id="L42"><span class="lineNum">      42</span>              :     case CodeGenTarget::HostSharedLibrary:</span>
 <span id="L43"><span class="lineNum">      43</span>              :     case CodeGenTarget::HostHostCallable:</span>
-<span id="L44"><span class="lineNum">      44</span>              :         // A host callable is built from host C++ unless the user asks for LLVM.</span>
-<span id="L45"><span class="lineNum">      45</span> <span class="tlaUNC">           0 :         return !isCPUTargetViaLLVM(targetReq);</span></span>
+<span id="L44"><span class="lineNum">      44</span>              :         // These targets are built from host C++ unless the user asks for LLVM.</span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">           1 :         return !isCPUTargetViaLLVM(targetReq);</span></span>
 <span id="L46"><span class="lineNum">      46</span>              :     default:</span>
 <span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">           1 :         return false;</span></span>
 <span id="L48"><span class="lineNum">      48</span>              :     }</span>
@@ -477,7 +477,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L204"><span class="lineNum">     204</span>              :     case CodeGenTarget::ShaderLLVMIR:</span>
 <span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">           1 :         if (isCPUTargetViaLLVM(this))</span></span>
 <span id="L206"><span class="lineNum">     206</span>              :         {</span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">           1 :             atoms.add(CapabilityName::llvm);</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">           1 :             atoms.add(CapabilityName::cpu_kernel_llvm);</span></span>
 <span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">           1 :         }</span></span>
 <span id="L209"><span class="lineNum">     209</span>              :         else</span>
 <span id="L210"><span class="lineNum">     210</span>              :         {</span>
@@ -485,111 +485,113 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L212"><span class="lineNum">     212</span>              :         }</span>
 <span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">           1 :         break;</span></span>
 <span id="L214"><span class="lineNum">     214</span>              : </span>
-<span id="L215"><span class="lineNum">     215</span>              :     // Host code is generated as host C++ unless it goes through LLVM. Host C++ and the C++ of a</span>
-<span id="L216"><span class="lineNum">     216</span>              :     // shader kernel are separate targets, `cpu_host_cpp` and `cpu_kernel_cpp`, which the</span>
-<span id="L217"><span class="lineNum">     217</span>              :     // capability `cpp` covers together. Only host C++ has the object model of the host prelude,</span>
-<span id="L218"><span class="lineNum">     218</span>              :     // which declarations such as classes require.</span>
-<span id="L219"><span class="lineNum">     219</span>              :     case CodeGenTarget::HostCPPSource:</span>
-<span id="L220"><span class="lineNum">     220</span>              :     case CodeGenTarget::HostExecutable:</span>
-<span id="L221"><span class="lineNum">     221</span>              :     case CodeGenTarget::HostSharedLibrary:</span>
-<span id="L222"><span class="lineNum">     222</span>              :     case CodeGenTarget::HostHostCallable:</span>
-<span id="L223"><span class="lineNum">     223</span>              :     case CodeGenTarget::HostObjectCode:</span>
-<span id="L224"><span class="lineNum">     224</span>              :     case CodeGenTarget::HostLLVMIR:</span>
-<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">           1 :         if (isCPUTargetViaLLVM(this))</span></span>
-<span id="L226"><span class="lineNum">     226</span>              :         {</span>
-<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">           1 :             atoms.add(CapabilityName::llvm);</span></span>
-<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           1 :         }</span></span>
-<span id="L229"><span class="lineNum">     229</span>              :         else</span>
-<span id="L230"><span class="lineNum">     230</span>              :         {</span>
-<span id="L231"><span class="lineNum">     231</span>              :             // Every class requires `cpu_host_cpp`, so a target that has this capability is one</span>
-<span id="L232"><span class="lineNum">     232</span>              :             // for which the compiler generates the reference counting of class instances.</span>
-<span id="L233"><span class="lineNum">     233</span>              :             SLANG_ASSERT(doesTargetSupportClassInstances(this));</span>
-<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           1 :             atoms.add(CapabilityName::cpu_host_cpp);</span></span>
-<span id="L235"><span class="lineNum">     235</span>              :         }</span>
-<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">           1 :         break;</span></span>
-<span id="L237"><span class="lineNum">     237</span>              : </span>
-<span id="L238"><span class="lineNum">     238</span>              :     case CodeGenTarget::CUDASource:</span>
-<span id="L239"><span class="lineNum">     239</span>              :     case CodeGenTarget::CUDAHeader:</span>
-<span id="L240"><span class="lineNum">     240</span>              :     case CodeGenTarget::PTX:</span>
-<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">           1 :         atoms.add(CapabilityName::cuda);</span></span>
-<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">           1 :         break;</span></span>
-<span id="L243"><span class="lineNum">     243</span>              : </span>
-<span id="L244"><span class="lineNum">     244</span>              :     case CodeGenTarget::Metal:</span>
-<span id="L245"><span class="lineNum">     245</span>              :     case CodeGenTarget::MetalLib:</span>
-<span id="L246"><span class="lineNum">     246</span>              :     case CodeGenTarget::MetalLibAssembly:</span>
-<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">           1 :         atoms.add(CapabilityName::metal);</span></span>
-<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">           1 :         break;</span></span>
-<span id="L249"><span class="lineNum">     249</span>              : </span>
-<span id="L250"><span class="lineNum">     250</span>              :     case CodeGenTarget::WGSLSPIRV:</span>
-<span id="L251"><span class="lineNum">     251</span>              :     case CodeGenTarget::WGSLSPIRVAssembly:</span>
-<span id="L252"><span class="lineNum">     252</span>              :     case CodeGenTarget::WGSL:</span>
-<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">           1 :         atoms.add(CapabilityName::wgsl);</span></span>
-<span id="L254"><span class="lineNum">     254</span>              :         break;</span>
-<span id="L255"><span class="lineNum">     255</span>              : </span>
-<span id="L256"><span class="lineNum">     256</span>              :     default:</span>
-<span id="L257"><span class="lineNum">     257</span>              :         break;</span>
-<span id="L258"><span class="lineNum">     258</span>              :     }</span>
-<span id="L259"><span class="lineNum">     259</span>              : </span>
-<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">           1 :     CapabilitySet targetCap = CapabilitySet(atoms);</span></span>
+<span id="L215"><span class="lineNum">     215</span>              :     // Host code is generated as host C++ unless it goes through LLVM. Each backend has one</span>
+<span id="L216"><span class="lineNum">     216</span>              :     // target for host code and one for a kernel: `cpu_host_cpp` and `cpu_kernel_cpp`,</span>
+<span id="L217"><span class="lineNum">     217</span>              :     // which the capability `cpp` covers together, and `cpu_host_llvm` and `cpu_kernel_llvm`,</span>
+<span id="L218"><span class="lineNum">     218</span>              :     // which the capability `llvm` covers together. The capability `cpu_host` covers the two</span>
+<span id="L219"><span class="lineNum">     219</span>              :     // host targets. Only host C++ has the object model of the host prelude, which declarations</span>
+<span id="L220"><span class="lineNum">     220</span>              :     // such as classes require.</span>
+<span id="L221"><span class="lineNum">     221</span>              :     case CodeGenTarget::HostCPPSource:</span>
+<span id="L222"><span class="lineNum">     222</span>              :     case CodeGenTarget::HostExecutable:</span>
+<span id="L223"><span class="lineNum">     223</span>              :     case CodeGenTarget::HostSharedLibrary:</span>
+<span id="L224"><span class="lineNum">     224</span>              :     case CodeGenTarget::HostHostCallable:</span>
+<span id="L225"><span class="lineNum">     225</span>              :     case CodeGenTarget::HostObjectCode:</span>
+<span id="L226"><span class="lineNum">     226</span>              :     case CodeGenTarget::HostLLVMIR:</span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">           1 :         if (isCPUTargetViaLLVM(this))</span></span>
+<span id="L228"><span class="lineNum">     228</span>              :         {</span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           1 :             atoms.add(CapabilityName::cpu_host_llvm);</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">           1 :         }</span></span>
+<span id="L231"><span class="lineNum">     231</span>              :         else</span>
+<span id="L232"><span class="lineNum">     232</span>              :         {</span>
+<span id="L233"><span class="lineNum">     233</span>              :             // Every class requires `cpu_host_cpp`, so a target that has this capability is one</span>
+<span id="L234"><span class="lineNum">     234</span>              :             // for which the compiler generates the reference counting of class instances.</span>
+<span id="L235"><span class="lineNum">     235</span>              :             SLANG_ASSERT(doesTargetSupportClassInstances(this));</span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">           1 :             atoms.add(CapabilityName::cpu_host_cpp);</span></span>
+<span id="L237"><span class="lineNum">     237</span>              :         }</span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">           1 :         break;</span></span>
+<span id="L239"><span class="lineNum">     239</span>              : </span>
+<span id="L240"><span class="lineNum">     240</span>              :     case CodeGenTarget::CUDASource:</span>
+<span id="L241"><span class="lineNum">     241</span>              :     case CodeGenTarget::CUDAHeader:</span>
+<span id="L242"><span class="lineNum">     242</span>              :     case CodeGenTarget::PTX:</span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">           1 :         atoms.add(CapabilityName::cuda);</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">           1 :         break;</span></span>
+<span id="L245"><span class="lineNum">     245</span>              : </span>
+<span id="L246"><span class="lineNum">     246</span>              :     case CodeGenTarget::Metal:</span>
+<span id="L247"><span class="lineNum">     247</span>              :     case CodeGenTarget::MetalLib:</span>
+<span id="L248"><span class="lineNum">     248</span>              :     case CodeGenTarget::MetalLibAssembly:</span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">           1 :         atoms.add(CapabilityName::metal);</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">           1 :         break;</span></span>
+<span id="L251"><span class="lineNum">     251</span>              : </span>
+<span id="L252"><span class="lineNum">     252</span>              :     case CodeGenTarget::WGSLSPIRV:</span>
+<span id="L253"><span class="lineNum">     253</span>              :     case CodeGenTarget::WGSLSPIRVAssembly:</span>
+<span id="L254"><span class="lineNum">     254</span>              :     case CodeGenTarget::WGSL:</span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">           1 :         atoms.add(CapabilityName::wgsl);</span></span>
+<span id="L256"><span class="lineNum">     256</span>              :         break;</span>
+<span id="L257"><span class="lineNum">     257</span>              : </span>
+<span id="L258"><span class="lineNum">     258</span>              :     default:</span>
+<span id="L259"><span class="lineNum">     259</span>              :         break;</span>
+<span id="L260"><span class="lineNum">     260</span>              :     }</span>
 <span id="L261"><span class="lineNum">     261</span>              : </span>
-<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">           1 :     if (profileCaps.atLeastOneSetImpliedInOther(targetCap) ==</span></span>
-<span id="L263"><span class="lineNum">     263</span>              :         CapabilitySet::ImpliesReturnFlags::Implied)</span>
-<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           1 :         targetCap.join(profileCaps);</span></span>
-<span id="L265"><span class="lineNum">     265</span>              : </span>
-<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           1 :     for (auto atomVal : optionSet.getArray(CompilerOptionName::Capability))</span></span>
-<span id="L267"><span class="lineNum">     267</span>              :     {</span>
-<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">           1 :         CapabilitySet toAdd;</span></span>
-<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">           1 :         switch (atomVal.kind)</span></span>
-<span id="L270"><span class="lineNum">     270</span>              :         {</span>
-<span id="L271"><span class="lineNum">     271</span>              :         case CompilerOptionValueKind::Int:</span>
-<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">           1 :             toAdd = CapabilitySet(CapabilityName(atomVal.intValue));</span></span>
-<span id="L273"><span class="lineNum">     273</span>              :             break;</span>
-<span id="L274"><span class="lineNum">     274</span>              :         case CompilerOptionValueKind::String:</span>
-<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">           1 :             toAdd = CapabilitySet(findCapabilityName(atomVal.stringValue.getUnownedSlice()));</span></span>
-<span id="L276"><span class="lineNum">     276</span>              :             break;</span>
-<span id="L277"><span class="lineNum">     277</span>              :         }</span>
-<span id="L278"><span class="lineNum">     278</span>              : </span>
-<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1 :         if (isGLSLTarget)</span></span>
-<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">           1 :             targetCap.addSpirvVersionFromOtherAsGlslSpirvVersion(toAdd);</span></span>
-<span id="L281"><span class="lineNum">     281</span>              : </span>
-<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           1 :         if (!targetCap.isIncompatibleWith(toAdd))</span></span>
-<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">           1 :             targetCap.join(toAdd);</span></span>
-<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1 :     }</span></span>
-<span id="L285"><span class="lineNum">     285</span>              : </span>
-<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">           1 :     cookedCapabilities = targetCap;</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">           1 :     CapabilitySet targetCap = CapabilitySet(atoms);</span></span>
+<span id="L263"><span class="lineNum">     263</span>              : </span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           1 :     if (profileCaps.atLeastOneSetImpliedInOther(targetCap) ==</span></span>
+<span id="L265"><span class="lineNum">     265</span>              :         CapabilitySet::ImpliesReturnFlags::Implied)</span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           1 :         targetCap.join(profileCaps);</span></span>
+<span id="L267"><span class="lineNum">     267</span>              : </span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">           1 :     for (auto atomVal : optionSet.getArray(CompilerOptionName::Capability))</span></span>
+<span id="L269"><span class="lineNum">     269</span>              :     {</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">           1 :         CapabilitySet toAdd;</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">           1 :         switch (atomVal.kind)</span></span>
+<span id="L272"><span class="lineNum">     272</span>              :         {</span>
+<span id="L273"><span class="lineNum">     273</span>              :         case CompilerOptionValueKind::Int:</span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">           1 :             toAdd = CapabilitySet(CapabilityName(atomVal.intValue));</span></span>
+<span id="L275"><span class="lineNum">     275</span>              :             break;</span>
+<span id="L276"><span class="lineNum">     276</span>              :         case CompilerOptionValueKind::String:</span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           1 :             toAdd = CapabilitySet(findCapabilityName(atomVal.stringValue.getUnownedSlice()));</span></span>
+<span id="L278"><span class="lineNum">     278</span>              :             break;</span>
+<span id="L279"><span class="lineNum">     279</span>              :         }</span>
+<span id="L280"><span class="lineNum">     280</span>              : </span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">           1 :         if (isGLSLTarget)</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           1 :             targetCap.addSpirvVersionFromOtherAsGlslSpirvVersion(toAdd);</span></span>
+<span id="L283"><span class="lineNum">     283</span>              : </span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1 :         if (!targetCap.isIncompatibleWith(toAdd))</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">           1 :             targetCap.join(toAdd);</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">           1 :     }</span></span>
 <span id="L287"><span class="lineNum">     287</span>              : </span>
-<span id="L288"><span class="lineNum">     288</span>              :     SLANG_ASSERT(!cookedCapabilities.isInvalid());</span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">           1 :     cookedCapabilities = targetCap;</span></span>
 <span id="L289"><span class="lineNum">     289</span>              : </span>
-<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">           1 :     return cookedCapabilities;</span></span>
-<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L292"><span class="lineNum">     292</span>              : </span>
-<span id="L293"><span class="lineNum">     293</span>              : </span>
-<span id="L294"><span class="lineNum">     294</span>              : TypeLayout* TargetRequest::getTypeLayout(Type* type, slang::LayoutRules rules)</span>
-<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">           1 : {</span></span>
-<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">           1 :     SLANG_AST_BUILDER_RAII(getLinkage()-&gt;getASTBuilder());</span></span>
-<span id="L297"><span class="lineNum">     297</span>              : </span>
-<span id="L298"><span class="lineNum">     298</span>              :     // TODO: We are not passing in a `ProgramLayout` here, although one</span>
-<span id="L299"><span class="lineNum">     299</span>              :     // is nominally required to establish the global ordering of</span>
-<span id="L300"><span class="lineNum">     300</span>              :     // generic type parameters, which might be referenced from field types.</span>
-<span id="L301"><span class="lineNum">     301</span>              :     //</span>
-<span id="L302"><span class="lineNum">     302</span>              :     // The solution here is to make sure that the reflection data for</span>
-<span id="L303"><span class="lineNum">     303</span>              :     // uses of global generic/existential types does *not* include any</span>
-<span id="L304"><span class="lineNum">     304</span>              :     // kind of index in that global ordering, and just refers to the</span>
-<span id="L305"><span class="lineNum">     305</span>              :     // parameter instead (leaving the user to figure out how that</span>
-<span id="L306"><span class="lineNum">     306</span>              :     // maps to the ordering via some API on the program layout).</span>
-<span id="L307"><span class="lineNum">     307</span>              :     //</span>
-<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">           1 :     auto layoutContext = getInitialLayoutContextForTarget(this, nullptr, rules);</span></span>
-<span id="L309"><span class="lineNum">     309</span>              : </span>
-<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">           1 :     RefPtr&lt;TypeLayout&gt; result;</span></span>
-<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">           1 :     auto key = TypeLayoutKey{type, rules};</span></span>
-<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">           1 :     if (getTypeLayouts().tryGetValue(key, result))</span></span>
-<span id="L313"><span class="lineNum">     313</span>              :         return result.Ptr();</span>
-<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">           1 :     result = createTypeLayout(layoutContext, type);</span></span>
-<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">           1 :     getTypeLayouts()[key] = result;</span></span>
-<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">           1 :     return result.Ptr();</span></span>
-<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">           1 : }</span></span>
-<span id="L318"><span class="lineNum">     318</span>              : </span>
-<span id="L319"><span class="lineNum">     319</span>              : } // namespace Slang</span>
+<span id="L290"><span class="lineNum">     290</span>              :     SLANG_ASSERT(!cookedCapabilities.isInvalid());</span>
+<span id="L291"><span class="lineNum">     291</span>              : </span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">           1 :     return cookedCapabilities;</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L294"><span class="lineNum">     294</span>              : </span>
+<span id="L295"><span class="lineNum">     295</span>              : </span>
+<span id="L296"><span class="lineNum">     296</span>              : TypeLayout* TargetRequest::getTypeLayout(Type* type, slang::LayoutRules rules)</span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">           1 : {</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">           1 :     SLANG_AST_BUILDER_RAII(getLinkage()-&gt;getASTBuilder());</span></span>
+<span id="L299"><span class="lineNum">     299</span>              : </span>
+<span id="L300"><span class="lineNum">     300</span>              :     // TODO: We are not passing in a `ProgramLayout` here, although one</span>
+<span id="L301"><span class="lineNum">     301</span>              :     // is nominally required to establish the global ordering of</span>
+<span id="L302"><span class="lineNum">     302</span>              :     // generic type parameters, which might be referenced from field types.</span>
+<span id="L303"><span class="lineNum">     303</span>              :     //</span>
+<span id="L304"><span class="lineNum">     304</span>              :     // The solution here is to make sure that the reflection data for</span>
+<span id="L305"><span class="lineNum">     305</span>              :     // uses of global generic/existential types does *not* include any</span>
+<span id="L306"><span class="lineNum">     306</span>              :     // kind of index in that global ordering, and just refers to the</span>
+<span id="L307"><span class="lineNum">     307</span>              :     // parameter instead (leaving the user to figure out how that</span>
+<span id="L308"><span class="lineNum">     308</span>              :     // maps to the ordering via some API on the program layout).</span>
+<span id="L309"><span class="lineNum">     309</span>              :     //</span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">           1 :     auto layoutContext = getInitialLayoutContextForTarget(this, nullptr, rules);</span></span>
+<span id="L311"><span class="lineNum">     311</span>              : </span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">           1 :     RefPtr&lt;TypeLayout&gt; result;</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">           1 :     auto key = TypeLayoutKey{type, rules};</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">           1 :     if (getTypeLayouts().tryGetValue(key, result))</span></span>
+<span id="L315"><span class="lineNum">     315</span>              :         return result.Ptr();</span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">           1 :     result = createTypeLayout(layoutContext, type);</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">           1 :     getTypeLayouts()[key] = result;</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">           1 :     return result.Ptr();</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L320"><span class="lineNum">     320</span>              : </span>
+<span id="L321"><span class="lineNum">     321</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">

@@ -254,7 +254,7 @@ table.fnInner col.fnLineCol  { width: 4%; }
       <td class="headerItem">Test:</td>
       <td class="headerValue">coverage.lcov</td>
       <td class="headerItem">Date:</td>
-      <td class="headerValue">2027-01-01 09:53:57 UTC</td>
+      <td class="headerValue">2027-01-02 10:17:10 UTC</td>
     </tr>
   </table>
   <div class="metricCards">
@@ -495,109 +495,129 @@ table.fnInner col.fnLineCol  { width: 4%; }
 <span id="L222"><span class="lineNum">     222</span>              : </span>
 <span id="L223"><span class="lineNum">     223</span>              :     SlangResult emitPrecompiledDownstreamIR(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
 <span id="L224"><span class="lineNum">     224</span>              : </span>
-<span id="L225"><span class="lineNum">     225</span>              :     void maybeDumpIntermediate(IArtifact* artifact);</span>
-<span id="L226"><span class="lineNum">     226</span>              : </span>
-<span id="L227"><span class="lineNum">     227</span>              :     // Used to cause instructions available in precompiled blobs to be</span>
-<span id="L228"><span class="lineNum">     228</span>              :     // removed between IR linking and target source generation.</span>
-<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           1 :     bool removeAvailableInDownstreamIR = false;</span></span>
+<span id="L225"><span class="lineNum">     225</span>              :     /* Links `objectCode`, which the LLVM backend emitted, to the executable or shared library of</span>
+<span id="L226"><span class="lineNum">     226</span>              :     the target format, with the C++ compiler of the host as the linker driver. */</span>
+<span id="L227"><span class="lineNum">     227</span>              :     SlangResult linkLLVMObjectCodeWithDownstream(</span>
+<span id="L228"><span class="lineNum">     228</span>              :         IArtifact* objectCode,</span>
+<span id="L229"><span class="lineNum">     229</span>              :         ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
 <span id="L230"><span class="lineNum">     230</span>              : </span>
-<span id="L231"><span class="lineNum">     231</span>              :     // Determines if program level compilation like getTargetCode() or getEntryPointCode()</span>
-<span id="L232"><span class="lineNum">     232</span>              :     // should return a fully linked downstream program or just the glue SPIR-V/DXIL that</span>
-<span id="L233"><span class="lineNum">     233</span>              :     // imports and uses the precompiled SPIR-V/DXIL from constituent modules.</span>
-<span id="L234"><span class="lineNum">     234</span>              :     // This is a no-op if modules are not precompiled.</span>
-<span id="L235"><span class="lineNum">     235</span>              :     bool shouldSkipDownstreamLinking();</span>
+<span id="L231"><span class="lineNum">     231</span>              :     void maybeDumpIntermediate(IArtifact* artifact);</span>
+<span id="L232"><span class="lineNum">     232</span>              : </span>
+<span id="L233"><span class="lineNum">     233</span>              :     // Used to cause instructions available in precompiled blobs to be</span>
+<span id="L234"><span class="lineNum">     234</span>              :     // removed between IR linking and target source generation.</span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           1 :     bool removeAvailableInDownstreamIR = false;</span></span>
 <span id="L236"><span class="lineNum">     236</span>              : </span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">           1 :     RequiredLoweringPassSet&amp; getRequiredLoweringPassSet() { return m_requiredLoweringPassSet; }</span></span>
-<span id="L238"><span class="lineNum">     238</span>              : </span>
-<span id="L239"><span class="lineNum">     239</span>              : protected:</span>
-<span id="L240"><span class="lineNum">     240</span>              :     CodeGenTarget m_targetFormat = CodeGenTarget::Unknown;</span>
-<span id="L241"><span class="lineNum">     241</span>              :     Profile m_targetProfile;</span>
-<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">           1 :     ExtensionTracker* m_extensionTracker = nullptr;</span></span>
-<span id="L243"><span class="lineNum">     243</span>              : </span>
-<span id="L244"><span class="lineNum">     244</span>              :     // To improve the performance of our backend, we will try to avoid running</span>
-<span id="L245"><span class="lineNum">     245</span>              :     // passes related to features not used in the user code.</span>
-<span id="L246"><span class="lineNum">     246</span>              :     // To do so, we will scan the IR module once, and determine which passes are needed</span>
-<span id="L247"><span class="lineNum">     247</span>              :     // based on the instructions used in the IR module.</span>
-<span id="L248"><span class="lineNum">     248</span>              :     // This will allow us to skip running passes that are not needed, without having to</span>
-<span id="L249"><span class="lineNum">     249</span>              :     // run all the passes only to find out that no work is needed.</span>
-<span id="L250"><span class="lineNum">     250</span>              :     // This is especially important for the performance of the backend, as some passes</span>
-<span id="L251"><span class="lineNum">     251</span>              :     // have an initialization cost (such as building reference graphs or DOM trees) that</span>
-<span id="L252"><span class="lineNum">     252</span>              :     // can be expensive.</span>
-<span id="L253"><span class="lineNum">     253</span>              :     RequiredLoweringPassSet m_requiredLoweringPassSet;</span>
-<span id="L254"><span class="lineNum">     254</span>              : </span>
-<span id="L255"><span class="lineNum">     255</span>              :     /// Will output assembly as well as the artifact if appropriate for the artifact type for</span>
-<span id="L256"><span class="lineNum">     256</span>              :     /// assembly output and conversion is possible</span>
-<span id="L257"><span class="lineNum">     257</span>              :     void _dumpIntermediateMaybeWithAssembly(IArtifact* artifact);</span>
-<span id="L258"><span class="lineNum">     258</span>              : </span>
-<span id="L259"><span class="lineNum">     259</span>              :     void _dumpIntermediate(IArtifact* artifact);</span>
-<span id="L260"><span class="lineNum">     260</span>              :     void _dumpIntermediate(const ArtifactDesc&amp; desc, void const* data, size_t size);</span>
-<span id="L261"><span class="lineNum">     261</span>              : </span>
-<span id="L262"><span class="lineNum">     262</span>              :     /* Emits entry point source taking into account if a pass-through or not. Uses &#x27;targetFormat&#x27; to</span>
-<span id="L263"><span class="lineNum">     263</span>              :     determine the target (not targetReq) */</span>
-<span id="L264"><span class="lineNum">     264</span>              :     SlangResult emitEntryPointsSource(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
-<span id="L265"><span class="lineNum">     265</span>              : </span>
-<span id="L266"><span class="lineNum">     266</span>              :     SlangResult emitEntryPointsSourceFromIR(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
+<span id="L237"><span class="lineNum">     237</span>              :     // Determines if program level compilation like getTargetCode() or getEntryPointCode()</span>
+<span id="L238"><span class="lineNum">     238</span>              :     // should return a fully linked downstream program or just the glue SPIR-V/DXIL that</span>
+<span id="L239"><span class="lineNum">     239</span>              :     // imports and uses the precompiled SPIR-V/DXIL from constituent modules.</span>
+<span id="L240"><span class="lineNum">     240</span>              :     // This is a no-op if modules are not precompiled.</span>
+<span id="L241"><span class="lineNum">     241</span>              :     bool shouldSkipDownstreamLinking();</span>
+<span id="L242"><span class="lineNum">     242</span>              : </span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">           1 :     RequiredLoweringPassSet&amp; getRequiredLoweringPassSet() { return m_requiredLoweringPassSet; }</span></span>
+<span id="L244"><span class="lineNum">     244</span>              : </span>
+<span id="L245"><span class="lineNum">     245</span>              : protected:</span>
+<span id="L246"><span class="lineNum">     246</span>              :     CodeGenTarget m_targetFormat = CodeGenTarget::Unknown;</span>
+<span id="L247"><span class="lineNum">     247</span>              :     Profile m_targetProfile;</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">           1 :     ExtensionTracker* m_extensionTracker = nullptr;</span></span>
+<span id="L249"><span class="lineNum">     249</span>              : </span>
+<span id="L250"><span class="lineNum">     250</span>              :     // To improve the performance of our backend, we will try to avoid running</span>
+<span id="L251"><span class="lineNum">     251</span>              :     // passes related to features not used in the user code.</span>
+<span id="L252"><span class="lineNum">     252</span>              :     // To do so, we will scan the IR module once, and determine which passes are needed</span>
+<span id="L253"><span class="lineNum">     253</span>              :     // based on the instructions used in the IR module.</span>
+<span id="L254"><span class="lineNum">     254</span>              :     // This will allow us to skip running passes that are not needed, without having to</span>
+<span id="L255"><span class="lineNum">     255</span>              :     // run all the passes only to find out that no work is needed.</span>
+<span id="L256"><span class="lineNum">     256</span>              :     // This is especially important for the performance of the backend, as some passes</span>
+<span id="L257"><span class="lineNum">     257</span>              :     // have an initialization cost (such as building reference graphs or DOM trees) that</span>
+<span id="L258"><span class="lineNum">     258</span>              :     // can be expensive.</span>
+<span id="L259"><span class="lineNum">     259</span>              :     RequiredLoweringPassSet m_requiredLoweringPassSet;</span>
+<span id="L260"><span class="lineNum">     260</span>              : </span>
+<span id="L261"><span class="lineNum">     261</span>              :     /// Will output assembly as well as the artifact if appropriate for the artifact type for</span>
+<span id="L262"><span class="lineNum">     262</span>              :     /// assembly output and conversion is possible</span>
+<span id="L263"><span class="lineNum">     263</span>              :     void _dumpIntermediateMaybeWithAssembly(IArtifact* artifact);</span>
+<span id="L264"><span class="lineNum">     264</span>              : </span>
+<span id="L265"><span class="lineNum">     265</span>              :     void _dumpIntermediate(IArtifact* artifact);</span>
+<span id="L266"><span class="lineNum">     266</span>              :     void _dumpIntermediate(const ArtifactDesc&amp; desc, void const* data, size_t size);</span>
 <span id="L267"><span class="lineNum">     267</span>              : </span>
-<span id="L268"><span class="lineNum">     268</span>              :     /* The source code that a downstream compiler compiles, with what the code that produced it</span>
-<span id="L269"><span class="lineNum">     269</span>              :     knows about it. With pass-through, the source is the original source of the user. Otherwise it</span>
-<span id="L270"><span class="lineNum">     270</span>              :     is the code that Slang emitted. `extensionTracker` holds what the emitter learned about the</span>
-<span id="L271"><span class="lineNum">     271</span>              :     code, such as the CUDA shader model that it needs. `preprocessorDefinitions` and `includePaths`</span>
-<span id="L272"><span class="lineNum">     272</span>              :     are only for pass-through. */</span>
-<span id="L273"><span class="lineNum">     273</span>              :     struct DownstreamCompileInput</span>
-<span id="L274"><span class="lineNum">     274</span>              :     {</span>
-<span id="L275"><span class="lineNum">     275</span>              :         ComPtr&lt;IArtifact&gt; artifact;</span>
-<span id="L276"><span class="lineNum">     276</span>              :         SourceLanguage language = SourceLanguage::Unknown;</span>
-<span id="L277"><span class="lineNum">     277</span>              :         RefPtr&lt;ExtensionTracker&gt; extensionTracker;</span>
-<span id="L278"><span class="lineNum">     278</span>              :         Dictionary&lt;String, String&gt; preprocessorDefinitions;</span>
-<span id="L279"><span class="lineNum">     279</span>              :         List&lt;String&gt; includePaths;</span>
-<span id="L280"><span class="lineNum">     280</span>              :     };</span>
-<span id="L281"><span class="lineNum">     281</span>              : </span>
-<span id="L282"><span class="lineNum">     282</span>              :     /* Finds and loads the downstream compiler for the source code of `sourceTarget` and the target</span>
-<span id="L283"><span class="lineNum">     283</span>              :     format. With pass-through, `sourceTarget` is not used. */</span>
-<span id="L284"><span class="lineNum">     284</span>              :     SlangResult findDownstreamCompiler(</span>
-<span id="L285"><span class="lineNum">     285</span>              :         CodeGenTarget sourceTarget,</span>
-<span id="L286"><span class="lineNum">     286</span>              :         PassThroughMode&amp; outCompilerType,</span>
-<span id="L287"><span class="lineNum">     287</span>              :         IDownstreamCompiler*&amp; outCompiler);</span>
-<span id="L288"><span class="lineNum">     288</span>              : </span>
-<span id="L289"><span class="lineNum">     289</span>              :     /* Compiles `input` to the target format with `compiler`. It does not emit source code. */</span>
-<span id="L290"><span class="lineNum">     290</span>              :     SlangResult compileSourceWithDownstream(</span>
-<span id="L291"><span class="lineNum">     291</span>              :         const DownstreamCompileInput&amp; input,</span>
-<span id="L292"><span class="lineNum">     292</span>              :         PassThroughMode compilerType,</span>
-<span id="L293"><span class="lineNum">     293</span>              :         IDownstreamCompiler* compiler,</span>
-<span id="L294"><span class="lineNum">     294</span>              :         ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
-<span id="L295"><span class="lineNum">     295</span>              : </span>
-<span id="L296"><span class="lineNum">     296</span>              :     /* Gets the source code for the downstream compiler, and compiles it to the target format. */</span>
-<span id="L297"><span class="lineNum">     297</span>              :     SlangResult emitWithDownstreamForEntryPoints(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
-<span id="L298"><span class="lineNum">     298</span>              : </span>
-<span id="L299"><span class="lineNum">     299</span>              :     /* Compiles `emittedSource`, which was emitted with `emittedSourceTracker` for `sourceTarget`,</span>
-<span id="L300"><span class="lineNum">     300</span>              :     with the downstream compiler of the target, and discards the result. */</span>
-<span id="L301"><span class="lineNum">     301</span>              :     SlangResult validateEmittedSourceWithDownstream(</span>
-<span id="L302"><span class="lineNum">     302</span>              :         CodeGenTarget sourceTarget,</span>
-<span id="L303"><span class="lineNum">     303</span>              :         IArtifact* emittedSource,</span>
-<span id="L304"><span class="lineNum">     304</span>              :         ExtensionTracker* emittedSourceTracker);</span>
-<span id="L305"><span class="lineNum">     305</span>              : </span>
-<span id="L306"><span class="lineNum">     306</span>              :     /* Determines a suitable filename to identify the input for a given entry point being compiled.</span>
-<span id="L307"><span class="lineNum">     307</span>              :     If the end-to-end compile is a pass-through case, will attempt to find the (unique) source file</span>
-<span id="L308"><span class="lineNum">     308</span>              :     pathname for the translation unit containing the entry point at `entryPointIndex.</span>
-<span id="L309"><span class="lineNum">     309</span>              :     If the compilation is not in a pass-through case, then always returns `&quot;slang-generated&quot;`.</span>
-<span id="L310"><span class="lineNum">     310</span>              :     @param endToEndReq The end-to-end compile request which might be using pass-through compilation</span>
-<span id="L311"><span class="lineNum">     311</span>              :     @param entryPointIndex The index of the entry point to compute a filename for.</span>
-<span id="L312"><span class="lineNum">     312</span>              :     @return the appropriate source filename */</span>
-<span id="L313"><span class="lineNum">     313</span>              :     String calcSourcePathForEntryPoints();</span>
-<span id="L314"><span class="lineNum">     314</span>              : </span>
-<span id="L315"><span class="lineNum">     315</span>              :     TranslationUnitRequest* findPassThroughTranslationUnit(Int entryPointIndex);</span>
-<span id="L316"><span class="lineNum">     316</span>              : </span>
-<span id="L317"><span class="lineNum">     317</span>              : </span>
-<span id="L318"><span class="lineNum">     318</span>              :     SlangResult _emitEntryPoints(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
-<span id="L319"><span class="lineNum">     319</span>              : </span>
-<span id="L320"><span class="lineNum">     320</span>              : private:</span>
-<span id="L321"><span class="lineNum">     321</span>              :     Shared* m_shared = nullptr;</span>
-<span id="L322"><span class="lineNum">     322</span>              : };</span>
-<span id="L323"><span class="lineNum">     323</span>              : </span>
-<span id="L324"><span class="lineNum">     324</span>              : // TODO: The &quot;artifact&quot; system is a scourge.</span>
-<span id="L325"><span class="lineNum">     325</span>              : IArtifact* getSeparateDbgArtifact(IArtifact* artifact);</span>
-<span id="L326"><span class="lineNum">     326</span>              : </span>
-<span id="L327"><span class="lineNum">     327</span>              : } // namespace Slang</span>
+<span id="L268"><span class="lineNum">     268</span>              :     /* Emits entry point source taking into account if a pass-through or not. Uses &#x27;targetFormat&#x27; to</span>
+<span id="L269"><span class="lineNum">     269</span>              :     determine the target (not targetReq) */</span>
+<span id="L270"><span class="lineNum">     270</span>              :     SlangResult emitEntryPointsSource(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
+<span id="L271"><span class="lineNum">     271</span>              : </span>
+<span id="L272"><span class="lineNum">     272</span>              :     SlangResult emitEntryPointsSourceFromIR(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
+<span id="L273"><span class="lineNum">     273</span>              : </span>
+<span id="L274"><span class="lineNum">     274</span>              :     /* The input of a downstream compiler, with what the code that produced it knows about it. The</span>
+<span id="L275"><span class="lineNum">     275</span>              :     input is one of three things: the original source of the user (pass-through), source code</span>
+<span id="L276"><span class="lineNum">     276</span>              :     that Slang emitted, or object code that the LLVM backend emitted, which the compiler only</span>
+<span id="L277"><span class="lineNum">     277</span>              :     links. `extensionTracker` holds what the emitter learned about the source that Slang emitted,</span>
+<span id="L278"><span class="lineNum">     278</span>              :     such as the CUDA shader model that it needs. `preprocessorDefinitions` and `includePaths` are</span>
+<span id="L279"><span class="lineNum">     279</span>              :     only for pass-through. */</span>
+<span id="L280"><span class="lineNum">     280</span>              :     struct DownstreamCompileInput</span>
+<span id="L281"><span class="lineNum">     281</span>              :     {</span>
+<span id="L282"><span class="lineNum">     282</span>              :         ComPtr&lt;IArtifact&gt; artifact;</span>
+<span id="L283"><span class="lineNum">     283</span>              :         SourceLanguage language = SourceLanguage::Unknown;</span>
+<span id="L284"><span class="lineNum">     284</span>              :         RefPtr&lt;ExtensionTracker&gt; extensionTracker;</span>
+<span id="L285"><span class="lineNum">     285</span>              :         Dictionary&lt;String, String&gt; preprocessorDefinitions;</span>
+<span id="L286"><span class="lineNum">     286</span>              :         List&lt;String&gt; includePaths;</span>
+<span id="L287"><span class="lineNum">     287</span>              : </span>
+<span id="L288"><span class="lineNum">     288</span>              :         /* The fields below are for an input that is object code, which the downstream compiler</span>
+<span id="L289"><span class="lineNum">     289</span>              :         only links. `systemLibraries` are the names of libraries of the system that the image</span>
+<span id="L290"><span class="lineNum">     290</span>              :         can need, and `linkOnlyUsedLibraries` keeps the libraries that it does not use out of its</span>
+<span id="L291"><span class="lineNum">     291</span>              :         dependencies. `disableCRT` links the image without a C runtime library; the image then</span>
+<span id="L292"><span class="lineNum">     292</span>              :         starts at the function `entryPointName`, and `subsystem` is the subsystem of an</span>
+<span id="L293"><span class="lineNum">     293</span>              :         executable for Windows. */</span>
+<span id="L294"><span class="lineNum">     294</span>              :         List&lt;String&gt; systemLibraries;</span>
+<span id="L295"><span class="lineNum">     295</span>              :         bool linkOnlyUsedLibraries = false;</span>
+<span id="L296"><span class="lineNum">     296</span>              :         bool disableCRT = false;</span>
+<span id="L297"><span class="lineNum">     297</span>              :         String entryPointName;</span>
+<span id="L298"><span class="lineNum">     298</span>              :         DownstreamCompileOptions::Subsystem subsystem =</span>
+<span id="L299"><span class="lineNum">     299</span>              :             DownstreamCompileOptions::Subsystem::Default;</span>
+<span id="L300"><span class="lineNum">     300</span>              :     };</span>
+<span id="L301"><span class="lineNum">     301</span>              : </span>
+<span id="L302"><span class="lineNum">     302</span>              :     /* Finds and loads the downstream compiler for the source code of `sourceTarget` and the target</span>
+<span id="L303"><span class="lineNum">     303</span>              :     format. With pass-through, `sourceTarget` is not used. */</span>
+<span id="L304"><span class="lineNum">     304</span>              :     SlangResult findDownstreamCompiler(</span>
+<span id="L305"><span class="lineNum">     305</span>              :         CodeGenTarget sourceTarget,</span>
+<span id="L306"><span class="lineNum">     306</span>              :         PassThroughMode&amp; outCompilerType,</span>
+<span id="L307"><span class="lineNum">     307</span>              :         IDownstreamCompiler*&amp; outCompiler);</span>
+<span id="L308"><span class="lineNum">     308</span>              : </span>
+<span id="L309"><span class="lineNum">     309</span>              :     /* Compiles `input` to the target format with `compiler`. It does not emit source code. */</span>
+<span id="L310"><span class="lineNum">     310</span>              :     SlangResult compileSourceWithDownstream(</span>
+<span id="L311"><span class="lineNum">     311</span>              :         const DownstreamCompileInput&amp; input,</span>
+<span id="L312"><span class="lineNum">     312</span>              :         PassThroughMode compilerType,</span>
+<span id="L313"><span class="lineNum">     313</span>              :         IDownstreamCompiler* compiler,</span>
+<span id="L314"><span class="lineNum">     314</span>              :         ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
+<span id="L315"><span class="lineNum">     315</span>              : </span>
+<span id="L316"><span class="lineNum">     316</span>              :     /* Gets the source code for the downstream compiler, and compiles it to the target format. */</span>
+<span id="L317"><span class="lineNum">     317</span>              :     SlangResult emitWithDownstreamForEntryPoints(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
+<span id="L318"><span class="lineNum">     318</span>              : </span>
+<span id="L319"><span class="lineNum">     319</span>              :     /* Compiles `emittedSource`, which was emitted with `emittedSourceTracker` for `sourceTarget`,</span>
+<span id="L320"><span class="lineNum">     320</span>              :     with the downstream compiler of the target, and discards the result. */</span>
+<span id="L321"><span class="lineNum">     321</span>              :     SlangResult validateEmittedSourceWithDownstream(</span>
+<span id="L322"><span class="lineNum">     322</span>              :         CodeGenTarget sourceTarget,</span>
+<span id="L323"><span class="lineNum">     323</span>              :         IArtifact* emittedSource,</span>
+<span id="L324"><span class="lineNum">     324</span>              :         ExtensionTracker* emittedSourceTracker);</span>
+<span id="L325"><span class="lineNum">     325</span>              : </span>
+<span id="L326"><span class="lineNum">     326</span>              :     /* Determines a suitable filename to identify the input for a given entry point being compiled.</span>
+<span id="L327"><span class="lineNum">     327</span>              :     If the end-to-end compile is a pass-through case, will attempt to find the (unique) source file</span>
+<span id="L328"><span class="lineNum">     328</span>              :     pathname for the translation unit containing the entry point at `entryPointIndex.</span>
+<span id="L329"><span class="lineNum">     329</span>              :     If the compilation is not in a pass-through case, then always returns `&quot;slang-generated&quot;`.</span>
+<span id="L330"><span class="lineNum">     330</span>              :     @param endToEndReq The end-to-end compile request which might be using pass-through compilation</span>
+<span id="L331"><span class="lineNum">     331</span>              :     @param entryPointIndex The index of the entry point to compute a filename for.</span>
+<span id="L332"><span class="lineNum">     332</span>              :     @return the appropriate source filename */</span>
+<span id="L333"><span class="lineNum">     333</span>              :     String calcSourcePathForEntryPoints();</span>
+<span id="L334"><span class="lineNum">     334</span>              : </span>
+<span id="L335"><span class="lineNum">     335</span>              :     TranslationUnitRequest* findPassThroughTranslationUnit(Int entryPointIndex);</span>
+<span id="L336"><span class="lineNum">     336</span>              : </span>
+<span id="L337"><span class="lineNum">     337</span>              : </span>
+<span id="L338"><span class="lineNum">     338</span>              :     SlangResult _emitEntryPoints(ComPtr&lt;IArtifact&gt;&amp; outArtifact);</span>
+<span id="L339"><span class="lineNum">     339</span>              : </span>
+<span id="L340"><span class="lineNum">     340</span>              : private:</span>
+<span id="L341"><span class="lineNum">     341</span>              :     Shared* m_shared = nullptr;</span>
+<span id="L342"><span class="lineNum">     342</span>              : };</span>
+<span id="L343"><span class="lineNum">     343</span>              : </span>
+<span id="L344"><span class="lineNum">     344</span>              : // TODO: The &quot;artifact&quot; system is a scourge.</span>
+<span id="L345"><span class="lineNum">     345</span>              : IArtifact* getSeparateDbgArtifact(IArtifact* artifact);</span>
+<span id="L346"><span class="lineNum">     346</span>              : </span>
+<span id="L347"><span class="lineNum">     347</span>              : } // namespace Slang</span>
 </pre>
   <br>
   <table class="chrome" cellpadding="0" cellspacing="0">
